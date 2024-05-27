@@ -17,7 +17,9 @@
 <div class="flex flex-col justify-between min-h-screen relative">
     <div>
         {{ include('layout/header.html.twig') }}
-        {% block body %}{% endblock %}
+        <div class="p-3 sm:p-8">
+            {% block body %}{% endblock %}
+        </div>
     </div>
     <div class="p-5 bg-white/5 mt-3 text-center">
         Made with ❤️
