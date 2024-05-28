@@ -25,4 +25,7 @@ return [
     '@hotwired/turbo' => [
         'version' => '8.0.4',
     ],
+    'chart.js/auto' => [
+        'version' => '3.9.1',
+    ],
 ];
