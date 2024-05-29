@@ -36,6 +36,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private bool $isVerified = false;
 
+    #[ORM\Column]
+    private ?int $savingsRate = null;
+
+    #[ORM\Column]
+    private ?int $desiredIncome = null;
+
+    #[ORM\Column]
+    private ?int $currentNetworth = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -119,6 +128,42 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setVerified(bool $isVerified): static
     {
         $this->isVerified = $isVerified;
+
+        return $this;
+    }
+
+    public function getSavingsRate(): ?int
+    {
+        return $this->savingsRate;
+    }
+
+    public function setSavingsRate(int $savingsRate): static
+    {
+        $this->savingsRate = $savingsRate;
+
+        return $this;
+    }
+
+    public function getDesiredIncome(): ?int
+    {
+        return $this->desiredIncome;
+    }
+
+    public function setDesiredIncome(int $desiredIncome): static
+    {
+        $this->desiredIncome = $desiredIncome;
+
+        return $this;
+    }
+
+    public function getCurrentNetworth(): ?int
+    {
+        return $this->currentNetworth;
+    }
+
+    public function setCurrentNetworth(int $currentNetworth): static
+    {
+        $this->currentNetworth = $currentNetworth;
 
         return $this;
     }
