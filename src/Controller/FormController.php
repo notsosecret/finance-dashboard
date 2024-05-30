@@ -1,6 +1,7 @@
 <?php
 namespace App\Controller;
 
+use App\Entity\User;
 use App\Form\CurrentNetworthFormType;
 use App\Form\DesiredIncomeFormType;
 use App\Form\SavingsRateFormType;
@@ -19,6 +20,7 @@ class FormController extends AbstractController
     public function savingsRateForm(Request $request, EntityManagerInterface $entityManager): Response
     {
         $user = $this->getUser();
+        assert($user instanceof User);
         $form = $this->createForm(SavingsRateFormType::class, $user);
         $form->handleRequest($request);
 
@@ -40,6 +42,7 @@ class FormController extends AbstractController
     public function desiredIncomeForm(Request $request, EntityManagerInterface $entityManager): Response
     {
         $user = $this->getUser();
+        assert($user instanceof User);
         $form = $this->createForm(DesiredIncomeFormType::class, $user);
         $form->handleRequest($request);
 
@@ -61,6 +64,7 @@ class FormController extends AbstractController
     public function currentNetworthForm(Request $request, EntityManagerInterface $entityManager): Response
     {
         $user = $this->getUser();
+        assert($user instanceof User);
         $form = $this->createForm(CurrentNetworthFormType::class, $user);
         $form->handleRequest($request);
 

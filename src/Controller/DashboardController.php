@@ -1,6 +1,7 @@
 <?php
 namespace App\Controller;
 
+use App\Entity\User;
 use App\Service\Calculator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -37,7 +38,13 @@ class DashboardController extends AbstractController
     {
         $chart = $chartBuilder->createChart(Chart::TYPE_LINE);
 
-        $generatedData = $this->calculator->generateDataForChart(250,800000,5);
+        $user = $this->getUser();
+        assert($user instanceof User);
+        $savingsRate = $user->getSavingsRate();
+        $goalAmount = $user->getDesiredIncome() * 12 * 100 / 3;
+        $currentNetworth = $user->getCurrentNetworth();
+
+        $generatedData = $this->calculator->generateDataForChart($savingsRate,$currentNetworth, $goalAmount);
 
         $savingsColor = [
             'fill' => true,
@@ -70,6 +77,7 @@ class DashboardController extends AbstractController
         $chart->setOptions([
             'scales' => [
                 'y' => [
+                    'beginAtZero' => true,
                     'gridLines' => [
                         'display' => false
                     ],

@@ -24,23 +24,23 @@ class Calculator {
         return $endDate;
     }
 
-    public function generateDataForChart($monthlySavingsRate, $goalAmount, $yearlyInterestRate): array
+    public function generateDataForChart($monthlySavingsRate, $currentNetworth, $goalAmount): array
     {
         $data = [
-            'savings' => [],
-            'total' => [],
-            'labels' => [],
+            'savings' => [$currentNetworth],
+            'total' => [$currentNetworth],
+            'labels' => [0],
         ];
 
         $currentSavings = 0;
         $years = 0;
-        $yearlyInterestRate = $yearlyInterestRate / 100;
-        while ($currentSavings < $goalAmount) {
+        $yearlyInterestRate = 8 / 100;
+        while ($currentSavings < ($goalAmount - $currentNetworth)) {
             $currentSavings += intval($monthlySavingsRate * 12); // Add monthly savings
             $currentSavings += intval($currentSavings * $yearlyInterestRate); // Add interest
             $years++;
-            $data['savings'][] = intval($monthlySavingsRate * 12 * $years);
-            $data['total'][] = intval($currentSavings);
+            $data['savings'][] = intval($monthlySavingsRate * 12 * $years) + $currentNetworth;
+            $data['total'][] = $currentSavings + $currentNetworth;
             $data['labels'][] = $years;
         }
 
