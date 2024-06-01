@@ -1,7 +1,8 @@
 {% extends 'components/component.html.twig' %}
 
 {% block body %}
-    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center">
+    <div class="text-2xl">Configurable:</div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3">
         <div class="">
             Current networth:
             <a href="{{ path('app_form_current_networth') }}">
@@ -11,7 +12,23 @@
             </a>
         </div>
         <div class="">
-            Savings rate:
+            Year of start:
+            <a href="{{ path('app_form_start_date') }}">
+                <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
+                    {{ app.user.timeSinceStartSetAt|date_modify("-" ~ app.user.timeSinceStart ~ " year")|date("Y") }}
+                </div>
+            </a>
+        </div>
+        <div class="">
+            Current salary:
+            <a href="{{ path('app_form_salary') }}">
+                <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
+                    {{ app.user.salary }} €
+                </div>
+            </a>
+        </div>
+        <div class="">
+            Current savings rate:
             <a href="{{ path('app_form_savings_rate') }}">
                 <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
                     {{ app.user.savingsRate }} €
@@ -25,18 +42,6 @@
                     {{ app.user.desiredIncome }} €
                 </div>
             </a>
-        </div>
-        <div class="">
-            Date to reach:
-            <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
-                August 2042
-            </div>
-        </div>
-        <div class="">
-            Time to reach:
-            <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
-                15 years and 7 months
-            </div>
         </div>
     </div>
 {% endblock %}

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="turbo-prefetch" content="false">
     <title>{% block title %}Welcome!{% endblock %}</title>
     <link rel="icon" href="/favicon.ico">
     {% block stylesheets %}
@@ -16,8 +17,8 @@
 <body class="text-white" style="background: radial-gradient(102.21% 102.21% at 50% 28.75%, #00121C 42.62%, #013954 100%);">
 <div class="flex flex-col justify-between min-h-screen relative">
     <div>
-        {{ include('layout/header.html.twig') }}
-        <div class="p-3 sm:p-8">
+        {{ include('layout/newHeader.html.twig') }}
+        <div class="">
             {% block body %}{% endblock %}
         </div>
     </div>

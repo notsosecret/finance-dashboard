@@ -4,7 +4,10 @@ namespace App\Controller;
 use App\Entity\User;
 use App\Form\CurrentNetworthFormType;
 use App\Form\DesiredIncomeFormType;
+use App\Form\SalaryFormType;
 use App\Form\SavingsRateFormType;
+use App\Form\TimeSinceStartFormType;
+use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -30,7 +33,7 @@ class FormController extends AbstractController
             $entityManager->persist($user);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_dashboard_chart');
+            return $this->redirectToRoute('app_dashboard_overview');
         }
 
         return $this->render('form/savingsRate.html.twig', [
@@ -52,7 +55,7 @@ class FormController extends AbstractController
             $entityManager->persist($user);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_dashboard_chart');
+            return $this->redirectToRoute('app_dashboard_overview');
         }
 
         return $this->render('form/desiredIncome.html.twig', [
@@ -74,11 +77,57 @@ class FormController extends AbstractController
             $entityManager->persist($user);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_dashboard_chart');
+            return $this->redirectToRoute('app_dashboard_overview');
         }
 
         return $this->render('form/currentNetworth.html.twig', [
             'form' => $form
         ]);
     }
+
+    #[Route('/timeSinceStartForm', name: 'app_form_start_date')]
+    public function timeSinceStartForm(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $user = $this->getUser();
+        assert($user instanceof User);
+        $form = $this->createForm(TimeSinceStartFormType::class, $user);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $user->setTimeSinceStart($form->get('timeSinceStart')->getData());
+            $user->setTimeSinceStartSetAt(new DateTimeImmutable);
+
+            $entityManager->persist($user);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_dashboard_overview');
+        }
+
+        return $this->render('form/timeSinceStart.html.twig', [
+            'form' => $form
+        ]);
+    }
+
+    #[Route('/salaryForm', name: 'app_form_salary')]
+    public function salaryForm(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $user = $this->getUser();
+        assert($user instanceof User);
+        $form = $this->createForm(SalaryFormType::class, $user);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $user->setSalary($form->get('salary')->getData());
+
+            $entityManager->persist($user);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_dashboard_overview');
+        }
+
+        return $this->render('form/salary.html.twig', [
+            'form' => $form
+        ]);
+    }
+
 }

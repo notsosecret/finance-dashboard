@@ -4,47 +4,38 @@ namespace App\Service;
 use DateTime;
 
 class Calculator {
-    public function calculateEndDate($monthlySavingsRate, $goalAmount, $yearlyInterestRate): DateTime
+    public function generateDataForChart($monthlySavingsRate, $currentNetworth, $goalAmount, $yearsSinceStarting): array
     {
-        $currentSavings = 0;
-        $months = 0;
-        $monthlyInterestRate = $yearlyInterestRate / 12 / 100;
-        $startDate = new DateTime();
-
-        while ($currentSavings < $goalAmount) {
-            $currentSavings += $monthlySavingsRate; // Add monthly savings
-            $currentSavings += $currentSavings * $monthlyInterestRate; // Add interest
-            $months++;
+        $currentYear = intval(date('Y'));
+        for($i = $yearsSinceStarting; $i > 0; $i--) {
+            $data['savings'][] = $currentNetworth - ($currentNetworth / $yearsSinceStarting * $i);
+            $data['total'][] =  $currentNetworth - ($currentNetworth / $yearsSinceStarting * $i);
+            $data['labels'][] = $currentYear-$i;
         }
 
-        // Calculate end date
-        $endDate = clone $startDate;
-        $endDate->modify("+$months months");
+        $data['savings'][] = $currentNetworth;
+        $data['total'][] =  $currentNetworth;
+        $data['labels'][] = $currentYear;
 
-        return $endDate;
-    }
-
-    public function generateDataForChart($monthlySavingsRate, $currentNetworth, $goalAmount): array
-    {
-        $data = [
-            'savings' => [$currentNetworth],
-            'total' => [$currentNetworth],
-            'labels' => [0],
-        ];
+        $savingsRateYearlyIncrease = 1.05;
 
         $currentSavings = 0;
         $years = 0;
-        $yearlyInterestRate = 8 / 100;
+        $yearlyInterestRate = 7 / 100;
         while ($currentSavings < ($goalAmount - $currentNetworth)) {
-            $currentSavings += intval($monthlySavingsRate * 12); // Add monthly savings
+            $currentSavings += intval($monthlySavingsRate * 12 * $savingsRateYearlyIncrease); // Add monthly savings
             $currentSavings += intval($currentSavings * $yearlyInterestRate); // Add interest
             $years++;
-            $data['savings'][] = intval($monthlySavingsRate * 12 * $years) + $currentNetworth;
+            $data['savings'][] = intval($monthlySavingsRate * 12 * $years * $savingsRateYearlyIncrease) + $currentNetworth;
             $data['total'][] = $currentSavings + $currentNetworth;
-            $data['labels'][] = $years;
+            $data['labels'][] = $currentYear + $years;
         }
 
         return $data;
+    }
+
+    public function getProgress() {
+
     }
 
 }

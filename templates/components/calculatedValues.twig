@@ -1,0 +1,38 @@
+{% extends 'components/component.html.twig' %}
+
+{% block body %}
+    <div class="text-2xl">Calculated:</div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3">
+        {% if app.user.currentNetworth is defined %}
+            <div class="">
+                Current income:
+                <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
+                    {{ (app.user.currentNetworth / 100 / 12 * 3.5)|round }} €
+                </div>
+            </div>
+        {% endif %}
+        {% if yearsToGoal is defined %}
+            <div class="">
+                Date to reach:
+                <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
+                    {% set currentDate = "now"|date("Y-m-d") %}
+                    {% set futureDate = currentDate|date_modify("+" ~ yearsToGoal ~ " years") %}
+                    {{ futureDate|date("M Y") }}
+                </div>
+            </div>
+            <div class="">
+                Years to reach:
+                <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
+                    {{ yearsToGoal }} years
+                </div>
+            </div>
+            <div class="">
+                Progress:
+                <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
+                    {{ 100 - (yearsToGoal / (yearsToGoal + app.user.timeSinceStart) * 100)|round }} %
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
+

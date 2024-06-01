@@ -33,18 +33,28 @@ class DashboardController extends AbstractController
         ]);
     }
 
-    #[Route('/chart', name: 'app_dashboard_chart')]
-    public function chart(ChartBuilderInterface $chartBuilder): Response
+    #[Route('/salary')]
+    public function salary(): Response
+    {
+        return $this->render('dashboard/salary.html.twig', [
+
+        ]);
+    }
+
+    #[Route('/overview', name: 'app_dashboard_overview')]
+    public function overview(ChartBuilderInterface $chartBuilder): Response
     {
         $chart = $chartBuilder->createChart(Chart::TYPE_LINE);
+        $progressChart = $chartBuilder->createChart(Chart::TYPE_BAR);
 
         $user = $this->getUser();
         assert($user instanceof User);
         $savingsRate = $user->getSavingsRate();
-        $goalAmount = $user->getDesiredIncome() * 12 * 100 / 3;
+        $goalAmount = $user->getDesiredIncome() * 12 * 100 / 3.5;
         $currentNetworth = $user->getCurrentNetworth();
+        $yearsSinceStarting = $user->getTimeSinceStart();
 
-        $generatedData = $this->calculator->generateDataForChart($savingsRate,$currentNetworth, $goalAmount);
+        $generatedData = $this->calculator->generateDataForChart($savingsRate,$currentNetworth, $goalAmount, $yearsSinceStarting);
 
         $savingsColor = [
             'fill' => true,
@@ -60,6 +70,13 @@ class DashboardController extends AbstractController
             'pointBackgroundColor' => 'rgba(102, 126, 234, 1)'
         ];
 
+        $progressColor = [
+            'fill' => true,
+            'backgroundColor' => 'rgba(60, 179, 113, 0.50)',
+            'borderColor' => 'rgba(60, 179, 113, 1)',
+            'pointBackgroundColor' => 'rgba(60, 179, 113, 1)'
+        ];
+
         $chart->setData([
             'labels' => $generatedData['labels'],
             'datasets' => [
@@ -68,13 +85,50 @@ class DashboardController extends AbstractController
                     'data' => $generatedData['savings']
                 ] + $savingsColor,
                 [
-                    'label' => 'Total',
+                    'label' => 'Total (Savings + Interest)',
                     'data' => $generatedData['total']
                 ] + $totalColor,
             ],
         ]);
 
+        $totalYears = count($generatedData['labels']);
+        $progressDone = round($user->getTimeSinceStart() / $totalYears * 100);
+        $progressLeft = 100 - $progressDone;
+
+        $progressChart->setData([
+            'labels' => ['Progress'],
+            'datasets' => [
+                [
+                    'label' => '%',
+                    'data' => [$progressDone]
+                ] + $progressColor,
+                [
+                    'label' => '%',
+                    'data' => [$progressLeft]
+                ] + $savingsColor,
+            ],
+        ]);
+
+        $progressChart->setOptions([
+            'maintainAspectRatio' => false,
+            'indexAxis' => 'y',
+            'plugins' => [
+                'legend' => [
+                    'display' => false
+                ],
+            ],
+            'scales' => [
+                'x' => [
+                    'stacked' => true,
+                ],
+                'y' => [
+                    'stacked' => true,
+                ]
+            ]
+        ]);
+
         $chart->setOptions([
+            'maintainAspectRatio' => false,
             'scales' => [
                 'y' => [
                     'beginAtZero' => true,
@@ -87,6 +141,8 @@ class DashboardController extends AbstractController
 
         return $this->render('dashboard/chart.html.twig', [
             'chart' => $chart,
+            'progressChart' => $progressChart,
+            'yearsToGoal' => count($generatedData['labels']) - $user->getTimeSinceStart(),
         ]);
     }
 }

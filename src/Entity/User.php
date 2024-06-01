@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\UserRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -44,6 +45,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column]
     private ?int $currentNetworth = null;
+
+    #[ORM\Column]
+    private ?int $timeSinceStart = null;
+
+    #[ORM\Column]
+    private ?\DateTimeImmutable $timeSinceStartSetAt = null;
+
+    #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
+    private ?string $salary = null;
 
     public function getId(): ?int
     {
@@ -164,6 +174,42 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setCurrentNetworth(int $currentNetworth): static
     {
         $this->currentNetworth = $currentNetworth;
+
+        return $this;
+    }
+
+    public function getTimeSinceStart(): ?int
+    {
+        return $this->timeSinceStart;
+    }
+
+    public function setTimeSinceStart(int $timeSinceStart): static
+    {
+        $this->timeSinceStart = $timeSinceStart;
+
+        return $this;
+    }
+
+    public function getTimeSinceStartSetAt(): ?\DateTimeImmutable
+    {
+        return $this->timeSinceStartSetAt;
+    }
+
+    public function setTimeSinceStartSetAt(\DateTimeImmutable $timeSinceStartSetAt): static
+    {
+        $this->timeSinceStartSetAt = $timeSinceStartSetAt;
+
+        return $this;
+    }
+
+    public function getSalary(): ?string
+    {
+        return $this->salary;
+    }
+
+    public function setSalary(string $salary): static
+    {
+        $this->salary = $salary;
 
         return $this;
     }
