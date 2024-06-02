@@ -70,11 +70,14 @@ class DashboardController extends AbstractController
             'pointBackgroundColor' => 'rgba(102, 126, 234, 1)'
         ];
 
-        $progressColor = [
+        $progressLeftColor = [
             'fill' => true,
-            'backgroundColor' => 'rgba(60, 179, 113, 0.50)',
-            'borderColor' => 'rgba(60, 179, 113, 1)',
-            'pointBackgroundColor' => 'rgba(60, 179, 113, 1)'
+            'backgroundColor' => 'rgba(237, 100, 166, 1)'
+        ];
+
+        $progressDoneColor = [
+            'fill' => true,
+            'backgroundColor' => 'rgba(34, 197, 94, 1)'
         ];
 
         $chart->setData([
@@ -96,16 +99,16 @@ class DashboardController extends AbstractController
         $progressLeft = 100 - $progressDone;
 
         $progressChart->setData([
-            'labels' => ['Progress'],
+            'labels' => ['Progress ' . $progressDone . ' %'],
             'datasets' => [
                 [
                     'label' => '%',
                     'data' => [$progressDone]
-                ] + $progressColor,
+                ] + $progressDoneColor,
                 [
                     'label' => '%',
                     'data' => [$progressLeft]
-                ] + $savingsColor,
+                ] + $progressLeftColor,
             ],
         ]);
 
@@ -117,26 +120,40 @@ class DashboardController extends AbstractController
                 'legend' => [
                     'display' => false
                 ],
+                'tooltip' => [
+                    'enabled' => false
+                ],
             ],
             'scales' => [
                 'x' => [
                     'stacked' => true,
+                    'ticks' => [
+                        'color' => '#fff'
+                    ]
                 ],
                 'y' => [
                     'stacked' => true,
+                    'ticks' => [
+                        'color' => '#fff'
+                    ]
                 ]
             ]
         ]);
 
         $chart->setOptions([
+            'color' => '#fff',
             'maintainAspectRatio' => false,
             'animation' => false,
             'scales' => [
                 'y' => [
-                    'beginAtZero' => true,
-                    'gridLines' => [
-                        'display' => false
-                    ],
+                    'ticks' => [
+                        'color' => '#fff'
+                    ]
+                ],
+                'x' => [
+                    'ticks' => [
+                        'color' => '#fff'
+                    ]
                 ],
             ],
         ]);

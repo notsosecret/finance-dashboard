@@ -1,31 +1,29 @@
 <!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="turbo-prefetch" content="false">
-    <title>{% block title %}Welcome!{% endblock %}</title>
-    <link rel="icon" href="/favicon.ico">
-    {% block stylesheets %}
-    {% endblock %}
-
-    {% block javascripts %}
-        {% block importmap %}{{ importmap('app') }}{% endblock %}
-    {% endblock %}
-</head>
-<body class="text-white" style="background: radial-gradient(102.21% 102.21% at 50% 28.75%, #00121C 42.62%, #013954 100%);">
-<div class="flex flex-col justify-between min-h-screen relative">
-    <div>
-        {{ include('layout/newHeader.html.twig') }}
-        <div class="">
-            {% block body %}{% endblock %}
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="turbo-prefetch" content="false">
+        <title>{% block title %}Fin-Boy!{% endblock %}</title>
+        <link rel="icon" href="/favicon.ico">
+        {% block stylesheets %}
+        {% endblock %}
+    
+        {% block javascripts %}
+            {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% endblock %}
+    </head>
+    <body class="text-white" style="background: radial-gradient(102.21% 102.21% at 50% 28.75%, #00121C 42.62%, #013954 100%);">
+        <div class="flex flex-col justify-between min-h-screen relative">
+            <div>
+                {{ include('layout/newHeader.html.twig') }}
+                    {% block body %}{% endblock %}
+            </div>
+            <div class="p-5 bg-white/5 mt-3 text-center">
+                Made with ❤️
+                <div class="bottom-navbar-offset mb-[48px] block md:hidden"></div>
+            </div>
         </div>
-    </div>
-    <div class="p-5 bg-white/5 mt-3 text-center">
-        Made with ❤️
-        <div class="bottom-navbar-offset mb-[48px] block md:hidden"></div>
-    </div>
-</div>
-</body>
+    </body>
 </html>
