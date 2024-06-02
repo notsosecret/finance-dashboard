@@ -55,6 +55,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
     private ?string $salary = null;
 
+    #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
+    private ?string $savingsRateAdjustmentRate = null;
+
+    #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
+    private ?string $salaryAdjustmentRate = null;
+
+    #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
+    private ?string $assetGrowthAdjustmentRate = null;
+
+    #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
+    private ?string $inflationAdjustmentRate = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -210,6 +222,54 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setSalary(string $salary): static
     {
         $this->salary = $salary;
+
+        return $this;
+    }
+
+    public function getSavingsRateAdjustmentRate(): ?string
+    {
+        return $this->savingsRateAdjustmentRate ?? 2.0;
+    }
+
+    public function setSavingsRateAdjustmentRate(string $savingsRateAdjustmentRate): static
+    {
+        $this->savingsRateAdjustmentRate = $savingsRateAdjustmentRate;
+
+        return $this;
+    }
+
+    public function getSalaryAdjustmentRate(): ?string
+    {
+        return $this->salaryAdjustmentRate ?? '2.00';
+    }
+
+    public function setSalaryAdjustmentRate(string $salaryAdjustmentRate): static
+    {
+        $this->salaryAdjustmentRate = $salaryAdjustmentRate;
+
+        return $this;
+    }
+
+    public function getAssetGrowthAdjustmentRate(): ?string
+    {
+        return $this->assetGrowthAdjustmentRate ?? 8.00;
+    }
+
+    public function setAssetGrowthAdjustmentRate(string $assetGrowthAdjustmentRate): static
+    {
+        $this->assetGrowthAdjustmentRate = $assetGrowthAdjustmentRate;
+
+        return $this;
+    }
+
+    public function getInflationAdjustmentRate(): ?string
+    {
+        return $this->inflationAdjustmentRate ?? 2.00;
+    }
+
+    public function setInflationAdjustmentRate(?string $inflationAdjustmentRate): static
+    {
+        $this->inflationAdjustmentRate = $inflationAdjustmentRate;
 
         return $this;
     }

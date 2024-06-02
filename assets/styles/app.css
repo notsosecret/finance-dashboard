@@ -10,7 +10,7 @@
 
 
 .btn {
-    @apply font-bold py-2 px-4 rounded-2xl mt-4;
+    @apply font-bold py-2 px-4 rounded-2xl mt-2;
 }
 .btn-primary {
     @apply bg-fuchsia-500;

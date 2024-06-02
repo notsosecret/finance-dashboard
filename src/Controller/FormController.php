@@ -2,8 +2,11 @@
 namespace App\Controller;
 
 use App\Entity\User;
+use App\Form\AssetGrowthAdjustmentRateFormType;
 use App\Form\CurrentNetworthFormType;
 use App\Form\DesiredIncomeFormType;
+use App\Form\InflationAdjustmentRateFormType;
+use App\Form\SalaryAdjustmentRateFormType;
 use App\Form\SalaryFormType;
 use App\Form\SavingsRateFormType;
 use App\Form\TimeSinceStartFormType;
@@ -130,4 +133,69 @@ class FormController extends AbstractController
         ]);
     }
 
+    #[Route('/assetGrowthAdjustmentRateForm', name: 'asset_growth_adjustment_rate_form')]
+    public function assetGrowthAdjustmentRateForm(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $user = $this->getUser();
+        assert($user instanceof User);
+        $form = $this->createForm(AssetGrowthAdjustmentRateFormType::class, $user);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $user->setAssetGrowthAdjustmentRate($form->get('assetGrowthAdjustmentRate')->getData());
+
+            $entityManager->persist($user);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_dashboard_overview');
+        }
+
+        return $this->render('form/assetGrowthAdjustmentRate.html.twig', [
+            'form' => $form
+        ]);
+    }
+
+    #[Route('/inflationAdjustmentRateForm', name: 'inflation_adjustment_rate_form')]
+    public function inflationAdjustmentRateForm(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $user = $this->getUser();
+        assert($user instanceof User);
+        $form = $this->createForm(InflationAdjustmentRateFormType::class, $user);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $user->setInflationAdjustmentRate($form->get('inflationAdjustmentRate')->getData());
+
+            $entityManager->persist($user);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_dashboard_overview');
+        }
+
+        return $this->render('form/inflationAdjustmentRate.html.twig', [
+            'form' => $form
+        ]);
+    }
+
+    #[Route('/salaryAdjustmentRateForm', name: 'salary_adjustment_rate_form')]
+    public function salaryAdjustmentRateForm(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $user = $this->getUser();
+        assert($user instanceof User);
+        $form = $this->createForm(SalaryAdjustmentRateFormType::class, $user);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $user->setSalaryAdjustmentRate($form->get('salaryAdjustmentRate')->getData());
+
+            $entityManager->persist($user);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_dashboard_overview');
+        }
+
+        return $this->render('form/salaryAdjustmentRate.html.twig', [
+            'form' => $form
+        ]);
+    }
 }

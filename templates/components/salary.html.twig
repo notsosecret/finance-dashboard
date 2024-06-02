@@ -2,22 +2,22 @@
 
 {% block body %}
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3">
-        <div class="">
-            Current salary:
+        <div>
+            Current salary
             <a href="{{ path('app_form_salary') }}">
                 <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
                     {{ app.user.salary }} €
                 </div>
             </a>
         </div>
-        <div class="">
-            Part time salary (80%):
+        <div>
+            Part time salary (80%)
             <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
                 {{ app.user.salary / 100 * 80 }} €
             </div>
         </div>
-        <div class="">
-            Part time salary (60%):
+        <div>
+            Part time salary (60%)
             <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
                 {{ app.user.salary / 100 * 60 }} €
             </div>

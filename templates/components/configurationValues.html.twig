@@ -2,41 +2,41 @@
 
 {% set fields = [
     {
-        'label': 'Current networth:',
+        'label': 'Current networth',
         'href': path('app_form_current_networth'),
-        'value': app.user.currentNetworth
+        'value': app.user.currentNetworth ~ ' €'
     },
     {
-        'label': 'Year of start:',
+        'label': 'Year of start',
         'href': path('app_form_start_date'),
         'value': app.user.timeSinceStartSetAt|date_modify("-" ~ app.user.timeSinceStart ~ " year")|date("Y")
     },
     {
-        'label': 'Current salary:',
+        'label': 'Current salary',
         'href': path('app_form_salary'),
-        'value': app.user.salary
+        'value': app.user.salary ~ ' €'
     },
     {
-        'label': 'Current savings rate:',
+        'label': 'Current savings rate',
         'href': path('app_form_savings_rate'),
-        'value': app.user.savingsRate
+        'value': app.user.savingsRate ~ ' €'
     },
     {
-        'label': 'Desired income:',
+        'label': 'Desired income',
         'href': path('app_form_desired_income'),
-        'value': app.user.desiredIncome
-    },
+        'value': app.user.desiredIncome ~ ' €'
+    }
 ] %}
 
 {% block body %}
-    <div class="text-2xl px-3">Configurable:</div>
+    <div class="text-2xl px-3">Configurable</div>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3">
         {% for field in fields %}
-            <div class="">
+            <div>
                 {{ field.label }}
                 <a href="{{ field.href }}">
                     <div class="btn btn-primary">
-                        {{ field.value }} €
+                        {{ field.value }}
                     </div>
                 </a>
             </div>

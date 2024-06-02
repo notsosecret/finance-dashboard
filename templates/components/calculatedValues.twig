@@ -4,7 +4,7 @@
 
 {% if app.user.currentNetworth is defined %}
     {% set fields = fields |merge([{
-        'label': 'Current income:',
+        'label': 'Current income',
         'value': (app.user.currentNetworth / 100 / 12 * 3.5)|round ~ ' €'
     }]) %}
 {% endif %}
@@ -14,25 +14,25 @@
     {% set futureDate = currentDate|date_modify("+" ~ yearsToGoal ~ " years") %}
     {% set fields = fields |merge([
         {
-            'label': 'Date To Reach:',
-            'value': futureDate|date("M Y")
-        },
-        {
-            'label': 'Years to reach:',
+            'label': 'Years to reach',
             'value':  yearsToGoal ~ ' years'
         },
         {
-            'label': 'Progress:',
-            'value': (100 - (yearsToGoal / (yearsToGoal + app.user.timeSinceStart) * 100)|round) ~ ' %'
+            'label': 'Date to reach',
+            'value': futureDate|date("M Y")
+        },
+        {
+            'label': 'Progress',
+            'value': (yearsToGoal is same as(0) ? 100 : (100 - (yearsToGoal / (yearsToGoal + app.user.timeSinceStart) * 100)|round)) ~ ' %'
         },
     ]) %}
 {% endif %}
 
 {% block body %}
-    <div class="text-2xl px-3">Calculated:</div>
+    <div class="text-2xl px-3">Calculated</div>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3">
         {% for field in fields %}
-            <div class="">
+            <div>
                 {{ field.label }}
                 <div class="btn btn-secondary">
                     {{ field.value }}

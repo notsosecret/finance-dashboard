@@ -54,7 +54,7 @@ class DashboardController extends AbstractController
         $currentNetworth = $user->getCurrentNetworth();
         $yearsSinceStarting = $user->getTimeSinceStart();
 
-        $generatedData = $this->calculator->generateDataForChart($savingsRate,$currentNetworth, $goalAmount, $yearsSinceStarting);
+        $generatedData = $this->calculator->generateDataForChart($savingsRate,$currentNetworth, $goalAmount, $yearsSinceStarting, $user);
 
         $savingsColor = [
             'fill' => true,
@@ -161,7 +161,7 @@ class DashboardController extends AbstractController
         return $this->render('dashboard/overview.html.twig', [
             'chart' => $chart,
             'progressChart' => $progressChart,
-            'yearsToGoal' => count($generatedData['labels']) - $user->getTimeSinceStart(),
+            'yearsToGoal' => count($generatedData['labels']) - $user->getTimeSinceStart() - 1 //for the current year,
         ]);
     }
 }
