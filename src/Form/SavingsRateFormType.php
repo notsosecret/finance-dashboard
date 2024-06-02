@@ -8,7 +8,7 @@ use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\GreaterThan;
+use Symfony\Component\Validator\Constraints\GreaterThanOrEqual;
 
 class SavingsRateFormType extends AbstractType
 {
@@ -17,7 +17,7 @@ class SavingsRateFormType extends AbstractType
         $builder
             ->add('savingsRate', IntegerType::class, [
                 'constraints' => [
-                    new GreaterThan(0)
+                    new GreaterThanOrEqual(0)
                 ]
             ])
             ->add('submit', SubmitType::class, [

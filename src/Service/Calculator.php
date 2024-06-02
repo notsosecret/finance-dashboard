@@ -17,6 +17,8 @@ class Calculator {
         $data['total'][] =  $currentNetworth;
         $data['labels'][] = $currentYear;
 
+        if (!$monthlySavingsRate) { return $data; };
+
         $savingsRateYearlyIncrease = 1.05;
 
         $currentSavings = 0;

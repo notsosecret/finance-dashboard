@@ -9,6 +9,7 @@ use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\GreaterThan;
+use Symfony\Component\Validator\Constraints\GreaterThanOrEqual;
 
 class DesiredIncomeFormType extends AbstractType
 {
@@ -17,7 +18,7 @@ class DesiredIncomeFormType extends AbstractType
         $builder
             ->add('desiredIncome', IntegerType::class, [
                 'constraints' => [
-                    new GreaterThan(0)
+                    new GreaterThanOrEqual(0)
                 ]
             ])
             ->add('submit', SubmitType::class, [

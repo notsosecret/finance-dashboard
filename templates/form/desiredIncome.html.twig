@@ -1,37 +1,59 @@
 {% extends 'base.html.twig' %}
 
+{% set fields = [
+    {
+        'label': 'Part time compensation',
+        'value': 500
+    },
+    {
+        'label': 'Median net income',
+        'value': 2400
+    },
+    {
+        'label': 'Average net income',
+        'value': 2700
+    },
+    {
+        'label': 'Barista FIRE',
+        'value': 1500
+    },
+    {
+        'label': 'Lean FIRE',
+        'value': 2000
+    },
+    {
+        'label': 'Fat FIRE',
+        'value': 7500
+    }
+] %}
+
+{% if app.user.salary %}
+    {% set fields = fields |merge([
+        {
+            'label': 'Your current salary',
+            'value': app.user.salary |number_format(0, '', '')
+        },
+        {
+            'label': 'Your current expenses',
+            'value': app.user.salary - app.user.savingsRate |number_format(0, '', '')
+        }
+    ]) %}
+{% endif %}
+
 {% block body %}
     {{ form_errors(form) }}
 
     {{ form_start(form) }}
     {{ form_row(form.desiredIncome) }}
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-        <button data-value="500" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
-            Part time compensation<br>(500 €)
-        </button>
-        <button data-value="2400" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
-            Median net income<br>(2400 €)
-        </button>
-        <button data-value="2700" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
-            Average net income<br>(2700 €)
-        </button>
-        {% if app.user.salary %}
-            <button data-value="{{ app.user.salary |number_format(0, '', '') }}" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
-                Your current salary<br>({{ app.user.salary |number_format(0, '', '') }} €)
+        {% for field in fields %}
+            <button data-controller="form" data-action="form#setValue"
+                    data-value="{{ field.value }}"
+                    type="button" class="btn btn-primary">
+                {{ field.label }}<br>
+                ({{ field.value}} €)
             </button>
-            <button data-value="{{ app.user.salary - app.user.savingsRate |number_format(0, '', '') }}" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
-                Your current expenses<br>({{ app.user.salary - app.user.savingsRate |number_format(0, '', '') }} €)
-            </button>
-        {% endif %}
-        <button data-value="1500" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
-            Barista FIRE<br>(1500 €)
-        </button>
-        <button data-value="2000" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
-            Lean FIRE<br>(2000 €)
-        </button>
-        <button data-value="7500" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
-            Fat FIRE<br>(7500 €)
-        </button>
+        {% endfor %}
     </div>
     {{ form_row(form.submit) }}
     {{ form_end(form) }}

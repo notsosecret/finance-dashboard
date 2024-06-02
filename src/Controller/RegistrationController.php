@@ -39,6 +39,14 @@ class RegistrationController extends AbstractController
                 )
             );
 
+            $user->setSavingsRate(0);
+            $user->setDesiredIncome(0);
+            $user->setCurrentNetworth(0);
+            $user->setTimeSinceStart(0);
+            $user->setTimeSinceStartSetAt(new \DateTimeImmutable());
+            $user->setSalary(0);
+
+            $user->setVerified(true);
             $entityManager->persist($user);
             $entityManager->flush();
 
@@ -53,7 +61,7 @@ class RegistrationController extends AbstractController
 
             // do anything else you need here, like send an email
 
-            return $this->redirectToRoute('app_dashboard_dashboard');
+            return $this->redirectToRoute('app_dashboard_overview');
         }
 
         return $this->render('registration/register.html.twig', [
@@ -88,6 +96,6 @@ class RegistrationController extends AbstractController
         // @TODO Change the redirect on success and handle or remove the flash message in your templates
         $this->addFlash('success', 'Your email address has been verified.');
 
-        return $this->redirectToRoute('app_dashboard_dashboard');
+        return $this->redirectToRoute('app_dashboard_overview');
     }
 }

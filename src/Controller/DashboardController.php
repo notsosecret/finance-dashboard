@@ -111,6 +111,7 @@ class DashboardController extends AbstractController
 
         $progressChart->setOptions([
             'maintainAspectRatio' => false,
+            'animation' => false,
             'indexAxis' => 'y',
             'plugins' => [
                 'legend' => [
@@ -129,6 +130,7 @@ class DashboardController extends AbstractController
 
         $chart->setOptions([
             'maintainAspectRatio' => false,
+            'animation' => false,
             'scales' => [
                 'y' => [
                     'beginAtZero' => true,
