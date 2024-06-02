@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Chart{% endblock %}
+
+{% block body %}
+    {% if app.user.userIdentifier is same as ('test@test.com') %}
+        <img src="{{ asset('images/1.png') }}" alt="for max">
+    {% endif %}
+    <div class="bg-gray-800 h-[64px]">
+        {{ render_chart(progressChart) }}
+    </div>
+    <div class="mt-2 bg-gray-800 py-2 px-2 sm:py-5 sm:px-5">
+        {# You can pass HTML attributes as a second argument to add them on the <canvas> tag #}
+        {{ render_chart(chart, {'class': 'my-chart'}) }}
+    </div>
+    {{ include('components/configurationValues.html.twig') }}
+    {{ include('components/calculatedValues.twig') }}
+{% endblock %}
+

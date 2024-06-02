@@ -1,38 +1,44 @@
 {% extends 'components/component.html.twig' %}
 
+{% set fields = [] %}
+
+{% if app.user.currentNetworth is defined %}
+    {% set fields = fields |merge([{
+        'label': 'Current income:',
+        'value': (app.user.currentNetworth / 100 / 12 * 3.5)|round ~ ' €'
+    }]) %}
+{% endif %}
+
+{% if yearsToGoal is defined %}
+    {% set currentDate = "now"|date("Y-m-d") %}
+    {% set futureDate = currentDate|date_modify("+" ~ yearsToGoal ~ " years") %}
+    {% set fields = fields |merge([
+        {
+            'label': 'Date To Reach:',
+            'value': futureDate|date("M Y")
+        },
+        {
+            'label': 'Years to reach:',
+            'value':  yearsToGoal ~ ' years'
+        },
+        {
+            'label': 'Progress:',
+            'value': (100 - (yearsToGoal / (yearsToGoal + app.user.timeSinceStart) * 100)|round) ~ ' %'
+        },
+    ]) %}
+{% endif %}
+
 {% block body %}
     <div class="text-2xl">Calculated:</div>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3">
-        {% if app.user.currentNetworth is defined %}
+        {% for field in fields %}
             <div class="">
-                Current income:
+                {{ field.label }}
                 <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
-                    {{ (app.user.currentNetworth / 100 / 12 * 3.5)|round }} €
+                    {{ field.value }}
                 </div>
             </div>
-        {% endif %}
-        {% if yearsToGoal is defined %}
-            <div class="">
-                Date to reach:
-                <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
-                    {% set currentDate = "now"|date("Y-m-d") %}
-                    {% set futureDate = currentDate|date_modify("+" ~ yearsToGoal ~ " years") %}
-                    {{ futureDate|date("M Y") }}
-                </div>
-            </div>
-            <div class="">
-                Years to reach:
-                <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
-                    {{ yearsToGoal }} years
-                </div>
-            </div>
-            <div class="">
-                Progress:
-                <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
-                    {{ 100 - (yearsToGoal / (yearsToGoal + app.user.timeSinceStart) * 100)|round }} %
-                </div>
-            </div>
-        {% endif %}
+        {% endfor %}
     </div>
 {% endblock %}
 

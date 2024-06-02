@@ -5,23 +5,34 @@
 
     {{ form_start(form) }}
     {{ form_row(form.desiredIncome) }}
-    <button data-value="500" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
-        Part time compensation (500 €)
-    </button>
-    <button data-value="2400" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
-        Median net income (2400 €)
-    </button>
-    <button data-value="2700" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
-        Average net income (2700 €)
-    </button>
-    {% if app.user.salary %}
-        <button data-value="{{ app.user.salary |number_format(0, '', '') }}" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
-            Your current salary ({{ app.user.salary |number_format(0, '', '') }} €)
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+        <button data-value="500" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
+            Part time compensation<br>(500 €)
         </button>
-        <button data-value="{{ app.user.salary - app.user.savingsRate |number_format(0, '', '') }}" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
-            Your current expenses ({{ app.user.salary - app.user.savingsRate |number_format(0, '', '') }} €)
+        <button data-value="2400" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
+            Median net income<br>(2400 €)
         </button>
-    {% endif %}
+        <button data-value="2700" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
+            Average net income<br>(2700 €)
+        </button>
+        {% if app.user.salary %}
+            <button data-value="{{ app.user.salary |number_format(0, '', '') }}" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
+                Your current salary<br>({{ app.user.salary |number_format(0, '', '') }} €)
+            </button>
+            <button data-value="{{ app.user.salary - app.user.savingsRate |number_format(0, '', '') }}" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
+                Your current expenses<br>({{ app.user.salary - app.user.savingsRate |number_format(0, '', '') }} €)
+            </button>
+        {% endif %}
+        <button data-value="1500" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
+            Barista FIRE<br>(1500 €)
+        </button>
+        <button data-value="2000" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
+            Lean FIRE<br>(2000 €)
+        </button>
+        <button data-value="7500" data-controller="form" data-action="form#setValue" type="button" class="btn btn-secondary">
+            Fat FIRE<br>(7500 €)
+        </button>
+    </div>
     {{ form_row(form.submit) }}
     {{ form_end(form) }}
 {% endblock %}

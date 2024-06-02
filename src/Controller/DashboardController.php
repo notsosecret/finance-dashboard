@@ -139,7 +139,7 @@ class DashboardController extends AbstractController
             ],
         ]);
 
-        return $this->render('dashboard/chart.html.twig', [
+        return $this->render('dashboard/overview.html.twig', [
             'chart' => $chart,
             'progressChart' => $progressChart,
             'yearsToGoal' => count($generatedData['labels']) - $user->getTimeSinceStart(),

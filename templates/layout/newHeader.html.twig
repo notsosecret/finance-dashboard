@@ -64,5 +64,21 @@
             </div>
         </div>
     </nav>
+    <div class="fixed md:hidden h-[48px] bottom-0 w-full bg-gray-900 ">
+        <div class="grid grid-cols-4 text-center items-center">
+            <a href="{{ path('app_dashboard_overview') }}"
+               class="{{ path('app_dashboard_overview') is same as activePath ? activeNavItemClass : defaultNavItemClass }} py-3"
+            >Overview</a>
+            <a href="{{ path('app_dashboard_salary') }}"
+               class="{{ path('app_dashboard_salary') is same as activePath ? activeNavItemClass : defaultNavItemClass }} py-3"
+            >Salary</a>
+            <a href="{{ path('app_dashboard_profile') }}"
+               class="{{ path('app_dashboard_profile') is same as activePath ? activeNavItemClass : defaultNavItemClass }} py-3"
+            >Profile</a>
+            <a data-turbo-prefetch="false" href="{{ path('app_logout') }}"
+               class="{{ path('app_logout') is same as activePath ? activeNavItemClass : defaultNavItemClass }} py-3"
+            >Logout</a>
+        </div>
+    </div>
 
 </header>

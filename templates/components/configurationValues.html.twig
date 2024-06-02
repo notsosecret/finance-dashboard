@@ -1,48 +1,46 @@
 {% extends 'components/component.html.twig' %}
 
+{% set fields = [
+    {
+        'label': 'Current networth:',
+        'href': path('app_form_current_networth'),
+        'value': app.user.currentNetworth
+    },
+    {
+        'label': 'Year of start:',
+        'href': path('app_form_start_date'),
+        'value': app.user.timeSinceStartSetAt|date_modify("-" ~ app.user.timeSinceStart ~ " year")|date("Y")
+    },
+    {
+        'label': 'Current salary:',
+        'href': path('app_form_salary'),
+        'value': app.user.salary
+    },
+    {
+        'label': 'Current savings rate:',
+        'href': path('app_form_savings_rate'),
+        'value': app.user.savingsRate
+    },
+    {
+        'label': 'Desired income:',
+        'href': path('app_form_desired_income'),
+        'value': app.user.desiredIncome
+    },
+] %}
+
 {% block body %}
     <div class="text-2xl">Configurable:</div>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3">
-        <div class="">
-            Current networth:
-            <a href="{{ path('app_form_current_networth') }}">
-                <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
-                    {{ app.user.currentNetworth }} €
-                </div>
-            </a>
-        </div>
-        <div class="">
-            Year of start:
-            <a href="{{ path('app_form_start_date') }}">
-                <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
-                    {{ app.user.timeSinceStartSetAt|date_modify("-" ~ app.user.timeSinceStart ~ " year")|date("Y") }}
-                </div>
-            </a>
-        </div>
-        <div class="">
-            Current salary:
-            <a href="{{ path('app_form_salary') }}">
-                <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
-                    {{ app.user.salary }} €
-                </div>
-            </a>
-        </div>
-        <div class="">
-            Current savings rate:
-            <a href="{{ path('app_form_savings_rate') }}">
-                <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
-                    {{ app.user.savingsRate }} €
-                </div>
-            </a>
-        </div>
-        <div class="">
-            Desired income:
-            <a href="{{ path('app_form_desired_income') }}">
-                <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
-                    {{ app.user.desiredIncome }} €
-                </div>
-            </a>
-        </div>
+        {% for field in fields %}
+            <div class="">
+                {{ field.label }}
+                <a href="{{ field.href }}">
+                    <div class="p-4 mt-2 rounded-2xl bg-fuchsia-500">
+                        {{ field.value }} €
+                    </div>
+                </a>
+            </div>
+        {% endfor %}
     </div>
 {% endblock %}
 
