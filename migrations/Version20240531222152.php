@@ -20,12 +20,12 @@ final class Version20240531222152 extends AbstractMigration
     public function up(Schema $schema): void
     {
         // this up() migration is auto-generated, please modify it to your needs
-        $this->addSql('ALTER TABLE user ADD time_since_start_set_at DATETIME NOT NULL COMMENT \'(DC2Type:datetime_immutable)\', CHANGE start_date time_since_start INT NOT NULL');
+        $this->addSql('ALTER TABLE user ADD time_since_start_set_at DATETIME NOT NULL COMMENT \'(DC2Type:datetime_immutable)\'');
     }
 
     public function down(Schema $schema): void
     {
         // this down() migration is auto-generated, please modify it to your needs
-        $this->addSql('ALTER TABLE user DROP time_since_start_set_at, CHANGE time_since_start start_date INT NOT NULL');
+        $this->addSql('ALTER TABLE user DROP time_since_start_set_at');
     }
 }
