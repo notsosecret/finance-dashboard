@@ -14,11 +14,11 @@
     {% set futureDate = currentDate|date_modify("+" ~ yearsToGoal ~ " years") %}
     {% set fields = fields |merge([
         {
-            'label': 'Years to reach',
+            'label': 'Years to goal',
             'value':  yearsToGoal ~ ' years'
         },
         {
-            'label': 'Date to reach',
+            'label': 'Date at goal',
             'value': futureDate|date("M Y")
         },
         {

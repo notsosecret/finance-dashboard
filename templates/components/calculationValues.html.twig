@@ -2,19 +2,19 @@
 
 {% set fields = [
     {
-        'label': 'Asset growth adjustment rate',
+        'label': 'Asset growth rate',
         'href': path('asset_growth_adjustment_rate_form'),
         'value': app.user.assetGrowthAdjustmentRate ~ ' %'
     },
 
     {
-        'label': 'Salary adjustment rate',
+        'label': 'Salary increase',
         'href': path('salary_adjustment_rate_form'),
         'value': app.user.salaryAdjustmentRate ~ ' %'
     },
 
     {
-        'label': 'Inflation adjustment rate',
+        'label': 'Inflation rate',
         'href': path('inflation_adjustment_rate_form'),
         'value': app.user.inflationAdjustmentRate ~ ' %'
     },
