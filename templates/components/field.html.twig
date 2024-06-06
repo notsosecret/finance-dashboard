@@ -1,0 +1,12 @@
+<div>
+    {{ field.label }}
+    {% if field.href is defined %}
+        <a href="{{ field.href }}">
+    {% endif %}
+        <div class="btn {{ field.href is defined ? 'btn-primary' : 'btn-secondary'}}">
+            {{ field.value }}
+        </div>
+    {% if field.href is defined %}
+        </a>
+    {% endif %}
+</div>
