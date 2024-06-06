@@ -1,0 +1,125 @@
+{% extends 'base.html.twig' %}
+
+{% set fields_1 = [
+    {
+        'label': 'Current networth',
+        'href': path('app_form_current_networth'),
+        'value': app.user.currentNetworth,
+        'valueLabel': '€',
+    },
+    {
+        'label': 'Current savings rate',
+        'href': path('app_form_savings_rate'),
+        'value': app.user.savingsRate,
+        'valueLabel': '€',
+    }
+] %}
+
+{% set fields_2 = [
+    {
+        'label': 'Increase per year',
+        'value': asssetIncrease(1, true),
+        'valueLabel': '€',
+    },
+    {
+        'label': 'Δ per year',
+        'value': deltaAssetIncrease(1, true),
+        'valueLabel': '€',
+    },
+    {
+        'label': 'Increase per month',
+        'value': asssetIncrease(12, true),
+        'valueLabel': '€',
+    },
+    {
+        'label': 'Δ per month',
+        'value': deltaAssetIncrease(12, true),
+        'valueLabel': '€',
+    },
+    {
+        'label': 'Increase per day',
+        'value': asssetIncrease(365, true),
+        'valueLabel': '€',
+    },
+    {
+        'label': 'Δ per day',
+        'value': deltaAssetIncrease(365, true) * 100,
+        'valueLabel': 'cent',
+    },
+    {
+        'label': 'Increase per work day',
+        'value': asssetIncrease(250, true),
+        'valueLabel': '€',
+    },
+    {
+        'label': 'Δ per work day',
+        'value': deltaAssetIncrease(250, true) * 100,
+        'valueLabel': 'cent',
+    },
+] %}
+
+{% set fields_3 = [
+    {
+        'label': 'Increase per year',
+        'value': asssetIncrease(1),
+        'valueLabel': '€',
+    },
+    {
+        'label': 'Δ per year',
+        'value': deltaAssetIncrease(1),
+        'valueLabel': '€',
+    },
+    {
+        'label': 'Increase per month',
+        'value': asssetIncrease(12),
+        'valueLabel': '€',
+    },
+    {
+        'label': 'Δ per month',
+        'value': deltaAssetIncrease(12),
+        'valueLabel': '€',
+    },
+    {
+        'label': 'Increase per day',
+        'value': asssetIncrease(365),
+        'valueLabel': '€',
+    },
+    {
+        'label': 'Δ per day',
+        'value': deltaAssetIncrease(365) * 100,
+        'valueLabel': 'cent',
+    },
+    {
+        'label': 'Increase per work day',
+        'value': asssetIncrease(250),
+        'valueLabel': '€',
+    },
+    {
+        'label': 'Δ per work day',
+        'value': deltaAssetIncrease(250) * 100,
+        'valueLabel': 'cent',
+    },
+] %}
+
+{% block title %}Assets{% endblock %}
+
+{% block body %}
+    <h1 class="text-4xl px-3">Assets</h1>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3">
+        {% for field in fields_1 %}
+            {{ include('components/field.html.twig', {'field': field}) }}
+        {% endfor %}
+    </div>
+    <div class="text-2xl px-3">Idle increase</div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3 flex-b">
+    {% for field in fields_2 %}
+        {{ include('components/field.html.twig', {'field': field}) }}
+    {% endfor %}
+    </div>
+    <div class="text-2xl px-3">Increase including savings rate</div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3 flex-b">
+        {% for field in fields_3 %}
+            {{ include('components/field.html.twig', {'field': field}) }}
+        {% endfor %}
+    </div>
+{% endblock %}

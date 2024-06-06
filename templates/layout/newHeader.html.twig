@@ -31,6 +31,11 @@
                             >Overview</a>
                         </li>
                         <li>
+                            <a href="{{ path('app_dashboard_assets') }}"
+                               class="{{ path('app_dashboard_assets') is same as activePath ? activeNavItemClass : defaultNavItemClass }}"
+                            >Assets</a>
+                        </li>
+                        <li>
                             <a href="{{ path('app_dashboard_salary') }}"
                                class="{{ path('app_dashboard_salary') is same as activePath ? activeNavItemClass : defaultNavItemClass }}"
                             >Salary</a>

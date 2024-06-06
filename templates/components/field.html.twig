@@ -4,7 +4,7 @@
         <a href="{{ field.href }}">
     {% endif %}
         <div class="btn {{ field.href is defined ? 'btn-primary' : 'btn-secondary'}}">
-            {{ field.value }}
+            {{ field.value }} {{ field.valueLabel is defined ? field.valueLabel : '' }}
         </div>
     {% if field.href is defined %}
         </a>

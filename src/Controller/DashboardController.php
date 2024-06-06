@@ -11,13 +11,14 @@ use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
 use Symfony\UX\Chartjs\Model\Chart;
 
 #[IsGranted('ROLE_USER')]
+#[Route('/dashboard')]
 class DashboardController extends AbstractController
 {
     public function __construct(private readonly Calculator $calculator)
     {
     }
 
-    #[Route('/dashboard')]
+    #[Route('/dashboard', name: 'app_dashboard_dashboard')]
     public function dashboard(): Response
     {
         return $this->render('dashboard/dashboard.html.twig', [
@@ -25,7 +26,7 @@ class DashboardController extends AbstractController
         ]);
     }
 
-    #[Route('/profile')]
+    #[Route('/profile', name: 'app_dashboard_profile')]
     public function profile(): Response
     {
         return $this->render('dashboard/profile.html.twig', [
@@ -33,10 +34,18 @@ class DashboardController extends AbstractController
         ]);
     }
 
-    #[Route('/salary')]
+    #[Route('/salary', name: 'app_dashboard_salary')]
     public function salary(): Response
     {
         return $this->render('dashboard/salary.html.twig', [
+
+        ]);
+    }
+
+    #[Route('/assets', name: 'app_dashboard_assets')]
+    public function assets(): Response
+    {
+        return $this->render('dashboard/assets.html.twig', [
 
         ]);
     }
@@ -54,7 +63,7 @@ class DashboardController extends AbstractController
         $currentNetworth = $user->getCurrentNetworth();
         $yearsSinceStarting = $user->getTimeSinceStart();
 
-        $generatedData = $this->calculator->generateDataForChart($savingsRate,$currentNetworth, $goalAmount, $yearsSinceStarting, $user);
+        $generatedData = $this->calculator->generateDataForChart($savingsRate,$currentNetworth, $goalAmount, $yearsSinceStarting);
 
         $savingsColor = [
             'fill' => true,
@@ -161,7 +170,8 @@ class DashboardController extends AbstractController
         return $this->render('dashboard/overview.html.twig', [
             'chart' => $chart,
             'progressChart' => $progressChart,
-            'yearsToGoal' => count($generatedData['labels']) - $user->getTimeSinceStart() - 1 //for the current year,
+            'yearsToGoal' => count($generatedData['labels']) - $user->getTimeSinceStart() - 1, //for the current year
+            'progress' => $progressDone
         ]);
     }
 }

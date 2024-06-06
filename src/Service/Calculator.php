@@ -2,22 +2,36 @@
 
 namespace App\Service;
 use App\Entity\User;
-use DateTime;
+use Symfony\Bundle\SecurityBundle\Security;
 
-class Calculator {
-    private function getAssetGrowthAdjustmentRateMultiplier(User $user): float
+readonly class Calculator {
+    public function __construct(private Security $security)
     {
-        return 1 + $user->getAssetGrowthAdjustmentRate() / 100;
     }
-    private function getSalaryAdjustmentRateMultiplier(User $user): float
+
+    public function getUser(): User {
+        return $this->security->getUser();
+    }
+
+    private function getAssetGrowthAdjustmentRateMultiplier(): float
     {
-        return 1 + $user->getSalaryAdjustmentRate() / 100;
+        return 1 + $this->getUser()->getAssetGrowthAdjustmentRate() / 100;
     }
-    private function getInflationAdjustmentRateMultiplier(User $user): float
+
+    private function getAssetGrowthAdjustmentRate(): float
     {
-        return 1 + $user->getInflationAdjustmentRate() / 100;
+        return $this->getUser()->getAssetGrowthAdjustmentRate() / 100;
     }
-    public function generateDataForChart($monthlySavingsRate, $currentNetworth, $goalAmount, $yearsSinceStarting, $user): array
+
+    private function getSalaryAdjustmentRateMultiplier(): float
+    {
+        return 1 + $this->getUser()->getSalaryAdjustmentRate() / 100;
+    }
+    private function getInflationAdjustmentRateMultiplier(): float
+    {
+        return 1 + $this->getUser()->getInflationAdjustmentRate() / 100;
+    }
+    public function generateDataForChart($monthlySavingsRate, $currentNetworth, $goalAmount, $yearsSinceStarting): array
     {
         $currentYear = intval(date('Y'));
         for($i = $yearsSinceStarting; $i > 0; $i--) {
@@ -32,11 +46,11 @@ class Calculator {
 
         if (!$monthlySavingsRate) { return $data; };
 
-        $savingsRateYearlyIncrease = $this->getSalaryAdjustmentRateMultiplier($user);
+        $savingsRateYearlyIncrease = $this->getSalaryAdjustmentRateMultiplier();
 
         $currentSavings = 0;
         $years = 0;
-        $yearlyInterestRate = $this->getAssetGrowthAdjustmentRateMultiplier($user) - $this->getInflationAdjustmentRateMultiplier($user);
+        $yearlyInterestRate = $this->getAssetGrowthAdjustmentRateMultiplier() - $this->getInflationAdjustmentRateMultiplier();
         $limitYears = 999;
         while ($currentSavings < ($goalAmount - $currentNetworth)) {
             $currentSavings += intval($monthlySavingsRate * 12 * $savingsRateYearlyIncrease); // Add monthly savings
@@ -49,5 +63,22 @@ class Calculator {
         }
 
         return $data;
+    }
+
+
+    // by default get the yearly asset increase
+    public function getAssetIncrease($divisor = 1, $idle = false): float
+    {
+        $savingsRateAdjustment = 0;
+        if (!$idle) {
+            $savingsRateAdjustment = $this->getUser()->getSavingsRate() * 12 / $divisor;
+        }
+        return $this->getUser()->getCurrentNetworth() * $this->getAssetGrowthAdjustmentRate() / $divisor + $savingsRateAdjustment;
+    }
+
+    // by default get the yearly asset increase
+    public function getDeltaAssetIncrease($divisor = 1, $idle = false): float
+    {
+        return $this->getAssetIncrease($divisor, $idle) * $this->getAssetGrowthAdjustmentRate() / $divisor;
     }
 }

@@ -23,7 +23,7 @@
         },
         {
             'label': 'Progress',
-            'value': (yearsToGoal is same as(0) ? 100 : (100 - (yearsToGoal / (yearsToGoal + app.user.timeSinceStart) * 100)|round)) ~ ' %'
+            'value': (yearsToGoal is same as(0) ? 100 : progress) ~ ' %'
         },
     ]) %}
 {% endif %}
