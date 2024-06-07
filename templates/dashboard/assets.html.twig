@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% set fields_1 = [
+{% set fields = [
     {
         'label': 'Current networth',
         'href': path('app_form_current_networth'),
@@ -15,7 +15,7 @@
     }
 ] %}
 
-{% set fields_2 = [
+{% set idle_increase = [
     {
         'label': 'Increase per year',
         'value': asssetIncrease(1, true),
@@ -58,7 +58,7 @@
     },
 ] %}
 
-{% set fields_3 = [
+{% set increase = [
     {
         'label': 'Increase per year',
         'value': asssetIncrease(1),
@@ -106,19 +106,19 @@
 {% block body %}
     <h1 class="text-4xl px-3">Assets</h1>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3">
-        {% for field in fields_1 %}
+        {% for field in fields %}
             {{ include('components/field.html.twig', {'field': field}) }}
         {% endfor %}
     </div>
     <div class="text-2xl px-3">Idle increase</div>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3 flex-b">
-    {% for field in fields_2 %}
+    {% for field in idle_increase %}
         {{ include('components/field.html.twig', {'field': field}) }}
     {% endfor %}
     </div>
     <div class="text-2xl px-3">Increase including savings rate</div>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3 flex-b">
-        {% for field in fields_3 %}
+        {% for field in increase %}
             {{ include('components/field.html.twig', {'field': field}) }}
         {% endfor %}
     </div>

@@ -24,13 +24,13 @@ class AppExtension extends AbstractExtension
         ];
     }
 
-    public function getAssetIncrease($divisor = 1, $idle = false): float|int
+    public function getAssetIncrease($divisor = null, $idle = null, $round = null): string
     {
-        return $this->calculator->getAssetIncrease($divisor, $idle);
+        return $this->calculator->getFormattedAssetIncrease($divisor, $idle, $round);
     }
 
-    public function getDeltaAssetIncrease($divisor = 1, $idle = false): float|int
+    public function getDeltaAssetIncrease($divisor = null, $idle = null, $round = null): string
     {
-        return $this->calculator->getDeltaAssetIncrease($divisor, $idle);
+        return $this->calculator->getFormattedDeltaAssetIncrease($divisor, $idle, $round);
     }
 }

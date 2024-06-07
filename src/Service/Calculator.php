@@ -81,4 +81,29 @@ readonly class Calculator {
     {
         return $this->getAssetIncrease($divisor, $idle) * $this->getAssetGrowthAdjustmentRate() / $divisor;
     }
+
+    // by default get the yearly asset increase
+    public function getFormattedAssetIncrease($divisor = 1, $idle = false, $round = 0): string
+    {
+        $result = $this->getAssetIncrease($divisor, $idle);
+        return $this->handleNumberFormat($result, $round);
+    }
+
+    // by default get the yearly asset increase
+    public function getFormattedDeltaAssetIncrease($divisor = 1, $idle = false, $round = null): string
+    {
+        $result = $this->getDeltaAssetIncrease($divisor, $idle);
+        return $this->handleNumberFormat($result, $round);
+    }
+
+    public function handleNumberFormat($result, $round): string
+    {
+        if ($result > 100) {
+            return number_format($result, $round ?? 0);
+        } elseif ($result < 1) {
+            return number_format($result, $round ?? 4);
+        } else {
+            return number_format($result, $round ?? 2);
+        }
+    }
 }
