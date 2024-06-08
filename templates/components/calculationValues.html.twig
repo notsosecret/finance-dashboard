@@ -6,17 +6,20 @@
         'href': path('asset_growth_adjustment_rate_form'),
         'value': app.user.assetGrowthAdjustmentRate ~ ' %'
     },
-
     {
         'label': 'Salary increase',
         'href': path('salary_adjustment_rate_form'),
         'value': app.user.salaryAdjustmentRate ~ ' %'
     },
-
     {
         'label': 'Inflation rate',
         'href': path('inflation_adjustment_rate_form'),
         'value': app.user.inflationAdjustmentRate ~ ' %'
+    },
+    {
+        'label': 'Safe withdrawal rate',
+        'href': path('safe_withdrawal_rate_form'),
+        'value': app.user.safeWithdrawalRate ~ ' %'
     },
 ] %}
 

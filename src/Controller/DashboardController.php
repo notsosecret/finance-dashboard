@@ -59,7 +59,7 @@ class DashboardController extends AbstractController
         $user = $this->getUser();
         assert($user instanceof User);
         $savingsRate = $user->getSavingsRate();
-        $goalAmount = $user->getDesiredIncome() * 12 * 100 / 3.5;
+        $goalAmount = $user->getDesiredIncome() * 12 * 100 / $user->getSafeWithdrawalRate();
         $currentNetworth = $user->getCurrentNetworth();
         $yearsSinceStarting = $user->getTimeSinceStart();
 

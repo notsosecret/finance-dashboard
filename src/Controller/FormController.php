@@ -6,6 +6,7 @@ use App\Form\AssetGrowthAdjustmentRateFormType;
 use App\Form\CurrentNetworthFormType;
 use App\Form\DesiredIncomeFormType;
 use App\Form\InflationAdjustmentRateFormType;
+use App\Form\SafeWithdrawalRateFormType;
 use App\Form\SalaryAdjustmentRateFormType;
 use App\Form\SalaryFormType;
 use App\Form\SavingsRateFormType;
@@ -195,6 +196,28 @@ class FormController extends AbstractController
         }
 
         return $this->render('form/salaryAdjustmentRate.html.twig', [
+            'form' => $form
+        ]);
+    }
+
+    #[Route('/safeWithdrawalRateForm', name: 'safe_withdrawal_rate_form')]
+    public function safeWithdrawalRateForm(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $user = $this->getUser();
+        assert($user instanceof User);
+        $form = $this->createForm(SafeWithdrawalRateFormType::class, $user);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $user->setSafeWithdrawalRate($form->get('safeWithdrawalRate')->getData());
+
+            $entityManager->persist($user);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('app_dashboard_overview');
+        }
+
+        return $this->render('form/safeWithdrawalRate.html.twig', [
             'form' => $form
         ]);
     }
