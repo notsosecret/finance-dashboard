@@ -19,18 +19,29 @@ class AppExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
+            new TwigFunction('asssetIncreaseFormatted', [$this, 'getAssetIncreaseFormatted']),
             new TwigFunction('asssetIncrease', [$this, 'getAssetIncrease']),
+            new TwigFunction('deltaAssetIncreaseFormatted', [$this, 'getDeltaAssetIncreaseFormatted']),
             new TwigFunction('deltaAssetIncrease', [$this, 'getDeltaAssetIncrease']),
         ];
     }
 
-    public function getAssetIncrease($divisor = null, $idle = null, $round = null): string
+    public function getAssetIncreaseFormatted($divisor = null, $idle = null, $round = null): string
     {
         return $this->calculator->getFormattedAssetIncrease($divisor, $idle, $round);
     }
 
-    public function getDeltaAssetIncrease($divisor = null, $idle = null, $round = null): string
+    public function getDeltaAssetIncreaseFormatted($divisor = null, $idle = null, $round = null): string
     {
         return $this->calculator->getFormattedDeltaAssetIncrease($divisor, $idle, $round);
+    }
+    public function getAssetIncrease($divisor = null, $idle = null, $round = null): string
+    {
+        return $this->calculator->getAssetIncrease($divisor, $idle, $round);
+    }
+
+    public function getDeltaAssetIncrease($divisor = null, $idle = null, $round = null): string
+    {
+        return $this->calculator->getDeltaAssetIncrease($divisor, $idle, $round);
     }
 }

@@ -12,48 +12,53 @@
         'href': path('app_form_savings_rate'),
         'value': app.user.savingsRate,
         'valueLabel': '€',
+    },
+    {
+        'label': 'Savings rate / idle relation',
+        'value': (asssetIncrease(1, false) / asssetIncrease(1, true) * 100) |round,
+        'valueLabel': '%',
     }
 ] %}
 
 {% set idle_increase = [
     {
         'label': 'Increase per year',
-        'value': asssetIncrease(1, true),
+        'value': asssetIncreaseFormatted(1, true),
         'valueLabel': '€',
     },
     {
         'label': 'Δ per year',
-        'value': deltaAssetIncrease(1, true),
+        'value': deltaAssetIncreaseFormatted(1, true),
         'valueLabel': '€',
     },
     {
         'label': 'Increase per month',
-        'value': asssetIncrease(12, true),
+        'value': asssetIncreaseFormatted(12, true),
         'valueLabel': '€',
     },
     {
         'label': 'Δ per month',
-        'value': deltaAssetIncrease(12, true),
+        'value': deltaAssetIncreaseFormatted(12, true),
         'valueLabel': '€',
     },
     {
         'label': 'Increase per day',
-        'value': asssetIncrease(365, true),
+        'value': asssetIncreaseFormatted(365, true),
         'valueLabel': '€',
     },
     {
         'label': 'Δ per day',
-        'value': deltaAssetIncrease(365, true) * 100,
+        'value': deltaAssetIncreaseFormatted(365, true) * 100,
         'valueLabel': 'cent',
     },
     {
         'label': 'Increase per work day',
-        'value': asssetIncrease(250, true),
+        'value': asssetIncreaseFormatted(250, true),
         'valueLabel': '€',
     },
     {
         'label': 'Δ per work day',
-        'value': deltaAssetIncrease(250, true) * 100,
+        'value': deltaAssetIncreaseFormatted(250, true) * 100,
         'valueLabel': 'cent',
     },
 ] %}
@@ -61,42 +66,42 @@
 {% set increase = [
     {
         'label': 'Increase per year',
-        'value': asssetIncrease(1),
+        'value': asssetIncreaseFormatted(1),
         'valueLabel': '€',
     },
     {
         'label': 'Δ per year',
-        'value': deltaAssetIncrease(1),
+        'value': deltaAssetIncreaseFormatted(1),
         'valueLabel': '€',
     },
     {
         'label': 'Increase per month',
-        'value': asssetIncrease(12),
+        'value': asssetIncreaseFormatted(12),
         'valueLabel': '€',
     },
     {
         'label': 'Δ per month',
-        'value': deltaAssetIncrease(12),
+        'value': deltaAssetIncreaseFormatted(12),
         'valueLabel': '€',
     },
     {
         'label': 'Increase per day',
-        'value': asssetIncrease(365),
+        'value': asssetIncreaseFormatted(365),
         'valueLabel': '€',
     },
     {
         'label': 'Δ per day',
-        'value': deltaAssetIncrease(365) * 100,
+        'value': deltaAssetIncreaseFormatted(365) * 100,
         'valueLabel': 'cent',
     },
     {
         'label': 'Increase per work day',
-        'value': asssetIncrease(250),
+        'value': asssetIncreaseFormatted(250),
         'valueLabel': '€',
     },
     {
         'label': 'Δ per work day',
-        'value': deltaAssetIncrease(250) * 100,
+        'value': deltaAssetIncreaseFormatted(250) * 100,
         'valueLabel': 'cent',
     },
 ] %}
