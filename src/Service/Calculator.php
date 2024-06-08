@@ -44,7 +44,7 @@ readonly class Calculator {
         $data['total'][] =  $currentNetworth;
         $data['labels'][] = $currentYear;
 
-        if (!$monthlySavingsRate) { return $data; };
+        if (!$monthlySavingsRate && ($this->getAssetGrowthAdjustmentRateMultiplier() <= $this->getInflationAdjustmentRateMultiplier())) { return $data; };
 
         $savingsRateYearlyIncrease = $this->getSalaryAdjustmentRateMultiplier();
 
@@ -52,11 +52,13 @@ readonly class Calculator {
         $years = 0;
         $yearlyInterestRate = $this->getAssetGrowthAdjustmentRateMultiplier() - $this->getInflationAdjustmentRateMultiplier();
         $limitYears = 999;
+        $startingNetworth = $currentNetworth;
         while ($currentSavings < ($goalAmount - $currentNetworth)) {
             $currentSavings += intval($monthlySavingsRate * 12 * $savingsRateYearlyIncrease); // Add monthly savings
             $currentSavings += intval($currentSavings * $yearlyInterestRate); // Add interest
+            $currentNetworth = intval($currentNetworth * (1 + $yearlyInterestRate));
             $years++;
-            $data['savings'][] = intval($monthlySavingsRate * 12 * $years * $savingsRateYearlyIncrease) + $currentNetworth;
+            $data['savings'][] = intval($monthlySavingsRate * 12 * $years * $savingsRateYearlyIncrease) + $startingNetworth;
             $data['total'][] = $currentSavings + $currentNetworth;
             $data['labels'][] = $currentYear + $years;
             if ($years > $limitYears) {break;}
