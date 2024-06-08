@@ -228,7 +228,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getSavingsRateAdjustmentRate(): ?string
     {
-        return $this->savingsRateAdjustmentRate ?? 2.0;
+        return $this->savingsRateAdjustmentRate ?? 2.00;
     }
 
     public function setSavingsRateAdjustmentRate(string $savingsRateAdjustmentRate): static
@@ -240,7 +240,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getSalaryAdjustmentRate(): ?string
     {
-        return $this->salaryAdjustmentRate ?? '2.00';
+        return $this->salaryAdjustmentRate ?? 2.00;
     }
 
     public function setSalaryAdjustmentRate(string $salaryAdjustmentRate): static
