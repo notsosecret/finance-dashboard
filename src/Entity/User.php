@@ -67,9 +67,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
     private ?string $inflationAdjustmentRate = null;
 
-    #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
-    private ?string $safeWithdrawalRate = null;
-
     public function getId(): ?int
     {
         return $this->id;
@@ -273,18 +270,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setInflationAdjustmentRate(?string $inflationAdjustmentRate): static
     {
         $this->inflationAdjustmentRate = $inflationAdjustmentRate;
-
-        return $this;
-    }
-
-    public function getSafeWithdrawalRate(): ?string
-    {
-        return $this->safeWithdrawalRate ?? 3.5;
-    }
-
-    public function setSafeWithdrawalRate(string $safeWithdrawalRate): static
-    {
-        $this->safeWithdrawalRate = $safeWithdrawalRate;
 
         return $this;
     }
