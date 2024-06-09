@@ -31,8 +31,32 @@ readonly class Calculator {
     {
         return 1 + $this->getUser()->getInflationAdjustmentRate() / 100;
     }
-    public function generateDataForChart($monthlySavingsRate, $currentNetworth, $goalAmount, $yearsSinceStarting): array
+
+    public function getProgress($desiredIncome = null): float
     {
+        $user = $this->getUser();
+        $generatedData = $this->generateDataForChart($user, $desiredIncome);
+
+        $totalYears = count($generatedData['labels']);
+        $progressDone = round($user->getTimeSinceStart() / $totalYears * 100);
+        return $progressDone;
+    }
+
+    public function getYearsToGoal(): ?int
+    {
+        $user = $this->getUser();
+        $generatedData = $this->generateDataForChart($user);
+        return count($generatedData['labels']) - $user->getTimeSinceStart() - 1; //for the current year
+    }
+
+    public function generateDataForChart($user, $desiredIncome = null): array
+    {
+
+        $monthlySavingsRate = $user->getSavingsRate();
+        $goalAmount = ($desiredIncome ?? $user->getDesiredIncome()) * 12 * 100 / $user->getSafeWithdrawalRate();
+        $currentNetworth = $user->getCurrentNetworth();
+        $yearsSinceStarting = $user->getTimeSinceStart();
+
         $currentYear = intval(date('Y'));
         for($i = $yearsSinceStarting; $i > 0; $i--) {
             $data['savings'][] = $currentNetworth - ($currentNetworth / $yearsSinceStarting * $i);

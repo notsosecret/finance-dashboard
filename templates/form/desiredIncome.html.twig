@@ -3,27 +3,38 @@
 {% set fields = [
     {
         'label': 'Part time compensation',
-        'value': 500
+        'value': 400,
+        'percentage': progress(400),
+    },
+    {
+        'label': 'Part time compensation',
+        'value': 500,
+        'percentage': progress(500),
     },
     {
         'label': 'Median net income',
-        'value': 2400
+        'value': 2400,
+        'percentage': progress(2400),
     },
     {
         'label': 'Average net income',
-        'value': 2700
+        'value': 2700,
+        'percentage': progress(2700),
     },
     {
         'label': 'Barista FIRE',
-        'value': 1500
+        'value': 1500,
+        'percentage': progress(1500),
     },
     {
         'label': 'Lean FIRE',
-        'value': 2000
+        'value': 2000,
+        'percentage': progress(2000),
     },
     {
         'label': 'Fat FIRE',
-        'value': 7500
+        'value': 7500,
+        'percentage': progress(7500),
     }
 ] %}
 
@@ -31,11 +42,13 @@
     {% set fields = fields |merge([
         {
             'label': 'Your current salary',
-            'value': app.user.salary |number_format(0, '', '')
+            'value': app.user.salary |number_format(0, '', ''),
+            'percentage': progress(app.user.salary),
         },
         {
             'label': 'Your current expenses',
-            'value': app.user.salary - app.user.savingsRate |number_format(0, '', '')
+            'value': app.user.salary - app.user.savingsRate |number_format(0, '', ''),
+            'percentage': progress(app.user.salary - app.user.savingsRate),
         }
     ]) %}
 {% endif %}
@@ -49,7 +62,8 @@
         {% for field in fields %}
             <button data-controller="form" data-action="form#setValue"
                     data-value="{{ field.value }}"
-                    type="button" class="btn btn-primary">
+                    type="button" class="btn btn-primary"
+                    style="background: linear-gradient(270deg, rgba(237, 100, 166, 1) {{ 100 - field.percentage }}%, rgba(34, 197, 94, 1) 0% 100%)">
                 {{ field.label }}<br>
                 ({{ field.value}} €)
             </button>

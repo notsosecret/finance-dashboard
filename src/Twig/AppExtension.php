@@ -23,7 +23,13 @@ class AppExtension extends AbstractExtension
             new TwigFunction('asssetIncrease', [$this, 'getAssetIncrease']),
             new TwigFunction('deltaAssetIncreaseFormatted', [$this, 'getDeltaAssetIncreaseFormatted']),
             new TwigFunction('deltaAssetIncrease', [$this, 'getDeltaAssetIncrease']),
+            new TwigFunction('progress', [$this, 'getprogress']),
         ];
+    }
+
+    public function getProgress($desiredIncome)
+    {
+        return $this->calculator->getProgress($desiredIncome);
     }
 
     public function getAssetIncreaseFormatted($divisor = null, $idle = null, $round = null): string

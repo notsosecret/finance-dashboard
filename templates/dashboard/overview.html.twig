@@ -3,9 +3,6 @@
 {% block title %}Overview{% endblock %}
 
 {% block body %}
-    {% if app.user.userIdentifier is same as ('test@test.com') %}
-        <img src="{{ asset('images/1.png') }}" alt="for max">
-    {% endif %}
     <div class="bg-gray-800 h-[64px]">
         {{ render_chart(progressChart) }}
     </div>
