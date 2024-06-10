@@ -89,6 +89,12 @@ class FormController extends AbstractController
         ]);
     }
 
+    #[Route('/assetsForm', name: 'app_form_assets')]
+    public function assetsForm(): Response
+    {
+        return $this->render('form/assets.html.twig');
+    }
+
     #[Route('/timeSinceStartForm', name: 'app_form_start_date')]
     public function timeSinceStartForm(Request $request, EntityManagerInterface $entityManager): Response
     {

@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UserRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
@@ -69,6 +71,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
     private ?string $safeWithdrawalRate = null;
+
+    /**
+     * @var Collection<int, Asset>
+     */
+    #[ORM\OneToMany(targetEntity: Asset::class, mappedBy: 'user', orphanRemoval: true, cascade: ["persist"])]
+    private Collection $asset;
+
+    public function __construct()
+    {
+        $this->asset = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -285,6 +298,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setSafeWithdrawalRate(?string $safeWithdrawalRate): static
     {
         $this->safeWithdrawalRate = $safeWithdrawalRate;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Asset>
+     */
+    public function getAsset(): Collection
+    {
+        return $this->asset;
+    }
+
+    public function addAsset(Asset $asset): static
+    {
+        if (!$this->asset->contains($asset)) {
+            $this->asset->add($asset);
+            $asset->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeAsset(Asset $asset): static
+    {
+        if ($this->asset->removeElement($asset)) {
+            // set the owning side to null (unless already changed)
+            if ($asset->getUser() === $this) {
+                $asset->setUser(null);
+            }
+        }
 
         return $this;
     }
