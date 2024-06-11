@@ -2,7 +2,6 @@
 
 namespace App\Twig\Components;
 
-use App\Entity\Asset;
 use App\Entity\User;
 use App\Form\AssetsFormType;
 use Doctrine\ORM\EntityManagerInterface;

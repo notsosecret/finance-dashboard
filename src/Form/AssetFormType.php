@@ -3,6 +3,7 @@
 namespace App\Form;
 
 use App\Entity\Asset;
+use App\Model\AssetTypeEnum;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\MoneyType;
@@ -18,10 +19,10 @@ class AssetFormType extends AbstractType
                 'required' => true,
                 'choices' => [
                     'Select type' => '',
-                    'Cash' => 'cash',
-                    'Stocks' => 'stocks',
-                    'Bonds' => 'bonds',
-                    'Commodities' => 'commodities',
+                    'Stocks (8%)' => AssetTypeEnum::STOCKS->value,
+                    'Commodities (3%)' => AssetTypeEnum::COMMODITIES->value,
+                    'Bonds (2%)' => AssetTypeEnum::BONDS->value,
+                    'Cash (0%)' => AssetTypeEnum::CASH->value,
                 ]
             ])
             ->add('value', MoneyType::class, [

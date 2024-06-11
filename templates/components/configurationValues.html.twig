@@ -29,7 +29,6 @@
 ] %}
 
 {% block body %}
-    <div class="text-2xl px-3">Configurable</div>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3">
         {% for field in fields %}
             {{ include('components/field.html.twig', {'field': field}) }}

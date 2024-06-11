@@ -26,18 +26,42 @@ class AppExtension extends AbstractExtension
             new TwigFunction('deltaAssetIncreaseFormatted', [$this, 'getDeltaAssetIncreaseFormatted']),
             new TwigFunction('deltaAssetIncrease', [$this, 'getDeltaAssetIncrease']),
             new TwigFunction('progress', [$this, 'getProgress']),
+            new TwigFunction('yearsToGoal', [$this, 'getYearsToGoal']),
             new TwigFunction('assetsValue', [$this, 'getAssetsValue']),
+            new TwigFunction('weightedAssetsGrowth', [$this, 'getWeightedAssetsGrowth']),
+            new TwigFunction('opportunityCosts', [$this, 'getOpportunityCosts']),
+            new TwigFunction('opportunityCostsForYears', [$this, 'getOpportunityCostsForYears']),
         ];
     }
 
-    public function getProgress($desiredIncome)
+    public function getProgress($desiredIncome = null)
     {
         return $this->calculator->getProgress($desiredIncome);
+    }
+
+    public function getYearsToGoal()
+    {
+        return $this->calculator->getYearsToGoal();
+    }
+
+    public function getOpportunityCosts($divisor = 1): float|int
+    {
+        return $this->userService->getOpportunityCosts($divisor);
+    }
+
+    public function getOpportunityCostsForYears($years = 1): float|int
+    {
+        return $this->userService->getOpportunityCostsForYears($years);
     }
 
     public function getAssetsValue()
     {
         return $this->userService->getAssetsValue();
+    }
+
+    public function getWeightedAssetsGrowth()
+    {
+        return $this->userService->getWeightedAssetsGrowth();
     }
 
     public function getAssetIncreaseFormatted($divisor = null, $idle = null, $round = null): string

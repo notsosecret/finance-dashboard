@@ -2,12 +2,10 @@
 
 namespace App\Service;
 use App\Entity\User;
-use App\Repository\AssetRepository;
-use App\Service\UserService;
 use Symfony\Bundle\SecurityBundle\Security;
 
 readonly class Calculator {
-    public function __construct(private Security $security, private AssetRepository $assetRepository, private UserService $userService)
+    public function __construct(private Security $security, private UserService $userService)
     {
     }
 
@@ -17,12 +15,12 @@ readonly class Calculator {
 
     private function getAssetGrowthAdjustmentRateMultiplier(): float
     {
-        return 1 + $this->getUser()->getAssetGrowthAdjustmentRate() / 100;
+        return 1 + $this->getAssetGrowthAdjustmentRate();
     }
 
-    private function getAssetGrowthAdjustmentRate(): float
+    public function getAssetGrowthAdjustmentRate(): float
     {
-        return $this->getUser()->getAssetGrowthAdjustmentRate() / 100;
+        return $this->userService->getWeightedAssetsGrowth() / 100;
     }
 
     private function getSalaryAdjustmentRateMultiplier(): float

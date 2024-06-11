@@ -3,19 +3,38 @@
 {% set fields = [] %}
 
 {% if assetsValue() %}
-    {% set fields = fields |merge([{
-        'label': 'Current income',
-        'value': (assetsValue() / 100 / 12 * app.user.safeWithdrawalRate)|round ~ ' €'
-    }]) %}
+    {% set fields = fields |merge([
+        {
+            'label': 'Current income',
+            'value': (assetsValue() / 100 / 12 * app.user.safeWithdrawalRate)|round ~ ' €'
+        },
+        {
+            'label': 'Weighted asset growth',
+            'value': weightedAssetsGrowth() |round(2) ~ ' %'
+        }
+    ]) %}
 {% endif %}
 
-{% if yearsToGoal is defined %}
+{% if opportunityCosts() %}
+    {% set fields = fields |merge([
+        {
+            'label': 'Monthly opportunity costs',
+            'value': (opportunityCosts(12) / 100) |round(2) ~ ' €'
+        },
+        {
+            'label': 'Opportunity costs until goal',
+            'value': (opportunityCostsForYears(yearsToGoal()) / 100) |round() ~ ' €'
+        }
+    ]) %}
+{% endif %}
+
+{% if yearsToGoal() %}
     {% set currentDate = "now"|date("Y-m-d") %}
-    {% set futureDate = currentDate|date_modify("+" ~ yearsToGoal ~ " years") %}
+    {% set futureDate = currentDate|date_modify("+" ~ yearsToGoal() ~ " years") %}
     {% set fields = fields |merge([
         {
             'label': 'Years to goal',
-            'value':  yearsToGoal ~ ' years'
+            'value':  yearsToGoal() ~ ' years'
         },
         {
             'label': 'Date at goal',
@@ -23,13 +42,12 @@
         },
         {
             'label': 'Progress',
-            'value': (yearsToGoal is same as(0) ? 100 : progress) ~ ' %'
+            'value': (yearsToGoal() is same as(0) ? 100 : progress()) ~ ' %'
         },
     ]) %}
 {% endif %}
 
 {% block body %}
-    <div class="text-2xl px-3">Calculated</div>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3">
         {% for field in fields %}
             {{ include('components/field.html.twig', {'field': field}) }}

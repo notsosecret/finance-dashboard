@@ -61,9 +61,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $salaryAdjustmentRate = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
-    private ?string $assetGrowthAdjustmentRate = null;
-
-    #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
     private ?string $inflationAdjustmentRate = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
@@ -72,7 +69,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @var Collection<int, Asset>
      */
-    #[ORM\OneToMany(targetEntity: Asset::class, mappedBy: 'user', orphanRemoval: true, cascade: ["persist"])]
+    #[ORM\OneToMany(targetEntity: Asset::class, mappedBy: 'user', cascade: ["persist"], orphanRemoval: true)]
     private Collection $asset;
 
     public function __construct()
@@ -247,18 +244,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setSalaryAdjustmentRate(string $salaryAdjustmentRate): static
     {
         $this->salaryAdjustmentRate = $salaryAdjustmentRate;
-
-        return $this;
-    }
-
-    public function getAssetGrowthAdjustmentRate(): ?string
-    {
-        return $this->assetGrowthAdjustmentRate ?? 8.00;
-    }
-
-    public function setAssetGrowthAdjustmentRate(string $assetGrowthAdjustmentRate): static
-    {
-        $this->assetGrowthAdjustmentRate = $assetGrowthAdjustmentRate;
 
         return $this;
     }

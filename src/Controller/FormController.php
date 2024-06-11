@@ -2,7 +2,6 @@
 namespace App\Controller;
 
 use App\Entity\User;
-use App\Form\AssetGrowthAdjustmentRateFormType;
 use App\Form\DesiredIncomeFormType;
 use App\Form\InflationAdjustmentRateFormType;
 use App\Form\SafeWithdrawalRateFormType;
@@ -113,28 +112,6 @@ class FormController extends AbstractController
         }
 
         return $this->render('form/salary.html.twig', [
-            'form' => $form
-        ]);
-    }
-
-    #[Route('/assetGrowthAdjustmentRateForm', name: 'asset_growth_adjustment_rate_form')]
-    public function assetGrowthAdjustmentRateForm(Request $request, EntityManagerInterface $entityManager): Response
-    {
-        $user = $this->getUser();
-        assert($user instanceof User);
-        $form = $this->createForm(AssetGrowthAdjustmentRateFormType::class, $user);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $user->setAssetGrowthAdjustmentRate($form->get('assetGrowthAdjustmentRate')->getData());
-
-            $entityManager->persist($user);
-            $entityManager->flush();
-
-            return $this->redirectToRoute('app_dashboard_overview');
-        }
-
-        return $this->render('form/assetGrowthAdjustmentRate.html.twig', [
             'form' => $form
         ]);
     }
