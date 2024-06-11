@@ -2,9 +2,9 @@
 
 {% set fields = [
     {
-        'label': 'Current networth',
+        'label': 'Current assets',
         'href': path('app_form_assets'),
-        'value': app.user.currentNetworth ~ ' €'
+        'value': assetsValue() ~ ' €'
     },
     {
         'label': 'Year of start',

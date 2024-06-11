@@ -1,8 +1,29 @@
-<div{{ attributes }}>
-    {{ form(form,{
+<div
+        {{ attributes }}
+>
+    {{ form_start(form, {
         attr: {
             'data-action': 'live#action:prevent',
             'data-live-action-param': 'save'
         }
     }) }}
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3">
+        {% for item_form in form.asset %}
+            <div class="btn btn-primary">
+                    {{ form_row(item_form.type, {
+                        label: false,
+                        row_attr: {class: ''},
+                    }) }}
+                    {{ form_row(item_form.value, {
+                        row_attr: {class: ''},
+                        label: false,
+                    }) }}
+                {{ form_row(item_form.vars.button_delete, {label: 'Delete', attr: {class: 'bg-red-500 rounded-xl px-3 py-1'}}) }}
+            </div>
+        {% endfor %}
+        {{ form_widget(form.asset.vars.button_add, {label: '+ Add Item', attr: {class: 'btn btn-primary'}}) }}
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    {{ form_end(form) }}
 </div>

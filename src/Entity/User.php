@@ -46,9 +46,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?int $desiredIncome = null;
 
     #[ORM\Column]
-    private ?int $currentNetworth = null;
-
-    #[ORM\Column]
     private ?int $timeSinceStart = null;
 
     #[ORM\Column]
@@ -190,18 +187,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setDesiredIncome(int $desiredIncome): static
     {
         $this->desiredIncome = $desiredIncome;
-
-        return $this;
-    }
-
-    public function getCurrentNetworth(): ?int
-    {
-        return $this->currentNetworth;
-    }
-
-    public function setCurrentNetworth(int $currentNetworth): static
-    {
-        $this->currentNetworth = $currentNetworth;
 
         return $this;
     }

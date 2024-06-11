@@ -2,10 +2,12 @@
 
 namespace App\Service;
 use App\Entity\User;
+use App\Repository\AssetRepository;
+use App\Service\UserService;
 use Symfony\Bundle\SecurityBundle\Security;
 
 readonly class Calculator {
-    public function __construct(private Security $security)
+    public function __construct(private Security $security, private AssetRepository $assetRepository, private UserService $userService)
     {
     }
 
@@ -54,18 +56,18 @@ readonly class Calculator {
 
         $monthlySavingsRate = $user->getSavingsRate();
         $goalAmount = ($desiredIncome ?? $user->getDesiredIncome()) * 12 * 100 / $user->getSafeWithdrawalRate();
-        $currentNetworth = $user->getCurrentNetworth();
+        $assetsValue = $this->userService->getAssetsValue();
         $yearsSinceStarting = $user->getTimeSinceStart();
 
         $currentYear = intval(date('Y'));
         for($i = $yearsSinceStarting; $i > 0; $i--) {
-            $data['savings'][] = $currentNetworth - ($currentNetworth / $yearsSinceStarting * $i);
-            $data['total'][] =  $currentNetworth - ($currentNetworth / $yearsSinceStarting * $i);
+            $data['savings'][] = $assetsValue - ($assetsValue / $yearsSinceStarting * $i);
+            $data['total'][] =  $assetsValue - ($assetsValue / $yearsSinceStarting * $i);
             $data['labels'][] = $currentYear-$i;
         }
 
-        $data['savings'][] = $currentNetworth;
-        $data['total'][] =  $currentNetworth;
+        $data['savings'][] = $assetsValue;
+        $data['total'][] =  $assetsValue;
         $data['labels'][] = $currentYear;
 
         if (!$monthlySavingsRate && ($this->getAssetGrowthAdjustmentRateMultiplier() <= $this->getInflationAdjustmentRateMultiplier())) { return $data; };
@@ -76,14 +78,14 @@ readonly class Calculator {
         $years = 0;
         $yearlyInterestRate = $this->getAssetGrowthAdjustmentRateMultiplier() - $this->getInflationAdjustmentRateMultiplier();
         $limitYears = 999;
-        $startingNetworth = $currentNetworth;
-        while ($currentSavings < ($goalAmount - $currentNetworth)) {
+        $startingAssets = $assetsValue;
+        while ($currentSavings < ($goalAmount - $assetsValue)) {
             $currentSavings += intval($monthlySavingsRate * 12 * $savingsRateYearlyIncrease); // Add monthly savings
             $currentSavings += intval($currentSavings * $yearlyInterestRate); // Add interest
-            $currentNetworth = intval($currentNetworth * (1 + $yearlyInterestRate));
+            $assetsValue = intval($assetsValue * (1 + $yearlyInterestRate));
             $years++;
-            $data['savings'][] = intval($monthlySavingsRate * 12 * $years * $savingsRateYearlyIncrease) + $startingNetworth;
-            $data['total'][] = $currentSavings + $currentNetworth;
+            $data['savings'][] = intval($monthlySavingsRate * 12 * $years * $savingsRateYearlyIncrease) + $startingAssets;
+            $data['total'][] = $currentSavings + $assetsValue;
             $data['labels'][] = $currentYear + $years;
             if ($years > $limitYears) {break;}
         }
@@ -99,7 +101,7 @@ readonly class Calculator {
         if (!$idle) {
             $savingsRateAdjustment = $this->getUser()->getSavingsRate() * 12 / $divisor;
         }
-        return $this->getUser()->getCurrentNetworth() * $this->getAssetGrowthAdjustmentRate() / $divisor + $savingsRateAdjustment;
+        return $this->userService->getAssetsValue() * $this->getAssetGrowthAdjustmentRate() / $divisor + $savingsRateAdjustment;
     }
 
     // by default get the yearly asset increase

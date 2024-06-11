@@ -3,9 +3,14 @@
 @tailwind utilities;
 
 .text-white{
-    input{
+    input, select{
         color: black;
     }
+}
+
+select {
+    background-position: right 0 center;
+    padding-right: 1rem;
 }
 
 label.text-gray-800 {

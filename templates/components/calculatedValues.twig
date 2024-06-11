@@ -2,10 +2,10 @@
 
 {% set fields = [] %}
 
-{% if app.user.currentNetworth is defined %}
+{% if assetsValue() %}
     {% set fields = fields |merge([{
         'label': 'Current income',
-        'value': (app.user.currentNetworth / 100 / 12 * app.user.safeWithdrawalRate)|round ~ ' €'
+        'value': (assetsValue() / 100 / 12 * app.user.safeWithdrawalRate)|round ~ ' €'
     }]) %}
 {% endif %}
 

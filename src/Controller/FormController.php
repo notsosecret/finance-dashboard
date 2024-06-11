@@ -3,7 +3,6 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Form\AssetGrowthAdjustmentRateFormType;
-use App\Form\CurrentNetworthFormType;
 use App\Form\DesiredIncomeFormType;
 use App\Form\InflationAdjustmentRateFormType;
 use App\Form\SafeWithdrawalRateFormType;
@@ -63,28 +62,6 @@ class FormController extends AbstractController
         }
 
         return $this->render('form/desiredIncome.html.twig', [
-            'form' => $form
-        ]);
-    }
-
-    #[Route('/currentNetworthForm', name: 'app_form_current_networth')]
-    public function currentNetworthForm(Request $request, EntityManagerInterface $entityManager): Response
-    {
-        $user = $this->getUser();
-        assert($user instanceof User);
-        $form = $this->createForm(CurrentNetworthFormType::class, $user);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $user->setCurrentNetworth($form->get('currentNetworth')->getData());
-
-            $entityManager->persist($user);
-            $entityManager->flush();
-
-            return $this->redirectToRoute('app_dashboard_overview');
-        }
-
-        return $this->render('form/currentNetworth.html.twig', [
             'form' => $form
         ]);
     }

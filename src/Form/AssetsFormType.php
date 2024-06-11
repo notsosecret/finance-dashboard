@@ -17,8 +17,7 @@ class AssetsFormType extends AbstractType
         $builder
             ->add('asset', LiveCollectionType::class, [
                 'entry_type' => AssetFormType::class
-            ])
-            ->add('submit', SubmitType::class);
+            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void
