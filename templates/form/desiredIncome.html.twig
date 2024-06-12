@@ -3,38 +3,33 @@
 {% set fields = [
     {
         'label': 'Part time compensation',
-        'value': 400,
-        'percentage': progress(400),
-    },
-    {
-        'label': 'Part time compensation',
         'value': 500,
-        'percentage': progress(500),
+        'percentage': progress(500 * 100),
     },
     {
         'label': 'Median net income',
         'value': 2400,
-        'percentage': progress(2400),
+        'percentage': progress(2400 * 100),
     },
     {
         'label': 'Average net income',
         'value': 2700,
-        'percentage': progress(2700),
+        'percentage': progress(2700 * 100),
     },
     {
         'label': 'Barista FIRE',
         'value': 1500,
-        'percentage': progress(1500),
+        'percentage': progress(1500 * 100),
     },
     {
         'label': 'Lean FIRE',
         'value': 2000,
-        'percentage': progress(2000),
+        'percentage': progress(2000 * 100),
     },
     {
         'label': 'Fat FIRE',
         'value': 7500,
-        'percentage': progress(7500),
+        'percentage': progress(7500 * 100),
     }
 ] %}
 
@@ -42,12 +37,12 @@
     {% set fields = fields |merge([
         {
             'label': 'Your current salary',
-            'value': app.user.salary |number_format(0, '', ''),
+            'value': app.user.salary / 100 |number_format(0, '', ''),
             'percentage': progress(app.user.salary),
         },
         {
             'label': 'Your current expenses',
-            'value': app.user.salary - app.user.savingsRate |number_format(0, '', ''),
+            'value': (app.user.salary - app.user.savingsRate) / 100 |number_format(0, '', ''),
             'percentage': progress(app.user.salary - app.user.savingsRate),
         }
     ]) %}

@@ -14,17 +14,17 @@
     {
         'label': 'Current salary',
         'href': path('app_form_salary'),
-        'value': app.user.salary ~ ' €'
+        'value': app.user.salary / 100 ~ ' €'
     },
     {
         'label': 'Current savings rate',
         'href': path('app_form_savings_rate'),
-        'value': app.user.savingsRate ~ ' €'
+        'value': app.user.savingsRate / 100 ~ ' €'
     },
     {
         'label': 'Desired income',
         'href': path('app_form_desired_income'),
-        'value': app.user.desiredIncome ~ ' €'
+        'value': app.user.desiredIncome / 100 ~ ' €'
     }
 ] %}
 

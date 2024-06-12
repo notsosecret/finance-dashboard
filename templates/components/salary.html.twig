@@ -4,15 +4,15 @@
     {
         'label': 'Current salary',
         'href': path('app_form_salary'),
-        'value': app.user.salary ~ ' €'
+        'value': app.user.salary / 100 ~ ' €'
     },
     {
         'label': 'Part time salary (80%)',
-        'value': app.user.salary / 100 * 80 ~ ' €'
+        'value': app.user.salary / 100 / 100 * 80 ~ ' €'
     },
     {
         'label': 'Part time salary (60%)',
-        'value': app.user.salary / 100 * 60 ~ ' €'
+        'value': app.user.salary / 100 / 100 * 60 ~ ' €'
     }
 ] %}
 

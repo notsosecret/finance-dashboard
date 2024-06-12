@@ -52,8 +52,8 @@ readonly class Calculator {
     public function generateDataForChart($user, $desiredIncome = null): array
     {
 
-        $monthlySavingsRate = $user->getSavingsRate();
-        $goalAmount = ($desiredIncome ?? $user->getDesiredIncome()) * 12 * 100 / $user->getSafeWithdrawalRate();
+        $monthlySavingsRate = $user->getSavingsRate() / 100;
+        $goalAmount = ($desiredIncome ?? $user->getDesiredIncome()) / 100 * 12 * 100 / $user->getSafeWithdrawalRate();
         $assetsValue = $this->userService->getAssetsValue();
         $yearsSinceStarting = $user->getTimeSinceStart();
 
@@ -97,7 +97,7 @@ readonly class Calculator {
     {
         $savingsRateAdjustment = 0;
         if (!$idle) {
-            $savingsRateAdjustment = $this->getUser()->getSavingsRate() * 12 / $divisor;
+            $savingsRateAdjustment = $this->getUser()->getSavingsRate() / 100 * 12 / $divisor;
         }
         return $this->userService->getAssetsValue() * $this->getAssetGrowthAdjustmentRate() / $divisor + $savingsRateAdjustment;
     }
