@@ -38,10 +38,6 @@ final class Assets extends AbstractController
         $entityManager->persist($user);
         $entityManager->flush();
 
-        $this->addFlash('success', 'Assets saved!');
-
-        return $this->redirectToRoute('app_dashboard_overview', [
-            'id' => 'id',
-        ]);
+        return $this->redirectToRoute('app_dashboard_overview');
     }
 }

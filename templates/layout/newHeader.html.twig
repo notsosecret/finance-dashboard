@@ -12,7 +12,7 @@
         <div data-controller="toggleable" class="flex flex-wrap items-center justify-between mx-auto p-2">
             <a href="{{ app.user ? path('app_dashboard_overview') : path('app_homepage') }}">
                 <div class="logo flex items-center">
-                    <img class="h-[42px] p-1" src="{{ asset('images/vThbfBiS-min-min.png') }}" alt="calculator logo">
+                    <img class="h-[42px] p-1" src="{{ asset('images/finboy-icon.png') }}" alt="calculator logo">
                     <div class="text-3xl ml-2 text-gray-900 dark:text-white">Fin-Boy</div>
                 </div>
             </a>
@@ -75,32 +75,32 @@
                class="h-full pt-1 pb-0 {{ path('app_dashboard_overview') is same as activePath ? activeNavItemClass : defaultNavItemClass }}"
             >
                 <div class="flex flex-col items-center">
-                    <img class="w-6 h-6" src="{{ asset('images/overview.svg') }}">
-                    <div class="text-[0.6rem] mt-[-3px]">Overview</div>
+                    {{ ux_icon('ph:presentation-chart') }}
+                    <div class="text-[0.6rem]">Overview</div>
                 </div>
             </a>
             <a href="{{ path('app_dashboard_assets') }}"
                class="h-full pt-1 pb-0 {{ path('app_dashboard_assets') is same as activePath ? activeNavItemClass : defaultNavItemClass }}"
             >
                 <div class="flex flex-col items-center">
-                    <img class="w-6 h-6" src="{{ asset('images/assets.svg') }}">
-                    <div class="text-[0.6rem] mt-[-0px]">Assets</div>
+                    {{ ux_icon('ph:chart-line-up') }}
+                    <div class="text-[0.6rem]">Assets</div>
                 </div>
             </a>
             <a href="{{ path('app_dashboard_salary') }}"
                class="h-full pt-1 pb-0 {{ path('app_dashboard_salary') is same as activePath ? activeNavItemClass : defaultNavItemClass }}"
             >
                 <div class="flex flex-col items-center">
-                    <img class="w-6 h-6" src="{{ asset('images/salary.svg') }}">
-                    <div class="text-[0.6rem] mt-[-0px]">Salary</div>
+                    {{ ux_icon('ph:hand-coins') }}
+                    <div class="text-[0.6rem]">Salary</div>
                 </div>
             </a>
             <a href="{{ path('app_dashboard_profile') }}"
                class="h-full pt-1 pb-0 {{ path('app_dashboard_profile') is same as activePath ? activeNavItemClass : defaultNavItemClass }}"
             >
                 <div class="flex flex-col items-center">
-                    <img class="w-6 h-6" src="{{ asset('images/profile.svg') }}">
-                    <div class="text-[0.6rem] mt-[-0px]">Profile</div>
+                    {{ ux_icon('ph:gear') }}
+                    <div class="text-[0.6rem]">Profile</div>
                 </div>
             </a>
         </div>
