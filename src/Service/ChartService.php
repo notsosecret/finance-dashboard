@@ -56,7 +56,7 @@ readonly class ChartService {
 
         $progressChart->setOptions([
             'maintainAspectRatio' => false,
-            'animation' => false,
+            'animation' => true,
             'indexAxis' => 'y',
             'plugins' => [
                 'legend' => [
@@ -125,7 +125,7 @@ readonly class ChartService {
         $chart->setOptions([
             'color' => '#fff',
             'maintainAspectRatio' => false,
-            'animation' => false,
+            'animation' => true,
             'scales' => [
                 'y' => [
                     'ticks' => [
