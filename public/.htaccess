@@ -24,6 +24,9 @@ DirectoryIndex index.php
 
     RewriteEngine On
 
+    RewriteCond %{HTTPS} off
+    RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
     RewriteCond %{HTTP_HOST} ^finboy\.andreas-eisenberger\.de$ [NC]
     RewriteRule ^(.*)$ https://finboy.de/$1 [L,R=301]
 
