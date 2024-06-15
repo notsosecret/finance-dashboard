@@ -46,12 +46,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?int $desiredIncome = null;
 
     #[ORM\Column]
-    private ?int $timeSinceStart = null;
-
-    #[ORM\Column]
-    private ?\DateTimeImmutable $timeSinceStartSetAt = null;
-
-    #[ORM\Column]
     private ?int $salary = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
@@ -71,6 +65,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     #[ORM\OneToMany(targetEntity: Asset::class, mappedBy: 'user', cascade: ["persist"], orphanRemoval: true)]
     private Collection $asset;
+
+    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    private ?\DateTimeInterface $startDate = null;
 
     public function __construct()
     {
@@ -188,30 +185,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function getTimeSinceStart(): ?int
-    {
-        return $this->timeSinceStart;
-    }
-
-    public function setTimeSinceStart(int $timeSinceStart): static
-    {
-        $this->timeSinceStart = $timeSinceStart;
-
-        return $this;
-    }
-
-    public function getTimeSinceStartSetAt(): ?\DateTimeImmutable
-    {
-        return $this->timeSinceStartSetAt;
-    }
-
-    public function setTimeSinceStartSetAt(\DateTimeImmutable $timeSinceStartSetAt): static
-    {
-        $this->timeSinceStartSetAt = $timeSinceStartSetAt;
-
-        return $this;
-    }
-
     public function getSalary(): ?int
     {
         return $this->salary;
@@ -298,6 +271,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
                 $asset->setUser(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getStartDate(): ?\DateTimeInterface
+    {
+        return $this->startDate;
+    }
+
+    public function setStartDate(?\DateTimeInterface $startDate): static
+    {
+        $this->startDate = $startDate;
 
         return $this;
     }

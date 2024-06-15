@@ -41,8 +41,7 @@ class RegistrationController extends AbstractController
 
             $user->setSavingsRate(0);
             $user->setDesiredIncome(0);
-            $user->setTimeSinceStart(0);
-            $user->setTimeSinceStartSetAt(new \DateTimeImmutable());
+            $user->setStartDate(new \DateTimeImmutable());
             $user->setSalary(0);
 
             $user->setVerified(true);

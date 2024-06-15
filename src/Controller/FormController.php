@@ -8,8 +8,7 @@ use App\Form\SafeWithdrawalRateFormType;
 use App\Form\SalaryAdjustmentRateFormType;
 use App\Form\SalaryFormType;
 use App\Form\SavingsRateFormType;
-use App\Form\TimeSinceStartFormType;
-use DateTimeImmutable;
+use App\Form\StartDateFormType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -71,17 +70,16 @@ class FormController extends AbstractController
         return $this->render('form/assets.html.twig');
     }
 
-    #[Route('/timeSinceStartForm', name: 'app_form_start_date')]
-    public function timeSinceStartForm(Request $request, EntityManagerInterface $entityManager): Response
+    #[Route('/startDateForm', name: 'app_form_start_date')]
+    public function startDateForm(Request $request, EntityManagerInterface $entityManager): Response
     {
         $user = $this->getUser();
         assert($user instanceof User);
-        $form = $this->createForm(TimeSinceStartFormType::class, $user);
+        $form = $this->createForm(StartDateFormType::class, $user);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $user->setTimeSinceStart($form->get('timeSinceStart')->getData());
-            $user->setTimeSinceStartSetAt(new DateTimeImmutable);
+            $user->setStartDate($form->get('startDate')->getData());
 
             $entityManager->persist($user);
             $entityManager->flush();
@@ -89,7 +87,7 @@ class FormController extends AbstractController
             return $this->redirectToRoute('app_dashboard_overview');
         }
 
-        return $this->render('form/timeSinceStart.html.twig', [
+        return $this->render('form/startDate.html.twig', [
             'form' => $form
         ]);
     }

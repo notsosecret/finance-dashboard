@@ -2,6 +2,7 @@
 
 namespace App\Service;
 use App\Entity\User;
+use App\Service\UserService;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
 use Symfony\UX\Chartjs\Model\Chart;
@@ -9,8 +10,8 @@ use Symfony\UX\Chartjs\Model\Chart;
 readonly class ChartService {
 
     public function __construct(
-        private Security $security,
-        private Calculator $calculator
+        private Security   $security,
+        private Calculator $calculator, private UserService $userService
     )
     {
     }
@@ -37,7 +38,7 @@ readonly class ChartService {
         $generatedData = $this->calculator->generateDataForChart($user);
 
         $totalYears = count($generatedData['labels']);
-        $progressDone = round($user->getTimeSinceStart() / $totalYears * 100);
+        $progressDone = round($this->userService->getTimeSinceStart() / $totalYears * 100);
         $progressLeft = 100 - $progressDone;
 
         $progressChart->setData([

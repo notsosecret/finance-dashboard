@@ -4,6 +4,7 @@ namespace App\Form;
 
 use App\Entity\User;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -11,15 +12,13 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\GreaterThan;
 use Symfony\Component\Validator\Constraints\GreaterThanOrEqual;
 
-class TimeSinceStartFormType extends AbstractType
+class StartDateFormType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('timeSinceStart', IntegerType::class, [
-                'constraints' => [
-                    new GreaterThanOrEqual(0)
-                ]
+            ->add('startDate', DateType::class, [
+                'label' => 'Set an approximate date when you started investing.'
             ])
             ->add('submit', SubmitType::class, [
                 'attr' => [

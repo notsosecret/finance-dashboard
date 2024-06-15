@@ -7,9 +7,9 @@
         'value': assetsValue() ~ ' €'
     },
     {
-        'label': 'Year of start',
+        'label': 'Investing since',
         'href': path('app_form_start_date'),
-        'value': app.user.timeSinceStartSetAt|date_modify("-" ~ app.user.timeSinceStart ~ " year")|date("Y")
+        'value': app.user.startDate|date('M Y')
     },
     {
         'label': 'Current salary',

@@ -36,6 +36,16 @@ readonly class UserService {
         return $assetsValue / 100;
     }
 
+    public function getTimeSinceStart(): int
+    {
+        $startDate = $this->getUser()->getStartDate();
+        $now = new \DateTime();
+        // Get the difference between the two dates
+        $interval = $now->diff($startDate);
+        // Access the 'y' property to get the difference in years
+        return $interval->y;
+    }
+
     public function getWeightedAssetsGrowth(): float|int
     {
         $dividend = 0;
