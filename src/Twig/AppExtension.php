@@ -3,6 +3,7 @@
 namespace App\Twig;
 
 use App\Service\Calculator;
+use App\Service\FrontendService;
 use App\Service\UserService;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
@@ -11,20 +12,21 @@ class AppExtension extends AbstractExtension
 {
     private Calculator $calculator;
     private UserService $userService;
+    private FrontendService $frontendService;
 
-    public function __construct(Calculator $calculator, UserService $userService)
+    public function __construct(Calculator $calculator, UserService $userService, FrontendService $frontendService)
     {
         $this->calculator = $calculator;
         $this->userService = $userService;
+        $this->frontendService = $frontendService;
     }
 
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('asssetIncreaseFormatted', [$this, 'getAssetIncreaseFormatted']),
-            new TwigFunction('asssetIncrease', [$this, 'getAssetIncrease']),
-            new TwigFunction('deltaAssetIncreaseFormatted', [$this, 'getDeltaAssetIncreaseFormatted']),
+            new TwigFunction('assetIncrease', [$this, 'getAssetIncrease']),
             new TwigFunction('deltaAssetIncrease', [$this, 'getDeltaAssetIncrease']),
+            new TwigFunction('formatNumber', [$this, 'getFormatNumber']),
             new TwigFunction('progress', [$this, 'getProgress']),
             new TwigFunction('yearsToGoal', [$this, 'getYearsToGoal']),
             new TwigFunction('assetsValue', [$this, 'getAssetsValue']),
@@ -73,13 +75,18 @@ class AppExtension extends AbstractExtension
     {
         return $this->calculator->getFormattedDeltaAssetIncrease($divisor, $idle, $round);
     }
-    public function getAssetIncrease($divisor = null, $idle = null, $round = null): string
+    public function getAssetIncrease($divisor = null, $idle = null): string
     {
-        return $this->calculator->getAssetIncrease($divisor, $idle, $round);
+        return $this->calculator->getAssetIncrease($divisor, $idle);
     }
 
-    public function getDeltaAssetIncrease($divisor = null, $idle = null, $round = null): string
+    public function getDeltaAssetIncrease($divisor = null, $idle = null): string
     {
-        return $this->calculator->getDeltaAssetIncrease($divisor, $idle, $round);
+        return $this->calculator->getDeltaAssetIncrease($divisor, $idle);
+    }
+
+    public function getFormatNumber($number = null, $round = null): string
+    {
+        return $this->frontendService->formatNumber($number, $round);
     }
 }
