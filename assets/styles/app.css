@@ -17,20 +17,43 @@ label.text-gray-800 {
     color: white;
 }
 
+.primary-color {
+    @apply bg-fuchsia-500;
+}
+
+.secondary-color {
+    @apply bg-purple-500;
+}
+
+.field {
+    @apply py-2 px-4 rounded-2xl mt-2;
+}
+
+.configurable-field {
+    @apply primary-color;
+    &:hover {
+        @apply bg-fuchsia-700;
+    }
+}
+
+.calculated-field {
+    @apply secondary-color;
+}
 
 .btn {
     @apply font-bold py-2 px-4 rounded-2xl mt-2;
 }
+
 .btn-primary {
-    @apply bg-fuchsia-500;
-}
-.btn-primary:hover {
-    @apply bg-fuchsia-700;
+    @apply primary-color;
+    &:hover {
+        @apply bg-fuchsia-700;
+    }
 }
 
 .btn-secondary {
-    @apply bg-purple-500;
-}
-.btn-secondary:hover {
-    @apply bg-purple-700;
+    @apply secondary-color;
+    &:hover {
+        @apply bg-purple-700;
+    }
 }
