@@ -28,41 +28,41 @@
                         <li>
                             <a href="{{ path('app_dashboard_overview') }}"
                                class="{{ path('app_dashboard_overview') is same as activePath ? activeNavItemClass : defaultNavItemClass }}"
-                            >Overview</a>
+                            >{{ 'Overview' |trans }}</a>
                         </li>
                         <li>
                             <a href="{{ path('app_dashboard_assets') }}"
                                class="{{ path('app_dashboard_assets') is same as activePath ? activeNavItemClass : defaultNavItemClass }}"
-                            >Assets</a>
+                            >{{ 'Assets' |trans }}</a>
                         </li>
                         <li>
                             <a href="{{ path('app_dashboard_salary') }}"
                                class="{{ path('app_dashboard_salary') is same as activePath ? activeNavItemClass : defaultNavItemClass }}"
-                            >Salary</a>
+                            >{{ 'Salary' |trans }}</a>
                         </li>
                         <li>
                             <a href="{{ path('app_dashboard_profile') }}"
                                class="{{ path('app_dashboard_profile') is same as activePath ? activeNavItemClass : defaultNavItemClass }}"
-                            >Profile ({{ app.user.userIdentifier }})</a>
+                            >{{ 'Profile' |trans }} ({{ app.user.userIdentifier }})</a>
                         </li>
                         <li>
                             <a data-turbo-prefetch="false" href="{{ path('app_logout') }}"
                                class="{{ path('app_logout') is same as activePath ? activeNavItemClass : defaultNavItemClass }}"
-                            >Logout</a>
+                            >{{ 'Logout' |trans }}</a>
                         </li>
                     {% else %}
                         <li>
                             <a href="{{ path('app_homepage') }}"
                                class="{{ path('app_homepage') is same as activePath ? activeNavItemClass : defaultNavItemClass }}"
-                            >Home</a>
+                            >{{ 'Home' |trans }}</a>
                         </li>
                         <a href="{{ path('app_login') }}"
                            class="{{ path('app_login') is same as activePath ? activeNavItemClass : defaultNavItemClass }}"
-                        >Login</a>
+                        >{{ 'Login' |trans }}</a>
                         <li>
                             <a href="{{ path('app_register') }}"
                                class="{{ path('app_register') is same as activePath ? activeNavItemClass : defaultNavItemClass }}"
-                            >Register</a>
+                            >{{ 'Register' |trans }}</a>
                         </li>
                     {% endif %}
                 </ul>
@@ -76,7 +76,7 @@
             >
                 <div class="flex flex-col items-center">
                     {{ ux_icon('ph:presentation-chart') }}
-                    <div class="text-[0.6rem]">Overview</div>
+                    <div class="text-[0.6rem]">{{ 'Overview' |trans }}</div>
                 </div>
             </a>
             <a href="{{ path('app_dashboard_assets') }}"
@@ -84,7 +84,7 @@
             >
                 <div class="flex flex-col items-center">
                     {{ ux_icon('ph:chart-line-up') }}
-                    <div class="text-[0.6rem]">Assets</div>
+                    <div class="text-[0.6rem]">{{ 'Assets' |trans }}</div>
                 </div>
             </a>
             <a href="{{ path('app_dashboard_salary') }}"
@@ -92,7 +92,7 @@
             >
                 <div class="flex flex-col items-center">
                     {{ ux_icon('ph:hand-coins') }}
-                    <div class="text-[0.6rem]">Salary</div>
+                    <div class="text-[0.6rem]">{{ 'Salary' |trans }}</div>
                 </div>
             </a>
             <a href="{{ path('app_dashboard_profile') }}"
@@ -100,7 +100,7 @@
             >
                 <div class="flex flex-col items-center">
                     {{ ux_icon('ph:gear') }}
-                    <div class="text-[0.6rem]">Profile</div>
+                    <div class="text-[0.6rem]">{{ 'Profile' |trans }}</div>
                 </div>
             </a>
         </div>

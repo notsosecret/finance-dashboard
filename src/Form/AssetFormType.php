@@ -9,20 +9,25 @@ use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\MoneyType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class AssetFormType extends AbstractType
 {
+    public function __construct(private readonly TranslatorInterface $translator)
+    {
+    }
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
             ->add('type', ChoiceType::class, [
                 'required' => true,
                 'choices' => [
-                    'Select type' => '',
-                    'Stocks (8%)' => AssetTypeEnum::STOCKS->value,
-                    'Commodities (3%)' => AssetTypeEnum::COMMODITIES->value,
-                    'Bonds (2%)' => AssetTypeEnum::BONDS->value,
-                    'Cash (0%)' => AssetTypeEnum::CASH->value,
+                    $this->translator->trans('Select type') => '',
+                    $this->translator->trans('Stocks').' (8%)' => AssetTypeEnum::STOCKS->value,
+                    $this->translator->trans('Commodities').' (3%)' => AssetTypeEnum::COMMODITIES->value,
+                    $this->translator->trans('Bonds').' (2%)' => AssetTypeEnum::BONDS->value,
+                    $this->translator->trans('Cash').' (0%)' => AssetTypeEnum::CASH->value,
                 ]
             ])
             ->add('value', MoneyType::class, [

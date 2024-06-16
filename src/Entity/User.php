@@ -277,7 +277,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getStartDate(): ?\DateTimeInterface
     {
-        return $this->startDate;
+        return $this->startDate ?: new \DateTime();
     }
 
     public function setStartDate(?\DateTimeInterface $startDate): static

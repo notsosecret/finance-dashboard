@@ -1,9 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Salary{% endblock %}
+{% block title %}{{ 'Salary' |trans }}{% endblock %}
 
 {% block body %}
-    <h1 class="text-4xl px-3">Salary</h1>
+    <h1 class="text-4xl px-3">{{ 'Salary' |trans }}</h1>
     {{ include('components/salary.html.twig') }}
 {% endblock %}
 

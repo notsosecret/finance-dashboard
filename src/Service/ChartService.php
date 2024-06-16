@@ -2,8 +2,8 @@
 
 namespace App\Service;
 use App\Entity\User;
-use App\Service\UserService;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
 use Symfony\UX\Chartjs\Model\Chart;
 
@@ -11,7 +11,9 @@ readonly class ChartService {
 
     public function __construct(
         private Security   $security,
-        private Calculator $calculator, private UserService $userService
+        private Calculator $calculator,
+        private UserService $userService,
+        private TranslatorInterface $translator
     )
     {
     }
@@ -42,7 +44,7 @@ readonly class ChartService {
         $progressLeft = 100 - $progressDone;
 
         $progressChart->setData([
-            'labels' => ['Progress ' . $progressDone . ' %'],
+            'labels' => [$this->translator->trans('Progress') . ' ' . $progressDone . ' %'],
             'datasets' => [
                 [
                     'label' => '%',
@@ -113,11 +115,11 @@ readonly class ChartService {
             'labels' => $generatedData['labels'],
             'datasets' => [
                 [
-                    'label' => 'Savings',
+                    'label' => $this->translator->trans('Savings'),
                     'data' => $generatedData['savings']
                 ] + $savingsColor,
                 [
-                    'label' => 'Total (Savings + Interest)',
+                    'label' => $this->translator->trans('Total (Savings + Interest)'),
                     'data' => $generatedData['total']
                 ] + $totalColor,
             ],

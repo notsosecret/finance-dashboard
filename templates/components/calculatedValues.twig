@@ -5,11 +5,11 @@
 {% if assetsValue() %}
     {% set fields = fields |merge([
         {
-            'label': 'Current income',
+            'label': 'Current income' |trans,
             'value': (assetsValue() / 100 / 12 * app.user.safeWithdrawalRate)|round ~ ' €'
         },
         {
-            'label': 'Weighted asset growth',
+            'label': 'Weighted asset growth' |trans,
             'value': weightedAssetsGrowth() |round(2) ~ ' %'
         }
     ]) %}
@@ -18,11 +18,11 @@
 {% if opportunityCosts() %}
     {% set fields = fields |merge([
         {
-            'label': 'Monthly opportunity costs',
+            'label': 'Monthly opportunity costs' |trans,
             'value': (opportunityCosts(12) / 100) |round(2) ~ ' €'
         },
         {
-            'label': 'Opportunity costs until goal',
+            'label': 'Opportunity costs until goal' |trans,
             'value': (opportunityCostsForYears(yearsToGoal()) / 100) |round() ~ ' €'
         }
     ]) %}
@@ -33,15 +33,15 @@
     {% set futureDate = currentDate|date_modify("+" ~ yearsToGoal() ~ " years") %}
     {% set fields = fields |merge([
         {
-            'label': 'Years to goal',
+            'label': 'Years to goal' |trans,
             'value':  yearsToGoal() ~ ' years'
         },
         {
-            'label': 'Date at goal',
+            'label': 'Date at goal' |trans,
             'value': futureDate|date("M Y")
         },
         {
-            'label': 'Progress',
+            'label': 'Progress' |trans,
             'value': (yearsToGoal() is same as(0) ? 100 : progress()) ~ ' %'
         },
     ]) %}

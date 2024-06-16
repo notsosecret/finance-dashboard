@@ -11,14 +11,19 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\GreaterThan;
 use Symfony\Component\Validator\Constraints\GreaterThanOrEqual;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class StartDateFormType extends AbstractType
 {
+    public function __construct(private readonly TranslatorInterface $translator)
+    {
+    }
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
             ->add('startDate', DateType::class, [
-                'label' => 'Set an approximate date when you started investing.'
+                'label' => $this->translator->trans('form.startDate.label')
             ])
             ->add('submit', SubmitType::class, [
                 'attr' => [

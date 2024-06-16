@@ -7,16 +7,20 @@
 
         <div class="px-12 pt-10 w-full">
             <h1 class="text-4xl font-semibold mb-8">
-                Fin-Boy - Your financial companion
+                {{ 'Fin-Boy - Your financial companion' |trans }}
             </h1>
 
             <div class="space-y-5">
-                Fin-Boy can help you get a assessment of your current financial status.<br>
-                Just create a free account and fill in as many details as you like.<br>
-                If you have any feedback or suggestions, <a href="mailto:mail@andreas-eisenberger.de" class="text-blue-600 underline dark:text-blue-500 hover:no-underline">please let us know</a>
+                <p>{{ 'Fin-Boy can help you get a assessment of your current financial status' |trans }}</p>
+                <p>{{ 'Just create a free account and fill in as many details as you like' |trans }}</p>
+                <p>{{ 'If you have any feedback or suggestions' |trans }}
+                    <a href="mailto:mail@andreas-eisenberger.de" class="text-blue-600 underline dark:text-blue-500 hover:no-underline">
+                        {{ 'please let us know' |trans }}
+                    </a>
+                </p>
             </div>
 
-            <a href="{{ path('app_dashboard_overview') }}"><button class="btn btn-primary">Start now</button></a>
+            <a href="{{ path('app_dashboard_overview') }}"><button class="btn btn-primary">{{ 'Start now' |trans }}</button></a>
         </div>
     </main>
 {% endblock %}
