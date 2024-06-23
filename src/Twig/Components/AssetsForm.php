@@ -14,7 +14,7 @@ use Symfony\UX\LiveComponent\DefaultActionTrait;
 use Symfony\UX\LiveComponent\LiveCollectionTrait;
 
 #[AsLiveComponent]
-final class Assets extends AbstractController
+final class AssetsForm extends AbstractController
 {
     use LiveCollectionTrait;
     use DefaultActionTrait;

@@ -2,13 +2,9 @@
 namespace App\Controller;
 
 use App\Entity\User;
-use App\Form\DesiredIncomeFormType;
 use App\Form\InflationAdjustmentRateFormType;
 use App\Form\SafeWithdrawalRateFormType;
 use App\Form\SalaryAdjustmentRateFormType;
-use App\Form\SalaryFormType;
-use App\Form\SavingsRateFormType;
-use App\Form\StartDateFormType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -21,47 +17,15 @@ class FormController extends AbstractController
 {
 
     #[Route('/savingsRateForm', name: 'app_form_savings_rate')]
-    public function savingsRateForm(Request $request, EntityManagerInterface $entityManager): Response
+    public function savingsRateForm(): Response
     {
-        $user = $this->getUser();
-        assert($user instanceof User);
-        $form = $this->createForm(SavingsRateFormType::class, $user);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $user->setSavingsRate($form->get('savingsRate')->getData());
-
-            $entityManager->persist($user);
-            $entityManager->flush();
-
-            return $this->redirectToRoute('app_dashboard_overview');
-        }
-
-        return $this->render('form/savingsRate.html.twig', [
-            'form' => $form
-        ]);
+        return $this->render('form/savingsRate.html.twig');
     }
 
     #[Route('/desiredIncomeForm', name: 'app_form_desired_income')]
-    public function desiredIncomeForm(Request $request, EntityManagerInterface $entityManager): Response
+    public function desiredIncomeForm(): Response
     {
-        $user = $this->getUser();
-        assert($user instanceof User);
-        $form = $this->createForm(DesiredIncomeFormType::class, $user);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $user->setDesiredIncome($form->get('desiredIncome')->getData());
-
-            $entityManager->persist($user);
-            $entityManager->flush();
-
-            return $this->redirectToRoute('app_dashboard_overview');
-        }
-
-        return $this->render('form/desiredIncome.html.twig', [
-            'form' => $form
-        ]);
+        return $this->render('form/desiredIncome.html.twig');
     }
 
     #[Route('/assetsForm', name: 'app_form_assets')]
@@ -71,47 +35,15 @@ class FormController extends AbstractController
     }
 
     #[Route('/startDateForm', name: 'app_form_start_date')]
-    public function startDateForm(Request $request, EntityManagerInterface $entityManager): Response
+    public function startDateForm(): Response
     {
-        $user = $this->getUser();
-        assert($user instanceof User);
-        $form = $this->createForm(StartDateFormType::class, $user);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $user->setStartDate($form->get('startDate')->getData());
-
-            $entityManager->persist($user);
-            $entityManager->flush();
-
-            return $this->redirectToRoute('app_dashboard_overview');
-        }
-
-        return $this->render('form/startDate.html.twig', [
-            'form' => $form
-        ]);
+        return $this->render('form/startDate.html.twig');
     }
 
     #[Route('/salaryForm', name: 'app_form_salary')]
-    public function salaryForm(Request $request, EntityManagerInterface $entityManager): Response
+    public function salaryForm(): Response
     {
-        $user = $this->getUser();
-        assert($user instanceof User);
-        $form = $this->createForm(SalaryFormType::class, $user);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $user->setSalary($form->get('salary')->getData());
-
-            $entityManager->persist($user);
-            $entityManager->flush();
-
-            return $this->redirectToRoute('app_dashboard_overview');
-        }
-
-        return $this->render('form/salary.html.twig', [
-            'form' => $form
-        ]);
+        return $this->render('form/salary.html.twig');
     }
 
     #[Route('/inflationAdjustmentRateForm', name: 'inflation_adjustment_rate_form')]

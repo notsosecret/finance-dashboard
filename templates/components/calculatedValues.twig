@@ -38,7 +38,7 @@
         },
         {
             'label': 'Date at goal' |trans,
-            'value': futureDate|date("M Y")
+            'value': futureDate|format_datetime(pattern="MMMM Y", locale='de')
         },
         {
             'label': 'Progress' |trans,
