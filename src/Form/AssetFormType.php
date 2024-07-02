@@ -7,6 +7,7 @@ use App\Model\AssetTypeEnum;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\MoneyType;
+use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -32,11 +33,18 @@ class AssetFormType extends AbstractType
             ])
             ->add('value', MoneyType::class, [
                 'attr' => [
-                    'placeholder' => 'Amount',
+                    'placeholder' => 'Value',
                 ],
                 'required' => true,
                 'currency' => false,
                 'divisor' => 100
+            ])
+            ->add('savingsRateAllocation', NumberType::class, [
+                'required' => true,
+                'empty_data' => 0,
+                'attr' => [
+                    'placeholder' => 'Savings rate allocation',
+                ]
             ]);
 
     }

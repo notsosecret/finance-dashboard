@@ -12,12 +12,13 @@
         {% for item_form in form.asset %}
             <div class="bg-purple-500 py-2 px-4 rounded-2xl mt-2">
                     {{ form_row(item_form.type, {
-                        label: false,
                         row_attr: {class: ''},
                     }) }}
                     {{ form_row(item_form.value, {
                         row_attr: {class: ''},
-                        label: false,
+                    }) }}
+                    {{ form_row(item_form.savingsRateAllocation, {
+                        row_attr: {class: ''},
                     }) }}
                 {{ form_row(item_form.vars.button_delete, {label: 'Delete' |trans, attr: {class: 'bg-red-500 rounded-xl px-3 py-1 w-full'}}) }}
             </div>

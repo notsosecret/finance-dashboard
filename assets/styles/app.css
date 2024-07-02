@@ -13,6 +13,10 @@ select {
     padding-right: 1rem;
 }
 
+label {
+    text-align: left;
+}
+
 label.text-gray-800 {
     color: white;
 }

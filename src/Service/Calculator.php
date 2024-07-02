@@ -54,36 +54,40 @@ readonly class Calculator {
 
         $monthlySavingsRate = $user->getSavingsRate() / 100;
         $goalAmount = ($desiredIncome ?? $user->getDesiredIncome()) / 100 * 12 * 100 / $user->getSafeWithdrawalRate();
-        $assetsValue = $this->userService->getAssetsValue();
+        $startingAmount = $this->userService->getAssetsValue();
         $yearsSinceStarting = $this->userService->getTimeSinceStart();
 
         $currentYear = intval(date('Y'));
         for($i = $yearsSinceStarting; $i > 0; $i--) {
-            $data['savings'][] = $assetsValue - ($assetsValue / $yearsSinceStarting * $i);
-            $data['total'][] =  $assetsValue - ($assetsValue / $yearsSinceStarting * $i);
+            $data['savings'][] = $startingAmount - ($startingAmount / $yearsSinceStarting * $i);
+            $data['total'][] =  $startingAmount - ($startingAmount / $yearsSinceStarting * $i);
             $data['labels'][] = $currentYear-$i;
         }
 
-        $data['savings'][] = $assetsValue;
-        $data['total'][] =  $assetsValue;
+        $data['savings'][] = $startingAmount;
+        $data['total'][] =  $startingAmount;
         $data['labels'][] = $currentYear;
 
         if (!$monthlySavingsRate && ($this->getAssetGrowthAdjustmentRateMultiplier() <= $this->getInflationAdjustmentRateMultiplier())) { return $data; };
 
-        $savingsRateYearlyIncrease = $this->getSalaryAdjustmentRateMultiplier();
-
-        $currentSavings = 0;
         $years = 0;
-        $yearlyInterestRate = $this->getAssetGrowthAdjustmentRateMultiplier() - $this->getInflationAdjustmentRateMultiplier();
         $limitYears = 999;
-        $startingAssets = $assetsValue;
-        while ($currentSavings < ($goalAmount - $assetsValue)) {
-            $currentSavings += intval($monthlySavingsRate * 12 * $savingsRateYearlyIncrease); // Add monthly savings
-            $currentSavings += intval($currentSavings * $yearlyInterestRate); // Add interest
-            $assetsValue = intval($assetsValue * (1 + $yearlyInterestRate));
+        $currentAmount = 0;
+        $startSavings = $startingAmount;
+        $weightedAssetsGrowth = $this->userService->getWeightedAssetsGrowth();
+        $weightedAssetsGrowthForSavingsRateAllocation = $this->userService->getWeightedAssetsGrowthForSavingsRateAllocation();
+        $modifier = $this->getUser()->getSalaryAdjustmentRate() - $this->getUser()->getInflationAdjustmentRate();
+
+        while ($currentAmount + $startingAmount < $goalAmount) {
+            // Calculate the currently set assets
+            $startingAmount = $startingAmount * (1 + ($modifier + $weightedAssetsGrowth) / 100);
+            // Calculate the future savings rates
+            $currentAmount =
+                ($currentAmount + $monthlySavingsRate * 12) * (1 + ($modifier + $weightedAssetsGrowthForSavingsRateAllocation) / 100);
+
             $years++;
-            $data['savings'][] = intval($monthlySavingsRate * 12 * $years * $savingsRateYearlyIncrease) + $startingAssets;
-            $data['total'][] = $currentSavings + $assetsValue;
+            $data['total'][] = $startingAmount + $currentAmount;
+            $data['savings'][] = $startSavings + $monthlySavingsRate * 12 * $years;
             $data['labels'][] = $currentYear + $years;
             if ($years > $limitYears) {break;}
         }

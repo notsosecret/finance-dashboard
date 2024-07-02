@@ -58,6 +58,18 @@ readonly class UserService {
         return $dividend / $divisor;
     }
 
+    public function getWeightedAssetsGrowthForSavingsRateAllocation(): float|int
+    {
+        $dividend = 0;
+        $divisor = 0;
+        foreach($this->getAssets() as $asset){
+            $dividend += $this->matchAssetTypeToGrowth($asset) * $asset->getSavingsRateAllocation();
+            $divisor += $asset->getSavingsRateAllocation();
+        }
+        if ($divisor == 0) { return 0; }
+        return $dividend / $divisor;
+    }
+
     public function getWeightedAssetsGrowthWithoutCash(): float|int
     {
         $dividend = 0;
