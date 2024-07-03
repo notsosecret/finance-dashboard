@@ -1,6 +1,9 @@
 <div class="flex flex-col justify-between">
-    <div>
+    <div class="flex justify-center items-center">
         {{ field.label }}
+        {% if field.tooltip is defined %}
+            {{ include('components/tooltip.html.twig', {'tooltip': field.tooltip}) }}
+        {% endif %}
     </div>
     <div>
         {% if field.href is defined %}

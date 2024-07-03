@@ -8,6 +8,14 @@
     }
 }
 
+.tooltip {
+    @apply right-6 invisible absolute whitespace-normal break-words rounded-lg bg-black p-1 font-sans text-sm font-normal;
+}
+
+.has-tooltip:hover .tooltip {
+    @apply visible z-50 -mt-8;
+}
+
 select {
     background-position: right 0 center;
     padding-right: 1rem;

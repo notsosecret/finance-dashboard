@@ -6,11 +6,13 @@
     {% set fields = fields |merge([
         {
             'label': 'Current income' |trans,
-            'value': (assetsValue() / 100 / 12 * app.user.safeWithdrawalRate)|round ~ ' €'
+            'value': (assetsValue() / 100 / 12 * app.user.safeWithdrawalRate)|round ~ ' €',
+            'tooltip': 'tooltip.currentIncome'|trans
         },
         {
             'label': 'Weighted asset growth' |trans,
-            'value': weightedAssetsGrowth() |round(2) ~ ' %'
+            'value': weightedAssetsGrowth() |round(2) ~ ' %',
+            'tooltip': 'tooltip.weightedAssetGrowth'|trans
         }
     ]) %}
 {% endif %}
@@ -19,11 +21,13 @@
     {% set fields = fields |merge([
         {
             'label': 'Monthly opportunity costs' |trans,
-            'value': (opportunityCosts(12) / 100) |round(2) ~ ' €'
+            'value': (opportunityCosts(12) / 100) |round(2) ~ ' €',
+            'tooltip': 'tooltip.monthlyOpportunityCosts'|trans
         },
         {
             'label': 'Opportunity costs until goal' |trans,
-            'value': (opportunityCostsForYears(yearsToGoal()) / 100) |round() ~ ' €'
+            'value': (opportunityCostsForYears(yearsToGoal()) / 100) |round() ~ ' €',
+            'tooltip': 'tooltip.opportunityCostsUntilGoal'|trans
         }
     ]) %}
 {% endif %}
@@ -34,15 +38,18 @@
     {% set fields = fields |merge([
         {
             'label': 'Years to goal' |trans,
-            'value':  yearsToGoal() ~ ' years'
+            'value':  yearsToGoal() ~ ' ' ~ 'years'|trans,
+            'tooltip': 'tooltip.yearsToGoal'|trans
         },
         {
             'label': 'Date at goal' |trans,
-            'value': futureDate|format_datetime(pattern="MMMM Y", locale='de')
+            'value': futureDate|format_datetime(pattern="MMMM Y", locale='de'),
+            'tooltip': 'tooltip.dateAtGoal'|trans
         },
         {
             'label': 'Progress' |trans,
-            'value': (yearsToGoal() is same as(0) ? 100 : progress()) ~ ' %'
+            'value': (yearsToGoal() is same as(0) ? 100 : progress()) ~ ' %',
+            'tooltip': 'tooltip.progress'|trans
         },
     ]) %}
 {% endif %}

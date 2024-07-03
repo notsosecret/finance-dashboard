@@ -30,16 +30,19 @@
         'label': 'Δ ' ~ 'per year' |trans,
         'value': formatNumber(deltaAssetIncrease(1, true)),
         'valueLabel': '€',
+        'tooltip': 'tooltip.delta'|trans
     },
     {
         'label': 'Increase' |trans ~ ' ' ~ 'per month' |trans,
         'value': formatNumber(assetIncrease(12, true)),
         'valueLabel': '€',
+        'tooltip': 'tooltip.delta'|trans
     },
     {
         'label': 'Δ ' ~ 'per month' |trans,
         'value': formatNumber(deltaAssetIncrease(12, true)),
         'valueLabel': '€',
+        'tooltip': 'tooltip.delta'|trans
     },
     {
         'label': 'Increase' |trans ~ ' ' ~ 'per day' |trans,
@@ -50,6 +53,7 @@
         'label': 'Δ ' ~ 'per day' |trans,
         'value': formatNumber(deltaAssetIncrease(365, true)) * 100,
         'valueLabel': 'cent',
+        'tooltip': 'tooltip.delta'|trans
     },
     {
         'label': 'Increase' |trans ~ ' ' ~ 'per work day' |trans,
@@ -60,6 +64,7 @@
         'label': 'Δ ' ~ ' ' ~ 'per work day'|trans,
         'value': formatNumber(deltaAssetIncrease(250, true)) * 100,
         'valueLabel': 'cent',
+        'tooltip': 'tooltip.delta'|trans
     },
 ] %}
 
@@ -73,6 +78,7 @@
         'label': 'Δ ' ~ ' ' ~ 'per year' |trans,
         'value': formatNumber(deltaAssetIncrease(1)),
         'valueLabel': '€',
+        'tooltip': 'tooltip.delta'|trans
     },
     {
         'label': 'Increase' |trans ~ ' ' ~ 'per month' |trans,
@@ -83,6 +89,7 @@
         'label': 'Δ ' ~ 'per month' |trans,
         'value': formatNumber(deltaAssetIncrease(12)),
         'valueLabel': '€',
+        'tooltip': 'tooltip.delta'|trans
     },
     {
         'label': 'Increase' |trans ~ ' ' ~ 'per day' |trans,
@@ -93,6 +100,7 @@
         'label': 'Δ ' ~ ' ' ~ 'per day' |trans,
         'value': formatNumber(deltaAssetIncrease(365)) * 100,
         'valueLabel': 'cent',
+        'tooltip': 'tooltip.delta'|trans
     },
     {
         'label': 'Increase' |trans ~ ' ' ~ 'per work day' |trans,
@@ -103,6 +111,7 @@
         'label': 'Δ ' ~ ' ' ~ 'per work day' |trans,
         'value': formatNumber(deltaAssetIncrease(250)) * 100,
         'valueLabel': 'cent',
+        'tooltip': 'tooltip.delta'|trans
     },
 ] %}
 
