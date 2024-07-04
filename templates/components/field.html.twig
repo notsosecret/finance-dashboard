@@ -9,8 +9,11 @@
         {% if field.href is defined %}
         <a href="{{ field.href }}">
             {% endif %}
-            <div class="field {{ field.href is defined ? 'configurable-field' : 'calculated-field' }}">
-                {{ field.value }} {{ field.valueLabel is defined ? field.valueLabel : '' }}
+            <div class="flex justify-center items-center field {{ field.href is defined ? 'configurable-field' : 'calculated-field' }}">
+                <div class="flex flex-1 justify-center">{{ field.value }} {{ field.valueLabel is defined ? field.valueLabel : '' }}</div>
+                <div class="flex justify-end">
+                    {{ field.href is defined ? ux_icon('ph:gear', {'width': '1.5em', 'height': '1.5em'}) : '' }}
+                </div>
             </div>
             {% if field.href is defined %}
         </a>
