@@ -4,9 +4,11 @@ namespace App\Twig\Components;
 
 use App\Entity\User;
 use App\Form\SavingsRateFormType;
+use App\Service\RedirectService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveAction;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
@@ -21,6 +23,13 @@ final class SavingsRateForm extends AbstractController
 
     #[LiveProp]
     public ?User $user = null;
+
+    #[LiveProp]
+    public ?string $nextStep = '';
+
+    public function __construct(private readonly RedirectService $redirectService)
+    {
+    }
 
     protected function instantiateForm(): FormInterface
     {
@@ -38,6 +47,7 @@ final class SavingsRateForm extends AbstractController
         $entityManager->persist($user);
         $entityManager->flush();
 
-        return $this->redirectToRoute('app_dashboard_overview');
+        $route = $this->redirectService->getNextStepRoute($this->nextStep) ?? 'app_dashboard_overview';
+        return $this->redirectToRoute($route);
     }
 }

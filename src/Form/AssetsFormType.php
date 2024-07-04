@@ -17,6 +17,7 @@ class AssetsFormType extends AbstractType
     {
         $builder
             ->add('asset', LiveCollectionType::class, [
+                'label' => false,
                 'entry_type' => AssetFormType::class
             ]);
     }

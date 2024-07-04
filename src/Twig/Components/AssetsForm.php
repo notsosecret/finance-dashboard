@@ -4,6 +4,7 @@ namespace App\Twig\Components;
 
 use App\Entity\User;
 use App\Form\AssetsFormType;
+use App\Service\RedirectService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormInterface;
@@ -22,6 +23,13 @@ final class AssetsForm extends AbstractController
     #[LiveProp]
     public ?User $user = null;
 
+    #[LiveProp]
+    public ?string $nextStep = '';
+
+    public function __construct(private readonly RedirectService $redirectService)
+    {
+    }
+
     protected function instantiateForm(): FormInterface
     {
         return $this->createForm(AssetsFormType::class, $this->getUser());
@@ -38,6 +46,7 @@ final class AssetsForm extends AbstractController
         $entityManager->persist($user);
         $entityManager->flush();
 
-        return $this->redirectToRoute('app_dashboard_overview');
+        $route = $this->redirectService->getNextStepRoute($this->nextStep) ?? 'app_dashboard_overview';
+        return $this->redirectToRoute($route);
     }
 }

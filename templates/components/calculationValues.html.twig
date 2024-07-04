@@ -16,6 +16,11 @@
         'href': path('safe_withdrawal_rate_form'),
         'value': app.user.safeWithdrawalRate ~ ' %'
     },
+    {
+        'label': 'Wizard Start' |trans,
+        'href': path('app_wizard_start'),
+        'value': 'Start' |trans
+    },
 ] %}
 
 {% block body %}

@@ -4,6 +4,7 @@ namespace App\Twig\Components;
 
 use App\Entity\User;
 use App\Form\StartDateFormType;
+use App\Service\RedirectService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormInterface;
@@ -22,6 +23,12 @@ final class StartDateForm extends AbstractController
     #[LiveProp]
     public ?User $user = null;
 
+    #[LiveProp]
+    public ?string $nextStep = '';
+
+    public function __construct(private readonly RedirectService $redirectService)
+    {
+    }
     protected function instantiateForm(): FormInterface
     {
         return $this->createForm(StartDateFormType::class, $this->getUser());
@@ -35,9 +42,11 @@ final class StartDateForm extends AbstractController
         $this->submitForm();
 
         $user = $this->getForm()->getData();
+        $user->setWizardCompleted(true);
         $entityManager->persist($user);
         $entityManager->flush();
 
-        return $this->redirectToRoute('app_dashboard_overview');
+        $route = $this->redirectService->getNextStepRoute($this->nextStep) ?? 'app_dashboard_overview';
+        return $this->redirectToRoute($route);
     }
 }

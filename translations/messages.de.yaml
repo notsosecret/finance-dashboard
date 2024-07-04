@@ -89,3 +89,10 @@ tooltip:
   weightedAssetGrowth: 'Die gewichtete Wachstumsrate deines aktuellen Vermögens.'
   currentIncome: 'Das Einkommen deines Vermögens durch die sichere Entnahmerate.'
 years: 'Jahre'
+Continue: 'Weiter'
+Wizard Start: 'Fin-Boy - Ersteinrichtung'
+wizard:
+  start:
+    text: 'Die folgenden Seiten führen dich zu den wichtigsten Eingaben um Fin-Boy optimal nutzen zu können.'
+    continue: 'Los gehts'
+Start: 'Starten'

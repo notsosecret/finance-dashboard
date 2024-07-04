@@ -4,6 +4,7 @@ namespace App\Twig\Components;
 
 use App\Entity\User;
 use App\Form\DesiredIncomeFormType;
+use App\Service\RedirectService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormInterface;
@@ -19,8 +20,16 @@ final class DesiredIncomeForm extends AbstractController
     use ComponentWithFormTrait;
     use DefaultActionTrait;
 
+    // writable for javascript
     #[LiveProp(writable: true)]
     public ?User $user = null;
+
+    #[LiveProp]
+    public ?string $nextStep = '';
+
+    public function __construct(private readonly RedirectService $redirectService)
+    {
+    }
 
     protected function instantiateForm(): FormInterface
     {
@@ -38,6 +47,7 @@ final class DesiredIncomeForm extends AbstractController
         $entityManager->persist($user);
         $entityManager->flush();
 
-        return $this->redirectToRoute('app_dashboard_overview');
+        $route = $this->redirectService->getNextStepRoute($this->nextStep) ?? 'app_dashboard_overview';
+        return $this->redirectToRoute($route);
     }
 }

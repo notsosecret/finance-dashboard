@@ -27,7 +27,7 @@ security:
                 # by default, the feature is enabled by checking a
                 # checkbox in the login form (see below), uncomment the
                 # following line to always enable it.
-                #always_remember_me: true
+                always_remember_me: true
             logout:
                 path: app_logout
                 # where to redirect after logout

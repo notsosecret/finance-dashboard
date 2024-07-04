@@ -8,7 +8,7 @@
         }
     }) }}
 
-    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 text-center p-3">
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 text-center">
         {% for item_form in form.asset %}
             <div class="bg-purple-500 py-2 px-4 rounded-2xl mt-2">
                     {{ form_row(item_form.type, {
@@ -25,6 +25,6 @@
         {% endfor %}
         {{ form_widget(form.asset.vars.button_add, {label: '+ ' ~ 'Add asset' |trans, attr: {class: 'btn btn-secondary h-fit'}}) }}
     </div>
-    <button type="submit" class="btn btn-primary ml-3">{{ 'Submit' |trans }}</button>
+    {{ include('components/submitButton.html.twig') }}
     {{ form_end(form) }}
 </div>
