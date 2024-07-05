@@ -83,6 +83,17 @@ readonly class UserService {
         return $dividend / $divisor;
     }
 
+    public function getTotalMonthlySavingsRateForAssets(): float|int
+    {
+        $monthlySavingsRate = $this->getUser()->getSavingsRate();
+        $total = 0;
+
+        foreach($this->getAssets() as $asset){
+            $total += $asset->getSavingsRateAllocation() / 100 * $monthlySavingsRate;
+        }
+        return $total;
+    }
+
     public function matchAssetTypeToGrowth(Asset $asset): float|int
     {
         return match ($asset->getType()) {

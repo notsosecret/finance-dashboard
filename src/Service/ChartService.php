@@ -40,7 +40,7 @@ readonly class ChartService {
         $generatedData = $this->calculator->generateDataForChart($user);
 
         $totalYears = count($generatedData['labels']);
-        $progressDone = round($this->userService->getTimeSinceStart() / $totalYears * 100);
+        $progressDone = round(($this->userService->getTimeSinceStart() + 1 /*add one for current year*/) / $totalYears * 100);
         $progressLeft = 100 - $progressDone;
 
         $progressChart->setData([

@@ -38,7 +38,7 @@ readonly class Calculator {
         $generatedData = $this->generateDataForChart($user, $desiredIncome);
 
         $totalYears = count($generatedData['labels']);
-        $progressDone = round($this->userService->getTimeSinceStart() / $totalYears * 100);
+        $progressDone = round(($this->userService->getTimeSinceStart() + 1 /* for current year*/) / $totalYears * 100);
         return $progressDone;
     }
 
@@ -46,13 +46,13 @@ readonly class Calculator {
     {
         $user = $this->getUser();
         $generatedData = $this->generateDataForChart($user);
-        return count($generatedData['labels']) - $this->userService->getTimeSinceStart() - 1; //for the current year
+        return count($generatedData['labels']) - $this->userService->getTimeSinceStart() - 1/* for current year*/;
     }
 
     public function generateDataForChart($user, $desiredIncome = null): array
     {
 
-        $monthlySavingsRate = $user->getSavingsRate() / 100;
+        $monthlySavingsRate = $this->userService->getTotalMonthlySavingsRateForAssets() / 100;
         $goalAmount = ($desiredIncome ?? $user->getDesiredIncome()) / 100 * 12 * 100 / $user->getSafeWithdrawalRate();
         $startingAmount = $this->userService->getAssetsValue();
         $yearsSinceStarting = $this->userService->getTimeSinceStart();
