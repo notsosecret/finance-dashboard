@@ -85,8 +85,8 @@ class AppExtension extends AbstractExtension
         return $this->calculator->getDeltaAssetIncrease($divisor, $idle);
     }
 
-    public function getFormatNumber($number = null, $round = null): string
+    public function getFormatNumber($number = null, $round = null, $multiplier = null): string
     {
-        return $this->frontendService->formatNumber($number, $round);
+        return $this->frontendService->formatNumber($number, $round, $multiplier);
     }
 }

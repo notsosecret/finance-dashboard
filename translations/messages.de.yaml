@@ -98,3 +98,6 @@ wizard:
 Start: 'Starten'
 Register now: 'Jetzt registrieren'
 or: 'oder'
+dashboard:
+  assets:
+    relation: 'Zeigt den Einfluss deiner Sparrate. Ein Wert von 200% bedeutet dein Vermögen steigt durch deine Sparrate doppelt so schnell als ohne.'

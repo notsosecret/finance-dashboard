@@ -14,9 +14,10 @@
         'valueLabel': '€',
     },
     {
-        'label': 'Idle relation / savings rate' |trans,
-        'value': (assetIncrease(1, true) / assetIncrease(1, false) * 100) |round,
+        'label': 'Savings rate / idle relation' |trans,
+        'value': (assetIncrease(1, false) / assetIncrease(1, true) * 100) |round,
         'valueLabel': '%',
+        'tooltip': 'dashboard.assets.relation'|trans,
     }
 ] %}
 
@@ -50,7 +51,7 @@
     },
     {
         'label': 'Δ ' ~ 'per day' |trans,
-        'value': formatNumber(deltaAssetIncrease(365, true)) * 100,
+        'value': formatNumber(deltaAssetIncrease(365, true), null, 100),
         'valueLabel': 'cent',
         'tooltip': 'tooltip.delta'|trans
     },
@@ -61,7 +62,7 @@
     },
     {
         'label': 'Δ ' ~ ' ' ~ 'per work day'|trans,
-        'value': formatNumber(deltaAssetIncrease(250, true)) * 100,
+        'value': formatNumber(deltaAssetIncrease(250, true), null, 100),
         'valueLabel': 'cent',
         'tooltip': 'tooltip.delta'|trans
     },
@@ -97,7 +98,7 @@
     },
     {
         'label': 'Δ ' ~ ' ' ~ 'per day' |trans,
-        'value': formatNumber(deltaAssetIncrease(365)) * 100,
+        'value': formatNumber(deltaAssetIncrease(365), null, 100),
         'valueLabel': 'cent',
         'tooltip': 'tooltip.delta'|trans
     },
@@ -108,7 +109,7 @@
     },
     {
         'label': 'Δ ' ~ ' ' ~ 'per work day' |trans,
-        'value': formatNumber(deltaAssetIncrease(250)) * 100,
+        'value': formatNumber(deltaAssetIncrease(250), null, 100),
         'valueLabel': 'cent',
         'tooltip': 'tooltip.delta'|trans
     },

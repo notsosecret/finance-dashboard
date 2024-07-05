@@ -10,6 +10,8 @@
 
 .tooltip {
     @apply right-6 invisible absolute whitespace-normal break-words rounded-lg bg-black p-1 font-sans text-sm font-normal;
+    width: max-content;
+    max-width: 175px;
 }
 
 .has-tooltip:hover .tooltip {
