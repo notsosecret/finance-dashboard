@@ -96,6 +96,9 @@ readonly class UserService {
 
     public function matchAssetTypeToGrowth(Asset $asset): float|int
     {
+        if($asset->getGrowthRate()) {
+            return $asset->getGrowthRate();
+        }
         return match ($asset->getType()) {
             AssetTypeEnum::CASH->value => 0,
             AssetTypeEnum::BONDS->value => 2,

@@ -32,6 +32,9 @@ class Asset
     #[ORM\Column(nullable: true)]
     private ?int $savingsRateAllocation = null;
 
+    #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
+    private ?string $growthRate = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -105,6 +108,18 @@ class Asset
     public function setSavingsRateAllocation(?int $savingsRateAllocation): static
     {
         $this->savingsRateAllocation = $savingsRateAllocation;
+
+        return $this;
+    }
+
+    public function getGrowthRate(): ?string
+    {
+        return $this->growthRate;
+    }
+
+    public function setGrowthRate(?string $growthRate): static
+    {
+        $this->growthRate = $growthRate;
 
         return $this;
     }

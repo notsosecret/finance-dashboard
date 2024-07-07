@@ -45,7 +45,13 @@ class AssetFormType extends AbstractType
                 'attr' => [
                     'placeholder' => 'Savings rate allocation',
                 ]
-            ]);
+            ])
+            ->add('growthRate', NumberType::class, [
+                'required' => false,
+                'attr' => [
+                    'placeholder' => $this->translator->trans('form.asset.growthRate.placeholder'),
+                ]
+            ]);;
 
     }
 
