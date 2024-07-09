@@ -10,7 +10,12 @@
         <a href="{{ field.href }}">
             {% endif %}
             <div class="flex justify-center items-center field {{ field.href is defined ? 'configurable-field' : 'calculated-field' }}">
-                <div class="flex flex-1 justify-center">{{ field.value }} {{ field.valueLabel is defined ? field.valueLabel : '' }}</div>
+                <div class="flex justify-end">
+                    {# just here to center value #}{{ field.href is defined ? ux_icon('ph:gear', {'class': 'invisible', 'width': '1.5em', 'height': '1.5em'}) : '' }}
+                </div>
+                <div class="flex flex-1 justify-center">
+                    {{ field.value }} {{ field.valueLabel is defined ? field.valueLabel : '' }}
+                </div>
                 <div class="flex justify-end">
                     {{ field.href is defined ? ux_icon('ph:gear', {'width': '1.5em', 'height': '1.5em'}) : '' }}
                 </div>

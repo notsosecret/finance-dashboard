@@ -9,9 +9,15 @@ use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\GreaterThanOrEqual;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class SalaryFormType extends AbstractType
 {
+
+    public function __construct(private readonly TranslatorInterface $translator)
+    {
+    }
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -19,6 +25,7 @@ class SalaryFormType extends AbstractType
                 'attr' => [
                     'placeholder' => 'Amount',
                 ],
+                'label' => $this->translator->trans('form.salary.label'),
                 'required' => true,
                 'currency' => false,
                 'divisor' => 100,

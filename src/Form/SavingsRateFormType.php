@@ -8,9 +8,14 @@ use Symfony\Component\Form\Extension\Core\Type\MoneyType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\GreaterThanOrEqual;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class SavingsRateFormType extends AbstractType
 {
+    public function __construct(private readonly TranslatorInterface $translator)
+    {
+    }
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -18,6 +23,7 @@ class SavingsRateFormType extends AbstractType
                 'attr' => [
                     'placeholder' => 'Amount',
                 ],
+                'label' => $this->translator->trans('form.savingsRate.label'),
                 'required' => true,
                 'currency' => false,
                 'divisor' => 100,

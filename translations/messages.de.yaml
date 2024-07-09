@@ -71,6 +71,14 @@ form:
   asset:
     growthRate:
       placeholder: 'Rendite % p.A.'
+  assets:
+    label: 'Konfiguriere deine aktuellen Vermögenswerte. Vergiss nicht deine Sparrate einem oder mehreren Vermögenswerten zuzuordnen.'
+  desiredIncome:
+    label: 'Wähle dein gewünschtes Einkommen.'
+  salary:
+    label: 'Trage dein aktuelles Gehalt ein.'
+  savingsRate:
+    label: 'Trage die Höhe deiner aktuellen Sparrate ein.'
 Growth rate: 'Rendite % p.A.'
 Fin-Boy - Your financial companion: 'Fin-Boy - Dein finanzieller Begleiter'
 Fin-Boy can help you get a assessment of your current financial status: 'Fin-Boy kann helfen dir einen Überblick über dein Vermögen zu verschaffen.'

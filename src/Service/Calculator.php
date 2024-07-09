@@ -87,7 +87,7 @@ readonly class Calculator {
 
             $years++;
             $data['total'][] = $startingAmount + $currentAmount;
-            $data['savings'][] = $startSavings + $monthlySavingsRate * 12 * $years;
+            $data['savings'][] = $startSavings + ($monthlySavingsRate * pow(1 + $modifier / 100, $years)) * 12 * $years;
             $data['labels'][] = $currentYear + $years;
             if ($years > $limitYears) {break;}
         }
