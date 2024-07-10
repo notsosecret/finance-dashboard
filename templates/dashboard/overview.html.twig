@@ -8,8 +8,7 @@
     </div>
     <div class="border-t border-grey-300 "></div>
     <div class="bg-gray-800 h-[200px] sm:h-[300px] md:h-[350px] px-1 sm:px-3">
-        {# You can pass HTML attributes as a second argument to add them on the <canvas> tag #}
-        {{ render_chart(chart, {'class': 'my-chart'}) }}
+        {{ render_chart(chart) }}
     </div>
     {{ include('components/configurationValues.html.twig') }}
     {{ include('components/calculatedValues.twig') }}

@@ -1,0 +1,13 @@
+<div
+        {{ attributes }}
+>
+    {{ form_start(form, {
+        attr: {
+            'data-action': 'live#action:prevent',
+            'data-live-action-param': 'save'
+        }
+    }) }}
+    {{ form_row(form.safeWithdrawalRate) }}
+    {{ include('components/submitButton.html.twig') }}
+    {{ form_end(form) }}
+</div>

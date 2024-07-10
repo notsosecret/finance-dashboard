@@ -1,13 +1,7 @@
 <?php
 namespace App\Controller;
 
-use App\Entity\User;
-use App\Form\InflationAdjustmentRateFormType;
-use App\Form\SafeWithdrawalRateFormType;
-use App\Form\SalaryAdjustmentRateFormType;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -46,69 +40,21 @@ class FormController extends AbstractController
         return $this->render('form/salary.html.twig');
     }
 
-    #[Route('/inflationAdjustmentRateForm', name: 'inflation_adjustment_rate_form')]
-    public function inflationAdjustmentRateForm(Request $request, EntityManagerInterface $entityManager): Response
+    #[Route('/inflationAdjustmentRateForm', name: 'app_form_inflation_adjustment_rate')]
+    public function inflationAdjustmentRateForm(): Response
     {
-        $user = $this->getUser();
-        assert($user instanceof User);
-        $form = $this->createForm(InflationAdjustmentRateFormType::class, $user);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $user->setInflationAdjustmentRate($form->get('inflationAdjustmentRate')->getData());
-
-            $entityManager->persist($user);
-            $entityManager->flush();
-
-            return $this->redirectToRoute('app_dashboard_overview');
-        }
-
-        return $this->render('form/inflationAdjustmentRate.html.twig', [
-            'form' => $form
-        ]);
+        return $this->render('form/inflationAdjustmentRate.html.twig');
     }
 
-    #[Route('/salaryAdjustmentRateForm', name: 'salary_adjustment_rate_form')]
-    public function salaryAdjustmentRateForm(Request $request, EntityManagerInterface $entityManager): Response
+    #[Route('/salaryAdjustmentRateForm', name: 'app_form_salary_adjustment_rate')]
+    public function salaryAdjustmentRateForm(): Response
     {
-        $user = $this->getUser();
-        assert($user instanceof User);
-        $form = $this->createForm(SalaryAdjustmentRateFormType::class, $user);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $user->setSalaryAdjustmentRate($form->get('salaryAdjustmentRate')->getData());
-
-            $entityManager->persist($user);
-            $entityManager->flush();
-
-            return $this->redirectToRoute('app_dashboard_overview');
-        }
-
-        return $this->render('form/salaryAdjustmentRate.html.twig', [
-            'form' => $form
-        ]);
+        return $this->render('form/salaryAdjustmentRate.html.twig');
     }
 
-    #[Route('/safeWithdrawalRateForm', name: 'safe_withdrawal_rate_form')]
-    public function safeWithdrawalRateForm(Request $request, EntityManagerInterface $entityManager): Response
+    #[Route('/safeWithdrawalRateForm', name: 'app_form_safe_withdrawal_rate')]
+    public function safeWithdrawalRateForm(): Response
     {
-        $user = $this->getUser();
-        assert($user instanceof User);
-        $form = $this->createForm(SafeWithdrawalRateFormType::class, $user);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $user->setSafeWithdrawalRate($form->get('safeWithdrawalRate')->getData());
-
-            $entityManager->persist($user);
-            $entityManager->flush();
-
-            return $this->redirectToRoute('app_dashboard_overview');
-        }
-
-        return $this->render('form/safeWithdrawalRate.html.twig', [
-            'form' => $form
-        ]);
+        return $this->render('form/safeWithdrawalRate.html.twig');
     }
 }

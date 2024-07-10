@@ -79,6 +79,12 @@ form:
     label: 'Trage dein aktuelles Gehalt ein.'
   savingsRate:
     label: 'Trage die Höhe deiner aktuellen Sparrate ein.'
+  salaryAdjustmentRate:
+    label: 'Wieviel Prozent Gehaltserhöhung pro Jahr erwartest du? (Wird automatisch auf die Sparrate angewendet)'
+  inflationAdjustmentRate:
+    label: 'Wieviel Prozent Inflation pro Jahr erwartest du?'
+  safeWithdrawalRate:
+    label: 'Wieviel Prozent deines Vermögens möchtest du pro Jahr entnehmen? (Sichere Entnahmerate)'
 Growth rate: 'Rendite % p.A.'
 Fin-Boy - Your financial companion: 'Fin-Boy - Dein finanzieller Begleiter'
 Fin-Boy can help you get a assessment of your current financial status: 'Fin-Boy kann helfen dir einen Überblick über dein Vermögen zu verschaffen.'

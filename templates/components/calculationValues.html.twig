@@ -3,17 +3,17 @@
 {% set fields = [
     {
         'label': 'Salary increase' |trans,
-        'href': path('salary_adjustment_rate_form'),
+        'href': path('app_form_salary_adjustment_rate'),
         'value': app.user.salaryAdjustmentRate ~ ' %'
     },
     {
         'label': 'Inflation rate' |trans,
-        'href': path('inflation_adjustment_rate_form'),
+        'href': path('app_form_inflation_adjustment_rate'),
         'value': app.user.inflationAdjustmentRate ~ ' %'
     },
     {
         'label': 'Safe withdrawal rate' |trans,
-        'href': path('safe_withdrawal_rate_form'),
+        'href': path('app_form_safe_withdrawal_rate'),
         'value': app.user.safeWithdrawalRate ~ ' %'
     },
     {

@@ -49,9 +49,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?int $salary = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
-    private ?string $savingsRateAdjustmentRate = null;
-
-    #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
     private ?string $salaryAdjustmentRate = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2, nullable: true)]
@@ -196,18 +193,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setSalary(int $salary): static
     {
         $this->salary = $salary;
-
-        return $this;
-    }
-
-    public function getSavingsRateAdjustmentRate(): ?string
-    {
-        return $this->savingsRateAdjustmentRate ?? 2.00;
-    }
-
-    public function setSavingsRateAdjustmentRate(string $savingsRateAdjustmentRate): static
-    {
-        $this->savingsRateAdjustmentRate = $savingsRateAdjustmentRate;
 
         return $this;
     }
