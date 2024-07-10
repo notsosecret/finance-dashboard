@@ -3,7 +3,7 @@
 namespace App\Service;
 
 readonly class RedirectService {
-    public function getNextStepRoute(string $nextStep): ?string
+    public function getNextStepRoute(string $nextStep = null): ?string
     {
 
         if ($nextStep) {

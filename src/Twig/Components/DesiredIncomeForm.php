@@ -4,10 +4,10 @@ namespace App\Twig\Components;
 
 use App\Entity\User;
 use App\Form\DesiredIncomeFormType;
-use App\Service\RedirectService;
-use Doctrine\ORM\EntityManagerInterface;
+use App\Service\FormService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveAction;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
@@ -27,7 +27,7 @@ final class DesiredIncomeForm extends AbstractController
     #[LiveProp]
     public ?string $nextStep = '';
 
-    public function __construct(private readonly RedirectService $redirectService)
+    public function __construct(private readonly FormService $formService)
     {
     }
 
@@ -37,17 +37,9 @@ final class DesiredIncomeForm extends AbstractController
     }
 
     #[LiveAction]
-    public function save(EntityManagerInterface $entityManager): \Symfony\Component\HttpFoundation\RedirectResponse
+    public function save(): RedirectResponse
     {
-        // Submit the form! If validation fails, an exception is thrown
-        // and the component is automatically re-rendered with the errors
         $this->submitForm();
-
-        $user = $this->getForm()->getData();
-        $entityManager->persist($user);
-        $entityManager->flush();
-
-        $route = $this->redirectService->getNextStepRoute($this->nextStep) ?? 'app_dashboard_overview';
-        return $this->redirectToRoute($route);
+        return $this->redirectToRoute($this->formService->handleFormSave($this->form, $this->nextStep));
     }
 }
