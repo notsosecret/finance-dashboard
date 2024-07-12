@@ -70,13 +70,15 @@
         </div>
     </nav>
     {% if app.user %}
+        {% set iconSize = '1.5em' %}
+        {% set iconAttributes = {'width': iconSize, 'height': iconSize} %}
         <div class="fixed z-50 md:hidden bottom-0 w-full bg-white dark:bg-gray-900 text-white">
             <div class="grid grid-cols-4 text-center items-center">
                 <a href="{{ path('app_dashboard_overview') }}"
                    class="h-full pt-1 pb-0 {{ path('app_dashboard_overview') is same as activePath ? activeNavItemClass : defaultNavItemClass }}"
                 >
                     <div class="flex flex-col items-center">
-                        {{ ux_icon('ph:presentation-chart') }}
+                        {{ ux_icon('ph:presentation-chart', iconAttributes) }}
                         <div class="text-[0.6rem]">{{ 'Overview' |trans }}</div>
                     </div>
                 </a>
@@ -84,7 +86,7 @@
                    class="h-full pt-1 pb-0 {{ path('app_dashboard_assets') is same as activePath ? activeNavItemClass : defaultNavItemClass }}"
                 >
                     <div class="flex flex-col items-center">
-                        {{ ux_icon('ph:chart-line-up') }}
+                        {{ ux_icon('ph:chart-line-up', iconAttributes) }}
                         <div class="text-[0.6rem]">{{ 'Assets' |trans }}</div>
                     </div>
                 </a>
@@ -92,7 +94,7 @@
                    class="h-full pt-1 pb-0 {{ path('app_dashboard_salary') is same as activePath ? activeNavItemClass : defaultNavItemClass }}"
                 >
                     <div class="flex flex-col items-center">
-                        {{ ux_icon('ph:hand-coins') }}
+                        {{ ux_icon('ph:hand-coins', iconAttributes) }}
                         <div class="text-[0.6rem]">{{ 'Salary' |trans }}</div>
                     </div>
                 </a>
@@ -100,7 +102,7 @@
                    class="h-full pt-1 pb-0 {{ path('app_dashboard_profile') is same as activePath ? activeNavItemClass : defaultNavItemClass }}"
                 >
                     <div class="flex flex-col items-center">
-                        {{ ux_icon('ph:gear') }}
+                        {{ ux_icon('ph:gear', iconAttributes) }}
                         <div class="text-[0.6rem]">{{ 'Profile' |trans }}</div>
                     </div>
                 </a>
