@@ -1,4 +1,4 @@
-{% extends 'components/component.html.twig' %}
+{% extends 'custom-components/component.html.twig' %}
 
 {% set fields = [] %}
 
@@ -57,7 +57,7 @@
 {% block body %}
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3">
         {% for field in fields %}
-            {{ include('components/field.html.twig', {'field': field}) }}
+            {{ include('custom-components/field.html.twig', {'field': field}) }}
         {% endfor %}
     </div>
 {% endblock %}

@@ -121,19 +121,19 @@
     <h1 class="text-4xl px-3">{{ 'Assets' |trans }}</h1>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3">
         {% for field in fields %}
-            {{ include('components/field.html.twig', {'field': field}) }}
+            {{ include('custom-components/field.html.twig', {'field': field}) }}
         {% endfor %}
     </div>
     <div class="text-2xl px-3">{{ 'Idle increase' |trans }}</div>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3 flex-b">
     {% for field in idle_increase %}
-        {{ include('components/field.html.twig', {'field': field}) }}
+        {{ include('custom-components/field.html.twig', {'field': field}) }}
     {% endfor %}
     </div>
     <div class="text-2xl px-3">{{ 'Increase including savings rate' |trans }}</div>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3 flex-b">
         {% for field in increase %}
-            {{ include('components/field.html.twig', {'field': field}) }}
+            {{ include('custom-components/field.html.twig', {'field': field}) }}
         {% endfor %}
     </div>
 {% endblock %}

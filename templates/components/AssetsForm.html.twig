@@ -28,6 +28,6 @@
         {% endfor %}
         {{ form_widget(form.asset.vars.button_add, {label: '+ ' ~ 'Add asset' |trans, attr: {class: 'btn btn-secondary h-fit'}}) }}
     </div>
-    {{ include('components/submitButton.html.twig') }}
+    {{ include('custom-components/submitButton.html.twig') }}
     {{ form_end(form) }}
 </div>

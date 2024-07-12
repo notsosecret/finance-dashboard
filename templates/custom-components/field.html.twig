@@ -2,7 +2,7 @@
     <div class="flex justify-center items-center">
         {{ field.label }}
         {% if field.tooltip is defined %}
-            {{ include('components/tooltip.html.twig', {'tooltip': field.tooltip}) }}
+            {{ include('custom-components/tooltip.html.twig', {'tooltip': field.tooltip}) }}
         {% endif %}
     </div>
     <div>
