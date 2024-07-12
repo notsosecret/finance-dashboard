@@ -3,13 +3,9 @@
 {% block title %}{{ 'Overview' |trans }}{% endblock %}
 
 {% block body %}
-    <div class="bg-gray-800 h-[64px]">
-        {{ render_chart(progressChart) }}
-    </div>
+    {{ component('ProgressChart') }}
     <div class="border-t border-grey-300 "></div>
-    <div class="bg-gray-800 h-[200px] sm:h-[300px] md:h-[350px] px-1 sm:px-3">
-        {{ render_chart(chart) }}
-    </div>
+    {{ component('OverviewChart') }}
     {{ include('custom-components/configurationValues.html.twig') }}
     {{ include('custom-components/calculatedValues.twig') }}
 {% endblock %}

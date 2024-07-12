@@ -1,21 +1,15 @@
 <?php
 namespace App\Controller;
 
-use App\Service\ChartService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
 
 #[IsGranted('ROLE_USER')]
 #[Route('/dashboard')]
 class DashboardController extends AbstractController
 {
-    public function __construct(private readonly ChartService $chartService)
-    {
-    }
-
     #[Route('/dashboard', name: 'app_dashboard_dashboard')]
     public function dashboard(): Response
     {
@@ -41,17 +35,11 @@ class DashboardController extends AbstractController
     }
 
     #[Route('/overview', name: 'app_dashboard_overview')]
-    public function overview(ChartBuilderInterface $chartBuilder): Response
+    public function overview(): Response
     {
         if(!$this->getUser()->isWizardCompleted()) {
             return $this->redirectToRoute('app_wizard_start');
         }
-        $chart = $this->chartService->generateChart($chartBuilder);
-        $progressChart = $this->chartService->generateProgressChart($chartBuilder);
-
-        return $this->render('dashboard/overview.html.twig', [
-            'chart' => $chart,
-            'progressChart' => $progressChart
-        ]);
+        return $this->render('dashboard/overview.html.twig');
     }
 }

@@ -7,6 +7,7 @@ use App\Form\InflationAdjustmentRateFormType;
 use App\Service\FormService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveAction;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
@@ -32,7 +33,7 @@ final class InflationAdjustmentRateForm extends AbstractController
     }
 
     #[LiveAction]
-    public function save(): \Symfony\Component\HttpFoundation\RedirectResponse
+    public function save(): RedirectResponse
     {
         $this->submitForm();
         return $this->redirectToRoute($this->formService->handleFormSave($this->form));

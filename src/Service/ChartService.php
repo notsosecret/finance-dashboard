@@ -88,10 +88,10 @@ readonly class ChartService {
         return $progressChart;
     }
 
-    public function generateChart(ChartBuilderInterface $chartBuilder): Chart
+    public function generateOverviewChart(ChartBuilderInterface $chartBuilder): Chart
     {
 
-        $chart = $chartBuilder->createChart(Chart::TYPE_LINE);
+        $overviewChart = $chartBuilder->createChart(Chart::TYPE_LINE);
 
         $user = $this->getUser();
 
@@ -111,7 +111,7 @@ readonly class ChartService {
             'pointBackgroundColor' => 'rgba(102, 126, 234, 1)'
         ];
 
-        $chart->setData([
+        $overviewChart->setData([
             'labels' => $generatedData['labels'],
             'datasets' => [
                 [
@@ -125,7 +125,7 @@ readonly class ChartService {
             ],
         ]);
 
-        $chart->setOptions([
+        $overviewChart->setOptions([
             'color' => '#fff',
             'maintainAspectRatio' => false,
             'animation' => true,
@@ -143,6 +143,6 @@ readonly class ChartService {
             ],
         ]);
 
-        return $chart;
+        return $overviewChart;
     }
 }
