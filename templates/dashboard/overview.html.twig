@@ -6,7 +6,7 @@
     {{ component('ProgressChart') }}
     <div class="border-t border-grey-300 "></div>
     {{ component('OverviewChart') }}
-    {{ include('custom-components/configurationValues.html.twig') }}
-    {{ include('custom-components/calculatedValues.twig') }}
+    {{ component('ConfigurationValues') }}
+    {{ component('CalculatedValues') }}
 {% endblock %}
 

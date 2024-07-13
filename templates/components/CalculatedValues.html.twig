@@ -1,0 +1,13 @@
+{% extends 'custom-components/component.html.twig' %}
+
+{% block body %}
+    <div
+            {{ attributes }}
+    >
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3">
+            {% for field in this.fields %}
+                {{ include('custom-components/field.html.twig', {'field': field}) }}
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
