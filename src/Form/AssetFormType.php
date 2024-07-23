@@ -48,6 +48,7 @@ class AssetFormType extends AbstractType
             ])
             ->add('growthRate', NumberType::class, [
                 'required' => false,
+                'label' => $this->translator->trans('form.asset.growthRate.placeholder'),
                 'attr' => [
                     'placeholder' => $this->translator->trans('form.asset.growthRate.placeholder'),
                 ]
