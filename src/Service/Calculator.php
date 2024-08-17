@@ -111,4 +111,9 @@ readonly class Calculator {
     {
         return $this->getAssetIncrease($divisor, $idle) * $this->getAssetGrowthAdjustmentRate() / $divisor;
     }
+
+    public function getIncomeNotInflationAdjusted(int $income, int $years): float
+    {
+        return $income * pow($this->getInflationAdjustmentRateMultiplier(), $years);
+    }
 }

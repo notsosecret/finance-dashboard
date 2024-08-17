@@ -23,6 +23,7 @@ readonly class FieldService {
             $field->setValue($fieldConfig['value'] ?? null);
             $field->setTooltip($fieldConfig['tooltip'] ?? null);
             $field->setValueLabel($fieldConfig['valueLabel'] ?? null);
+            $field->setClass($fieldConfig['class'] ?? null);
             $fields[] = $field;
         }
         return $fields;
@@ -86,6 +87,21 @@ readonly class FieldService {
                 'tooltip' => $this->translator->trans('tooltip.desiredIncome'),
             ]
         ];
+
+        $desiredIncome = $this->userService->getUser()->getDesiredIncome();
+        $yearsToGoal = $this->calculator->getYearsToGoal();
+        if ($desiredIncome && $yearsToGoal) {
+            $config = array_merge($config, [
+
+                [
+                    'label' => $this->translator->trans('Desired income not inflation adjusted'),
+                    'value' => round($this->calculator->getIncomeNotInflationAdjusted($desiredIncome, $yearsToGoal) / 100),
+                    'valueLabel' => '€',
+                    'tooltip' => $this->translator->trans('tooltip.desiredIncomeNotInflationAdjusted'),
+                    'class' => 'disabled'
+                ]
+            ]);
+        }
         return $this->generateFields($config);
     }
 

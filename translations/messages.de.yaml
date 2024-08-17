@@ -106,6 +106,7 @@ tooltip:
   monthlyOpportunityCosts: 'Die Opportunitätskosten, die deine Cashbestände erzeugen.'
   weightedAssetGrowth: 'Die gewichtete Wachstumsrate deines aktuellen Vermögens.'
   currentIncome: 'Das Einkommen deines Vermögens durch die sichere Entnahmerate.'
+  desiredIncomeNotInflationAdjusted: 'Dein Einkommen bei Zielerreichung nicht inflationsbereinigt'
 years: 'Jahre'
 Continue: 'Weiter'
 Wizard Start: 'Fin-Boy - Ersteinrichtung'
@@ -119,3 +120,4 @@ or: 'oder'
 dashboard:
   assets:
     relation: 'Zeigt den Einfluss deiner Sparrate. Ein Wert von 200% bedeutet dein Vermögen steigt durch deine Sparrate doppelt so schnell als ohne.'
+Desired income not inflation adjusted: 'Einkommen nicht inflationsbereinigt'

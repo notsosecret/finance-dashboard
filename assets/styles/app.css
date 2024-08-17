@@ -52,6 +52,9 @@ label.text-gray-800 {
 
 .calculated-field {
     @apply secondary-color;
+    &.disabled {
+        @apply bg-gray-400;
+    }
 }
 
 .btn {

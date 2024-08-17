@@ -9,6 +9,7 @@ class FieldValueObject
     private ?string $value;
     private ?string $tooltip;
     private ?string $valueLabel;
+    private ?string $class;
 
     public function getLabel(): ?string
     {
@@ -58,6 +59,16 @@ class FieldValueObject
     public function setValueLabel(?string $valueLabel): void
     {
         $this->valueLabel = $valueLabel;
+    }
+
+    public function getClass(): ?string
+    {
+        return $this->class;
+    }
+
+    public function setClass(?string $class): void
+    {
+        $this->class = $class;
     }
 
 }
