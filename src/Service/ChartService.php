@@ -9,7 +9,6 @@ readonly class ChartService {
 
     public function __construct(
         private Calculator $calculator,
-        private UserService $userService,
         private TranslatorInterface $translator
     )
     {
