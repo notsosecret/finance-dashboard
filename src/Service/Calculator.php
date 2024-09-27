@@ -1,18 +1,10 @@
 <?php
 
 namespace App\Service;
-use App\Entity\User;
-use Symfony\Bundle\SecurityBundle\Security;
-use Symfony\Component\Security\Core\User\UserInterface;
 
 readonly class Calculator {
-    public function __construct(private Security $security, private UserService $userService)
+    public function __construct(private UserService $userService)
     {
-    }
-
-    public function getUser(): UserInterface|User
-    {
-        return $this->security->getUser();
     }
 
     private function getAssetGrowthAdjustmentRateMultiplier(): float
@@ -27,17 +19,16 @@ readonly class Calculator {
 
     private function getSalaryAdjustmentRateMultiplier(): float
     {
-        return 1 + $this->getUser()->getSalaryAdjustmentRate() / 100;
+        return 1 + $this->userService->getUser()->getSalaryAdjustmentRate() / 100;
     }
     private function getInflationAdjustmentRateMultiplier(): float
     {
-        return 1 + $this->getUser()->getInflationAdjustmentRate() / 100;
+        return 1 + $this->userService->getUser()->getInflationAdjustmentRate() / 100;
     }
 
     public function getProgress($desiredIncome = null): float
     {
-        $user = $this->getUser();
-        $generatedData = $this->generateDataForChart($user, $desiredIncome);
+        $generatedData = $this->generateDataForChart($desiredIncome);
 
         $totalYears = count($generatedData['labels'])-1;
         if ($totalYears === 0) {
@@ -50,14 +41,13 @@ readonly class Calculator {
 
     public function getYearsToGoal(): ?int
     {
-        $user = $this->getUser();
-        $generatedData = $this->generateDataForChart($user);
+        $generatedData = $this->generateDataForChart();
         return count($generatedData['labels']) - $this->userService->getTimeSinceStart() - 1/* for current year*/;
     }
 
-    public function generateDataForChart($user, $desiredIncome = null): array
+    public function generateDataForChart($desiredIncome = null): array
     {
-
+        $user = $this->userService->getUser();
         $monthlySavingsRate = $this->userService->getTotalMonthlySavingsRateForAssets() / 100;
         $goalAmount = ($desiredIncome ?? $user->getDesiredIncome()) / 100 * 12 * 100 / $user->getSafeWithdrawalRate();
         $startingAmount = $this->userService->getAssetsValue();
@@ -74,7 +64,7 @@ readonly class Calculator {
         $data['total'][] =  $startingAmount;
         $data['labels'][] = $currentYear;
 
-        if (!$monthlySavingsRate && ($this->getAssetGrowthAdjustmentRateMultiplier() <= $this->getInflationAdjustmentRateMultiplier())) { return $data; };
+        if (!$monthlySavingsRate && ($this->getAssetGrowthAdjustmentRateMultiplier() <= $this->getInflationAdjustmentRateMultiplier())) { return $data; }
 
         $years = 0;
         $limitYears = 999;
@@ -82,7 +72,7 @@ readonly class Calculator {
         $startSavings = $startingAmount;
         $weightedAssetsGrowth = $this->userService->getWeightedAssetsGrowth();
         $weightedAssetsGrowthForSavingsRateAllocation = $this->userService->getWeightedAssetsGrowthForSavingsRateAllocation();
-        $modifier = $this->getUser()->getSalaryAdjustmentRate() - $this->getUser()->getInflationAdjustmentRate();
+        $modifier = $this->userService->getUser()->getSalaryAdjustmentRate() - $this->userService->getUser()->getInflationAdjustmentRate();
 
         while ($currentAmount + $startingAmount < $goalAmount) {
             // Calculate the currently set assets
@@ -107,7 +97,7 @@ readonly class Calculator {
     {
         $savingsRateAdjustment = 0;
         if (!$idle) {
-            $savingsRateAdjustment = $this->getUser()->getSavingsRate() / 100 * 12 / $divisor;
+            $savingsRateAdjustment = $this->userService->getUser()->getSavingsRate() / 100 * 12 / $divisor;
         }
         return $this->userService->getAssetsValue() * $this->getAssetGrowthAdjustmentRate() / $divisor + $savingsRateAdjustment;
     }

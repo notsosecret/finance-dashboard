@@ -6,6 +6,7 @@ use App\Entity\User;
 use App\Model\AssetTypeEnum;
 use App\Repository\AssetRepository;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 readonly class UserService {
 
@@ -16,14 +17,15 @@ readonly class UserService {
     {
     }
 
-    public function getUser(): User {
+    public function getUser(): UserInterface|User
+    {
         return $this->security->getUser();
     }
 
     public function getAssets()
     {
         return $this->assetRepository->findBy([
-            'user' => $this->security->getUser()->getId()
+            'user' => $this->getUser()->getId()
         ]);
     }
 

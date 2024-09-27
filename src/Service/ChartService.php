@@ -1,9 +1,6 @@
 <?php
 
 namespace App\Service;
-use App\Entity\User;
-use Symfony\Bundle\SecurityBundle\Security;
-use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
 use Symfony\UX\Chartjs\Model\Chart;
@@ -11,17 +8,11 @@ use Symfony\UX\Chartjs\Model\Chart;
 readonly class ChartService {
 
     public function __construct(
-        private Security   $security,
         private Calculator $calculator,
         private UserService $userService,
         private TranslatorInterface $translator
     )
     {
-    }
-
-    public function getUser(): UserInterface|User
-    {
-        return $this->security->getUser();
     }
 
     public function generateProgressChart(ChartBuilderInterface $chartBuilder): Chart
@@ -91,9 +82,7 @@ readonly class ChartService {
 
         $overviewChart = $chartBuilder->createChart(Chart::TYPE_LINE);
 
-        $user = $this->getUser();
-
-        $generatedData = $this->calculator->generateDataForChart($user);
+        $generatedData = $this->calculator->generateDataForChart();
 
         $savingsColor = [
             'fill' => true,

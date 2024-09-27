@@ -52,7 +52,7 @@ class AssetFormType extends AbstractType
                 'attr' => [
                     'placeholder' => $this->translator->trans('form.asset.growthRate.placeholder'),
                 ]
-            ]);;
+            ]);
 
     }
 

@@ -66,15 +66,6 @@ class AppExtension extends AbstractExtension
         return $this->userService->getWeightedAssetsGrowth();
     }
 
-    public function getAssetIncreaseFormatted($divisor = null, $idle = null, $round = null): string
-    {
-        return $this->calculator->getFormattedAssetIncrease($divisor, $idle, $round);
-    }
-
-    public function getDeltaAssetIncreaseFormatted($divisor = null, $idle = null, $round = null): string
-    {
-        return $this->calculator->getFormattedDeltaAssetIncrease($divisor, $idle, $round);
-    }
     public function getAssetIncrease($divisor = null, $idle = null): string
     {
         return $this->calculator->getAssetIncrease($divisor, $idle);
