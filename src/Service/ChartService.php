@@ -36,11 +36,14 @@ readonly class ChartService {
             'backgroundColor' => 'rgba(34, 197, 94, 1)'
         ];
         $user = $this->getUser();
-
         $generatedData = $this->calculator->generateDataForChart($user);
 
         $totalYears = count($generatedData['labels'])-1;
-        $progressDone = round(($this->userService->getTimeSinceStart()) / $totalYears * 100);
+        if ($totalYears === 0) {
+            $progressDone = 0;
+        } else {
+            $progressDone = round($this->userService->getTimeSinceStart() / $totalYears * 100);
+        }
         $progressLeft = 100 - $progressDone;
 
         $progressChart->setData([

@@ -38,7 +38,11 @@ readonly class Calculator {
         $generatedData = $this->generateDataForChart($user, $desiredIncome);
 
         $totalYears = count($generatedData['labels'])-1;
-        $progressDone = round(($this->userService->getTimeSinceStart()) / $totalYears * 100);
+        if ($totalYears === 0) {
+            $progressDone = 0;
+        } else {
+            $progressDone = round($this->userService->getTimeSinceStart() / $totalYears * 100);
+        }
         return $progressDone;
     }
 
