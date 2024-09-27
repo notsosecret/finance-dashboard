@@ -16,9 +16,10 @@ class FieldValueObject
         return $this->label;
     }
 
-    public function setLabel(?string $label): void
+    public function setLabel(?string $label): self
     {
         $this->label = $label;
+        return $this;
     }
 
     public function getHref(): ?string
@@ -26,9 +27,10 @@ class FieldValueObject
         return $this->href;
     }
 
-    public function setHref(?string $href): void
+    public function setHref(?string $href): self
     {
         $this->href = $href;
+        return $this;
     }
 
     public function getValue(): ?string
@@ -36,9 +38,10 @@ class FieldValueObject
         return $this->value;
     }
 
-    public function setValue(?string $value): void
+    public function setValue(?string $value): self
     {
         $this->value = $value;
+        return $this;
     }
 
     public function getTooltip(): ?string
@@ -46,9 +49,10 @@ class FieldValueObject
         return $this->tooltip;
     }
 
-    public function setTooltip(?string $tooltip): void
+    public function setTooltip(?string $tooltip): self
     {
         $this->tooltip = $tooltip;
+        return $this;
     }
 
     public function getValueLabel(): ?string
@@ -56,9 +60,10 @@ class FieldValueObject
         return $this->valueLabel;
     }
 
-    public function setValueLabel(?string $valueLabel): void
+    public function setValueLabel(?string $valueLabel): self
     {
         $this->valueLabel = $valueLabel;
+        return $this;
     }
 
     public function getClass(): ?string
@@ -66,9 +71,9 @@ class FieldValueObject
         return $this->class;
     }
 
-    public function setClass(?string $class): void
+    public function setClass(?string $class): self
     {
         $this->class = $class;
+        return $this;
     }
-
 }

@@ -19,47 +19,48 @@ readonly class FieldService {
             IntlDateFormatter::NONE, NULL, NULL, "MMMM Y");
     }
 
-    public function generateFields($config): array
+    private function generateFieldConfig(array $config): array
     {
         $fields = [];
-        foreach($config as $fieldConfig) {
-            $field = new FieldValueObject();
-            $field->setLabel($fieldConfig['label'] ?? null);
-            $field->setHref($fieldConfig['href'] ?? null);
-            $field->setValue($fieldConfig['value'] ?? null);
-            $field->setTooltip($fieldConfig['tooltip'] ?? null);
-            $field->setValueLabel($fieldConfig['valueLabel'] ?? null);
-            $field->setClass($fieldConfig['class'] ?? null);
-            $fields[] = $field;
+        foreach ($config as $fieldConfig) {
+            $fields[] = (new FieldValueObject())
+                ->setLabel($fieldConfig['label'] ?? null)
+                ->setHref($fieldConfig['href'] ?? null)
+                ->setValue($fieldConfig['value'] ?? null)
+                ->setTooltip($fieldConfig['tooltip'] ?? null)
+                ->setValueLabel($fieldConfig['valueLabel'] ?? null)
+                ->setClass($fieldConfig['class'] ?? null);
         }
         return $fields;
     }
 
     public function getSalaryFields(): array
     {
+        $userSalary = $this->userService->getUser()->getSalary() / 100;
         $config = [
             [
                 'label' => $this->translator->trans('Current salary'),
                 'href' => $this->router->generate('app_form_salary'),
-                'value' => ($this->userService->getUser()->getSalary() / 100),
+                'value' => $userSalary,
                 'valueLabel' => '€'
             ],
             [
                 'label' => $this->translator->trans('Part time salary') . ' (80%)',
-                'value' => (($this->userService->getUser()->getSalary() / 100) * 0.80),
+                'value' => $userSalary * 0.80,
                 'valueLabel' => '€'
             ],
             [
                 'label' => $this->translator->trans('Part time salary') . ' (60%)',
-                'value' => (($this->userService->getUser()->getSalary() / 100) * 0.60),
+                'value' => $userSalary * 0.60,
                 'valueLabel' => '€'
             ]
         ];
-        return $this->generateFields($config);
+        return $this->generateFieldConfig($config);
     }
 
     public function getConfigurationFields(): array
     {
+        $user = $this->userService->getUser();
         $config = [
             [
                 'label' => $this->translator->trans('Total assets'),
@@ -71,138 +72,159 @@ readonly class FieldService {
             [
                 'label' => $this->translator->trans('Investing since'),
                 'href' => $this->router->generate('app_form_start_date'),
-                'value' => datefmt_format($this->getDateFormat(), $this->userService->getUser()->getStartDate()),
+                'value' => datefmt_format($this->getDateFormat(), $user->getStartDate()),
                 'tooltip' => $this->translator->trans('tooltip.startDate'),
             ],
             [
                 'label' => $this->translator->trans('Current salary'),
                 'href' => $this->router->generate('app_form_salary'),
-                'value' => ($this->userService->getUser()->getSalary() / 100),
+                'value' => ($user->getSalary() / 100),
                 'valueLabel' => '€',
                 'tooltip' => $this->translator->trans('tooltip.salary'),
             ],
             [
                 'label' => $this->translator->trans('Current savings rate'),
                 'href' => $this->router->generate('app_form_savings_rate'),
-                'value' => ($this->userService->getUser()->getSavingsRate() / 100),
+                'value' => ($user->getSavingsRate() / 100),
                 'valueLabel' => '€',
                 'tooltip' => $this->translator->trans('tooltip.savingsRate'),
             ],
             [
                 'label' => $this->translator->trans('Desired income'),
                 'href' => $this->router->generate('app_form_desired_income'),
-                'value' => ($this->userService->getUser()->getDesiredIncome() / 100),
+                'value' => ($user->getDesiredIncome() / 100),
                 'valueLabel' => '€',
                 'tooltip' => $this->translator->trans('tooltip.desiredIncome'),
             ]
         ];
 
-        $desiredIncome = $this->userService->getUser()->getDesiredIncome();
-        $yearsToGoal = $this->calculator->getYearsToGoal();
-        if ($desiredIncome && $yearsToGoal) {
-            $config = array_merge($config, [
+        $config = $this->addDesiredIncomeFields($config, $user->getDesiredIncome(), $this->calculator->getYearsToGoal());
+        return $this->generateFieldConfig($config);
+    }
 
-                [
-                    'label' => $this->translator->trans('Desired income not inflation adjusted'),
-                    'value' => round($this->calculator->getIncomeNotInflationAdjusted($desiredIncome, $yearsToGoal) / 100),
-                    'valueLabel' => '€',
-                    'tooltip' => $this->translator->trans('tooltip.desiredIncomeNotInflationAdjusted'),
-                    'class' => 'disabled'
-                ]
-            ]);
+    private function addDesiredIncomeFields(array $config, $desiredIncome, $yearsToGoal): array
+    {
+        if ($desiredIncome && $yearsToGoal) {
+            $config[] = [
+                'label' => $this->translator->trans('Desired income not inflation adjusted'),
+                'value' => round($this->calculator->getIncomeNotInflationAdjusted($desiredIncome, $yearsToGoal) / 100),
+                'valueLabel' => '€',
+                'tooltip' => $this->translator->trans('tooltip.desiredIncomeNotInflationAdjusted'),
+                'class' => 'disabled'
+            ];
         }
-        return $this->generateFields($config);
+        return $config;
     }
 
     public function getCalculatedValues(): array
     {
         $config = [];
         if ($this->userService->getAssetsValue()) {
-            $config = array_merge($config, [
-                [
-                    'label' => $this->translator->trans('Current income'),
-                    'value' => round(($this->userService->getAssetsValue() / 100 / 12 * $this->userService->getUser()->getSafeWithdrawalRate())) . ' €',
-                    'tooltip' => $this->translator->trans('tooltip.currentIncome')
-                ],
-                [
-                    'label' => $this->translator->trans('Weighted asset growth'),
-                    'value' => round($this->userService->getWeightedAssetsGrowth(), 2) . ' %',
-                    'tooltip' => $this->translator->trans('tooltip.weightedAssetGrowth')
-                ]
-            ]);
+            $config = $this->addAssetFields($config);
         }
 
         if ($this->userService->getOpportunityCosts()) {
-            $config = array_merge($config, [
-                [
-                    'label' => $this->translator->trans('Monthly opportunity costs'),
-                    'value' => round($this->userService->getOpportunityCosts(12) / 100, 2),
-                    'valueLabel' => '€',
-                    'tooltip' => $this->translator->trans('tooltip.monthlyOpportunityCosts')
-                ],
-                [
-                    'label' => $this->translator->trans('Opportunity costs until goal'),
-                    'value' => round($this->userService->getOpportunityCostsForYears($this->calculator->getYearsToGoal()) / 100),
-                    'valueLabel' => '€',
-                    'tooltip' => $this->translator->trans('tooltip.opportunityCostsUntilGoal')
-                ]
-            ]);
+            $config = $this->addOpportunityCostFields($config);
         }
 
-        if ($this->calculator->getYearsToGoal()) {
-            $currentDate = new \DateTime();
-            $futureDate = (clone $currentDate)->modify('+' . $this->calculator->getYearsToGoal() . ' years');
+        $config = $this->addGoalFields($config);
+        return $this->generateFieldConfig($config);
+    }
 
-            $config = array_merge($config, [
-                [
-                    'label' => $this->translator->trans('Years to goal'),
-                    'value' => $this->calculator->getYearsToGoal(),
-                    'valueLabel' => $this->translator->trans('years'),
-                    'tooltip' => $this->translator->trans('tooltip.yearsToGoal')
-                ],
-                [
-                    'label' => $this->translator->trans('Date at goal'),
-                    'value' => datefmt_format($this->getDateFormat(), $futureDate),
-                    'tooltip' => $this->translator->trans('tooltip.dateAtGoal')
-                ],
-                [
-                    'label' => $this->translator->trans('Progress'),
-                    'value' => ($this->calculator->getYearsToGoal() === 0 ? 100 : $this->calculator->getProgress()),
-                    'valueLabel' => '%',
-                    'tooltip' => $this->translator->trans('tooltip.progress')
-                ]
-            ]);
+    private function addAssetFields(array $config): array
+    {
+        $user = $this->userService->getUser();
+        return array_merge($config, [
+            [
+                'label' => $this->translator->trans('Current income'),
+                'value' => round($this->userService->getAssetsValue() / 100 / 12 * $user->getSafeWithdrawalRate()),
+                'valueLabel' => '€',
+                'tooltip' => $this->translator->trans('tooltip.currentIncome')
+            ],
+            [
+                'label' => $this->translator->trans('Weighted asset growth'),
+                'value' => round($this->userService->getWeightedAssetsGrowth(), 2) . ' %',
+                'tooltip' => $this->translator->trans('tooltip.weightedAssetGrowth')
+            ]
+        ]);
+    }
+
+    private function addOpportunityCostFields(array $config): array
+    {
+        return array_merge($config, [
+            [
+                'label' => $this->translator->trans('Monthly opportunity costs'),
+                'value' => round($this->userService->getOpportunityCosts(12) / 100, 2),
+                'valueLabel' => '€',
+                'tooltip' => $this->translator->trans('tooltip.monthlyOpportunityCosts')
+            ],
+            [
+                'label' => $this->translator->trans('Opportunity costs until goal'),
+                'value' => round($this->userService->getOpportunityCostsForYears($this->calculator->getYearsToGoal()) / 100),
+                'valueLabel' => '€',
+                'tooltip' => $this->translator->trans('tooltip.opportunityCostsUntilGoal')
+            ]
+        ]);
+    }
+
+    private function addGoalFields(array $config): array
+    {
+        if (!$this->calculator->getYearsToGoal()) {
+            return $config;
         }
-        return $this->generateFields($config);
+
+        $futureDate = (new \DateTime())->modify('+' . $this->calculator->getYearsToGoal() . ' years');
+
+        return array_merge($config, [
+            [
+                'label' => $this->translator->trans('Years to goal'),
+                'value' => $this->calculator->getYearsToGoal(),
+                'valueLabel' => $this->translator->trans('years'),
+                'tooltip' => $this->translator->trans('tooltip.yearsToGoal')
+            ],
+            [
+                'label' => $this->translator->trans('Date at goal'),
+                'value' => datefmt_format($this->getDateFormat(), $futureDate),
+                'tooltip' => $this->translator->trans('tooltip.dateAtGoal')
+            ],
+            [
+                'label' => $this->translator->trans('Progress'),
+                'value' => $this->calculator->getProgress() === 0 ? 100 : $this->calculator->getProgress(),
+                'valueLabel' => '%',
+                'tooltip' => $this->translator->trans('tooltip.progress')
+            ]
+        ]);
     }
 
     public function getCalculationValues(): array
     {
+        $user = $this->userService->getUser();
         $config = [
             [
                 'label' => $this->translator->trans('Salary increase'),
                 'href' => $this->router->generate('app_form_salary_adjustment_rate'),
-                'value' => $this->userService->getUser()->getSalaryAdjustmentRate(),
+                'value' => $user->getSalaryAdjustmentRate(),
                 'valueLabel' => '%'
             ],
             [
                 'label' => $this->translator->trans('Inflation rate'),
                 'href' => $this->router->generate('app_form_inflation_adjustment_rate'),
-                'value' => $this->userService->getUser()->getInflationAdjustmentRate(),
+                'value' => $user->getInflationAdjustmentRate(),
                 'valueLabel' => '%'
             ],
             [
                 'label' => $this->translator->trans('Safe withdrawal rate'),
                 'href' => $this->router->generate('app_form_safe_withdrawal_rate'),
-                'value' => $this->userService->getUser()->getSafeWithdrawalRate(),
+                'value' => $user->getSafeWithdrawalRate(),
                 'valueLabel' => '%'
             ],
             [
                 'label' => $this->translator->trans('Wizard Start'),
                 'href' => $this->router->generate('app_wizard_start'),
                 'value' => $this->translator->trans('Start')
-            ],
+            ]
         ];
-        return $this->generateFields($config);
+
+        return $this->generateFieldConfig($config);
     }
 }
