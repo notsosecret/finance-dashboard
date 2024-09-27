@@ -26,7 +26,7 @@ readonly class Calculator {
         return 1 + $this->userService->getUser()->getInflationAdjustmentRate() / 100;
     }
 
-    public function getProgress($desiredIncome = null): float
+    public function getProgress($desiredIncome = null): int|float
     {
         $generatedData = $this->generateDataForChart($desiredIncome);
 
