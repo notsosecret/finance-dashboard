@@ -13,6 +13,12 @@ readonly class FieldService {
     {
     }
 
+    public function getDateFormat(): IntlDateFormatter
+    {
+        return new IntlDateFormatter('de', IntlDateFormatter::NONE,
+            IntlDateFormatter::NONE, NULL, NULL, "MMMM Y");
+    }
+
     public function generateFields($config): array
     {
         $fields = [];
@@ -35,15 +41,18 @@ readonly class FieldService {
             [
                 'label' => $this->translator->trans('Current salary'),
                 'href' => $this->router->generate('app_form_salary'),
-                'value' => ($this->userService->getUser()->getSalary() / 100) . ' €'
+                'value' => ($this->userService->getUser()->getSalary() / 100),
+                'valueLabel' => '€'
             ],
             [
                 'label' => $this->translator->trans('Part time salary') . ' (80%)',
-                'value' => (($this->userService->getUser()->getSalary() / 100) * 0.80) . ' €'
+                'value' => (($this->userService->getUser()->getSalary() / 100) * 0.80),
+                'valueLabel' => '€'
             ],
             [
                 'label' => $this->translator->trans('Part time salary') . ' (60%)',
-                'value' => (($this->userService->getUser()->getSalary() / 100) * 0.60) . ' €'
+                'value' => (($this->userService->getUser()->getSalary() / 100) * 0.60),
+                'valueLabel' => '€'
             ]
         ];
         return $this->generateFields($config);
@@ -62,7 +71,7 @@ readonly class FieldService {
             [
                 'label' => $this->translator->trans('Investing since'),
                 'href' => $this->router->generate('app_form_start_date'),
-                'value' => $this->userService->getUser()->getStartDate()->format('F Y'), // Adjusted for the 'MMMM Y' pattern in PHP
+                'value' => datefmt_format($this->getDateFormat(), $this->userService->getUser()->getStartDate()),
                 'tooltip' => $this->translator->trans('tooltip.startDate'),
             ],
             [
@@ -133,7 +142,8 @@ readonly class FieldService {
                 ],
                 [
                     'label' => $this->translator->trans('Opportunity costs until goal'),
-                    'value' => round($this->userService->getOpportunityCostsForYears($this->calculator->getYearsToGoal()) / 100) . ' €',
+                    'value' => round($this->userService->getOpportunityCostsForYears($this->calculator->getYearsToGoal()) / 100),
+                    'valueLabel' => '€',
                     'tooltip' => $this->translator->trans('tooltip.opportunityCostsUntilGoal')
                 ]
             ]);
@@ -142,8 +152,6 @@ readonly class FieldService {
         if ($this->calculator->getYearsToGoal()) {
             $currentDate = new \DateTime();
             $futureDate = (clone $currentDate)->modify('+' . $this->calculator->getYearsToGoal() . ' years');
-            $format = new IntlDateFormatter('de', IntlDateFormatter::NONE,
-                IntlDateFormatter::NONE, NULL, NULL, "MMMM Y");
 
             $config = array_merge($config, [
                 [
@@ -154,7 +162,7 @@ readonly class FieldService {
                 ],
                 [
                     'label' => $this->translator->trans('Date at goal'),
-                    'value' => datefmt_format($format, $futureDate),
+                    'value' => datefmt_format($this->getDateFormat(), $futureDate),
                     'tooltip' => $this->translator->trans('tooltip.dateAtGoal')
                 ],
                 [
