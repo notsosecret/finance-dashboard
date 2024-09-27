@@ -3,6 +3,7 @@
 namespace App\Service;
 use App\Entity\User;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
 use Symfony\UX\Chartjs\Model\Chart;
@@ -18,7 +19,8 @@ readonly class ChartService {
     {
     }
 
-    public function getUser(): User {
+    public function getUser(): UserInterface|User
+    {
         return $this->security->getUser();
     }
 

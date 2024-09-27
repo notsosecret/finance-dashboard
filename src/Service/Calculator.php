@@ -3,13 +3,15 @@
 namespace App\Service;
 use App\Entity\User;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 readonly class Calculator {
     public function __construct(private Security $security, private UserService $userService)
     {
     }
 
-    public function getUser(): User {
+    public function getUser(): UserInterface|User
+    {
         return $this->security->getUser();
     }
 
