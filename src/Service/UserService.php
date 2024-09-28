@@ -38,17 +38,17 @@ readonly class UserService
 
     public function getWeightedAssetsGrowth(): float|int
     {
-        return $this->calculateWeightedGrowth('value');
+        return $this->calculateWeighted('value');
     }
 
     public function getWeightedAssetsGrowthForSavingsRateAllocation(): float|int
     {
-        return $this->calculateWeightedGrowth('savingsRateAllocation');
+        return $this->calculateWeighted('savingsRateAllocation');
     }
 
     public function getWeightedAssetsGrowthWithoutCash(): float|int
     {
-        return $this->calculateWeightedGrowth('value', true);
+        return $this->calculateWeighted('value', true);
     }
 
     public function getTotalMonthlySavingsRateForAssets(): float|int
@@ -86,7 +86,7 @@ readonly class UserService
         return (new \DateTime())->diff($startDate)->y;
     }
 
-    private function calculateWeightedGrowth(string $valueType, bool $excludeCash = false): float|int
+    private function calculateWeighted(string $type, bool $excludeCash = false): float|int
     {
         $dividend = 0;
         $divisor = 0;
@@ -95,8 +95,8 @@ readonly class UserService
             if ($excludeCash && $asset->getType() === AssetTypeEnum::CASH->value) {
                 continue;
             }
-            $dividend += $this->matchAssetTypeToGrowth($asset) * $asset->{'get' . ucfirst($valueType)}();
-            $divisor += $asset->{'get' . ucfirst($valueType)}();
+            $dividend += $this->matchAssetTypeToGrowth($asset) * $asset->{'get' . ucfirst($type)}();
+            $divisor += $asset->{'get' . ucfirst($type)}();
         }
 
         return $divisor > 0 ? $dividend / $divisor : 0;
