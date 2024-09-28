@@ -38,17 +38,17 @@ readonly class UserService
 
     public function getWeightedAssetsGrowth(): float|int
     {
-        return $this->calculateWeighted('value');
+        return $this->calculateWeightedAssetsGrowthFor('value');
     }
 
     public function getWeightedAssetsGrowthForSavingsRateAllocation(): float|int
     {
-        return $this->calculateWeighted('savingsRateAllocation');
+        return $this->calculateWeightedAssetsGrowthFor('savingsRateAllocation');
     }
 
     public function getWeightedAssetsGrowthWithoutCash(): float|int
     {
-        return $this->calculateWeighted('value', true);
+        return $this->calculateWeightedAssetsGrowthFor('value', true);
     }
 
     public function getTotalMonthlySavingsRateForAssets(): float|int
@@ -86,7 +86,7 @@ readonly class UserService
         return (new \DateTime())->diff($startDate)->y;
     }
 
-    private function calculateWeighted(string $type, bool $excludeCash = false): float|int
+    private function calculateWeightedAssetsGrowthFor(string $type, bool $excludeCash = false): float|int
     {
         $dividend = 0;
         $divisor = 0;
