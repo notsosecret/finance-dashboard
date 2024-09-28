@@ -88,6 +88,9 @@ form:
     label: 'Wieviel Prozent Inflation pro Jahr erwartest du?'
   safeWithdrawalRate:
     label: 'Wieviel Prozent deines Vermögens möchtest du pro Jahr entnehmen? (Sichere Entnahmerate)'
+  constraint:
+    savingsRateAllocationSum:
+      label: 'Die Summe der "{{ fieldName }}" Felder muss "{{ limit }}" ergeben.'
 Fin-Boy - Your financial companion: 'Fin-Boy - Dein finanzieller Begleiter'
 Fin-Boy can help you get a assessment of your current financial status: 'Fin-Boy kann helfen dir einen Überblick über dein Vermögen zu verschaffen.'
 Just create a free account and fill in as many details as you like: 'Um loszulegen erstelle dir einfach einen kostenlosen Account und trage so viele Werte ein wie du möchtest.'

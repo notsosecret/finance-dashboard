@@ -3,6 +3,7 @@
 namespace App\Form;
 
 use App\Entity\User;
+use App\Validator\SavingsRateAllocationSum;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -16,7 +17,10 @@ class AssetsFormType extends AbstractType
         $builder
             ->add('asset', LiveCollectionType::class, [
                 'label' => false,
-                'entry_type' => AssetFormType::class
+                'entry_type' => AssetFormType::class,
+                'constraints' => [
+                    new SavingsRateAllocationSum()
+                ]
             ]);
     }
 
