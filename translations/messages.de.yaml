@@ -107,6 +107,9 @@ tooltip:
   weightedAssetGrowth: 'Die gewichtete Wachstumsrate deines aktuellen Vermögens.'
   currentIncome: 'Das Einkommen deines Vermögens durch die sichere Entnahmerate.'
   desiredIncomeNotInflationAdjusted: 'Dein Einkommen bei Zielerreichung nicht inflationsbereinigt'
+  dashboard:
+    assets:
+      relation: 'Zeigt den Einfluss deiner Sparrate. Ein Wert von 200% bedeutet dein Vermögen steigt durch deine Sparrate doppelt so schnell als ohne.'
 years: 'Jahre'
 Continue: 'Weiter'
 Wizard Start: 'Fin-Boy - Ersteinrichtung'
@@ -117,7 +120,4 @@ wizard:
 Start: 'Starten'
 Register now: 'Jetzt registrieren'
 or: 'oder'
-dashboard:
-  assets:
-    relation: 'Zeigt den Einfluss deiner Sparrate. Ein Wert von 200% bedeutet dein Vermögen steigt durch deine Sparrate doppelt so schnell als ohne.'
 Desired income not inflation adjusted: 'Einkommen nicht inflationsbereinigt'
