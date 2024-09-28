@@ -5,6 +5,11 @@
 {% block body %}
     <h1 class="text-4xl px-3">{{ 'Profile' |trans }}</h1>
     {{ component('ConfigurationValues') }}
-    {{ component('CalculationValues') }}
+    <div data-controller="toggleable">
+        <button data-action="toggleable#toggle" class="btn btn-secondary ml-3">{{ 'toggle_advanced_settings' |trans }}</button>
+        <div class="hidden toggle-hidden">
+            {{ component('CalculationValues') }}
+        </div>
+    </div>
 {% endblock %}
 

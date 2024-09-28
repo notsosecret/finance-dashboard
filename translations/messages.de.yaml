@@ -37,7 +37,6 @@ Delete: 'Löschen'
 Amount: 'Wert'
 Value: 'Wert'
 Type: 'Typ'
-Savings rate allocation: '% der Sparrate'
 Part time compensation: 'Teilzeit Kompensierung'
 Median net income: 'Medianeinkommen'
 Average net income: 'Durchschnittseinkommen'
@@ -69,6 +68,9 @@ form:
       constraint:
         isTrue: 'Du musst den Nutzungsbedingungen zustimmen.'
   asset:
+    savingsRateAllocation:
+      placeholder: '% der Sparrate'
+      label: '% der Sparrate'
     growthRate:
       placeholder: 'Erwartete Rendite % p.A.'
       label: 'Erwartete Rendite % p.A.'
@@ -121,3 +123,4 @@ Start: 'Starten'
 Register now: 'Jetzt registrieren'
 or: 'oder'
 Desired income not inflation adjusted: 'Einkommen nicht inflationsbereinigt'
+toggle_advanced_settings: 'Erweiterte Einstellungen'
