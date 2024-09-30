@@ -2,10 +2,12 @@
 
 namespace App\Service;
 
-readonly class RecommendationService {
-    public function __construct(private UserService $userService, private Calculator $calculator)
-    {
-    }
+readonly class RecommendationService
+{
+    public function __construct(
+        private UserService $userService,
+        private Calculator $calculator
+    ) {}
 
     public function getRecommendations(): array
     {
@@ -15,7 +17,7 @@ readonly class RecommendationService {
         return $this->sortRecommendations($recommendations);
     }
 
-    public function getBasicRecommendations($recommendations): array
+    private function getBasicRecommendations(array $recommendations): array
     {
         $newRecommendations = [
             'salaryNotSet' => ['result' => $this->salaryNotSet(), 'path' => 'app_form_salary'],
@@ -23,71 +25,59 @@ readonly class RecommendationService {
             'desiredIncomeNotSet' => ['result' => $this->desiredIncomeNotSet(), 'path' => 'app_form_desired_income'],
             'assetsNotSet' => ['result' => $this->assetsNotSet(), 'path' => 'app_form_assets'],
         ];
-        $newRecommendations = $this->addType($newRecommendations, 2);
-        return array_merge($recommendations, $newRecommendations);
+        return array_merge($recommendations, $this->addType($newRecommendations, 2));
     }
 
-    public function getAdvancedRecommendations($recommendations): array
+    private function getAdvancedRecommendations(array $recommendations): array
     {
         $newRecommendations = [
             'salaryTooLow' => ['result' => $this->salaryTooLow(), 'path' => 'app_form_salary'],
             'savingsRateTooLow' => ['result' => $this->savingsRateTooLow(), 'path' => 'app_form_savings_rate'],
-            'yearsToGoalTooBig' => ['result' => $this->yearsToGoalTooBig(), 'path' => 'app_form_desired_income']
+            'yearsToGoalTooBig' => ['result' => $this->yearsToGoalTooBig(), 'path' => 'app_form_desired_income'],
         ];
-        $newRecommendations = $this->addType($newRecommendations, 1);
-        return array_merge($recommendations, $newRecommendations);
+        return array_merge($recommendations, $this->addType($newRecommendations, 1));
     }
 
-    public function addType($recommendations, $type) {
+    private function addType(array $recommendations, int $type): array
+    {
         foreach ($recommendations as &$recommendation) {
             $recommendation['type'] = $type;
         }
         return $recommendations;
     }
 
-    public function sortRecommendations($recommendations): array
+    private function sortRecommendations(array $recommendations): array
     {
         $errorTrue = [];
         $errorFalse = [];
         $warningTrue = [];
         $warningFalse = [];
 
-        // Sort recommendations by 'type' and 'result'
         foreach ($recommendations as $key => $value) {
             if ($value['type'] === 2) {
-                if ($value['result'] === true) {
-                    $errorTrue[$key] = $value;
-                } else {
-                    $errorFalse[$key] = $value;
-                }
+                $value['result'] ? $errorTrue[$key] = $value : $errorFalse[$key] = $value;
             } elseif ($value['type'] === 1) {
-                if ($value['result'] === true) {
-                    $warningTrue[$key] = $value;
-                } else {
-                    $warningFalse[$key] = $value;
-                }
+                $value['result'] ? $warningTrue[$key] = $value : $warningFalse[$key] = $value;
             }
         }
 
-        // Combine arrays: error true first, then warning true, then error false, then warning false
-        return $errorTrue + $warningTrue + $errorFalse + $warningFalse;
+        return array_merge($errorTrue, $warningTrue, $errorFalse, $warningFalse);
     }
 
     public function hasRecommendations(): bool
     {
-        $recommendations = $this->getRecommendations();
-        foreach($recommendations as $error) {
-            if ($error['result']) {
+        foreach ($this->getRecommendations() as $recommendation) {
+            if ($recommendation['result']) {
                 return true;
             }
         }
         return false;
     }
 
-    public function getHighestRecommendationType() {
-        $recommendations = $this->getRecommendations();
+    public function getHighestRecommendationType(): int
+    {
         $highestType = 0;
-        foreach($recommendations as $recommendation) {
+        foreach ($this->getRecommendations() as $recommendation) {
             if ($recommendation['result'] && $recommendation['type'] > $highestType) {
                 $highestType = $recommendation['type'];
             }
@@ -95,63 +85,56 @@ readonly class RecommendationService {
         return $highestType;
     }
 
-    public function assetsNotSet(): bool {
-        $assets = $this->userService->getAssets();
-        return count($assets) === 0;
+    // Recommendation checks
+    private function assetsNotSet(): bool
+    {
+        return count($this->userService->getAssets()) === 0;
     }
 
-    public function salaryNotSet(): bool {
+    private function salaryNotSet(): bool
+    {
+        return !$this->userService->getUser()->getSalary();
+    }
+
+    private function savingsRateNotSet(): bool
+    {
+        return !$this->userService->getUser()->getSavingsRate();
+    }
+
+    private function desiredIncomeNotSet(): bool
+    {
+        return !$this->userService->getUser()->getDesiredIncome();
+    }
+
+    private function savingsRateTooLow(): bool
+    {
         $user = $this->userService->getUser();
-        return !$user->getSalary();
-    }
+        $salary = $user->getSalary();
+        $savingsRate = $user->getSavingsRate();
 
-    public function savingsRateNotSet(): bool {
-        $user = $this->userService->getUser();
-        return !$user->getSavingsRate();
-    }
+        if (!$salary || !$savingsRate) {
+            return false;
+        }
 
-    public function desiredIncomeNotSet(): bool {
-        $user = $this->userService->getUser();
-        return !$user->getDesiredIncome();
-    }
-
-    public function savingsRateTooLow(): bool {
         $adequateSavingsRate = 0.20;
-        $user = $this->userService->getUser();
-        $salary = $user->getSalary();
-        $savingsRate = $user->getSavingsRate();
-
-        if (!$savingsRate || !$salary) {
-            return false;
-        }
-
-        if ($savingsRate / $salary > $adequateSavingsRate) {
-            return false;
-        } else {
-            return true;
-        }
+        return ($savingsRate / $salary) <= $adequateSavingsRate;
     }
 
-    public function salaryTooLow(): bool {
+    private function salaryTooLow(): bool
+    {
+        $user = $this->userService->getUser();
+        $salary = $user->getSalary();
+
+        if (!$salary) {
+            return false;
+        }
+
         $adequateSalary = 450 * 100;
-        $user = $this->userService->getUser();
-        $salary = $user->getSalary();
-        $savingsRate = $user->getSavingsRate();
-
-        if (!$savingsRate || !$salary) {
-            return false;
-        }
-
-        if ($salary > $adequateSalary) {
-            return false;
-        } else {
-            return true;
-        }
+        return $salary <= $adequateSalary;
     }
 
-    public function yearsToGoalTooBig(): bool {
-        $limit = 50;
-        $yearsToGoal = $this->calculator->getYearsToGoal();
-        return $yearsToGoal > $limit;
+    private function yearsToGoalTooBig(): bool
+    {
+        return $this->calculator->getYearsToGoal() >= 50;
     }
 }
