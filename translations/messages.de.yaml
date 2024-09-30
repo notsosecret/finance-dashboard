@@ -22,7 +22,7 @@ Inflation rate: 'Inflationsrate'
 Safe withdrawal rate: 'Sichere Entnahmerate'
 Current income: 'Aktuelles Einkommen'
 Weighted asset growth: 'Gewichtetes Vermögenswachstum'
-Monthly opportunity costs: 'Monatliche Opportunitätskosten'
+Monthly opportunity costs: 'Aktuelle monatliche Opportunitätskosten'
 Opportunity costs until goal: 'Opportunitätskosten bis Ziel'
 Years to goal: 'Jahre bis Ziel'
 Date at goal: 'Datum bei Ziel'
@@ -142,11 +142,14 @@ recommendation:
     yes: 'Gewünschtes Einkommen ist nicht gesetzt'
     no: 'Gewünschtes Einkommen ist gesetzt'
   salaryTooLow:
-    yes: 'Gehalt ist zu niedrig (< 450 €)'
-    no: 'Gehalt ist ausreichend'
+    yes: 'Gehalt ist zu niedrig (< 1500 €)'
+    no: 'Gehalt ist ausreichend (> 1500 €)'
   savingsRateTooLow:
     yes: 'Die Sparrate ist zu niedrig im Vergleich zu deinem Gehalt (< 20%)'
-    no: 'Die Sparrate ist ein angemessener Wert im Vergleich zu deinem Gehalt'
-  yearsToGoalTooBig:
+    no: 'Die Sparrate ist ein angemessener Wert im Vergleich zu deinem Gehalt (> 20%)'
+  yearsToGoalTooHigh:
     yes: 'Es dauert zu lange dein Ziel zu erreichen (> 50 Jahre)'
-    no: 'Du wirst dein Ziel erreichen'
+    no: 'Die Zeit bis zum Ziel ist nicht zu hoch (< 50 Jahre)'
+  opportunityCostsTooHigh:
+    yes: 'Die Opportunitätskosten sind höher als 10.000 € oder 15% der Endsumme'
+    no: 'Die Opportunitätskosten sind nicht zu hoch'

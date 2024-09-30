@@ -36,9 +36,9 @@ readonly class UserService
         return $this->calculateYearsSince($this->getUser()->getStartDate());
     }
 
-    public function getWeightedAssetsGrowth(): float|int
+    public function getWeightedAssetsGrowth(bool $overrideCashGrowthRate = false): float|int
     {
-        return $this->calculateWeightedAssetsGrowthFor('value');
+        return $this->calculateWeightedAssetsGrowthFor('value', false, $overrideCashGrowthRate);
     }
 
     public function getWeightedAssetsGrowthForSavingsRateAllocation(): float|int
@@ -58,12 +58,7 @@ readonly class UserService
 
     public function getOpportunityCosts($divisor = 1): float|int
     {
-        return $this->getCashValue() * ($this->getWeightedAssetsGrowthWithoutCash() / 100 / $divisor);
-    }
-
-    public function getOpportunityCostsForYears($years = 1): float|int
-    {
-        return $this->getCashValue() * pow((1 + $this->getWeightedAssetsGrowthWithoutCash() / 100), $years);
+        return $this->getCashValue() * (8 / 100 / $divisor);
     }
 
     public function getCashValue(): int
@@ -86,7 +81,7 @@ readonly class UserService
         return (new \DateTime())->diff($startDate)->y;
     }
 
-    private function calculateWeightedAssetsGrowthFor(string $type, bool $excludeCash = false): float|int
+    private function calculateWeightedAssetsGrowthFor(string $type, bool $excludeCash = false, bool $overrideCashGrowthRate = false): float|int
     {
         $dividend = 0;
         $divisor = 0;
@@ -95,7 +90,7 @@ readonly class UserService
             if ($excludeCash && $asset->getType() === AssetTypeEnum::CASH->value) {
                 continue;
             }
-            $dividend += $this->matchAssetTypeToGrowth($asset) * $asset->{'get' . ucfirst($type)}();
+            $dividend += $this->matchAssetTypeToGrowth($asset, $overrideCashGrowthRate) * $asset->{'get' . ucfirst($type)}();
             $divisor += $asset->{'get' . ucfirst($type)}();
         }
 
@@ -109,8 +104,12 @@ readonly class UserService
         }, 0);
     }
 
-    public function matchAssetTypeToGrowth(Asset $asset): float|int
+    public function matchAssetTypeToGrowth(Asset $asset, bool $overrideCashGrowthRate = false): float|int
     {
+        if ($overrideCashGrowthRate && $asset->getType() === AssetTypeEnum::CASH->value) {
+            return 8;
+        }
+
         return $asset->getGrowthRate() ?: match ($asset->getType()) {
             AssetTypeEnum::CASH->value => 0,
             AssetTypeEnum::BONDS->value => 2,

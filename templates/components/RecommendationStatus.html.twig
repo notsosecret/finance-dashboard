@@ -1,7 +1,7 @@
 <div
         {{ attributes }}
 >
-    <a href="{{ path('app_dashboard_recommendations') }}">
+    <a href="{{ app.request.pathInfo == path('app_dashboard_recommendations') ? path('app_dashboard_overview') : path('app_dashboard_recommendations') }}">
         <div class="recommendations flex justify-between {{
         this.highestRecommendationType is same as(2) ?
         'bg-red-500' : this.highestRecommendationType is same as(1) ?

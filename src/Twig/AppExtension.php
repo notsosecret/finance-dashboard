@@ -53,7 +53,7 @@ class AppExtension extends AbstractExtension
 
     public function getOpportunityCostsForYears($years = 1): float|int
     {
-        return $this->userService->getOpportunityCostsForYears($years);
+        return $this->calculator->getOpportunityCostsForYears($years);
     }
 
     public function getAssetsValue()

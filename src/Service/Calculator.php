@@ -91,6 +91,35 @@ readonly class Calculator {
         return $data;
     }
 
+    public function calculateEndAmountForYears(int $years, bool $overrideCashGrowthRate = false): float
+    {
+        $user = $this->userService->getUser();
+        $monthlySavingsRate = $this->userService->getTotalMonthlySavingsRateForAssets() / 100;
+        $startingAmount = $this->userService->getAssetsValue();
+
+        $currentAmount = 0;
+        $weightedAssetsGrowth = $this->userService->getWeightedAssetsGrowth($overrideCashGrowthRate);
+        $weightedAssetsGrowthForSavingsRateAllocation = $this->userService->getWeightedAssetsGrowthForSavingsRateAllocation();
+        $modifier = $user->getSalaryAdjustmentRate() - $user->getInflationAdjustmentRate();
+
+        for ($year = 1; $year <= $years; $year++) {
+            // Grow the starting assets
+            $startingAmount = $startingAmount * (1 + ($modifier + $weightedAssetsGrowth) / 100);
+
+            // Accumulate savings with growth applied to the savings rate
+            $currentAmount = ($currentAmount + $monthlySavingsRate * 12) * (1 + ($modifier + $weightedAssetsGrowthForSavingsRateAllocation) / 100);
+        }
+
+        return $startingAmount + $currentAmount;
+    }
+
+    public function getOpportunityCostsForYears($years = 1): float|int
+    {
+        $withCash = $this->calculateEndAmountForYears($years);
+        $overrideCash = $this->calculateEndAmountForYears($years, true);
+
+        return $overrideCash - $withCash;
+    }
 
     // by default get the yearly asset increase
     public function getAssetIncrease($divisor = 1, $idle = false): float

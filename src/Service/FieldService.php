@@ -127,6 +127,10 @@ readonly class FieldService {
             $config = $this->addOpportunityCostFields($config);
         }
 
+        if ($this->calculator->getOpportunityCostsForYears($this->calculator->getYearsToGoal())) {
+            $config = $this->addOpportunityCostForYearsFields($config);
+        }
+
         $config = $this->addGoalFields($config);
         return $this->generateFieldConfig($config);
     }
@@ -157,10 +161,16 @@ readonly class FieldService {
                 'value' => round($this->userService->getOpportunityCosts(12) / 100, 2),
                 'valueLabel' => '€',
                 'tooltip' => $this->translator->trans('tooltip.monthlyOpportunityCosts')
-            ],
+            ]
+        ]);
+    }
+
+    private function addOpportunityCostForYearsFields(array $config): array
+    {
+        return array_merge($config, [
             [
                 'label' => $this->translator->trans('Opportunity costs until goal'),
-                'value' => round($this->userService->getOpportunityCostsForYears($this->calculator->getYearsToGoal()) / 100),
+                'value' => round($this->calculator->getOpportunityCostsForYears($this->calculator->getYearsToGoal())),
                 'valueLabel' => '€',
                 'tooltip' => $this->translator->trans('tooltip.opportunityCostsUntilGoal')
             ]

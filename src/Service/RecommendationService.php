@@ -9,6 +9,9 @@ readonly class RecommendationService
         private Calculator $calculator
     ) {}
 
+    const warningType  = 1;
+    const errorType  = 2;
+
     public function getRecommendations(): array
     {
         $recommendations = [];
@@ -25,7 +28,7 @@ readonly class RecommendationService
             'desiredIncomeNotSet' => ['result' => $this->desiredIncomeNotSet(), 'path' => 'app_form_desired_income'],
             'assetsNotSet' => ['result' => $this->assetsNotSet(), 'path' => 'app_form_assets'],
         ];
-        return array_merge($recommendations, $this->addType($newRecommendations, 2));
+        return array_merge($recommendations, $this->addType($newRecommendations, self::errorType));
     }
 
     private function getAdvancedRecommendations(array $recommendations): array
@@ -33,9 +36,10 @@ readonly class RecommendationService
         $newRecommendations = [
             'salaryTooLow' => ['result' => $this->salaryTooLow(), 'path' => 'app_form_salary'],
             'savingsRateTooLow' => ['result' => $this->savingsRateTooLow(), 'path' => 'app_form_savings_rate'],
-            'yearsToGoalTooBig' => ['result' => $this->yearsToGoalTooBig(), 'path' => 'app_form_desired_income'],
+            'yearsToGoalTooHigh' => ['result' => $this->yearsToGoalTooHigh(), 'path' => 'app_form_desired_income'],
+            'opportunityCostsTooHigh' => ['result' => $this->opportunityCostsTooHigh(), 'path' => 'app_form_assets'],
         ];
-        return array_merge($recommendations, $this->addType($newRecommendations, 1));
+        return array_merge($recommendations, $this->addType($newRecommendations, self::warningType));
     }
 
     private function addType(array $recommendations, int $type): array
@@ -54,9 +58,9 @@ readonly class RecommendationService
         $warningFalse = [];
 
         foreach ($recommendations as $key => $value) {
-            if ($value['type'] === 2) {
+            if ($value['type'] === self::errorType) {
                 $value['result'] ? $errorTrue[$key] = $value : $errorFalse[$key] = $value;
-            } elseif ($value['type'] === 1) {
+            } elseif ($value['type'] === self::warningType) {
                 $value['result'] ? $warningTrue[$key] = $value : $warningFalse[$key] = $value;
             }
         }
@@ -129,12 +133,23 @@ readonly class RecommendationService
             return false;
         }
 
-        $adequateSalary = 450 * 100;
+        $adequateSalary = 1500 * 100;
         return $salary <= $adequateSalary;
     }
 
-    private function yearsToGoalTooBig(): bool
+    private function yearsToGoalTooHigh(): bool
     {
         return $this->calculator->getYearsToGoal() >= 50;
+    }
+
+    private function opportunityCostsTooHigh(): bool
+    {
+        $years = $this->calculator->getYearsToGoal();
+        $withCash = $this->calculator->calculateEndAmountForYears($years);
+        $overrideCash = $this->calculator->calculateEndAmountForYears($years, true);
+        $opportunityCosts = $overrideCash - $withCash;
+
+        $ratio = $opportunityCosts / $withCash;
+        return $ratio > 0.15 || $opportunityCosts > 10000;
     }
 }
