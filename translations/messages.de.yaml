@@ -127,3 +127,26 @@ Register now: 'Jetzt registrieren'
 or: 'oder'
 Desired income not inflation adjusted: 'Einkommen nicht inflationsbereinigt'
 toggle_advanced_settings: 'Erweiterte Einstellungen'
+Recommendations: 'Smart-Check'
+recommendation:
+  assetsNotSet:
+    yes: 'Vermögenswerte sind nicht gesetzt'
+    no: 'Vermögenswerte sind gesetzt'
+  salaryNotSet:
+    yes: 'Gehalt ist nicht gesetzt'
+    no: 'Gehalt ist gesetzt'
+  savingsRateNotSet:
+    yes: 'Sparrate ist nicht gesetzt'
+    no: 'Sparrate ist gesetzt'
+  desiredIncomeNotSet:
+    yes: 'Gewünschtes Einkommen ist nicht gesetzt'
+    no: 'Gewünschtes Einkommen ist gesetzt'
+  salaryTooLow:
+    yes: 'Gehalt ist zu niedrig (< 450 €)'
+    no: 'Gehalt ist ausreichend'
+  savingsRateTooLow:
+    yes: 'Die Sparrate ist zu niedrig im Vergleich zu deinem Gehalt (< 20%)'
+    no: 'Die Sparrate ist ein angemessener Wert im Vergleich zu deinem Gehalt'
+  yearsToGoalTooBig:
+    yes: 'Es dauert zu lange dein Ziel zu erreichen (> 50 Jahre)'
+    no: 'Du wirst dein Ziel erreichen'

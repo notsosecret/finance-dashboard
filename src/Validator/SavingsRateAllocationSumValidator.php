@@ -17,6 +17,10 @@ class SavingsRateAllocationSumValidator extends ConstraintValidator
         /* @var $constraint SavingsRateAllocationSum */
 
         $totalSum = 0;
+        if (count($value) === 0) {
+            // allow empty assets
+            return;
+        }
 
         // Loop through each form field in the collection
         foreach ($value as $formField) {

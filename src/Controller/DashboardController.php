@@ -34,6 +34,12 @@ class DashboardController extends AbstractController
         return $this->render('dashboard/assets.html.twig');
     }
 
+    #[Route('/recommendations', name: 'app_dashboard_recommendations')]
+    public function recommendations(): Response
+    {
+        return $this->render('dashboard/recommendations.html.twig');
+    }
+
     #[Route('/overview', name: 'app_dashboard_overview')]
     public function overview(): Response
     {

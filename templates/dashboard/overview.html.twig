@@ -3,6 +3,8 @@
 {% block title %}{{ 'Overview' |trans }}{% endblock %}
 
 {% block body %}
+    {{ component('RecommendationStatus') }}
+    <div class="border-t border-grey-300 "></div>
     {{ component('ProgressChart') }}
     <div class="border-t border-grey-300 "></div>
     {{ component('OverviewChart') }}
