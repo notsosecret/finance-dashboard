@@ -6,8 +6,11 @@ use App\Entity\Asset;
 use App\Entity\User;
 use App\Model\AssetTypeEnum;
 use App\Repository\AssetRepository;
+use Psr\Cache\InvalidArgumentException;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Contracts\Cache\ItemInterface;
 
 readonly class UserService
 {
@@ -21,9 +24,18 @@ readonly class UserService
         return $this->security->getUser();
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function getAssets(): array
     {
-        return $this->assetRepository->findBy(['user' => $this->getUser()->getId()]);
+        // TODO add better caching
+        $cache = new FilesystemAdapter();
+        return $cache->get('my_cache_key', function (ItemInterface $item): array {
+            $item->expiresAfter(1);
+            return $this->assetRepository->findBy(['user' => $this->getUser()->getId()]);
+        });
+
     }
 
     public function getAssetsValue(): int

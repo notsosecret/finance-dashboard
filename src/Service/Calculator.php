@@ -70,6 +70,7 @@ readonly class Calculator {
         $limitYears = 999;
         $currentAmount = 0;
         $startSavings = $startingAmount;
+        // TODO: growth rate has to change each year
         $weightedAssetsGrowth = $this->userService->getWeightedAssetsGrowth();
         $weightedAssetsGrowthForSavingsRateAllocation = $this->userService->getWeightedAssetsGrowthForSavingsRateAllocation();
         $modifier = $this->userService->getUser()->getSalaryAdjustmentRate() - $this->userService->getUser()->getInflationAdjustmentRate();
