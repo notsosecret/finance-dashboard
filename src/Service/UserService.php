@@ -31,7 +31,7 @@ readonly class UserService
     {
         // TODO add better caching
         $cache = new FilesystemAdapter();
-        return $cache->get('my_cache_key', function (ItemInterface $item): array {
+        return $cache->get('assets', function (ItemInterface $item): array {
             $item->expiresAfter(1);
             return $this->assetRepository->findBy(['user' => $this->getUser()->getId()]);
         });

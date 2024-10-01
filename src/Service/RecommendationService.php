@@ -146,6 +146,10 @@ readonly class RecommendationService
     {
         $years = $this->calculator->getYearsToGoal();
         $withCash = $this->calculator->calculateEndAmountForYears($years);
+        if (!$withCash) {
+            return false;
+        }
+
         $overrideCash = $this->calculator->calculateEndAmountForYears($years, true);
         $opportunityCosts = $overrideCash - $withCash;
 
