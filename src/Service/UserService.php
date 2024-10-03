@@ -122,7 +122,13 @@ readonly class UserService
             return 8;
         }
 
-        return $asset->getGrowthRate() ?: match ($asset->getType()) {
+        $growthRate = $asset->getGrowthRate();
+
+        if ($growthRate !== null) {
+            return $growthRate;
+        }
+
+        return match ($asset->getType()) {
             AssetTypeEnum::CASH->value => 0,
             AssetTypeEnum::BONDS->value => 2,
             AssetTypeEnum::COMMODITIES->value => 3,

@@ -64,28 +64,26 @@ readonly class Calculator {
         $data['total'][] =  $startingAmount;
         $data['labels'][] = $currentYear;
 
-        if (!$monthlySavingsRate && ($this->getAssetGrowthAdjustmentRateMultiplier() <= $this->getInflationAdjustmentRateMultiplier())) { return $data; }
+        if (!$monthlySavingsRate && ($this->getAssetGrowthAdjustmentRateMultiplier() <= $this->getInflationAdjustmentRateMultiplier())) {
+            return $data;
+        }
 
         $years = 0;
         $limitYears = 999;
 
         $assets = $this->userService->getAssetsForCalculation();
-        $modifier = $this->userService->getUser()->getSalaryAdjustmentRate() - $this->userService->getUser()->getInflationAdjustmentRate();
-
         $currentAmount = 0;
         while ($currentAmount  < $goalAmount) {
-            $currentAmount = 0;
-            foreach($assets as &$asset) {
-                $asset['value'] = $asset['value'] * (1 + ($modifier + $asset['rate']) / 100);
-                $asset['value'] = $asset['value'] + ($user->getSavingsRate() / 100 * 12 * $asset['savingsRateAllocation'] / 100);
-                $currentAmount = $currentAmount + $asset['value'];
-            }
+            $this->updateAssetsForYear($assets);
+            $currentAmount = $this->calculateTotalAmount($assets);
 
             $years++;
             $data['total'][] = $currentAmount;
-            $data['savings'][] = $startingAmount + ($monthlySavingsRate * pow(1 + $modifier / 100, $years)) * 12 * $years;
+            $data['savings'][] = $startingAmount + ($monthlySavingsRate * pow(1 + $this->getModifier() / 100, $years)) * 12 * $years;
             $data['labels'][] = $currentYear + $years;
-            if ($years > $limitYears) {break;}
+            if ($years > $limitYears) {
+                break;
+            }
         }
 
         return $data;
@@ -93,22 +91,38 @@ readonly class Calculator {
 
     public function calculateEndAmountForYears(int $years, bool $overrideCashGrowthRate = false): float
     {
-        $user = $this->userService->getUser();
-
         $assets = $this->userService->getAssetsForCalculation($overrideCashGrowthRate);
-        $modifier = $user->getSalaryAdjustmentRate() - $user->getInflationAdjustmentRate();
-
         $currentAmount = 0;
         for ($year = 1; $year <= $years; $year++) {
-            $currentAmount = 0;
-            foreach($assets as &$asset) {
-                $asset['value'] = $asset['value'] * (1 + ($modifier + $asset['rate']) / 100);
-                $asset['value'] = $asset['value'] + ($user->getSavingsRate() / 100 * 12 * $asset['savingsRateAllocation'] / 100);
-                $currentAmount = $currentAmount + $asset['value'];
-            }
+            $this->updateAssetsForYear($assets);
+            $currentAmount = $this->calculateTotalAmount($assets);
         }
-
         return $currentAmount;
+    }
+
+    private function updateAssetsForYear(array &$assets): void
+    {
+        $modifier = $this->getModifier();
+        $savingsRate = $this->userService->getUser()->getSavingsRate();
+        foreach ($assets as &$asset) {
+            $asset['value'] = $asset['value'] * (1 + ($modifier + $asset['rate']) / 100);
+            $asset['value'] += ($savingsRate / 100 * 12 * $asset['savingsRateAllocation'] / 100);
+        }
+    }
+
+    private function calculateTotalAmount(array $assets): float
+    {
+        $totalAmount = 0;
+        foreach ($assets as $asset) {
+            $totalAmount += $asset['value'];
+        }
+        return $totalAmount;
+    }
+
+    public function getModifier(): ?string
+    {
+
+        return $this->userService->getUser()->getSalaryAdjustmentRate() - $this->userService->getUser()->getInflationAdjustmentRate();
     }
 
     public function getOpportunityCostsForYears($years = 1): float|int
