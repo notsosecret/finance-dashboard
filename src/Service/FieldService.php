@@ -141,7 +141,7 @@ readonly class FieldService {
         return array_merge($config, [
             [
                 'label' => $this->translator->trans('Current income'),
-                'value' => round($this->userService->getAssetsValue() / 100 / 12 * $user->getSafeWithdrawalRate()),
+                'value' => round($this->userService->getAssetsValue() / 100 / 12 * $user->getSafeWithdrawalRate()), // TODO this does not account for cash assets
                 'valueLabel' => '€',
                 'tooltip' => $this->translator->trans('tooltip.currentIncome')
             ],

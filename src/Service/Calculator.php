@@ -68,23 +68,25 @@ readonly class Calculator {
 
         $years = 0;
         $limitYears = 999;
-        $currentAmount = 0;
-        $startSavings = $startingAmount;
-        // TODO: growth rate has to change each year
-        $weightedAssetsGrowth = $this->userService->getWeightedAssetsGrowth();
-        $weightedAssetsGrowthForSavingsRateAllocation = $this->userService->getWeightedAssetsGrowthForSavingsRateAllocation();
+
+        $assets = [];
+        foreach ($this->userService->getAssets() as $asset) {
+            $assets[] = ['value' => $asset->getValue() / 100, 'rate' => $this->userService->matchAssetTypeToGrowth($asset), 'savingsRateAllocation' => $asset->getSavingsRateAllocation()];
+        }
         $modifier = $this->userService->getUser()->getSalaryAdjustmentRate() - $this->userService->getUser()->getInflationAdjustmentRate();
 
-        while ($currentAmount + $startingAmount < $goalAmount) {
-            // Calculate the currently set assets
-            $startingAmount = $startingAmount * (1 + ($modifier + $weightedAssetsGrowth) / 100);
-            // Calculate the future savings rates
-            $currentAmount =
-                ($currentAmount + $monthlySavingsRate * 12) * (1 + ($modifier + $weightedAssetsGrowthForSavingsRateAllocation) / 100);
+        $currentAmount = 0;
+        while ($currentAmount  < $goalAmount) {
+            $currentAmount = 0;
+            foreach($assets as &$asset) {
+                $asset['value'] = $asset['value'] * (1 + ($modifier + $asset['rate']) / 100);
+                $asset['value'] = $asset['value'] + ($user->getSavingsRate() / 100 * 12 * $asset['savingsRateAllocation'] / 100);
+                $currentAmount = $currentAmount + $asset['value'];
+            }
 
             $years++;
-            $data['total'][] = $startingAmount + $currentAmount;
-            $data['savings'][] = $startSavings + ($monthlySavingsRate * pow(1 + $modifier / 100, $years)) * 12 * $years;
+            $data['total'][] = $currentAmount;
+            $data['savings'][] = $startingAmount + ($monthlySavingsRate * pow(1 + $modifier / 100, $years)) * 12 * $years;
             $data['labels'][] = $currentYear + $years;
             if ($years > $limitYears) {break;}
         }
@@ -95,20 +97,22 @@ readonly class Calculator {
     public function calculateEndAmountForYears(int $years, bool $overrideCashGrowthRate = false): float
     {
         $user = $this->userService->getUser();
-        $monthlySavingsRate = $this->userService->getTotalMonthlySavingsRateForAssets() / 100;
         $startingAmount = $this->userService->getAssetsValue();
 
-        $currentAmount = 0;
-        $weightedAssetsGrowth = $this->userService->getWeightedAssetsGrowth($overrideCashGrowthRate);
-        $weightedAssetsGrowthForSavingsRateAllocation = $this->userService->getWeightedAssetsGrowthForSavingsRateAllocation();
+        $assets = [];
+        foreach ($this->userService->getAssets() as $asset) {
+            $assets[] = ['value' => $asset->getValue() / 100, 'rate' => $this->userService->matchAssetTypeToGrowth($asset, $overrideCashGrowthRate), 'savingsRateAllocation' => $asset->getSavingsRateAllocation()];
+        }
         $modifier = $user->getSalaryAdjustmentRate() - $user->getInflationAdjustmentRate();
 
+        $currentAmount = 0;
         for ($year = 1; $year <= $years; $year++) {
-            // Grow the starting assets
-            $startingAmount = $startingAmount * (1 + ($modifier + $weightedAssetsGrowth) / 100);
-
-            // Accumulate savings with growth applied to the savings rate
-            $currentAmount = ($currentAmount + $monthlySavingsRate * 12) * (1 + ($modifier + $weightedAssetsGrowthForSavingsRateAllocation) / 100);
+            $currentAmount = 0;
+            foreach($assets as &$asset) {
+                $asset['value'] = $asset['value'] * (1 + ($modifier + $asset['rate']) / 100);
+                $asset['value'] = $asset['value'] + ($user->getSavingsRate() / 100 * 12 * $asset['savingsRateAllocation'] / 100);
+                $currentAmount = $currentAmount + $asset['value'];
+            }
         }
 
         return $startingAmount + $currentAmount;
