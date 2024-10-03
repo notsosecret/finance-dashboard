@@ -69,10 +69,7 @@ readonly class Calculator {
         $years = 0;
         $limitYears = 999;
 
-        $assets = [];
-        foreach ($this->userService->getAssets() as $asset) {
-            $assets[] = ['value' => $asset->getValue() / 100, 'rate' => $this->userService->matchAssetTypeToGrowth($asset), 'savingsRateAllocation' => $asset->getSavingsRateAllocation()];
-        }
+        $assets = $this->userService->getAssetsForCalculation();
         $modifier = $this->userService->getUser()->getSalaryAdjustmentRate() - $this->userService->getUser()->getInflationAdjustmentRate();
 
         $currentAmount = 0;
@@ -97,12 +94,8 @@ readonly class Calculator {
     public function calculateEndAmountForYears(int $years, bool $overrideCashGrowthRate = false): float
     {
         $user = $this->userService->getUser();
-        $startingAmount = $this->userService->getAssetsValue();
 
-        $assets = [];
-        foreach ($this->userService->getAssets() as $asset) {
-            $assets[] = ['value' => $asset->getValue() / 100, 'rate' => $this->userService->matchAssetTypeToGrowth($asset, $overrideCashGrowthRate), 'savingsRateAllocation' => $asset->getSavingsRateAllocation()];
-        }
+        $assets = $this->userService->getAssetsForCalculation($overrideCashGrowthRate);
         $modifier = $user->getSalaryAdjustmentRate() - $user->getInflationAdjustmentRate();
 
         $currentAmount = 0;
@@ -115,7 +108,7 @@ readonly class Calculator {
             }
         }
 
-        return $startingAmount + $currentAmount;
+        return $currentAmount;
     }
 
     public function getOpportunityCostsForYears($years = 1): float|int

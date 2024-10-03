@@ -130,4 +130,16 @@ readonly class UserService
             default => 0,
         };
     }
+
+    public function getAssetsForCalculation(bool $overrideCashGrowthRate = false): array
+    {
+        $assets = [];
+        foreach ($this->getAssets() as $asset) {
+            $assets[] = [
+                'value' => $asset->getValue() / 100,
+                'rate' => $this->matchAssetTypeToGrowth($asset, $overrideCashGrowthRate),
+                'savingsRateAllocation' => $asset->getSavingsRateAllocation()];
+        }
+        return $assets;
+    }
 }
