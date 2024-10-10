@@ -2,6 +2,9 @@
 
 namespace App\Service;
 
+use Symfony\Component\Cache\Adapter\FilesystemAdapter;
+use Symfony\Contracts\Cache\ItemInterface;
+
 readonly class Calculator {
     public function __construct(private UserService $userService)
     {
@@ -46,6 +49,15 @@ readonly class Calculator {
     }
 
     public function generateDataForChart($desiredIncome = null): array
+    {
+        $cache = new FilesystemAdapter();
+        return $cache->get('data_' . ($desiredIncome ? strval($desiredIncome) : "default"), function (ItemInterface $item) use ($desiredIncome): array {
+            $item->expiresAfter(2);
+            return $this->cachedGenerateDataForChart($desiredIncome);
+        });
+    }
+
+    public function cachedGenerateDataForChart($desiredIncome = null): array
     {
         $user = $this->userService->getUser();
         $monthlySavingsRate = $this->userService->getTotalMonthlySavingsRateForAssets() / 100;
