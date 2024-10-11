@@ -31,8 +31,9 @@ readonly class UserService
     {
         // TODO add better caching
         $cache = new FilesystemAdapter();
-        return $cache->get('assets', function (ItemInterface $item): array {
-            $item->expiresAfter(2);
+        $key = "assets" . $this->generateUserCacheKey();
+        return $cache->get($key, function (ItemInterface $item): array {
+            $item->expiresAfter(1);
             return $this->assetRepository->findBy(['user' => $this->getUser()->getId()]);
         });
 
@@ -147,5 +148,10 @@ readonly class UserService
                 'savingsRateAllocation' => $asset->getSavingsRateAllocation()];
         }
         return $assets;
+    }
+
+    public function generateUserCacheKey(): string
+    {
+        return "_userId_" . $this->getUser()->getId();
     }
 }
