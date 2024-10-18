@@ -6,6 +6,8 @@ use App\Entity\Asset;
 use App\Entity\User;
 use App\Model\AssetTypeEnum;
 use App\Repository\AssetRepository;
+use DateTime;
+use Doctrine\ORM\EntityManagerInterface;
 use Psr\Cache\InvalidArgumentException;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Cache\Adapter\FilesystemAdapter;
@@ -16,12 +18,15 @@ readonly class UserService
 {
     public function __construct(
         private Security        $security,
-        private AssetRepository $assetRepository
+        private AssetRepository $assetRepository,
+        private EntityManagerInterface $entityManager
     ) {}
 
     public function getUser(): UserInterface|User
     {
-        return $this->security->getUser();
+        $user = $this->security->getUser();
+        $this->updateLastSeen($user);
+        return $user;
     }
 
     /**
@@ -29,9 +34,8 @@ readonly class UserService
      */
     public function getAssets(): array
     {
-        // TODO add better caching
         $cache = new FilesystemAdapter();
-        $key = "assets" . $this->generateUserCacheKey();
+        $key = $this->generateUserCacheKey("assets");
         return $cache->get($key, function (ItemInterface $item): array {
             $item->expiresAfter(1);
             return $this->assetRepository->findBy(['user' => $this->getUser()->getId()]);
@@ -150,8 +154,28 @@ readonly class UserService
         return $assets;
     }
 
-    public function generateUserCacheKey(): string
+    public function generateUserCacheKey(string $key): string
     {
-        return "_userId_" . $this->getUser()->getId();
+        return $key . "userId" . $this->getUser()->getId();
+    }
+
+    public function updateLastSeen(User $user): void
+    {
+        $updateIntervalSeconds = 60;
+
+        $now = new DateTime();
+        $lastSeen = $user->getLastSeen();
+        if ($lastSeen) {
+            $difference = $now->diff($lastSeen);
+            $differenceSeconds = ($difference->days * 24 * 60 * 60) +
+                ($difference->h * 60 * 60) +
+                ($difference->i * 60) +
+                $difference->s;
+        }
+        if (!isset($differenceSeconds) || $differenceSeconds > $updateIntervalSeconds) {
+            $user->setLastSeen($now);
+            $this->entityManager->persist($user);
+            $this->entityManager->flush();
+        }
     }
 }

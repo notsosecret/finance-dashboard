@@ -51,7 +51,8 @@ readonly class Calculator {
     public function generateDataForChart($desiredIncome = null): array
     {
         $cache = new FilesystemAdapter();
-        $key = "data_". ($desiredIncome ? strval($desiredIncome) : "default") . $this->userService->generateUserCacheKey();
+        $keyParameters = ($desiredIncome ? strval($desiredIncome) : "default");
+        $key = $this->userService->generateUserCacheKey("data") . $keyParameters;
         return $cache->get($key, function (ItemInterface $item) use ($desiredIncome): array {
             $item->expiresAfter(1);
             return $this->cachedGenerateDataForChart($desiredIncome);

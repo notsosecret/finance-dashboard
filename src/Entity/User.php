@@ -69,6 +69,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(nullable: true)]
     private ?bool $wizardCompleted = null;
 
+    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    private ?\DateTimeInterface $lastSeen = null;
+
     public function __construct()
     {
         $this->asset = new ArrayCollection();
@@ -283,6 +286,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setWizardCompleted(?bool $wizardCompleted): static
     {
         $this->wizardCompleted = $wizardCompleted;
+
+        return $this;
+    }
+
+    public function getLastSeen(): ?\DateTimeInterface
+    {
+        return $this->lastSeen;
+    }
+
+    public function setLastSeen(?\DateTimeInterface $lastSeen): static
+    {
+        $this->lastSeen = $lastSeen;
 
         return $this;
     }
