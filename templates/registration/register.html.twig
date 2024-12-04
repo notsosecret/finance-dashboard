@@ -9,7 +9,7 @@
                 <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
             {% endfor %}
 
-            <h1>{{ 'Register' |trans }}</h1>
+            <h1>{{ 'Please register' |trans }}</h1>
 
             {{ form_errors(registrationForm) }}
 
@@ -17,7 +17,7 @@
             {{ form_row(registrationForm.plainPassword, {
                 label: 'Password'
             }) }}
-            {{ form_row(registrationForm.agreeTerms) }}
+            {# form_row(registrationForm.agreeTerms) #}
             {{ form_row(registrationForm.submit) }}
         </div>
     {{ form_end(registrationForm) }}
