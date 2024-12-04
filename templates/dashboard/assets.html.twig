@@ -8,16 +8,19 @@
         'valueLabel': '€',
     },
     {
-        'label': 'Current savings rate' |trans,
-        'href': path('app_form_savings_rate'),
-        'value': app.user.savingsRate / 100,
-        'valueLabel': '€',
+        'label': 'Value increase' |trans,
+        'value': (assetIncrease(1, true) / assetsValue() * 100) |round,
+        'valueLabel': '% p.a.',
     },
     {
-        'label': 'Savings rate / idle relation' |trans,
-        'value': (assetIncrease(1, false) / assetIncrease(1, true) * 100) |round,
-        'valueLabel': '%',
-        'tooltip': 'tooltip.dashboard.assets.relation'|trans,
+        'label': 'Savings rate increase' |trans,
+        'value': ((assetIncrease(1, false) - assetIncrease(1, true)) / assetsValue() * 100) |round,
+        'valueLabel': '% p.a.',
+    },
+    {
+        'label': 'Total increase' |trans,
+        'value': (assetIncrease(1, false) / assetsValue() * 100) |round,
+        'valueLabel': '% p.a.',
     }
 ] %}
 
@@ -68,7 +71,54 @@
     },
 ] %}
 
-{% set increase = [
+{% set savings_rate_increase = [
+    {
+        'label': 'Increase' |trans ~ ' ' ~ 'per year' |trans,
+        'value': formatNumber(assetIncrease(1) - assetIncrease(1, true)),
+        'valueLabel': '€',
+    },
+    {
+        'label': 'Δ ' ~ ' ' ~ 'per year' |trans,
+        'value': formatNumber(deltaAssetIncrease(1) - deltaAssetIncrease(1, true)),
+        'valueLabel': '€',
+        'tooltip': 'tooltip.delta'|trans
+    },
+    {
+        'label': 'Increase' |trans ~ ' ' ~ 'per month' |trans,
+        'value': formatNumber(assetIncrease(12) - assetIncrease(12, true)),
+        'valueLabel': '€',
+    },
+    {
+        'label': 'Δ ' ~ 'per month' |trans,
+        'value': formatNumber(deltaAssetIncrease(12) - deltaAssetIncrease(12, true)),
+        'valueLabel': '€',
+        'tooltip': 'tooltip.delta'|trans
+    },
+    {
+        'label': 'Increase' |trans ~ ' ' ~ 'per day' |trans,
+        'value': formatNumber(assetIncrease(365) - assetIncrease(365, true)),
+        'valueLabel': '€',
+    },
+    {
+        'label': 'Δ ' ~ ' ' ~ 'per day' |trans,
+        'value': formatNumber(deltaAssetIncrease(365) - deltaAssetIncrease(365, true), null, 100),
+        'valueLabel': 'cent',
+        'tooltip': 'tooltip.delta'|trans
+    },
+    {
+        'label': 'Increase' |trans ~ ' ' ~ 'per work day' |trans,
+        'value': formatNumber(assetIncrease(250) - assetIncrease(250, true)),
+        'valueLabel': '€',
+    },
+    {
+        'label': 'Δ ' ~ ' ' ~ 'per work day' |trans,
+        'value': formatNumber(deltaAssetIncrease(250) - deltaAssetIncrease(250, true), null, 100),
+        'valueLabel': 'cent',
+        'tooltip': 'tooltip.delta'|trans
+    },
+] %}
+
+{% set total_increase = [
     {
         'label': 'Increase' |trans ~ ' ' ~ 'per year' |trans,
         'value': formatNumber(assetIncrease(1)),
@@ -124,15 +174,21 @@
             {{ include('custom-components/field.html.twig', {'field': field}) }}
         {% endfor %}
     </div>
-    <div class="text-2xl px-3">{{ 'Idle increase' |trans }}</div>
+    <div class="text-2xl px-3">{{ 'Value increase' |trans }}</div>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3 flex-b">
     {% for field in idle_increase %}
         {{ include('custom-components/field.html.twig', {'field': field}) }}
     {% endfor %}
     </div>
-    <div class="text-2xl px-3">{{ 'Increase including savings rate' |trans }}</div>
+    <div class="text-2xl px-3">{{ 'Savings rate increase' |trans }}</div>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3 flex-b">
-        {% for field in increase %}
+        {% for field in savings_rate_increase %}
+            {{ include('custom-components/field.html.twig', {'field': field}) }}
+        {% endfor %}
+    </div>
+    <div class="text-2xl px-3">{{ 'Total increase' |trans }}</div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center p-3 flex-b">
+        {% for field in total_increase %}
             {{ include('custom-components/field.html.twig', {'field': field}) }}
         {% endfor %}
     </div>
