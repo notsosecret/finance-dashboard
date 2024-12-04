@@ -71,7 +71,7 @@ readonly class ChartService
     {
         return [
             'maintainAspectRatio' => false,
-            'animation' => true,
+            'animation' => false,
             'indexAxis' => 'y',
             'plugins' => [
                 'legend' => ['display' => false],
@@ -95,7 +95,7 @@ readonly class ChartService
         return [
             'color' => '#fff',
             'maintainAspectRatio' => false,
-            'animation' => true,
+            'animation' => false,
             'scales' => [
                 'y' => [
                     'ticks' => ['color' => '#fff'],
