@@ -61,6 +61,7 @@ Password: 'Passwort'
 Please sign in: 'Bitte melden Sie sich an'
 Remember me: 'Erinnere dich an mich'
 Agree terms: 'Ich stimme den Nutzungsbedingungen zu'
+Email: 'E-Mail-Adresse'
 form:
   startDate:
     label: 'Setze ein ungefähres Datum seit dem du investierst.'
@@ -68,6 +69,10 @@ form:
     agreeTerms:
       constraint:
         isTrue: 'Du musst den Nutzungsbedingungen zustimmen.'
+    password:
+      constraint:
+        notBlank: 'Das Passwort darf nicht leer sein.'
+        length: 'Das Passwort muss mindestens limit Zeichen haben.'
   asset:
     savingsRateAllocation:
       placeholder: '% der Sparrate'
