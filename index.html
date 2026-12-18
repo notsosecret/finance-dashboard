@@ -181,6 +181,7 @@ a.rec:hover{border-color:var(--s1)}
 /* Tabellen (Vermögen), Profil, Banner */
 .tcard{padding:6px 8px}
 .tcard .tbl th{position:static}
+details.taxdet{margin-top:22px}details.taxdet summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;cursor:pointer;list-style:none;margin-bottom:10px}details.taxdet summary::-webkit-details-marker{display:none}details.taxdet summary h2{margin:0}details.taxdet summary svg{flex:none;transition:transform .15s}details.taxdet[open] summary svg{transform:rotate(90deg)}
 details.adv{margin-top:16px}
 details.adv summary{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);font-weight:600;font-size:.9rem;cursor:pointer;list-style:none}
 details.adv summary::-webkit-details-marker{display:none}
@@ -343,8 +344,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <div class="head"><h1>Gehalt</h1></div>
     <div class="card sh" id="salHero"></div>
     <div class="stats" data-fields="salary"></div>
-    <div class="sec"><h2 id="taxH"></h2></div>
-    <div class="card" id="taxCard"></div>
+    <details class="taxdet" id="taxDet"><summary><h2 id="taxH"></h2><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="card" id="taxCard"></div></details>
     <div class="sec"><h2>Gehaltsverlauf</h2></div>
     <div class="card tcl" id="shCard"></div>
     <div class="sec"><h2>Steuererklärung (Schätzung)</h2></div>
@@ -417,7 +417,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 4.5 · Stand 18.12.2026 18:34</p>
+  <p id="ver">Version 4.6 · Stand 18.12.2026 18:36</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
