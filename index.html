@@ -338,6 +338,10 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <div class="stats" data-fields="salary"></div>
     <div class="sec"><h2 id="taxH"></h2></div>
     <div class="card" id="taxCard"></div>
+    <div class="sec"><h2>Gehaltsverlauf</h2></div>
+    <div class="card tcl" id="shCard"></div>
+    <div class="sec"><h2>Steuererklärung (Schätzung)</h2></div>
+    <div class="card tcl" id="stCard"></div>
     <div class="sec"><h2>Monatliche Ausgaben</h2></div>
     <div class="card" id="exCard"></div>
   </section>
@@ -396,7 +400,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 3.6 · Stand 18.12.2026 15:39</p>
+  <p id="ver">Version 3.7 · Stand 18.12.2026 16:41</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -418,7 +422,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
    RecommendationService.php und FieldService.php der alten App.
    ========================================================================= */
 const KEY='finboy';
-const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null,pension:null,wtax:null,events:[],partner:null};
+const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null,pension:null,wtax:null,events:[],partner:null,salaryLog:[]};
 const TYPES={stocks:{label:'Aktien',rate:8},commodities:{label:'Rohstoffe',rate:3},bonds:{label:'Anleihen',rate:2},cash:{label:'Geld',rate:0},property:{label:'Immobilie',rate:2},debt:{label:'Kredit / Schulden',rate:3.5}};
 const OPP_RATE=8; // Rendite, mit der Bargeld als Opportunität verglichen wird
 
@@ -431,6 +435,7 @@ function load(){
   u.wtax=(u.wtax&&typeof u.wtax==='object')?{on:!!u.wtax.on,gs:Math.min(100,Math.max(0,+u.wtax.gs||0)),tf:+u.wtax.tf===30?30:0,pb:+u.wtax.pb===2000?2000:1000}:null;
   u.events=(Array.isArray(u.events)?u.events:[]).filter(x=>x&&isFinite(+x.amount)&&+x.year>=2000&&+x.year<=2300).slice(0,12).map(x=>({id:String(x.id||Math.random().toString(36).slice(2,8)),name:String(x.name||'').slice(0,30),kind:x.kind==='sav'?'sav':'once',year:Math.round(+x.year),amount:+x.amount,years:Math.max(1,Math.min(60,Math.round(+x.years)||1))}));
   u.partner=(u.partner&&typeof u.partner==='object'&&u.partner.on)?{on:true,name:String(u.partner.name||'').slice(0,30),salary:Math.max(0,+u.partner.salary||0),savings:Math.max(0,+u.partner.savings||0)}:null;
+  u.salaryLog=(Array.isArray(u.salaryLog)?u.salaryLog:[]).filter(x=>x&&/^\d{4}-\d\d$/.test(x.date)&&isFinite(+x.net)&&+x.net>0).slice(0,240).map(x=>({date:x.date,gross:Math.max(0,+x.gross||0),net:+x.net})).sort((a,b)=>a.date<b.date?-1:1);
   u.checkup=/^\d{4}-\d\d-\d\d$/.test(u.checkup)?u.checkup:null;
   u.age=(+u.age>=16&&+u.age<=110)?Math.round(+u.age):null;
   u.assets=Array.isArray(u.assets)?u.assets.map(normAsset).filter(Boolean):[];
@@ -538,7 +543,7 @@ const D={
 'Bitte gib gültige Zahlen ein.':'Please enter valid numbers.','Bitte wähle ein Datum.':'Please choose a date.','Bitte gib eine gültige Zahl ein.':'Please enter a valid number.','Der Wert muss größer oder gleich 0 sein.':'The value must be 0 or greater.','Der Wert muss größer als 0 sein.':'The value must be greater than 0.',
 'Ausblenden':'Hide','Im Diagramm':'Show on chart','Eintrag löschen':'Delete entry','Szenario löschen':'Delete scenario','Fin-Boy Sicherung':'Fin-Boy backup','Ersteinrichtung · Fin-Boy':'Setup · Fin-Boy'
 };
-Object.assign(D,{'Was ist das?':'What is this?','Jetzt eintragen':'Log now','Erinnere mich, wenn ein neuer Monat beginnt':'Remind me when a new month begins','Monatliche Kalender-Erinnerung laden':'Download monthly calendar reminder','Werkzeuge':'Tools','Kleine Rechner rund um dein Ziel. Jeder erklärt sich selbst, die Werte merkt sich der Browser.':'Small calculators around your goal. Each explains itself, and the browser remembers your values.','Plan teilen':'Share your plan','Plan ansehen':'View plan','Plan':'Plan','Drucken / als PDF speichern':'Print / save as PDF','Zusammenfassung teilen':'Share summary','Zurück':'Back',
+Object.assign(D,{'Gehaltsverlauf':'Salary history','Steuererklärung (Schätzung)':'Tax return (estimate)','Was ist das?':'What is this?','Jetzt eintragen':'Log now','Erinnere mich, wenn ein neuer Monat beginnt':'Remind me when a new month begins','Monatliche Kalender-Erinnerung laden':'Download monthly calendar reminder','Werkzeuge':'Tools','Kleine Rechner rund um dein Ziel. Jeder erklärt sich selbst, die Werte merkt sich der Browser.':'Small calculators around your goal. Each explains itself, and the browser remembers your values.','Plan teilen':'Share your plan','Plan ansehen':'View plan','Plan':'Plan','Drucken / als PDF speichern':'Print / save as PDF','Zusammenfassung teilen':'Share summary','Zurück':'Back',
 'Eine Seite mit deinem Ziel, den wichtigsten Zahlen und den Annahmen. Zum Drucken, als PDF speichern oder teilen.':'One page with your goal, the key numbers and the assumptions. Print it, save it as a PDF or share it.','Ereignisse':'Events','Paarmodus':'Couples mode','Rente und Steuern':'Pension and taxes','Immobilie':'Property','Kredit / Schulden':'Loan / debt','Monatliche Ausgaben':'Monthly expenses','Jahres-Check-up':'Yearly check-up','Check-up starten':'Start check-up','Deine erfassten Ausgaben':'Your tracked expenses',
 'Einmal im Jahr alle Werte auf den aktuellen Stand bringen. Das dauert eine Minute und hält den Plan ehrlich.':'Once a year, bring all values up to date. It takes a minute and keeps the plan honest.',
 'Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.':'Enter the outstanding amount as a positive number. The return here is the interest rate, and a share of your savings acts as repayment.'});
@@ -1388,7 +1393,7 @@ document.getElementById('rpShare').addEventListener('click',async()=>{
 });
 
 /* ---------- Werkzeuge (Notgroschen, FIRE-Varianten, Schuldentilgung, Miete oder Kauf) ---------- */
-const TD={coast:{age:60},bar:{inc:1000},debt:{extra:100},alloc:{stocks:70,bonds:20,commodities:5,cash:5},tax:{used:0,vol:0},rb:{price:400000,eq:80000,rate:3.8,amort:2,fees:9,upkeep:1.2,appr:2,rent:1300,rentInc:2,ret:6,years:25}};
+const TD={st:{km:0,dc:200,ho:0,gear:0,other:0,don:0,rue:0},coast:{age:60},bar:{inc:1000},debt:{extra:100},alloc:{stocks:70,bonds:20,commodities:5,cash:5},tax:{used:0,vol:0},rb:{price:400000,eq:80000,rate:3.8,amort:2,fees:9,upkeep:1.2,appr:2,rent:1300,rentInc:2,ret:6,years:25}};
 const tv=(t,k)=>{const v=(UI.tv&&UI.tv[t]&&UI.tv[t][k]);return v===undefined||v===null||isNaN(v)?TD[t][k]:+v};
 function monthsText(m){if(!isFinite(m))return tl('nie','never');const y=Math.floor(m/12),r=m%12;return y?tl(`${y} J. ${r} Mon.`,`${y} y ${r} mo`):tl(`${r} Monate`,`${r} months`)}
 function debtPlan(strategy,extra){
@@ -1527,6 +1532,69 @@ function renderCsv(){
     document.getElementById('csvUse').onclick=()=>{if(!needSave())return;U=load();U.expenses=ent.map(([k,v])=>({name:k,amount:Math.round(v)}));save();EXR=null;toast(tl('Ausgaben übernommen (Gehalt-Seite)','Expenses saved (Salary page)'))}};
   document.getElementById('csvFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const r=parseBank(String(rd.result));if(!r||!r.n){out.innerHTML=`<p class="err">${tl('Ich konnte keine Ausgaben erkennen. Die Datei braucht Spalten für Datum und Betrag.','I could not find any spending. The file needs columns for date and amount.')}</p>`;CSVR=null;return}CSVR=r;show()};rd.readAsText(f,'utf-8')});
   show();
+}
+
+
+/* ---------- Gehaltsverlauf ---------- */
+function renderSalHist(){
+  const el=document.getElementById('shCard'),ym=today().slice(0,7);
+  el.innerHTML=`<p class="intro">${tl('Trage ab und zu dein Gehalt ein, zum Beispiel nach jeder Erhöhung oder einmal im Jahr. Das Diagramm zeigt, ob dein Netto schneller gewachsen ist als die Inflation, also ob du real mehr verdienst.','Log your pay now and then, for example after each raise or once a year. The chart shows whether your net pay grew faster than inflation, meaning whether you really earn more.')}</p>
+  <div class="wi-row"><label for="shDate">${tl('Monat','Month')}</label><input type="month" id="shDate" max="${ym}" value="${ym}"></div>
+  <div class="wi-row" style="margin-top:10px"><label for="shGross">${tl('Brutto pro Monat (€)','Gross per month (€)')}</label><input id="shGross" inputmode="decimal" placeholder="0"></div>
+  <div class="wi-row" style="margin-top:10px"><label for="shNet">${tl('Netto pro Monat (€)','Net per month (€)')}</label><input id="shNet" inputmode="decimal" placeholder="0"></div>
+  <div class="actions"><button class="btn" type="button" id="shAdd">${tl('Eintragen','Add entry')}</button><button class="btn alt" type="button" id="shFill">${tl('Aus Rechner übernehmen','Fill from calculator')}</button></div><div class="err" id="shErr" role="alert"></div><div id="shOut"></div>`;
+  const fill=()=>{const t={...TAXDEF,...(U.tax||{})};if(!(+t.gross>0))return;const R=calcTax(t);document.getElementById('shGross').value=plain(Math.round(R.gross/12));document.getElementById('shNet').value=plain(Math.round(R.net/12))};
+  document.getElementById('shFill').addEventListener('click',fill);
+  document.getElementById('shAdd').addEventListener('click',()=>{
+    const err=document.getElementById('shErr');err.textContent='';if(!needSave())return;
+    const d=document.getElementById('shDate').value,g=num(document.getElementById('shGross').value||'0'),n=num(document.getElementById('shNet').value);
+    if(!/^\d{4}-\d\d$/.test(d)||d>ym){err.textContent=tl('Bitte wähle einen Monat bis heute.','Please choose a month up to today.');return}
+    if(!(n>0)||isNaN(g)||g<0){err.textContent=tl('Bitte gib mindestens das Netto ein.','Please enter at least the net pay.');return}
+    U=load();U.salaryLog=U.salaryLog.filter(x=>x.date!==d);U.salaryLog.push({date:d,gross:g,net:n});U.salaryLog.sort((a,b)=>a.date<b.date?-1:1);save();toast(tl('Eingetragen','Added'));renderSalHist();
+  });
+  showSalHist();
+}
+function showSalHist(){
+  const o=document.getElementById('shOut'),L=U.salaryLog;if(!L.length){o.innerHTML='';return}
+  const mi=d=>+d.slice(0,4)*12+ +d.slice(5)-1,m0=mi(L[0].date),m1=mi(L[L.length-1].date),span=Math.max(1,m1-m0),infl=(+U.inflationAdjustmentRate||0)/100;
+  const ref=m=>L[0].net*Math.pow(1+infl,(m-m0)/12);
+  let html='';
+  if(L.length>1&&m1>m0){
+    const Wd=340,Hd=190,pl=44,pr=10,pt=10,pb=26,hasG=L.some(x=>x.gross>0),mx=Math.max(...L.map(x=>Math.max(x.net,x.gross||0)),ref(m1))*1.08,top=niceMax(mx),bot=Math.max(0,Math.floor(Math.min(...L.map(x=>x.net),ref(m0))*.8/500)*500),X=m=>pl+(m-m0)/span*(Wd-pl-pr),Y=v=>pt+(Hd-pt-pb)*(1-(v-bot)/(top-bot));
+    const line=(f,c,dash,w)=>`<path d="${f.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="${w||2.2}" ${dash?`stroke-dasharray="${dash}"`:''} stroke-linejoin="round" stroke-linecap="round"/>`;
+    const net=L.map(x=>[mi(x.date),x.net]),gr=L.filter(x=>x.gross>0).map(x=>[mi(x.date),x.gross]),rf=[[m0,ref(m0)],[m1,ref(m1)]];
+    let g='';for(let k=0;k<=4;k++){const v=bot+(top-bot)*k/4;g+=`<line x1="${pl}" x2="${Wd-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--border)" stroke-width="1"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="var(--text2)">${v>=1000?nf(v/1000,v%1000?1:0)+'k':nf(v,0)}</text>`}
+    const y0=Math.floor(m0/12),y1=Math.floor(m1/12);for(let y=y0;y<=y1;y++){const mm=y*12;if(mm<m0&&y!==y0)continue;const xx=Math.max(pl,Math.min(Wd-pr,X(Math.max(mm,m0))));g+=`<text x="${xx}" y="${Hd-8}" font-size="10" fill="var(--text2)" text-anchor="${y===y0?'start':'middle'}">${y}</text>`}
+    const area=`<path d="${net.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}L${X(m1)} ${Y(bot)}L${X(m0)} ${Y(bot)}Z" fill="var(--s1)" fill-opacity=".12"/>`;
+    html+=`<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="${tl('Gehaltsverlauf','Salary history')}" style="width:100%;height:auto;margin-top:16px">${g}${area}${line(rf,'var(--text2)','5 4',1.8)}${hasG?line(gr,'var(--s2)','',1.8):''}${line(net,'var(--s1)')}${net.map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3.6" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>${p[1]} €</title></circle>`).join('')}</svg>
+    <div class="leg"><span class="lg" style="cursor:default"><i style="background:var(--s1)"></i>${tl('Netto','Net')}</span>${hasG?`<span class="lg" style="cursor:default"><i style="background:var(--s2)"></i>${tl('Brutto','Gross')}</span>`:''}<span class="lg" style="cursor:default"><i style="background:none;border-top:2px dashed var(--text2);height:0"></i>${tl('Nur Inflation ausgeglichen','Inflation only')}</span></div>`;
+    const yrs=span/12,tot=L[L.length-1].net/L[0].net-1,cagr=Math.pow(1+tot,1/yrs)-1,infT=Math.pow(1+infl,yrs)-1,real=(1+tot)/(1+infT)-1,pc=v=>(v>=0?'+':'−')+nf(Math.abs(v)*100,1)+(EN_?'%':' %');
+    html+=`<div class="kv" style="margin-top:12px"><span>${tl('Netto seit Beginn','Net pay since the start')}</span><b class="${tot>=0?'up':'dn'}">${pc(tot)}</b></div><div class="kv"><span>${tl('Pro Jahr im Schnitt','Average per year')}</span><b>${pc(cagr)}</b></div><div class="kv"><span>${tl(`Inflation im Zeitraum (${nf(infl*100,1)} % p. a. angenommen)`,`Inflation over the period (${nf(infl*100,1)}% p.a. assumed)`)}</span><b>${pc(infT)}</b></div><div class="kv"><span>${tl('Reale Veränderung (Kaufkraft)','Real change (purchasing power)')}</span><b class="${real>=0?'up':'dn'}">${pc(real)}</b></div><p class="help">${real>=0?tl('Dein Netto ist schneller gewachsen als die Preise. Du kannst dir real mehr leisten.','Your net pay grew faster than prices. You can afford more in real terms.'):tl(`Die Inflation hat deine Erhöhungen aufgefressen. Zum Ausgleich wären etwa ${nf(ref(m1),0)} € netto nötig.`,`Inflation has eaten your raises. To keep up you would need about €${nf(ref(m1),0)} net.`)}</p>`;
+  }else html+=`<p class="help">${tl('Trage einen zweiten Zeitpunkt ein, dann erscheint das Diagramm.','Add a second point in time and the chart appears.')}</p>`;
+  html+=`<div class="loglist">${L.slice().reverse().map((x,i)=>{const k=L.length-1-i;return`<div class="logrow"><span class="d">${new Date(x.date+'-01T12:00:00').toLocaleDateString(LOC,{month:'short',year:'numeric'})}</span><span><b>${nf(x.net,0)} €</b> ${tl('netto','net')}${x.gross?` · ${nf(x.gross,0)} € ${tl('brutto','gross')}`:''}</span><button class="btn alt sm" type="button" data-shdel="${k}" aria-label="${tl('Löschen','Delete')}">×</button></div>`}).join('')}</div><div class="actions"><button class="btn alt sm" type="button" id="shUse">${tl('Letztes Netto als aktuelles Gehalt übernehmen','Use latest net as current salary')}</button></div>`;
+  o.innerHTML=html;
+  o.onclick=e=>{const b=e.target.closest('[data-shdel]');if(b&&needSave()){U=load();U.salaryLog.splice(+b.dataset.shdel,1);save();showSalHist()}};
+  document.getElementById('shUse').onclick=()=>{if(!needSave())return;U=load();U.salary=Math.round(L[L.length-1].net);save();toast(tl('Gehalt übernommen','Salary updated'));renderFields(document.getElementById('v-salary'))};
+}
+/* ---------- Steuererklärung: Erstattung schätzen ---------- */
+function stxCalc(){
+  const t={...TAXDEF,...(U.tax||{})};if(!(+t.gross>0)||!(t.mode==='angestellt'||t.mode==='beamter'))return null;
+  const km=Math.max(0,tv('st','km')),dc=Math.max(0,Math.min(366,tv('st','dc'))),ho=Math.max(0,Math.min(210,tv('st','ho'))),gear=tv('st','gear'),other=tv('st','other');
+  const commute=Math.floor(km)*.38*dc,home=ho*6,wk=commute+home+gear+other;
+  const A=calcTax({...t,asm:{wk,spenden:tv('st','don'),rue:tv('st','rue')}}),B=calcTax({...t,asm:{wk:0,spenden:0,rue:0}});
+  const ref=x=>x.asm.paid-(x.asm.tax+x.asm.soli+x.asm.church);
+  return{commute,home,gear,other,wk,A,refund:ref(A),base:ref(B)};
+}
+function renderStx(){
+  const el=document.getElementById('stCard');
+  const f=[['km',tl('Entfernung Wohnung–Arbeit, einfach (km)','One-way distance home to work (km)'),''],['dc',tl('Arbeitstage im Betrieb pro Jahr','Days at the workplace per year'),''],['ho',tl('Homeoffice-Tage pro Jahr (max. 210)','Home-office days per year (max. 210)'),''],['gear',tl('Arbeitsmittel, Fachliteratur, Fortbildung (€)','Work equipment, books, training (€)'),'€'],['other',tl('Sonstige Werbungskosten (€)','Other work-related expenses (€)'),'€'],['don',tl('Spenden (€)','Donations (€)'),'€'],['rue',tl('Rürup- oder Riester-Beiträge (€)','Rürup or Riester contributions (€)'),'€']];
+  el.innerHTML=`<p class="intro">${tl('Wer Werbungskosten über der Pauschale von 1.230 € hat, bekommt oft Geld vom Finanzamt zurück. Trage deine Kosten für das Jahr ein, Fin-Boy rechnet die Veranlagung gegen die schon gezahlte Lohnsteuer aus deinem Brutto-Netto-Rechner. Entfernungspauschale 2026: 0,38 € pro km ab dem ersten Kilometer, Homeoffice-Pauschale 6 € pro Tag bis 1.260 €.','If your work-related expenses exceed the flat 1,230 €, the tax office often pays money back. Enter your yearly costs and Fin-Boy compares the full assessment with the income tax already withheld in your gross-to-net calculator. Commuting allowance 2026: €0.38 per km from the first km, home-office allowance €6 per day up to €1,260.')}</p>`+f.map(([k,lb,u])=>`<div class="wi-row" style="margin-bottom:10px"><label for="sx_${k}">${lb}</label>${u?inp(`id="sx_${k}" data-k="${k}" inputmode="decimal" value="${deNum(tv('st',k))}"`,u):`<input id="sx_${k}" data-k="${k}" inputmode="decimal" value="${deNum(tv('st',k))}">`}</div>`).join('')+`<div class="out" id="sxOut"></div>`;
+  const out=()=>{const r=stxCalc(),o=document.getElementById('sxOut'),t=U.tax;
+    if(!r){o.innerHTML=`<p class="help">${tl('Trage oben im Brutto-Netto-Rechner dein Brutto ein (Angestellte oder Beamte), dann kann ich die Erstattung schätzen.','Enter your gross pay in the gross-to-net calculator above (employees or civil servants) and I can estimate the refund.')}</p>`;return}
+    const e=r.refund,pen=r.wk>1230;
+    o.innerHTML=`<div class="kv"><span>${tl('Entfernungspauschale','Commuting allowance')}</span><b>${nf(r.commute,0)} €</b></div><div class="kv"><span>${tl('Homeoffice-Pauschale','Home-office allowance')}</span><b>${nf(r.home,0)} €</b></div><div class="kv"><span>${tl('Werbungskosten gesamt','Total work-related expenses')}</span><b>${nf(r.wk,0)} €</b></div><div class="kv"><span>${tl('Angesetzt (mind. Pauschale 1.230 €)','Applied (at least the 1,230 € flat rate)')}</span><b>${nf(r.A.asm.wk,0)} €</b></div><div class="kv"><span>${tl('Gezahlte Lohnsteuer, Soli, Kirchensteuer','Withheld tax, solidarity, church tax')}</span><b>${nf(r.A.asm.paid,0)} €</b></div><div class="kv"><span>${tl('Steuer laut Veranlagung','Tax per assessment')}</span><b>${nf(r.A.asm.tax+r.A.asm.soli+r.A.asm.church,0)} €</b></div><div class="taxnet" style="margin-top:12px"><span>${e>=0?tl('Geschätzte Erstattung pro Jahr','Estimated refund per year'):tl('Geschätzte Nachzahlung pro Jahr','Estimated additional payment per year')}</span><b>${nf(Math.abs(e),0)} €</b><small>${pen?tl(`davon ${nf(e-r.base,0)} € durch deine Angaben`,`of which €${nf(e-r.base,0)} from your entries`):tl('Deine Kosten liegen unter der Pauschale, sie bringen nichts extra.','Your costs are below the flat rate, so they add nothing.')}</small></div><p class="help">${tl('Grobe Schätzung für Angestellte ohne Kinderfreibetrag-Günstigerprüfung, außergewöhnliche Belastungen und Nebeneinkünfte. Die Pendlerpauschale ist hier nicht auf 4.500 € gedeckelt (gilt nur ohne Auto). Das Finanzamt entscheidet am Ende.','A rough estimate for employees, without the child-allowance comparison, extraordinary burdens or side income. The commuting allowance is not capped at €4,500 here (the cap applies if you do not drive). The tax office has the final say.')}</p>`};
+  el.querySelectorAll('input[data-k]').forEach(i=>i.addEventListener('input',()=>{const v=num(i.value);if(isNaN(v))return;UI.tv=UI.tv||{};UI.tv.st={...(UI.tv.st||{}),[i.dataset.k]:v};saveUI();out()}));
+  out();
 }
 /* ---------- Jahres-Check-up ---------- */
 function renderCheckup(){
@@ -1673,6 +1741,12 @@ function calcTax(t,bump=0){
   soli=basis<=fr?0:Math.min(.055*basis,.119*(basis-fr));church=t.church?basis*st[2]/100:0;
   agTotal=A+(beamter?0:(Math.min(Asv,TAXC.bbgRV)*(agRV+agAV)+(t.kv==='gkv'?Math.min(Asv,TAXC.bbgKV)*(agKV+pvAGrate):zuschuss)));
   R.gross=A;R.tax=tax;R.soli=soli;R.church=church;R.rv=rv;R.av=av;R.kv=kvA+(t.kv==='pkv'||beamter?pkvNet:0);R.pv=pvA;R.bav=bavY;R.zuschuss=zuschuss;R.agTotal=agTotal;R.zve=zve;R.midi=midi;
+  if(t.asm){ // Veranlagung (Steuererklärung): tatsächliche Werbungskosten, Sonderausgaben, volle Vorsorgeaufwendungen
+    const a=t.asm,wkA=Math.max(1230,+a.wk||0),vor=rv+((t.kv==='gkv'&&!beamter)?.96*kvA+pvA:pkvNet),kA=(k===5||k===6)?1:k,sa=Math.max(k===3?72:36,(+a.spenden||0)+church);
+    const zA=Math.max(0,Atax-wkA-vor-sa-(+a.rue||0)-(+t.freibetrag||0)-ent),taxA=taxV(zA,kA),basisA=taxV(Math.max(0,zA-kz),kA),frA=k===3?TAXC.soliFrei*2:TAXC.soliFrei;
+    const soliA=basisA<=frA?0:Math.min(.055*basisA,.119*(basisA-frA));
+    R.asm={tax:taxA,soli:soliA,church:t.church?basisA*st[2]/100:0,zve:zA,wk:wkA,paid:tax+soli+church};
+  }
   R.vl=Math.max(0,+t.vl||0)*12;R.net=A-bavY-tax-soli-church-rv-av-R.kv-pvA-R.vl;
   return R;
 }
@@ -1784,7 +1858,7 @@ function route(){
     if(p==='overview'){renderOverview();setChartView(false)}
     if(p==='assets'){renderLog();renderEvents();document.getElementById('mrOn').checked=!!UI.mr}
     if(p==='tools'){renderTools();renderCsv()}
-    if(p==='salary'){EXR=null;renderTax();renderExpenses()}
+    if(p==='salary'){EXR=null;renderTax();renderSalHist();renderStx();renderExpenses()}
     if(p==='profile'){renderPension();renderPartner()}
     if(p==='profile')document.getElementById('bkInfo').textContent=UI.backup?'Letzte Sicherung: '+new Date(UI.backup).toLocaleDateString(LOC):'Noch keine Sicherung erstellt.';
     if(p==='recommendations')renderRecs();
