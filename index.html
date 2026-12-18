@@ -477,7 +477,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 6.5 · Stand 18.12.2026 19:54</p>
+  <p id="ver">Version 6.6 · Stand 18.12.2026 20:00</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -1149,10 +1149,17 @@ function renderHome(){
   ${rc?`<a class="tipcard" href="${recHref(rc)}"><span class="big">!</span><span><b>${esc(tl(rc.yes,tr(rc.yes)))}</b><span class="sm">${tl('Jetzt beheben','Fix it now')}</span></span></a>`:''}
   <div class="card alist">${rows||`<a href="#assets"><span class="ai">➕</span><span class="an">${tl('Vermögenswerte anlegen','Add assets')}</span>${go}</a>`}<div class="tot"><span>${tl('Gesamtsumme','Total')}</span><span class="av${tot<0?' neg':''}">${nf(tot,0)} €</span></div></div>`;
 }
+function safeRun(name,f){try{f()}catch(e){showErr(name,e)}}
+function showErr(name,e){
+  console.error(name,e);
+  let b=document.getElementById('errBar');
+  if(!b){b=document.createElement('div');b.id='errBar';b.style.cssText='position:fixed;left:8px;right:8px;bottom:84px;z-index:99;background:#7f1d1d;color:#fff;border-radius:10px;padding:8px 12px;font:12px/1.4 system-ui;word-break:break-word';b.addEventListener('click',()=>b.remove());document.body.appendChild(b)}
+  b.textContent='Fehler in '+name+': '+(e&&e.message||e)+' (tippen zum Schließen)';
+}
 function renderOverview(){
-  renderHome();
-  withWI(()=>{renderHero();renderMs();renderProgress();renderChart();renderMC();renderWithdrawal()});
-  renderWI();renderScenarios();renderCompare();renderCheckupBanner();renderMonthly();renderBackup();
+  safeRun('Startseite',renderHome);
+  withWI(()=>{safeRun('Ziel',renderHero);safeRun('Meilensteine',renderMs);safeRun('Fortschritt',renderProgress);safeRun('Diagramm',renderChart);safeRun('Bandbreite',renderMC);safeRun('Entnahme',renderWithdrawal)});
+  safeRun('Was wäre wenn',renderWI);safeRun('Szenarien',renderScenarios);safeRun('Vergleich',renderCompare);safeRun('Check-up',renderCheckupBanner);safeRun('Erinnerung',renderMonthly);safeRun('Sicherung',renderBackup);
   document.querySelectorAll('#segReal button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.real==='1')===UI.real)));
 }
 function renderStatus(root){
@@ -2291,6 +2298,7 @@ function route(){
   }
   scrollTo(0,0);
 }
+addEventListener('error',e=>{if(e&&e.message&&!/ResizeObserver/.test(e.message))showErr('Skript',{message:e.message+' (Zeile '+e.lineno+')'})});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 document.getElementById('langBtn').textContent=EN_?'DE':'EN';
 renderCtyBtn();
