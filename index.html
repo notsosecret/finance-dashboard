@@ -396,7 +396,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 3.5 · Stand 18.12.2026 15:14</p>
+  <p id="ver">Version 3.6 · Stand 18.12.2026 15:39</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -1601,7 +1601,7 @@ let tt;function toast(m){const t=document.getElementById('toast');t.textContent=
 /* ---------- Brutto-Netto-Rechner (Deutschland, Rechtsstand 2026, Schätzung) ---------- */
 const TAXC={grund:12348,bbgRV:101400,bbgKV:69750,rvAN:.093,avAN:.013,kv:.073,kvAll:.146,pvAN:.018,pvANsn:.023,pvAG:.018,pvAGsn:.013,kfb:9756,soliFrei:20350,mini:603,midi:2000,F:.6619};
 const STATES=[['BW','Baden-Württemberg',8],['BY','Bayern',8],['BE','Berlin',9],['BB','Brandenburg',9],['HB','Bremen',9],['HH','Hamburg',9],['HE','Hessen',9],['MV','Mecklenburg-Vorpommern',9],['NI','Niedersachsen',9],['NW','Nordrhein-Westfalen',9],['RP','Rheinland-Pfalz',9],['SL','Saarland',9],['SN','Sachsen',9],['ST','Sachsen-Anhalt',9],['SH','Schleswig-Holstein',9],['TH','Thüringen',9]];
-const TAXDEF={mode:'angestellt',gross:0,period:'month',salaries:12,bonus:0,klass:1,state:'BE',church:false,kids:0,kids25:0,kv:'gkv',zusatz:2.9,pkv:0,bav:0,vl:0,werbung:1230,freibetrag:0,vorsorge:0,rvfrei:false};
+const TAXDEF={mode:'angestellt',gross:0,period:'month',salaries:12,bonus:0,klass:1,state:'BE',church:false,kids:0,kids25:0,kv:'gkv',zusatz:2.9,pkv:0,bav:0,vl:0,vlag:false,werbung:1230,freibetrag:0,vorsorge:0,rvfrei:false};
 function ESt(z){z=Math.floor(z);if(z<=TAXC.grund)return 0;if(z<=17799){const y=(z-12348)/1e4;return Math.floor((914.51*y+1400)*y)}if(z<=69878){const w=(z-17799)/1e4;return Math.floor((173.1*w+2397)*w+1034.87)}if(z<=277825)return Math.floor(.42*z-11135.63);return Math.floor(.45*z-19470.38)}
 function taxV(zve,k){ // Jahres-Lohn-/Einkommensteuer für die Steuerklasse
   zve=Math.max(0,zve);
@@ -1621,6 +1621,7 @@ function calcTax(t,bump=0){
   const g=+t.gross||0;
   if(mode==='selbst'||t.period==='year')A=g+(+t.bonus||0);else A=g*(+t.salaries||12)+(+t.bonus||0);
   A+=bump;
+  if((mode==='angestellt'||mode==='beamter')&&t.vlag)A+=(+t.vl||0)*12;
   if(mode==='minijob'){if(g<=TAXC.mini)mini=true;else mode='angestellt'}
   const R={mode,A,mini,rows:[]};
   const pvANrate=(sn?TAXC.pvANsn:TAXC.pvAN)+(childless?.006:0)-.0025*Math.min(Math.max(kids25-1,0),4),pvAGrate=sn?TAXC.pvAGsn:TAXC.pvAG;
@@ -1662,9 +1663,9 @@ function calcTax(t,bump=0){
     const sub=beamter?0:Math.min(pkvM/2,(agKV*TAXC.bbgKV+pvAGrate*TAXC.bbgKV)/12);
     zuschuss=sub*12;pkvNet=Math.max(0,pkvM-sub)*12;
   }
-  // Vorsorgepauschale (vereinfacht): RV voll, Kranken-/Pflege-Basis voll, Mindestpauschale 12 % bis 1.900 € (3.000 € Klasse III)
+  // Vorsorgepauschale ab 2026 (an einer Gehaltsabrechnung geprüft): RV voll, Kranken-/Pflege-Anteil voll, ohne Arbeitslosenversicherung, Mindestpauschale 12 % bis 1.900 € (3.000 € Klasse III)
   const kvpv=(t.kv==='gkv'&&!beamter)?kvA*(.07+zus/2)/(.073+zus/2||1)+pvA:pkvNet;
-  const vp=rv+Math.max(kvpv+av,Math.min(.12*Atax,k===3?3000:1900));
+  const vp=rv+Math.max(kvpv,Math.min(.12*Atax,k===3?3000:1900));
   const ent=k===2?4260+240*Math.max(0,kids-1):0;
   const zve=Math.max(0,Atax-Math.max(1230,+t.werbung||0)-(k===3?72:36)-vp-(+t.freibetrag||0)-ent);
   tax=taxV(zve,k);
@@ -1704,17 +1705,18 @@ function renderTax(){
   ${row('werbung',tl('Werbungskosten pro Jahr (€, mindestens 1.230)','Work-related expenses per year (€, at least 1,230)'),num('werbung','1230'))}
   ${row('freibetrag',tl('Zusätzlicher Freibetrag pro Jahr (€)','Additional allowance per year (€)'),num('freibetrag'))}
   </div>
+  ${chk('vlag',tl('Mein Arbeitgeber zahlt die VL zusätzlich zum Brutto (VWL AG-Anteil, steuer- und beitragspflichtig)','My employer pays the VL on top of my gross (taxable and subject to contributions)'))}
   ${chk('church',tl('Ich zahle Kirchensteuer','I pay church tax'))}
   ${chk('rvfrei',tl('Minijob: von der Rentenversicherung befreit','Minijob: exempt from pension insurance'))}
   <div id="taxOut"></div>`;
   const root=card,vis=()=>{const m=root.querySelector('#tx_mode').value,kv=root.querySelector('#tx_kv').value,per=root.querySelector('#tx_period').value;
-    const show={gross:1,mode:1,state:1,kids:1,kids25:1,church:1,period:m!=='selbst',salaries:(m==='angestellt'||m==='beamter')&&per==='month',bonus:m!=='minijob',klass:m!=='minijob',kv:m!=='minijob'&&m!=='beamter',zusatz:kv==='gkv'&&m!=='beamter'&&m!=='minijob',pkv:kv==='pkv'||m==='beamter',bav:m==='angestellt',vl:m==='angestellt'||m==='beamter',vorsorge:m==='selbst',werbung:m==='angestellt'||m==='beamter',freibetrag:m!=='minijob',rvfrei:m==='minijob'};
+    const show={gross:1,mode:1,state:1,kids:1,kids25:1,church:1,period:m!=='selbst',salaries:(m==='angestellt'||m==='beamter')&&per==='month',bonus:m!=='minijob',klass:m!=='minijob',kv:m!=='minijob'&&m!=='beamter',zusatz:kv==='gkv'&&m!=='beamter'&&m!=='minijob',pkv:kv==='pkv'||m==='beamter',bav:m==='angestellt',vl:m==='angestellt'||m==='beamter',vlag:m==='angestellt'||m==='beamter',vorsorge:m==='selbst',werbung:m==='angestellt'||m==='beamter',freibetrag:m!=='minijob',rvfrei:m==='minijob'};
     root.querySelectorAll('[data-f]').forEach(e=>{e.hidden=!show[e.dataset.f]});
     const g=root.querySelector('[data-f=gross] label');g.textContent=m==='selbst'?tl('Gewinn pro Jahr (€)','Profit per year (€)'):m==='minijob'?tl('Verdienst pro Monat (€)','Earnings per month (€)'):tl('Brutto (€)','Gross (€)');
     if(m==='minijob'){root.querySelector('#tx_period').value='month'}
   };
   const read=()=>{const v=id=>root.querySelector('#tx_'+id),nn=id=>{const x=num0(v(id).value);return isNaN(x)?0:x};
-    const m=v('mode').value,tt={mode:m,gross:nn('gross'),period:m==='selbst'?'year':m==='minijob'?'month':v('period').value,salaries:+v('salaries').value,bonus:nn('bonus'),klass:+v('klass').value,state:v('state').value,church:v('church').checked,kids:+v('kids').value,kids25:+v('kids25').value,kv:v('kv').value,zusatz:nn('zusatz'),pkv:nn('pkv'),bav:nn('bav'),vl:nn('vl'),werbung:nn('werbung')||1230,freibetrag:nn('freibetrag'),vorsorge:nn('vorsorge'),rvfrei:v('rvfrei').checked};
+    const m=v('mode').value,tt={mode:m,gross:nn('gross'),period:m==='selbst'?'year':m==='minijob'?'month':v('period').value,salaries:+v('salaries').value,bonus:nn('bonus'),klass:+v('klass').value,state:v('state').value,church:v('church').checked,kids:+v('kids').value,kids25:+v('kids25').value,kv:v('kv').value,zusatz:nn('zusatz'),pkv:nn('pkv'),bav:nn('bav'),vl:nn('vl'),vlag:v('vlag').checked,werbung:nn('werbung')||1230,freibetrag:nn('freibetrag'),vorsorge:nn('vorsorge'),rvfrei:v('rvfrei').checked};
     if(tt.kids25>tt.kids)tt.kids25=tt.kids;return tt};
   const out=()=>{const tt=read();vis();showTax(tt);if(!demo){U=load();U.tax=tt;save()}else U.tax=tt};
   card.oninput=card.onchange=out;
