@@ -422,7 +422,9 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <div class="stats" data-fields="config"></div>
     <details class="adv"><summary><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Erweiterte Einstellungen</summary><div class="stats" data-fields="calculation"></div></details>
     <div class="sec" style="margin-top:26px"><h2>Einstellungen</h2></div>
-    <details class="setrow" id="sr_pn"><summary><span class="ai">🧓</span><span class="an"><b>Rente und Steuern</b><small id="sm_pn"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody" id="pnCard"></div></details>
+    <details class="setrow" id="sr_pn"><summary><span class="ai">🧓</span><span class="an"><b>Gesetzliche Rente</b><small id="sm_pn"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody" id="pnCard"></div></details>
+    <details class="setrow" id="sr_av"><summary><span class="ai">🌱</span><span class="an"><b>Altersvorsorgedepot</b><small id="sm_av"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody tcl" id="avCard"></div></details>
+    <details class="setrow" id="sr_wt"><summary><span class="ai">🧾</span><span class="an"><b>Steuern bei der Entnahme</b><small id="sm_wt"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody" id="wtCard"></div></details>
     <details class="setrow" id="sr_pt"><summary><span class="ai">👫</span><span class="an"><b>Paarmodus</b><small id="sm_pt"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody" id="ptCard"></div></details>
     <a class="setrow link" href="#report"><span class="ai">📄</span><span class="an"><b>Plan teilen</b><small>Zusammenfassung ansehen, drucken oder teilen</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
     <details class="setrow" id="sr_bk"><summary><span class="ai">💾</span><span class="an"><b>Daten und Sicherung</b><small id="bkInfo"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody">
@@ -477,7 +479,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 6.7 · Stand 18.12.2026 20:03</p>
+  <p id="ver">Version 6.8 · Stand 18.12.2026 20:06</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -500,7 +502,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
    RecommendationService.php und FieldService.php der alten App.
    ========================================================================= */
 const KEY='finboy';
-const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null,pension:null,wtax:null,events:[],partner:null,salaryLog:[],jobStart:null,sickLog:[],taxCountry:null,penCalc:null};
+const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null,pension:null,wtax:null,events:[],partner:null,salaryLog:[],jobStart:null,sickLog:[],taxCountry:null,penCalc:null,avd:null};
 const TYPES={stocks:{label:'Aktien',rate:8},commodities:{label:'Rohstoffe',rate:3},bonds:{label:'Anleihen',rate:2},cash:{label:'Geld',rate:0},property:{label:'Immobilie',rate:2},debt:{label:'Kredit / Schulden',rate:3.5}};
 const OPP_RATE=8; // Rendite, mit der Bargeld als Opportunität verglichen wird
 
@@ -509,6 +511,7 @@ function load(){
   const u={...DEFAULTS,...d};
   u.tax=(u.tax&&typeof u.tax==='object')?u.tax:null;
   u.expenses=(Array.isArray(u.expenses)?u.expenses:[]).filter(x=>x&&isFinite(+x.amount)).slice(0,30).map(x=>({name:String(x.name||'').slice(0,40),amount:Math.max(0,+x.amount)}));
+  u.avd=(u.avd&&typeof u.avd==='object')?{on:!!u.avd.on,monthly:Math.max(0,+u.avd.monthly||0),rate:Math.min(15,Math.max(-5,isFinite(+u.avd.rate)?+u.avd.rate:6)),kids:Math.min(10,Math.max(0,Math.round(+u.avd.kids||0))),u25:!!u.avd.u25,tax:Math.min(50,Math.max(0,isFinite(+u.avd.tax)?+u.avd.tax:15)),age:Math.min(80,Math.max(60,Math.round(+u.avd.age||67)))}:null;
   u.penCalc=(u.penCalc&&typeof u.penCalc==='object')?{gross:Math.max(0,+u.penCalc.gross||0),earned:Math.max(0,+u.penCalc.earned||0)}:null;
   u.pension=(u.pension&&+u.pension.amount>0&&+u.pension.age>=40&&+u.pension.age<=80)?{amount:+u.pension.amount,age:Math.round(+u.pension.age)}:null;
   u.wtax=(u.wtax&&typeof u.wtax==='object')?{on:!!u.wtax.on,gs:Math.min(100,Math.max(0,+u.wtax.gs||0)),tf:+u.wtax.tf===30?30:0,pb:+u.wtax.pb===2000?2000:1000}:null;
@@ -629,7 +632,7 @@ Object.assign(D,{'Gehälter importieren':'Import pay','Als Bild teilen':'Share a
 'Eine Seite mit deinem Ziel, den wichtigsten Zahlen und den Annahmen. Zum Drucken, als PDF speichern oder teilen.':'One page with your goal, the key numbers and the assumptions. Print it, save it as a PDF or share it.','Ereignisse':'Events','Paarmodus':'Couples mode','Rente und Steuern':'Pension and taxes','Immobilie':'Property','Kredit / Schulden':'Loan / debt','Monatliche Ausgaben':'Monthly expenses','Jahres-Check-up':'Yearly check-up','Check-up starten':'Start check-up','Deine erfassten Ausgaben':'Your tracked expenses',
 'Einmal im Jahr alle Werte auf den aktuellen Stand bringen. Das dauert eine Minute und hält den Plan ehrlich.':'Once a year, bring all values up to date. It takes a minute and keeps the plan honest.',
 'Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.':'Enter the outstanding amount as a positive number. The return here is the interest rate, and a share of your savings acts as repayment.'});
-Object.assign(D,{'Finanzielle Freiheit':'Financial freedom','So stehst du im Vergleich zu deiner Altersgruppe':'How you compare with your age group','Gespeicherte Was-wäre-wenn-Pläne':'Saved what-if plans','Wie früh oder spät du dein Ziel erreichen kannst':'How early or late you may reach your goal','Reicht dein Geld im Ruhestand?':'Will your money last in retirement?','Eingaben, die dein Plan verwendet':'Inputs your plan uses','Ergebnisse aus deinen Eingaben':'Results from your inputs','Mehr':'More','Echten Kontostand eintragen und mit dem Plan vergleichen':'Log your real balance and compare it with the plan','Erbschaft, Hauskauf oder Auszeit einplanen':'Plan an inheritance, a house purchase or a break','Einmal im Jahr alle Werte auf den neuesten Stand bringen':'Bring all values up to date once a year','Wie dein Vermögen wächst':'How your wealth grows','Wertsteigerung, Sparrate und Gesamterhöhung':'Asset growth, savings and total increase','Durch Wertsteigerung':'From asset growth','Durch Sparrate':'From savings','Insgesamt':'In total','Details':'Details','Vom Brutto zum Netto im Detail':'Gross to net in detail','Brutto und Netto pro Monat, Erhöhungen, Krankengeld':'Gross and net per month, raises, sick pay','Was du vom Finanzamt zurückbekommen könntest':'What you might get back from the tax office','Wohin dein Geld jeden Monat geht':'Where your money goes each month','Einstellungen':'Settings','Daten und Sicherung':'Data and backup','Zusammenfassung ansehen, drucken oder teilen':'View, print or share your summary'});
+Object.assign(D,{'Finanzielle Freiheit':'Financial freedom','Gesetzliche Rente':'State pension','Altersvorsorgedepot':'Altersvorsorgedepot (retirement depot)','Steuern bei der Entnahme':'Tax on withdrawals','So stehst du im Vergleich zu deiner Altersgruppe':'How you compare with your age group','Gespeicherte Was-wäre-wenn-Pläne':'Saved what-if plans','Wie früh oder spät du dein Ziel erreichen kannst':'How early or late you may reach your goal','Reicht dein Geld im Ruhestand?':'Will your money last in retirement?','Eingaben, die dein Plan verwendet':'Inputs your plan uses','Ergebnisse aus deinen Eingaben':'Results from your inputs','Mehr':'More','Echten Kontostand eintragen und mit dem Plan vergleichen':'Log your real balance and compare it with the plan','Erbschaft, Hauskauf oder Auszeit einplanen':'Plan an inheritance, a house purchase or a break','Einmal im Jahr alle Werte auf den neuesten Stand bringen':'Bring all values up to date once a year','Wie dein Vermögen wächst':'How your wealth grows','Wertsteigerung, Sparrate und Gesamterhöhung':'Asset growth, savings and total increase','Durch Wertsteigerung':'From asset growth','Durch Sparrate':'From savings','Insgesamt':'In total','Details':'Details','Vom Brutto zum Netto im Detail':'Gross to net in detail','Brutto und Netto pro Monat, Erhöhungen, Krankengeld':'Gross and net per month, raises, sick pay','Was du vom Finanzamt zurückbekommen könntest':'What you might get back from the tax office','Wohin dein Geld jeden Monat geht':'Where your money goes each month','Einstellungen':'Settings','Daten und Sicherung':'Data and backup','Zusammenfassung ansehen, drucken oder teilen':'View, print or share your summary'});
 const P=[
  [/^In (\d+) Jahr(?:en)?$/,m=>'In '+yp(m[1])],
  [/^(.+) · (\S+) € Einkommen pro Monat$/,m=>m[1]+' · '+m[2]+' € income per month'],
@@ -753,9 +756,21 @@ function wtGross(net){
 function wtNet(g){const w0=U.wtax;if(!w0||!w0.on)return g;const w=wtEff(w0);return g-Math.max(0,g*(w.gs/100)*(1-w.tf/100)-w.pb)*WTR[cty()]}
 const realR=()=>Math.max(0,(1+growthRate())/(1+(+U.inflationAdjustmentRate||0)/100)-1);
 /* Nötiges Vermögen, wenn der Ruhestand in k Jahren beginnt (Rentenbrücke, Steuern) */
+/* Altersvorsorgedepot (ab 1.1.2027): Zulagen nach dem Altersvorsorgereformgesetz, alles in heutiger Kaufkraft */
+function avdCalc(a,age){
+  a=a||{};const E=12*(+a.monthly||0),n=Math.max(0,Math.round((+a.age||67)-(+age||0)));
+  const ok=E>=120,grund=ok?.5*Math.min(E,360)+.25*Math.max(0,Math.min(E,1800)-360):0,kind=ok?Math.min(300*(+a.kids||0),E):0,bonus=ok&&a.u25?200:0;
+  const infl=(+U.inflationAdjustmentRate||0)/100,rr=(1+(+a.rate||0)/100)/(1+infl)-1;
+  const ann=n<=0?0:(Math.abs(rr)>1e-9?(Math.pow(1+rr,n)-1)/rr:n);
+  const fv=(E+grund+kind)*ann+(n>0?bonus*Math.pow(1+rr,n-1):0);
+  const swr=+U.safeWithdrawalRate||3.5,gross=fv*swr/100/12,net=gross*(1-(+a.tax||0)/100);
+  return{E,grund,kind,bonus,n,fv,gross,net,paid:E*n};
+}
+function avdNet(){const a=U.avd;if(!a||!a.on||!(+U.age>0)||cty()!=='DE')return 0;return avdCalc(a,U.age).net}
+function penEff(){const p=U.pension,a=avdNet();if(!p&&!(a>0))return null;return{amount:(p?+p.amount:0)+a,age:p?p.age:(U.avd&&U.avd.age)||67}}
 function goalAt(desired,k=0){
   if(!(desired>0))return 0;
-  const swr=+U.safeWithdrawalRate||3.5,p=U.pension,age=+U.age,need=n=>wtGross(n*12)*100/swr;
+  const swr=+U.safeWithdrawalRate||3.5,p=penEff(),age=+U.age,need=n=>wtGross(n*12)*100/swr;
   if(!p||!age)return need(desired);
   const B=p.age-(age+k),after=need(Math.max(0,desired-p.amount));
   if(B<=0)return after;
@@ -832,7 +847,7 @@ const RECS={
     yes:()=>tl(`Bis zum Ziel dauert es ${yearsToGoal()} Jahre. Eine höhere Sparrate, mehr Rendite oder ein niedrigeres Wunscheinkommen verkürzt das deutlich.`,`It takes ${yearsToGoal()} years to reach your goal. A higher savings rate, more return or a lower desired income shortens that a lot.`),
     no:()=>yearsToGoal()>0?tl(`Dein Ziel ist in ${yearsToGoal()} Jahren erreichbar.`,`Your goal is within reach in ${yearsToGoal()} years.`):tl('Dein Ziel ist bereits erreicht.','You have already reached your goal.')},
   pensionMissing:{type:1,form:'profile',skip:()=>!(+U.age>0)||!(U.desiredIncome>0),test:()=>!U.pension||!(+U.pension.amount>0),
-    yes:()=>tl('Du hast keine gesetzliche Rente eingetragen. Mit ihr brauchst du später deutlich weniger Vermögen. Trage sie im Profil unter „Rente und Steuern“ ein.','You have not entered a state pension. With it you need much less capital later. Add it in your profile under "State pension".'),
+    yes:()=>tl('Du hast keine gesetzliche Rente eingetragen. Mit ihr brauchst du später deutlich weniger Vermögen. Trage sie im Profil unter „Gesetzliche Rente“ ein.','You have not entered a state pension. With it you need much less capital later. Add it in your profile under "State pension".'),
     no:()=>tl('Deine erwartete Rente ist in der Planung berücksichtigt.','Your expected pension is part of the plan.')},
   opportunityCostsTooHigh:{type:1,form:'assets',skip:()=>demo||!(yearsToGoal()>0),test:()=>{
     const y=yearsToGoal(),w=endAmountForYears(y);if(!w)return false;
@@ -1080,7 +1095,7 @@ function renderWithdrawal(){
   el.hidden=false;
   const infl=(+U.inflationAdjustmentRate||0)/100,rr0=Math.round(((1+growthRate())/(1+infl)-1)*200)/2;
   const rr=WDr===null?Math.max(-2,Math.min(8,rr0)):WDr,sig=mcSigma(),yr0=new Date().getFullYear()+yearsToGoal();
-  const ra=(+U.age||0)+yearsToGoal(),pn=U.pension,W=Array.from({length:WDH},(_,k)=>wtGross(12*(pn&&U.age&&ra+k>=pn.age?Math.max(0,U.desiredIncome-pn.amount):U.desiredIncome)));
+  const ra=(+U.age||0)+yearsToGoal(),pn=penEff(),W=Array.from({length:WDH},(_,k)=>wtGross(12*(pn&&U.age&&ra+k>=pn.age?Math.max(0,U.desiredIncome-pn.amount):U.desiredIncome)));
   document.getElementById('wdRet').value=rr;document.getElementById('wdRetV').textContent=nf(rr,1)+' %';
   const v0=base.total[n0-1],yr=new Date().getFullYear()+yearsToGoal();
   let v=v0,dep=-1;for(let k=1;k<=WDH;k++){v=v*(1+rr/100)-W[k-1];if(v<=0){v=0;dep=k;break}}
@@ -1466,7 +1481,9 @@ function penEst(gross,earned,age,from){
 }
 function profSummaries(){
   const set=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t},p=U.pension;
-  set('sm_pn',(p?tl(`Rente ${nf(p.amount,0)} € ab ${p.age}`,`Pension €${nf(p.amount,0)} from age ${p.age}`):tl('Keine Rente eingetragen','No pension entered'))+' · '+(U.wtax&&U.wtax.on?tl('Entnahmesteuer an','Withdrawal tax on'):tl('Entnahmesteuer aus','Withdrawal tax off')));
+  set('sm_pn',p?tl(`Rente ${nf(p.amount,0)} € ab ${p.age}`,`Pension €${nf(p.amount,0)} from age ${p.age}`):tl('Keine Rente eingetragen','No pension entered'));
+  set('sm_wt',U.wtax&&U.wtax.on?tl('An','On'):tl('Aus','Off'));
+  const a=U.avd;set('sm_av',a&&a.on&&a.monthly>0?tl(`${nf(a.monthly,0)} € pro Monat · Rente ca. ${nf(avdNet(),0)} €`,`€${nf(a.monthly,0)} per month · pension about €${nf(avdNet(),0)}`):tl('Aus','Off'));
   set('sm_pt',U.partner&&U.partner.on?tl('An'+(U.partner.name?': '+U.partner.name:''),'On'+(U.partner.name?': '+U.partner.name:'')):tl('Aus','Off'));
 }
 function renderPension(){
@@ -1481,14 +1498,15 @@ function renderPension(){
   <div class="wi-row" style="margin-top:12px"><label for="pcGross">${tl('Brutto pro Jahr (€, bis max. 101.400)','Gross per year (€, up to 101,400 max.)')}</label><input id="pcGross" inputmode="decimal" value="${deNum(pcDefaultGross())}" placeholder="0"></div>
   <div class="wi-row" style="margin-top:12px"><label for="pcEarned">${tl('Bereits erworbene Rente pro Monat (€, brutto)','Pension already earned per month (€, gross)')}</label><input id="pcEarned" inputmode="decimal" value="${deNum((U.penCalc&&U.penCalc.earned)||'')}" placeholder="0"><p class="help" style="margin:6px 0 0">${tl('Steht in deiner Renteninformation der Deutschen Rentenversicherung als „bisher erreichte Regelaltersrente“. Ohne Wert startest du bei 0.','You find it in your pension statement from the Deutsche Rentenversicherung as the pension reached so far. Without a value you start at 0.')}</p></div>
   <div id="pcOut" style="margin-top:12px"></div></details>`:`<p class="help" style="margin-top:12px">${tl('Die Rentenberechnung aus dem Brutto gibt es nur für Deutschland. Trage deine erwartete Rente oben von Hand ein.','The pension estimate from gross pay is available for Germany only. Enter your expected pension above by hand.')}</p>`}
-  <label class="chk tx" style="margin-top:16px"><input type="checkbox" id="wtOn"${w.on?' checked':''}> <span>${tl('Steuern bei der Entnahme berücksichtigen','Account for tax on withdrawals')}</span></label>
+  <div id="wtWrap"><label class="chk tx"><input type="checkbox" id="wtOn"${w.on?' checked':''}> <span>${tl('Steuern bei der Entnahme berücksichtigen','Account for tax on withdrawals')}</span></label>
   ${cty()!=='DE'?`<p class="help">${TM()} ${tl('In Österreich gilt die KESt von 27,5 % ohne Freibetrag, in der Schweiz sind private Kursgewinne steuerfrei. Pauschbetrag und Teilfreistellung werden dort nicht angewendet.','Austria taxes investment income at a flat 27.5 % with no allowance, and Switzerland does not tax private capital gains. The allowance and partial exemption are not applied there.')}</p>`:''}
   <div id="wtBox"${w.on?'':' hidden'}>
   <div class="wi-row" style="margin-top:12px"><label for="wtGs">${tl('Gewinnanteil der Entnahme (%)','Share of each withdrawal that is gain (%)')}</label><input id="wtGs" inputmode="decimal" value="${deNum(w.gs)}"></div>
   <div class="wi-row" style="margin-top:12px"><label for="wtTf">${tl('Teilfreistellung','Partial exemption')}</label><select id="wtTf">${opt([[30,tl('30 % (Aktienfonds / ETF)','30% (equity funds / ETFs)')],[0,tl('0 % (sonstige Anlagen)','0% (other assets)')]],w.tf)}</select></div>
   <div class="wi-row" style="margin-top:12px"><label for="wtPb">${tl('Sparerpauschbetrag','Saver\'s allowance')}</label><select id="wtPb">${opt([[1000,tl('1.000 € (Einzelperson)','€1,000 (single)')],[2000,tl('2.000 € (Paar)','€2,000 (couple)')]],w.pb)}</select></div>
   <p class="help">${tl('Abgeltungsteuer 25 % plus Solidaritätszuschlag, zusammen 26,375 %. Kirchensteuer ist nicht enthalten. Der Gewinnanteil sinkt in der Realität mit der Zeit, 50 % ist ein Mittelwert für lange Anlagedauern.','Flat tax of 25% plus solidarity surcharge, 26.375% in total. Church tax is not included. In reality the gain share changes over time; 50% is a rough average for long holding periods.')}</p></div>
-  <div class="exsum" id="pnSum"></div><div class="err" id="pnErr" role="alert"></div>`;
+  </div><div class="exsum" id="pnSum"></div><div class="err" id="pnErr" role="alert"></div>`;
+  document.getElementById('wtCard').appendChild(document.getElementById('wtWrap'));
   const upd=()=>{
     const age=Math.round(+document.getElementById('pnAge').value)||null,amt=num(document.getElementById('pnAmt').value),from=Math.round(+document.getElementById('pnFrom').value);
     document.getElementById('wtBox').hidden=!document.getElementById('wtOn').checked;
@@ -1509,10 +1527,41 @@ function renderPension(){
     o.innerHTML=`<div class="kv"><span>${tl('Entgeltpunkte schon erworben','Earnings points earned so far')}</span><b>${nf(r.epNow,2)}</b></div><div class="kv"><span>${tl(`Dazu bis ${from} (${r.yrs} Jahre × ${nf(r.epY,2)})`,`Plus until ${from} (${r.yrs} years × ${nf(r.epY,2)})`)}</span><b>${nf(r.yrs*r.epY,2)}</b></div><div class="kv"><span>${tl('Entgeltpunkte gesamt','Total earnings points')}</span><b>${nf(r.ep,2)}</b></div><div class="kv"><span>${tl('Rente brutto pro Monat','Gross pension per month')}</span><b>${m(r.bruttoM)}</b></div><div class="kv"><span>${tl('Kranken- und Pflegeversicherung','Health and care insurance')}</span><b>−${m(r.kvpv)}</b></div><div class="kv"><span>${tl(`Einkommensteuer (${nf(r.share*100,1)} % steuerpflichtig)`,`Income tax (${nf(r.share*100,1)}% taxable)`)}${TM()}</span><b>−${m(r.tx)}</b></div><div class="taxnet" style="margin-top:10px"><span>${tl('Rente netto pro Monat (geschätzt)','Net pension per month (estimated)')}${TM()}</span><b>${m(r.net)}</b></div><div class="actions"><button class="btn" type="button" id="pcUse">${tl('Als erwartete Rente übernehmen','Use as expected pension')}</button></div><p class="help">${tl('Schätzung: Zugangsfaktor 1, kein Abschlag bei früherem Rentenbeginn, Krankenversicherung mit 14,5 % hälftig plus Pflege, Steuer ohne weitere Einkünfte. Kürzungen oder Zuschläge im Plan kommen nicht vor.','Estimate: access factor 1, no deduction for early retirement, statutory health insurance plus care, tax without other income. Reductions or supplements are not included.')}</p>`;
     document.getElementById('pcUse').onclick=()=>{const a=document.getElementById('pnAmt');a.value=deNum(Math.round(r.net));a.dispatchEvent(new Event('change'))};
   };
-  el.querySelectorAll('input,select').forEach(i=>i.addEventListener('change',upd));
+  document.querySelectorAll('#pnCard input,#pnCard select,#wtCard input,#wtCard select').forEach(i=>i.addEventListener('change',upd));
   el.querySelectorAll('#pnCalc input,#pnAge,#pnFrom').forEach(i=>i.addEventListener('input',pcOut));
   pcOut();
   sumPension();
+}
+function renderAvd(){
+  const el=document.getElementById('avCard');if(!el)return;
+  if(cty()!=='DE'){el.innerHTML=`<p class="help">${tl('Das Altersvorsorgedepot ist ein deutsches Produkt und steht nur mit dem Steuerland Deutschland zur Verfügung.','The Altersvorsorgedepot is a German product and is only available with Germany as tax country.')}</p>`;return}
+  const a={on:false,monthly:'',rate:6,kids:0,u25:false,tax:15,age:67,...(U.avd||{})};
+  el.innerHTML=`<p>${tl('Das Altersvorsorgedepot ersetzt ab 1.1.2027 die Riester-Rente für neue Verträge: Du sparst in Fonds und ETFs, der Staat zahlt Zulagen. Die Auszahlung wird später versteuert. Alle Beträge in heutiger Kaufkraft.','From 1 January 2027 the Altersvorsorgedepot replaces Riester for new contracts: you save into funds and ETFs and the state pays allowances. Payouts are taxed later. All amounts in today\'s money.')}</p>
+  <label class="chk tx" style="margin-top:12px"><input type="checkbox" id="avOn"${a.on?' checked':''}> <span>${tl('Im Plan berücksichtigen','Include in my plan')}</span></label>
+  <div class="wi-row" style="margin-top:12px"><label for="avMo">${tl('Eigenbeitrag pro Monat (€)','Own contribution per month (€)')}</label><input id="avMo" inputmode="decimal" value="${deNum(a.monthly)}" placeholder="150"></div>
+  <div class="wi-row" style="margin-top:12px"><label for="avRate">${tl('Rendite pro Jahr nach Kosten (%)','Return per year after costs (%)')}</label><input id="avRate" inputmode="decimal" value="${deNum(a.rate)}"></div>
+  <div class="wi-row" style="margin-top:12px"><label for="avKids">${tl('Kinder mit Kindergeld','Children receiving child benefit')}</label><input id="avKids" type="number" inputmode="numeric" min="0" max="10" value="${a.kids}"></div>
+  <label class="chk tx" style="margin-top:12px"><input type="checkbox" id="avU25"${a.u25?' checked':''}> <span>${tl('Ich bin unter 25 (einmalig 200 € Berufseinsteigerbonus)','I am under 25 (one-off €200 starter bonus)')}</span></label>
+  <div class="wi-row" style="margin-top:12px"><label for="avTax">${tl('Geschätzter Steuersatz auf die Auszahlung (%)','Estimated tax rate on the payout (%)')}${TM()}</label><input id="avTax" inputmode="decimal" value="${deNum(a.tax)}"></div>
+  <div class="wi-row" style="margin-top:12px"><label for="avAge">${tl('Auszahlung ab Alter','Payout from age')}</label><input id="avAge" type="number" inputmode="numeric" min="60" max="80" value="${a.age}"></div>
+  <div id="avOut" style="margin-top:12px"></div>
+  <p class="help">${tl('Förderung nach dem Altersvorsorgereformgesetz: Grundzulage 50 % auf die ersten 360 € Eigenbeitrag und 25 % bis 1.800 € (höchstens 540 € pro Jahr), Kinderzulage bis 300 € pro Kind, mindestens 120 € Eigenbeitrag pro Jahr. Den Steuervorteil durch den Sonderausgabenabzug (Günstigerprüfung) rechnet Fin-Boy nicht ein. Auszahlung per Auszahlungsplan oder Leibrente. Schätzung ohne Gewähr, Details können sich noch ändern.','Funding under the Altersvorsorgereformgesetz: basic allowance of 50% on the first €360 of own contributions and 25% up to €1,800 (max. €540 per year), child allowance up to €300 per child, minimum own contribution €120 per year. Fin-Boy does not include the tax benefit of the special-expense deduction. Payout as a withdrawal plan or life annuity. An estimate without guarantee; details may still change.')}</p>`;
+  const read=()=>({on:document.getElementById('avOn').checked,monthly:Math.max(0,num(document.getElementById('avMo').value)||0),rate:num(document.getElementById('avRate').value),kids:Math.round(+document.getElementById('avKids').value)||0,u25:document.getElementById('avU25').checked,tax:num(document.getElementById('avTax').value),age:Math.round(+document.getElementById('avAge').value)||67});
+  const out=()=>{
+    const v=read(),o=document.getElementById('avOut'),age=+U.age;
+    if(!(age>0)){o.innerHTML=`<p class="help">${tl('Trage unter „Gesetzliche Rente“ dein Alter ein, dann siehst du die Schätzung.','Enter your age under "State pension" to see the estimate.')}</p>`;return}
+    if(!(v.monthly>0)){o.innerHTML='';return}
+    const c=avdCalc({...v,rate:isNaN(v.rate)?0:v.rate,tax:isNaN(v.tax)?0:v.tax},age),m=x=>nf(x,0)+' €';
+    if(c.n<=0){o.innerHTML=`<p class="help">${tl('Das Auszahlungsalter muss nach deinem heutigen Alter liegen.','The payout age must be after your current age.')}</p>`;return}
+    o.innerHTML=(c.E<120?`<p class="help">${tl('Unter 120 € Eigenbeitrag pro Jahr gibt es keine Zulage.','Below €120 own contribution per year there is no allowance.')}</p>`:'')+`<div class="kv"><span>${tl('Eigenbeitrag pro Jahr','Own contribution per year')}</span><b>${m(c.E)}</b></div><div class="kv"><span>${tl('Zulage pro Jahr','Allowance per year')}</span><b>${m(c.grund+c.kind)}</b></div><div class="kv"><span>${tl(`Depot mit ${v.age} (nach ${c.n} Jahren)`,`Depot at ${v.age} (after ${c.n} years)`)}</span><b>${m(c.fv)}</b></div><div class="kv"><span>${tl('Davon selbst eingezahlt','Of which paid in by you')}</span><b>${m(c.paid)}</b></div><div class="kv"><span>${tl('Zusatzrente brutto pro Monat','Extra pension per month, gross')}</span><b>${m(c.gross)}</b></div><div class="kv"><span>${tl('Zusatzrente netto pro Monat','Extra pension per month, net')} ${TM()}</span><b>${m(c.net)}</b></div>`;
+  };
+  const persist=()=>{
+    out();
+    if(!needSave()){return}
+    const v=read();U=load();U.avd={on:v.on,monthly:v.monthly,rate:isNaN(v.rate)?6:v.rate,kids:v.kids,u25:v.u25,tax:isNaN(v.tax)?15:v.tax,age:v.age};save();profSummaries();
+  };
+  el.querySelectorAll('input').forEach(i=>{i.addEventListener('input',out);i.addEventListener('change',persist)});
+  out();
 }
 function sumPension(){
   const el=document.getElementById('pnSum'),d=+U.desiredIncome||0;if(!el)return;
@@ -2292,7 +2341,7 @@ function route(){
     if(p==='assets'){renderAssetHero();renderLog();renderEvents();document.getElementById('mrOn').checked=!!UI.mr}
     if(p==='tools'){renderTools();renderCsv()}
     if(p==='salary'){EXR=null;renderTax();renderSalHero();renderSalHist();renderStx();renderExpenses()}
-    if(p==='profile'){renderPension();renderPartner();profSummaries()}
+    if(p==='profile'){renderPension();renderAvd();renderPartner();profSummaries()}
     if(p==='profile')document.getElementById('bkInfo').textContent=UI.backup?'Letzte Sicherung: '+new Date(UI.backup).toLocaleDateString(LOC):'Noch keine Sicherung erstellt.';
     if(p==='recommendations')renderRecs();
   }
