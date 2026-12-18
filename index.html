@@ -477,7 +477,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 6.6 · Stand 18.12.2026 20:00</p>
+  <p id="ver">Version 6.7 · Stand 18.12.2026 20:03</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -816,7 +816,7 @@ const RECS={
   savingsRateTooLow:{type:1,form:'savingsRate',skip:()=>!HSAL()||!SAV()||SAV()>HSAL(),test:()=>SAV()/HSAL()<0.2,
     yes:()=>{const p=Math.round(SAV()/HSAL()*100);return tl(`Du sparst ${p} % deines Nettos. Ab etwa 20 % kommst du spürbar schneller an dein Ziel.`,`You save ${p}% of your net pay. From about 20% you reach your goal noticeably sooner.`)},
     no:()=>{const p=Math.round(SAV()/HSAL()*100);return tl(`Du sparst ${p} % deines Nettos. Das ist eine solide Quote.`,`You save ${p}% of your net pay. That is a solid rate.`)}},
-  emergencyFund:{type:1,form:'assets',skip:()=>!(monthlyCost()>0),test:()=>cashValue()<3*monthlyCost(),
+  emergencyFund:{type:1,form:'assets',skip:()=>demo||!(monthlyCost()>0),test:()=>cashValue()<3*monthlyCost(),
     yes:()=>{const m=cashValue()/monthlyCost();return tl(`Dein Notgroschen reicht für ${nf(Math.max(0,m),1)} Monate. Empfohlen sind 3 bis 6 Monatsausgaben auf einem Tagesgeldkonto, bevor du mehr investierst.`,`Your emergency fund covers ${nf(Math.max(0,m),1)} months. Keep 3 to 6 months of spending in an easy-access account before you invest more.`)},
     no:()=>tl(`Dein Notgroschen deckt ${nf(cashValue()/monthlyCost(),1)} Monate Ausgaben ab.`,`Your emergency fund covers ${nf(cashValue()/monthlyCost(),1)} months of spending.`)},
   cashDrag:{type:1,form:'assets',skip:()=>posAssets()<=0||!(monthlyCost()>0),test:()=>{const extra=cashValue()-6*monthlyCost();return extra>5000&&extra/posAssets()>0.2},
@@ -831,10 +831,10 @@ const RECS={
   yearsToGoalTooHigh:{type:1,form:'savingsRate',skip:()=>!U.desiredIncome,test:()=>yearsToGoal()>=40,
     yes:()=>tl(`Bis zum Ziel dauert es ${yearsToGoal()} Jahre. Eine höhere Sparrate, mehr Rendite oder ein niedrigeres Wunscheinkommen verkürzt das deutlich.`,`It takes ${yearsToGoal()} years to reach your goal. A higher savings rate, more return or a lower desired income shortens that a lot.`),
     no:()=>yearsToGoal()>0?tl(`Dein Ziel ist in ${yearsToGoal()} Jahren erreichbar.`,`Your goal is within reach in ${yearsToGoal()} years.`):tl('Dein Ziel ist bereits erreicht.','You have already reached your goal.')},
-  pensionMissing:{type:1,form:'tools',skip:()=>!(+U.age>0)||!(U.desiredIncome>0),test:()=>!U.pension||!(+U.pension.amount>0),
-    yes:()=>tl('Du hast keine gesetzliche Rente eingetragen. Mit ihr brauchst du später deutlich weniger Vermögen. Trage sie unter Werkzeuge ein.','You have not entered a state pension. With it you need much less capital later. Add it under Tools.'),
+  pensionMissing:{type:1,form:'profile',skip:()=>!(+U.age>0)||!(U.desiredIncome>0),test:()=>!U.pension||!(+U.pension.amount>0),
+    yes:()=>tl('Du hast keine gesetzliche Rente eingetragen. Mit ihr brauchst du später deutlich weniger Vermögen. Trage sie im Profil unter „Rente und Steuern“ ein.','You have not entered a state pension. With it you need much less capital later. Add it in your profile under "State pension".'),
     no:()=>tl('Deine erwartete Rente ist in der Planung berücksichtigt.','Your expected pension is part of the plan.')},
-  opportunityCostsTooHigh:{type:1,form:'assets',skip:()=>!(yearsToGoal()>0),test:()=>{
+  opportunityCostsTooHigh:{type:1,form:'assets',skip:()=>demo||!(yearsToGoal()>0),test:()=>{
     const y=yearsToGoal(),w=endAmountForYears(y);if(!w)return false;
     const o=endAmountForYears(y,true)-w;return o/w>0.15||o>10000},
     yes:()=>{const y=yearsToGoal(),w=endAmountForYears(y),o=endAmountForYears(y,true)-w;return tl(`Bargeld kostet dich bis zum Ziel etwa ${eurS(o)} (${Math.round(o/w*100)} % mehr Endvermögen), wenn es stattdessen investiert wäre.`,`Holding cash costs you about ${eurS(o)} by your goal (${Math.round(o/w*100)}% more final wealth) compared with investing it.`)},
@@ -846,7 +846,7 @@ function recommendations(){
   const rank=x=>(x.result?0:2)+(x.type===2?0:1);
   return r.sort((a,b)=>rank(a)-rank(b));
 }
-const recHref=r=>r.form==='tools'?'#tools':'#edit/'+r.form;
+const recHref=r=>r.form==='tools'?'#tools':r.form==='profile'?'#profile':'#edit/'+r.form;
 const highestRecType=()=>recommendations().reduce((h,r)=>r.result&&r.type>h?r.type:h,0);
 
 /* ---------- Formatierung ---------- */
