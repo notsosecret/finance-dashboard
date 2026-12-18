@@ -417,7 +417,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 4.3 · Stand 18.12.2026 18:01</p>
+  <p id="ver">Version 4.4 · Stand 18.12.2026 18:18</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -1712,15 +1712,18 @@ function showSalHist(){
 
 /* ---------- Import von Gehaltseingängen per Link (#importsal/<daten>) ---------- */
 function renderImport(b64){
-  const el=document.getElementById('impCard');let rows=[];
-  try{const t=atob(String(b64||'').replace(/-/g,'+').replace(/_/g,'/'));rows=t.split(';').map(x=>x.split(':')).filter(x=>/^\d{4}-\d\d$/.test(x[0])&&+x[1]>0).map(x=>({date:x[0],net:Math.round(+x[1]*100)/100}))}catch(e){}
-  if(!rows.length){el.innerHTML=`<p>${tl('Der Link enthält keine gültigen Daten.','The link contains no valid data.')}</p><div class="actions"><a class="btn alt" href="#salary">${tl('Zurück','Back')}</a></div>`;return}
+  const el=document.getElementById('impCard');let rows=[],sk=[];
+  try{const t=atob(String(b64||'').replace(/-/g,'+').replace(/_/g,'/'));rows=t.split(';').map(x=>x.split(':')).filter(x=>/^\d{4}-\d\d$/.test(x[0])&&+x[1]>0).map(x=>({date:x[0],net:Math.round(+x[1]*100)/100}));sk=t.split(';').map(x=>x.split(':')).filter(x=>x[0]==='K'&&/^\d{4}-\d\d$/.test(x[1])&&/^\d{4}-\d\d$/.test(x[2])&&x[1]<=x[2]&&+x[3]>0).map(x=>({from:x[1],to:x[2],net:Math.round(+x[3]*100)/100}))}catch(e){}
+  if(!rows.length&&!sk.length){el.innerHTML=`<p>${tl('Der Link enthält keine gültigen Daten.','The link contains no valid data.')}</p><div class="actions"><a class="btn alt" href="#salary">${tl('Zurück','Back')}</a></div>`;return}
   rows.sort((a,b)=>a.date<b.date?-1:1);const last=rows[rows.length-1];
-  el.innerHTML=`<p>${tl(`${rows.length} Monate mit Gehaltseingang von ${mLbl(rows[0].date)} bis ${mLbl(last.date)}. Letzter Betrag: ${nf(last.net,2)} €. Vorhandene Einträge im selben Monat werden überschrieben, alles andere bleibt.`,`${rows.length} months of pay from ${mLbl(rows[0].date)} to ${mLbl(last.date)}. Latest amount: €${nf(last.net,2)}. Entries for the same month are replaced, everything else stays.`)}</p><div class="actions"><button class="btn" type="button" id="impGo">${tl('Importieren','Import')}</button><a class="btn alt" href="#salary">${tl('Abbrechen','Cancel')}</a></div>`;
+  const t1=rows.length?tl(`${rows.length} Monate mit Gehaltseingang von ${mLbl(rows[0].date)} bis ${mLbl(last.date)}. Letzter Betrag: ${nf(last.net,2)} €. `,`${rows.length} months of pay from ${mLbl(rows[0].date)} to ${mLbl(last.date)}. Latest amount: €${nf(last.net,2)}. `):'',
+    t2=sk.length?tl(`${sk.length} Krankengeld-Phasen (${sk.map(k=>mLbl(k.from)+' – '+mLbl(k.to)+': '+nf(k.net,0)+' €').join('; ')}). `,`${sk.length} sick-pay periods (${sk.map(k=>mLbl(k.from)+' – '+mLbl(k.to)+': €'+nf(k.net,0)).join('; ')}). `):'';
+  el.innerHTML=`<p>${t1}${t2}${tl('Vorhandene Einträge im selben Monat werden überschrieben, alles andere bleibt.','Entries for the same month are replaced, everything else stays.')}</p><div class="actions"><button class="btn" type="button" id="impGo">${tl('Importieren','Import')}</button><a class="btn alt" href="#salary">${tl('Abbrechen','Cancel')}</a></div>`;
   document.getElementById('impGo').addEventListener('click',()=>{
     if(!needSave())return;U=load();const m=new Map(U.salaryLog.map(x=>[x.date,x]));
     for(const r of rows){const o=m.get(r.date);m.set(r.date,{date:r.date,gross:o?o.gross:0,net:r.net})}
-    U.salaryLog=[...m.values()].sort((a,b)=>a.date<b.date?-1:1).slice(0,240);if(!U.jobStart)U.jobStart=rows[0].date;save();toast(tl('Gehälter importiert','Pay imported'));location.hash='#salary';
+    U.salaryLog=[...m.values()].sort((a,b)=>a.date<b.date?-1:1).slice(0,240);if(!U.jobStart&&rows.length)U.jobStart=rows[0].date;
+    const km=new Map(U.sickLog.map(k=>[k.from+'|'+k.to,k]));for(const k of sk)km.set(k.from+'|'+k.to,k);U.sickLog=[...km.values()].sort((a,b)=>a.from<b.from?-1:1).slice(0,24);save();toast(tl('Gehälter importiert','Pay imported'));location.hash='#salary';
   });
 }
 /* ---------- Steuererklärung: Erstattung schätzen ---------- */
