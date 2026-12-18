@@ -239,6 +239,14 @@ details.taxdet{margin-top:22px}details.taxdet summary{display:flex;align-items:c
 .ctyopt{display:flex;align-items:center;gap:14px;text-align:left;padding:14px;border-radius:16px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;cursor:pointer;min-height:68px}
 .ctyopt:hover{border-color:var(--s1)}.ctyopt.on{border-color:var(--s1);background:var(--accent-wash)}
 .ctyopt .fl{font-size:2rem;line-height:1}.ctyopt .tx2{display:flex;flex-direction:column}.ctyopt b{font-size:1.05rem}.ctyopt small{color:var(--text2);font-size:.82rem;line-height:1.3}
+details.setrow,a.setrow{display:block;margin-top:10px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);overflow:hidden;text-decoration:none;color:var(--text)}
+details.setrow>summary,a.setrow{display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:64px;cursor:pointer;list-style:none}
+details.setrow>summary::-webkit-details-marker{display:none}
+.setrow .ai{font-size:1.5rem;width:34px;text-align:center;flex:none}
+.setrow .an{flex:1;min-width:0;display:flex;flex-direction:column}.setrow .an b{font-size:1rem}.setrow .an small{color:var(--text2);font-size:.82rem;margin-top:2px}
+.setrow>summary svg,a.setrow>svg{flex:none;width:18px;height:18px;color:var(--text2);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+details.setrow[open]>summary svg{transform:rotate(90deg)}
+.setrow .sbody{padding:4px 16px 18px;border-top:1px solid var(--border);padding-top:14px}
 details.adv{margin-top:16px}
 details.adv summary{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);font-weight:600;font-size:.9rem;cursor:pointer;list-style:none}
 details.adv summary::-webkit-details-marker{display:none}
@@ -420,21 +428,18 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <div class="head"><h1>Profil</h1></div>
     <div class="stats" data-fields="config"></div>
     <details class="adv"><summary><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Erweiterte Einstellungen</summary><div class="stats" data-fields="calculation"></div></details>
-    <div class="sec"><h2>Rente und Steuern</h2></div>
-    <div class="card" id="pnCard"></div>
-    <div class="sec"><h2>Paarmodus</h2></div>
-    <div class="card" id="ptCard"></div>
-    <div class="sec"><h2>Plan teilen</h2></div>
-    <div class="card"><p>Eine Seite mit deinem Ziel, den wichtigsten Zahlen und den Annahmen. Zum Drucken, als PDF speichern oder teilen.</p><div class="actions"><a class="btn" href="#report">Plan ansehen</a></div></div>
-    <div class="sec"><h2>Daten</h2></div>
-    <div class="card">
-      <p>Alle Eingaben bleiben nur in diesem Browser gespeichert. Mit einer Sicherung kannst du sie auf ein anderes Gerät mitnehmen oder in Dateien/iCloud ablegen.</p><p class="help" id="bkInfo" style="margin-top:8px"></p>
+    <div class="sec" style="margin-top:26px"><h2>Einstellungen</h2></div>
+    <details class="setrow" id="sr_pn"><summary><span class="ai">🧓</span><span class="an"><b>Rente und Steuern</b><small id="sm_pn"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody" id="pnCard"></div></details>
+    <details class="setrow" id="sr_pt"><summary><span class="ai">👫</span><span class="an"><b>Paarmodus</b><small id="sm_pt"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody" id="ptCard"></div></details>
+    <a class="setrow link" href="#report"><span class="ai">📄</span><span class="an"><b>Plan teilen</b><small>Zusammenfassung ansehen, drucken oder teilen</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+    <details class="setrow" id="sr_bk"><summary><span class="ai">💾</span><span class="an"><b>Daten und Sicherung</b><small id="bkInfo"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody">
+      <p>Alle Eingaben bleiben nur in diesem Browser gespeichert. Mit einer Sicherung kannst du sie auf ein anderes Gerät mitnehmen oder in Dateien/iCloud ablegen.</p>
       <div class="actions" style="margin-top:14px">
         <button class="btn alt" type="button" id="exportBtn">Sicherung herunterladen</button>
         <label class="btn alt" style="margin:0">Sicherung laden<input type="file" id="importFile" accept="application/json,.json" hidden></label>
         <button class="btn danger" type="button" id="resetBtn">Alle Daten löschen</button>
       </div>
-    </div>
+    </div></details>
   </section>
 
   <!-- Ersteinrichtung und Formulare -->
@@ -479,7 +484,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 5.9 · Stand 18.12.2026 19:32</p>
+  <p id="ver">Version 6.0 · Stand 18.12.2026 19:37</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -502,7 +507,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
    RecommendationService.php und FieldService.php der alten App.
    ========================================================================= */
 const KEY='finboy';
-const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null,pension:null,wtax:null,events:[],partner:null,salaryLog:[],jobStart:null,sickLog:[],taxCountry:null};
+const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null,pension:null,wtax:null,events:[],partner:null,salaryLog:[],jobStart:null,sickLog:[],taxCountry:null,penCalc:null};
 const TYPES={stocks:{label:'Aktien',rate:8},commodities:{label:'Rohstoffe',rate:3},bonds:{label:'Anleihen',rate:2},cash:{label:'Geld',rate:0},property:{label:'Immobilie',rate:2},debt:{label:'Kredit / Schulden',rate:3.5}};
 const OPP_RATE=8; // Rendite, mit der Bargeld als Opportunität verglichen wird
 
@@ -511,6 +516,7 @@ function load(){
   const u={...DEFAULTS,...d};
   u.tax=(u.tax&&typeof u.tax==='object')?u.tax:null;
   u.expenses=(Array.isArray(u.expenses)?u.expenses:[]).filter(x=>x&&isFinite(+x.amount)).slice(0,30).map(x=>({name:String(x.name||'').slice(0,40),amount:Math.max(0,+x.amount)}));
+  u.penCalc=(u.penCalc&&typeof u.penCalc==='object')?{gross:Math.max(0,+u.penCalc.gross||0),earned:Math.max(0,+u.penCalc.earned||0)}:null;
   u.pension=(u.pension&&+u.pension.amount>0&&+u.pension.age>=40&&+u.pension.age<=80)?{amount:+u.pension.amount,age:Math.round(+u.pension.age)}:null;
   u.wtax=(u.wtax&&typeof u.wtax==='object')?{on:!!u.wtax.on,gs:Math.min(100,Math.max(0,+u.wtax.gs||0)),tf:+u.wtax.tf===30?30:0,pb:+u.wtax.pb===2000?2000:1000}:null;
   u.events=(Array.isArray(u.events)?u.events:[]).filter(x=>x&&isFinite(+x.amount)&&+x.year>=2000&&+x.year<=2300).slice(0,12).map(x=>({id:String(x.id||Math.random().toString(36).slice(2,8)),name:String(x.name||'').slice(0,30),kind:x.kind==='sav'?'sav':'once',year:Math.round(+x.year),amount:+x.amount,years:Math.max(1,Math.min(60,Math.round(+x.years)||1))}));
@@ -630,7 +636,7 @@ Object.assign(D,{'Gehälter importieren':'Import pay','Als Bild teilen':'Share a
 'Eine Seite mit deinem Ziel, den wichtigsten Zahlen und den Annahmen. Zum Drucken, als PDF speichern oder teilen.':'One page with your goal, the key numbers and the assumptions. Print it, save it as a PDF or share it.','Ereignisse':'Events','Paarmodus':'Couples mode','Rente und Steuern':'Pension and taxes','Immobilie':'Property','Kredit / Schulden':'Loan / debt','Monatliche Ausgaben':'Monthly expenses','Jahres-Check-up':'Yearly check-up','Check-up starten':'Start check-up','Deine erfassten Ausgaben':'Your tracked expenses',
 'Einmal im Jahr alle Werte auf den aktuellen Stand bringen. Das dauert eine Minute und hält den Plan ehrlich.':'Once a year, bring all values up to date. It takes a minute and keeps the plan honest.',
 'Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.':'Enter the outstanding amount as a positive number. The return here is the interest rate, and a share of your savings acts as repayment.'});
-Object.assign(D,{'Finanzielle Freiheit':'Financial freedom'});
+Object.assign(D,{'Finanzielle Freiheit':'Financial freedom','Einstellungen':'Settings','Daten und Sicherung':'Data and backup','Zusammenfassung ansehen, drucken oder teilen':'View, print or share your summary'});
 const P=[
  [/^In (\d+) Jahr(?:en)?$/,m=>'In '+yp(m[1])],
  [/^(.+) · (\S+) € Einkommen pro Monat$/,m=>m[1]+' · '+m[2]+' € income per month'],
@@ -1444,6 +1450,19 @@ function sumExp(){
 }
 
 /* ---------- Rente und Entnahmesteuer ---------- */
+const RW=42.52,DEG=51944;
+const pcDefaultGross=()=>{if(U.penCalc&&U.penCalc.gross>0)return U.penCalc.gross;const t={...TAXDEF,...(U.tax||{})};return +t.gross>0&&cty()==='DE'?Math.round(calcTax(t).gross):''};
+function penEst(gross,earned,age,from){
+  const yrs=Math.max(0,from-age),epNow=earned/RW,epY=Math.min(Math.max(0,gross),TAXC.bbgRV)/DEG,ep=epNow+yrs*epY;
+  const bruttoM=ep*RW,retYear=new Date().getFullYear()+yrs,share=Math.min(1,(retYear<=2020?.5+.02*(retYear-2005):retYear<=2022?.8+.01*(retYear-2020):.825+.005*(retYear-2023)));
+  const kvpv=bruttoM*(.073+.0145+.036+(U.age&&0)),zve=Math.max(0,bruttoM*12*share-102-36-kvpv*12*.9),tx=ESt(zve),net=bruttoM-kvpv-tx/12;
+  return{yrs,epNow,epY,ep,bruttoM,share,kvpv,tx:tx/12,net};
+}
+function profSummaries(){
+  const set=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t},p=U.pension;
+  set('sm_pn',(p?tl(`Rente ${nf(p.amount,0)} € ab ${p.age}`,`Pension €${nf(p.amount,0)} from age ${p.age}`):tl('Keine Rente eingetragen','No pension entered'))+' · '+(U.wtax&&U.wtax.on?tl('Entnahmesteuer an','Withdrawal tax on'):tl('Entnahmesteuer aus','Withdrawal tax off')));
+  set('sm_pt',U.partner&&U.partner.on?tl('An'+(U.partner.name?': '+U.partner.name:''),'On'+(U.partner.name?': '+U.partner.name:'')):tl('Aus','Off'));
+}
 function renderPension(){
   const el=document.getElementById('pnCard'),p=U.pension||{amount:'',age:67},w={on:false,gs:50,tf:30,pb:1000,...(U.wtax||{})};
   const opt=(arr,c)=>arr.map(([v,l])=>`<option value="${v}"${+v===+c?' selected':''}>${l}</option>`).join('');
@@ -1451,6 +1470,11 @@ function renderPension(){
   <div class="wi-row" style="margin-top:12px"><label for="pnAge">${tl('Dein Alter','Your age')}</label><input id="pnAge" type="number" inputmode="numeric" min="16" max="110" value="${U.age||''}" placeholder="32"></div>
   <div class="wi-row" style="margin-top:12px"><label for="pnAmt">${tl('Erwartete Rente pro Monat (netto, €)','Expected pension per month (net, €)')}</label><input id="pnAmt" inputmode="decimal" value="${deNum(p.amount)}" placeholder="0"></div>
   <div class="wi-row" style="margin-top:12px"><label for="pnFrom">${tl('Rentenbeginn (Alter)','Pension starts at age')}</label><input id="pnFrom" type="number" inputmode="numeric" min="40" max="80" value="${p.age}"></div>
+  ${cty()==='DE'?`<details class="adv" id="pnCalc" style="margin-top:14px"><summary><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>${tl('Rente aus dem Brutto berechnen','Calculate pension from gross pay')}${TM()}</summary>
+  <p class="help" style="margin:10px 0 0">${tl('Die gesetzliche Rente wächst mit Entgeltpunkten: Ein Jahr mit dem Durchschnittsverdienst (2026: 51.944 €) bringt einen Punkt, jeder Punkt ist heute 42,52 € Rente pro Monat wert. Alles in heutiger Kaufkraft, Gehalt und Rentenwert steigen also gleich schnell.','Statutory pension grows with earnings points: a year at average pay (2026: €51,944) earns one point, and each point is worth €42.52 of monthly pension today. Everything is in today\'s money, so pay and pension value rise at the same pace.')}</p>
+  <div class="wi-row" style="margin-top:12px"><label for="pcGross">${tl('Brutto pro Jahr (€, bis max. 101.400)','Gross per year (€, up to 101,400 max.)')}</label><input id="pcGross" inputmode="decimal" value="${deNum(pcDefaultGross())}" placeholder="0"></div>
+  <div class="wi-row" style="margin-top:12px"><label for="pcEarned">${tl('Bereits erworbene Rente pro Monat (€, brutto)','Pension already earned per month (€, gross)')}</label><input id="pcEarned" inputmode="decimal" value="${deNum((U.penCalc&&U.penCalc.earned)||'')}" placeholder="0"><p class="help" style="margin:6px 0 0">${tl('Steht in deiner Renteninformation der Deutschen Rentenversicherung als „bisher erreichte Regelaltersrente“. Ohne Wert startest du bei 0.','You find it in your pension statement from the Deutsche Rentenversicherung as the pension reached so far. Without a value you start at 0.')}</p></div>
+  <div id="pcOut" style="margin-top:12px"></div></details>`:`<p class="help" style="margin-top:12px">${tl('Die Rentenberechnung aus dem Brutto gibt es nur für Deutschland. Trage deine erwartete Rente oben von Hand ein.','The pension estimate from gross pay is available for Germany only. Enter your expected pension above by hand.')}</p>`}
   <label class="chk tx" style="margin-top:16px"><input type="checkbox" id="wtOn"${w.on?' checked':''}> <span>${tl('Steuern bei der Entnahme berücksichtigen','Account for tax on withdrawals')}</span></label>
   ${cty()!=='DE'?`<p class="help">${TM()} ${tl('In Österreich gilt die KESt von 27,5 % ohne Freibetrag, in der Schweiz sind private Kursgewinne steuerfrei. Pauschbetrag und Teilfreistellung werden dort nicht angewendet.','Austria taxes investment income at a flat 27.5 % with no allowance, and Switzerland does not tax private capital gains. The allowance and partial exemption are not applied there.')}</p>`:''}
   <div id="wtBox"${w.on?'':' hidden'}>
@@ -1467,10 +1491,21 @@ function renderPension(){
     document.getElementById('pnErr').textContent='';
     if(!needSave()){renderPension();return}
     U=load();U.age=age;U.pension=(amt>0&&age)?{amount:amt,age:from}:null;
+    const pg=document.getElementById('pcGross');if(pg){const g=num(pg.value),e=num(document.getElementById('pcEarned').value);U.penCalc={gross:isNaN(g)?0:g,earned:isNaN(e)?0:e}}
     U.wtax={on:document.getElementById('wtOn').checked,gs:Math.min(100,Math.max(0,num(document.getElementById('wtGs').value)||0)),tf:+document.getElementById('wtTf').value,pb:+document.getElementById('wtPb').value};
     save();sumPension();
   };
+  const pcOut=()=>{
+    const o=document.getElementById('pcOut');if(!o)return;
+    const g=num(document.getElementById('pcGross').value),e=num(document.getElementById('pcEarned').value)||0,age=Math.round(+document.getElementById('pnAge').value)||+U.age||0,from=Math.round(+document.getElementById('pnFrom').value)||67;
+    if(!(g>0)||!(age>0)){o.innerHTML=`<p class="help">${tl('Trage oben dein Alter und hier dein Brutto ein, dann siehst du die Schätzung.','Enter your age above and your gross pay here to see the estimate.')}</p>`;return}
+    const r=penEst(g,isNaN(e)?0:e,age,from),m=v=>nf(v,0)+' €';
+    o.innerHTML=`<div class="kv"><span>${tl('Entgeltpunkte schon erworben','Earnings points earned so far')}</span><b>${nf(r.epNow,2)}</b></div><div class="kv"><span>${tl(`Dazu bis ${from} (${r.yrs} Jahre × ${nf(r.epY,2)})`,`Plus until ${from} (${r.yrs} years × ${nf(r.epY,2)})`)}</span><b>${nf(r.yrs*r.epY,2)}</b></div><div class="kv"><span>${tl('Entgeltpunkte gesamt','Total earnings points')}</span><b>${nf(r.ep,2)}</b></div><div class="kv"><span>${tl('Rente brutto pro Monat','Gross pension per month')}</span><b>${m(r.bruttoM)}</b></div><div class="kv"><span>${tl('Kranken- und Pflegeversicherung','Health and care insurance')}</span><b>−${m(r.kvpv)}</b></div><div class="kv"><span>${tl(`Einkommensteuer (${nf(r.share*100,1)} % steuerpflichtig)`,`Income tax (${nf(r.share*100,1)}% taxable)`)}${TM()}</span><b>−${m(r.tx)}</b></div><div class="taxnet" style="margin-top:10px"><span>${tl('Rente netto pro Monat (geschätzt)','Net pension per month (estimated)')}${TM()}</span><b>${m(r.net)}</b></div><div class="actions"><button class="btn" type="button" id="pcUse">${tl('Als erwartete Rente übernehmen','Use as expected pension')}</button></div><p class="help">${tl('Schätzung: Zugangsfaktor 1, kein Abschlag bei früherem Rentenbeginn, Krankenversicherung mit 14,5 % hälftig plus Pflege, Steuer ohne weitere Einkünfte. Kürzungen oder Zuschläge im Plan kommen nicht vor.','Estimate: access factor 1, no deduction for early retirement, statutory health insurance plus care, tax without other income. Reductions or supplements are not included.')}</p>`;
+    document.getElementById('pcUse').onclick=()=>{const a=document.getElementById('pnAmt');a.value=deNum(Math.round(r.net));a.dispatchEvent(new Event('change'))};
+  };
   el.querySelectorAll('input,select').forEach(i=>i.addEventListener('change',upd));
+  el.querySelectorAll('#pnCalc input,#pnAge,#pnFrom').forEach(i=>i.addEventListener('input',pcOut));
+  pcOut();
   sumPension();
 }
 function sumPension(){
@@ -2237,7 +2272,7 @@ function route(){
     if(p==='assets'){renderLog();renderEvents();document.getElementById('mrOn').checked=!!UI.mr}
     if(p==='tools'){renderTools();renderCsv()}
     if(p==='salary'){EXR=null;renderTax();renderSalHero();renderSalHist();renderStx();renderExpenses()}
-    if(p==='profile'){renderPension();renderPartner()}
+    if(p==='profile'){renderPension();renderPartner();profSummaries()}
     if(p==='profile')document.getElementById('bkInfo').textContent=UI.backup?'Letzte Sicherung: '+new Date(UI.backup).toLocaleDateString(LOC):'Noch keine Sicherung erstellt.';
     if(p==='recommendations')renderRecs();
   }
