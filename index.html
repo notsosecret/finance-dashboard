@@ -220,6 +220,9 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
 @media print{header,#demo,#botnav,#topnav,.noprint,#toast,.toast{display:none!important}body{background:#fff!important}.view{display:none!important}#v-report{display:block!important}#v-report .card{border:0!important;box-shadow:none!important;padding:0!important}}
 .intro{font-size:.9rem;color:var(--text2);margin:0 0 12px}.tcl{margin-bottom:14px}.tcl .out{margin-top:14px}.tcl .meter{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:8px 0}.tcl .meter i{display:block;height:100%;background:var(--s1)}.tcl .kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--border);font-variant-numeric:tabular-nums}.tcl .kv b{text-align:right}
 .fi{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}.fi summary{cursor:pointer;color:var(--text2);font-size:.85rem;font-weight:600}.fi p{margin:8px 0 0;font-size:.9rem;color:var(--text2)}
+.sh{padding:18px;background:linear-gradient(145deg,var(--accent-wash),var(--surface) 70%);margin-bottom:14px}.sh .cols{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}.sh .col span{display:block;font-size:.8rem;color:var(--text2);margin-bottom:4px}.sh .big{font-size:1.7rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}.sh .col.net .big{color:var(--accent-ink)}.sh .arr{color:var(--text2);padding-bottom:8px}
+.sh .shin{display:flex;align-items:baseline;gap:4px;border-bottom:2px dashed var(--border);padding-bottom:2px}.sh .shin:focus-within{border-bottom-color:var(--accent-ink)}.sh .shin input{font:inherit;font-size:1.7rem;font-weight:700;letter-spacing:-.02em;border:0!important;background:transparent!important;padding:0!important;min-height:0!important;width:100%;min-width:0;box-shadow:none!important;border-radius:0!important;outline:none;flex:none;min-width:3ch}.sh .shin em{flex:none;font-style:normal;font-size:1.2rem;color:var(--text2)}
+.sh .bar2{display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:16px;background:var(--surface2)}.sh .bar2 i{display:block;height:100%}.sh .bl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:.78rem;color:var(--text2)}.sh .bl b{color:var(--text);font-weight:600}.sh .bl s{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;text-decoration:none}.sh .lk{display:inline-block;margin-top:12px;font-size:.85rem;color:var(--accent-ink);font-weight:600;text-decoration:none}
 .tx[hidden]{display:none!important}.chk.tx{display:flex;align-items:center;gap:10px;font-weight:500;margin:0}.chk input{display:inline-block;width:22px;min-height:22px;flex:none}
 .taxnet{display:grid;gap:2px;padding:14px;border-radius:14px;background:var(--accent-wash);margin-top:4px}.taxnet span{font-size:.85rem;color:var(--text2)}.taxnet b{font-size:2rem;letter-spacing:-.02em}.taxnet small{color:var(--text2)}
 .taxtbl td:not(:first-child),.taxtbl th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.taxtbl .sum td{font-weight:700;border-top:2px solid var(--axis)}
@@ -335,6 +338,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
   <!-- Gehalt -->
   <section class="view" id="v-salary">
     <div class="head"><h1>Gehalt</h1></div>
+    <div class="card sh" id="salHero"></div>
     <div class="stats" data-fields="salary"></div>
     <div class="sec"><h2 id="taxH"></h2></div>
     <div class="card" id="taxCard"></div>
@@ -400,7 +404,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 3.7 · Stand 18.12.2026 16:41</p>
+  <p id="ver">Version 3.8 · Stand 18.12.2026 16:45</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -543,7 +547,7 @@ const D={
 'Bitte gib gültige Zahlen ein.':'Please enter valid numbers.','Bitte wähle ein Datum.':'Please choose a date.','Bitte gib eine gültige Zahl ein.':'Please enter a valid number.','Der Wert muss größer oder gleich 0 sein.':'The value must be 0 or greater.','Der Wert muss größer als 0 sein.':'The value must be greater than 0.',
 'Ausblenden':'Hide','Im Diagramm':'Show on chart','Eintrag löschen':'Delete entry','Szenario löschen':'Delete scenario','Fin-Boy Sicherung':'Fin-Boy backup','Ersteinrichtung · Fin-Boy':'Setup · Fin-Boy'
 };
-Object.assign(D,{'Gehaltsverlauf':'Salary history','Steuererklärung (Schätzung)':'Tax return (estimate)','Was ist das?':'What is this?','Jetzt eintragen':'Log now','Erinnere mich, wenn ein neuer Monat beginnt':'Remind me when a new month begins','Monatliche Kalender-Erinnerung laden':'Download monthly calendar reminder','Werkzeuge':'Tools','Kleine Rechner rund um dein Ziel. Jeder erklärt sich selbst, die Werte merkt sich der Browser.':'Small calculators around your goal. Each explains itself, and the browser remembers your values.','Plan teilen':'Share your plan','Plan ansehen':'View plan','Plan':'Plan','Drucken / als PDF speichern':'Print / save as PDF','Zusammenfassung teilen':'Share summary','Zurück':'Back',
+Object.assign(D,{'Netto direkt eingeben':'Enter net pay directly','Gehaltsverlauf':'Salary history','Steuererklärung (Schätzung)':'Tax return (estimate)','Was ist das?':'What is this?','Jetzt eintragen':'Log now','Erinnere mich, wenn ein neuer Monat beginnt':'Remind me when a new month begins','Monatliche Kalender-Erinnerung laden':'Download monthly calendar reminder','Werkzeuge':'Tools','Kleine Rechner rund um dein Ziel. Jeder erklärt sich selbst, die Werte merkt sich der Browser.':'Small calculators around your goal. Each explains itself, and the browser remembers your values.','Plan teilen':'Share your plan','Plan ansehen':'View plan','Plan':'Plan','Drucken / als PDF speichern':'Print / save as PDF','Zusammenfassung teilen':'Share summary','Zurück':'Back',
 'Eine Seite mit deinem Ziel, den wichtigsten Zahlen und den Annahmen. Zum Drucken, als PDF speichern oder teilen.':'One page with your goal, the key numbers and the assumptions. Print it, save it as a PDF or share it.','Ereignisse':'Events','Paarmodus':'Couples mode','Rente und Steuern':'Pension and taxes','Immobilie':'Property','Kredit / Schulden':'Loan / debt','Monatliche Ausgaben':'Monthly expenses','Jahres-Check-up':'Yearly check-up','Check-up starten':'Start check-up','Deine erfassten Ausgaben':'Your tracked expenses',
 'Einmal im Jahr alle Werte auf den aktuellen Stand bringen. Das dauert eine Minute und hält den Plan ehrlich.':'Once a year, bring all values up to date. It takes a minute and keeps the plan honest.',
 'Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.':'Enter the outstanding amount as a positive number. The return here is the interest rate, and a share of your savings acts as repayment.'});
@@ -791,7 +795,6 @@ function field(f){
 }
 const FIELDS={
   salary(){const s=+U.salary||0;return[
-    {label:'Aktuelles Gehalt',href:'#edit/salary',value:plain(s),unit:'€'},
     {label:'Teilzeitgehalt (80%)',value:plain(Math.round(partNet(.8))),unit:'€',tooltip:TIP.partTime},
     {label:'Teilzeitgehalt (60%)',value:plain(Math.round(partNet(.6))),unit:'€',tooltip:TIP.partTime}]},
   config(){
@@ -1535,6 +1538,28 @@ function renderCsv(){
 }
 
 
+
+/* ---------- Gehalt: Brutto eingeben, Netto wird berechnet ---------- */
+function renderSalHero(){
+  const el=document.getElementById('salHero');if(!el)return;
+  const t={...TAXDEF,...(U.tax||{})},has=+t.gross>0,yearly=t.mode==='selbst'||t.period==='year',R=has?calcTax(t):null;
+  const gm=has?(yearly?t.gross/12:t.gross):0,net=has?R.net/12:(+U.salary||0);
+  let bar='';
+  if(has&&R.gross>0){
+    const G=R.gross,tx=R.tax+R.soli+R.church,sv=R.rv+R.av+R.kv+R.pv,nt=R.net,ot=Math.max(0,G-nt-tx-sv),p=v=>(Math.max(0,v)/G*100).toFixed(1);
+    const seg=[[nt,'var(--accent)',tl('Netto','Net')],[tx,'var(--warn)',tl('Steuern','Taxes')],[sv,'var(--s2)',tl('Sozialabgaben','Social security')]];if(ot>1)seg.push([ot,'var(--text2)',tl('VL, bAV','VL, company pension')]);
+    bar=`<div class="bar2" role="img" aria-label="${tl('Aufteilung des Bruttos','Split of your gross pay')}">${seg.map(x=>`<i style="width:${p(x[0])}%;background:${x[1]}"></i>`).join('')}</div><div class="bl">${seg.map(x=>`<span><s style="background:${x[1]}"></s>${x[2]} <b>${nf(x[0]/12,0)} €</b> (${nf(x[0]/G*100,0)}${EN_?'%':' %'})</span>`).join('')}</div>`;
+  }
+  el.innerHTML=`<div class="cols"><div class="col"><span>${tl('Brutto pro Monat','Gross per month')}</span><label class="shin"><input id="shGrossIn" style="width:${Math.max(3,String(has?deNum(Math.round(gm*100)/100):'').length)+.3}ch" inputmode="decimal" placeholder="0" value="${has?deNum(Math.round(gm*100)/100):''}" aria-label="${tl('Brutto pro Monat','Gross per month')}"><em>€</em></label></div><div class="arr" aria-hidden="true">→</div><div class="col net"><span>${tl('Netto pro Monat (berechnet)','Net per month (calculated)')}</span><div class="big">${nf(net,0)} €</div></div></div>${bar}${has?'':`<a class="lk" href="#edit/salary">${tl('Netto direkt eingeben','Enter net pay directly')}</a>`}<p class="help" style="margin:10px 0 0">${tl('Das Netto folgt aus deinen Angaben im Brutto-Netto-Rechner weiter unten (Steuerklasse, Krankenkasse und so weiter).','The net pay comes from the details in the gross-to-net calculator below (tax class, health fund and so on).')}</p>`;
+  document.getElementById('shGrossIn').addEventListener('input',e=>{e.target.style.width=(Math.max(3,e.target.value.length)+.3)+'ch'});
+  document.getElementById('shGrossIn').addEventListener('change',e=>{
+    if(!needSave()){renderSalHero();return}
+    const v=num(e.target.value);if(isNaN(v)||v<0){renderSalHero();return}
+    U=load();const tt={...TAXDEF,...(U.tax||{})},yr=tt.mode==='selbst'||tt.period==='year';tt.gross=yr?v*12:v;
+    U.tax=tt;if(v>0)U.salary=Math.round(calcTax(tt).net/12);save();
+    renderSalHero();renderTax();renderFields(document.getElementById('v-salary'));
+  });
+}
 /* ---------- Gehaltsverlauf ---------- */
 function renderSalHist(){
   const el=document.getElementById('shCard'),ym=today().slice(0,7);
@@ -1792,7 +1817,7 @@ function renderTax(){
   const read=()=>{const v=id=>root.querySelector('#tx_'+id),nn=id=>{const x=num0(v(id).value);return isNaN(x)?0:x};
     const m=v('mode').value,tt={mode:m,gross:nn('gross'),period:m==='selbst'?'year':m==='minijob'?'month':v('period').value,salaries:+v('salaries').value,bonus:nn('bonus'),klass:+v('klass').value,state:v('state').value,church:v('church').checked,kids:+v('kids').value,kids25:+v('kids25').value,kv:v('kv').value,zusatz:nn('zusatz'),pkv:nn('pkv'),bav:nn('bav'),vl:nn('vl'),vlag:v('vlag').checked,werbung:nn('werbung')||1230,freibetrag:nn('freibetrag'),vorsorge:nn('vorsorge'),rvfrei:v('rvfrei').checked};
     if(tt.kids25>tt.kids)tt.kids25=tt.kids;return tt};
-  const out=()=>{const tt=read();vis();showTax(tt);if(!demo){U=load();U.tax=tt;save()}else U.tax=tt};
+  const out=()=>{const tt=read();vis();showTax(tt);if(!demo){U=load();U.tax=tt;if(+tt.gross>0)U.salary=Math.round(calcTax(tt).net/12);save()}else U.tax=tt;renderSalHero();renderFields(document.getElementById('v-salary'))};
   card.oninput=card.onchange=out;
   vis();showTax(t);
 }
@@ -1858,7 +1883,7 @@ function route(){
     if(p==='overview'){renderOverview();setChartView(false)}
     if(p==='assets'){renderLog();renderEvents();document.getElementById('mrOn').checked=!!UI.mr}
     if(p==='tools'){renderTools();renderCsv()}
-    if(p==='salary'){EXR=null;renderTax();renderSalHist();renderStx();renderExpenses()}
+    if(p==='salary'){EXR=null;renderTax();renderSalHero();renderSalHist();renderStx();renderExpenses()}
     if(p==='profile'){renderPension();renderPartner()}
     if(p==='profile')document.getElementById('bkInfo').textContent=UI.backup?'Letzte Sicherung: '+new Date(UI.backup).toLocaleDateString(LOC):'Noch keine Sicherung erstellt.';
     if(p==='recommendations')renderRecs();
