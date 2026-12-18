@@ -43,6 +43,7 @@ header{position:sticky;top:0;z-index:20;background:#111827;border-bottom:1px sol
 @media(min-width:768px){#topnav{display:flex}#botnav{display:none}}
 body.wiz header nav,body.wiz #botnav{display:none!important}
 
+#demo{display:block;margin:0 -12px 8px;padding:10px 12px;background:#1d4ed8;color:#fff;text-decoration:none;font-size:.9rem}
 /* Recommendation status bar */
 .status{display:flex;justify-content:space-between;align-items:center;padding:12px;margin:0 -12px;text-decoration:none;font-weight:500}
 .status svg{width:1.1em;height:1.1em;margin-left:8px}
@@ -117,6 +118,7 @@ form .row{margin-bottom:8px}
 </header>
 
 <main>
+  <a id="demo" href="#setup" hidden><b>Beispieldaten.</b> Das sind erfundene Zahlen zum Ausprobieren. Tippe hier und trage deine eigenen ein.</a>
   <!-- Übersicht -->
   <section class="view" id="v-overview">
     <a class="status" data-status href="#recommendations"></a>
@@ -176,7 +178,7 @@ form .row{margin-bottom:8px}
     <form id="form" novalidate></form>
   </section>
 
-  <p id="ver">Version 1.0 · Stand 18.12.2026 01:58</p>
+  <p id="ver">Version 1.2 · Stand 18.12.2026 02:36</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -212,7 +214,16 @@ function normAsset(a){
   const g=a.growthRate;
   return{type:a.type,value:+a.value||0,savingsRateAllocation:+a.savingsRateAllocation||0,growthRate:(g===null||g===''||g===undefined||isNaN(+g))?null:+g};
 }
-let U=load();
+const hasSaved=()=>{try{return localStorage.getItem(KEY)!==null}catch(e){return false}};
+function demoData(){ // Beispieldaten, solange noch nichts gespeichert ist (wird nie gespeichert)
+  const y=new Date().getFullYear()-5;
+  return{...DEFAULTS,salary:3200,savingsRate:900,desiredIncome:2500,startDate:y+'-03-01',wizardCompleted:true,assets:[
+    {type:'stocks',value:38000,savingsRateAllocation:70,growthRate:null},
+    {type:'bonds',value:9000,savingsRateAllocation:20,growthRate:null},
+    {type:'commodities',value:4000,savingsRateAllocation:10,growthRate:null},
+    {type:'cash',value:5000,savingsRateAllocation:0,growthRate:null}]};
+}
+let U=load(),demo=false;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(U))}catch(e){toast('Speichern nicht möglich')}}
 
 /* ---------- Rechenlogik (UserService) ---------- */
@@ -530,7 +541,7 @@ document.getElementById('importFile').addEventListener('change',async e=>{
 });
 document.getElementById('resetBtn').addEventListener('click',()=>{
   if(!confirm('Alle Eingaben in diesem Browser löschen?'))return;
-  try{localStorage.removeItem(KEY)}catch(e){}U=load();location.hash='#setup';route();
+  try{localStorage.removeItem(KEY)}catch(e){}location.hash='#overview';route();
 });
 document.getElementById('advToggle').addEventListener('click',()=>{const a=document.getElementById('adv');a.hidden=!a.hidden});
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2200)}
@@ -541,7 +552,11 @@ function show(id){document.querySelectorAll('main>.view').forEach(v=>v.classList
 function route(){
   let h=location.hash.replace(/^#\/?/,'')||'overview';
   const[page,arg]=h.split('/');
-  if(page==='overview'&&!U.wizardCompleted){location.replace('#setup');return}
+  const editing=page==='setup'||page==='edit';
+  demo=!hasSaved()&&!editing;           // ohne gespeicherte Daten: Beispieldaten anzeigen
+  U=demo?demoData():load();
+  document.getElementById('demo').hidden=!demo;
+  if(page==='overview'&&!demo&&!U.wizardCompleted){location.replace('#setup');return}
   document.body.classList.toggle('wiz',page==='setup');
   cur=page;
   document.querySelectorAll('#topnav a,#botnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page));
@@ -561,7 +576,7 @@ function route(){
   scrollTo(0,0);
 }
 addEventListener('hashchange',route);
-addEventListener('storage',e=>{if(e.key===KEY||e.key===null){U=load();route()}}); // Änderungen aus einem anderen Tab übernehmen
+addEventListener('storage',e=>{if(e.key===KEY||e.key===null)route()}); // Änderungen aus einem anderen Tab übernehmen
 route();
 document.documentElement.classList.remove('boot');
 </script>

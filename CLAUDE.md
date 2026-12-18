@@ -6,4 +6,6 @@ All user data stays in the browser's `localStorage` under the key `finboy` (amou
 
 ## Workflow rules
 - Keep the app in the one file. Do not add frameworks, CDNs or a build step.
-- Bump the version line in `<p id="ver">` in `index.html` (format: `Version X.Y · Stand DD.MM.YYYY HH:MM` (no time zone label)) with each change. Take the time from the shell (`TZ=Europe/Berlin date '+%d.%m.%Y %H:%M'`), never guess it, so "Stand" is never in the future.
+- Always bump the version line in `<p id="ver">` in `index.html` (format: `Version X.Y · Stand DD.MM.YYYY HH:MM` (no time zone label)) with each change. Take the time from the shell (`TZ=Europe/Berlin date '+%d.%m.%Y %H:%M'`), never guess it, so "Stand" is never in the future.
+- Merge your own pull request into `master` as soon as it is ready, without waiting to be asked (standing instruction from the owner). GitHub Pages then redeploys the live site (https://notsosecret.github.io/finance-dashboard/) from `master`.
+- Every merged change must carry a new version number, so the live site's version line shows which build is running.
