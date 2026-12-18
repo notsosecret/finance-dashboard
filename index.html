@@ -217,6 +217,8 @@ details.taxdet{margin-top:22px}details.taxdet summary{display:flex;align-items:c
 .alist .av.neg{color:var(--bad)}
 .alist svg{width:18px;height:18px;flex:none;color:var(--text2);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .alist .tot{border-top:1px solid var(--border);font-size:1.05rem;font-weight:700;justify-content:space-between}
+.tm{display:inline-block;width:.62em;height:.62em;min-width:8px;min-height:8px;margin-left:.45em;border-radius:50%;background:#f7c600;box-shadow:0 0 0 2px color-mix(in srgb,#f7c600 28%,transparent);vertical-align:.08em;flex:none}
+.stat .lb .tm{width:8px;height:8px}
 details.adv{margin-top:16px}
 details.adv summary{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);font-weight:600;font-size:.9rem;cursor:pointer;list-style:none}
 details.adv summary::-webkit-details-marker{display:none}
@@ -453,7 +455,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 5.3 · Stand 18.12.2026 19:13</p>
+  <p id="ver">Version 5.4 · Stand 18.12.2026 19:16</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -475,7 +477,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
    RecommendationService.php und FieldService.php der alten App.
    ========================================================================= */
 const KEY='finboy';
-const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null,pension:null,wtax:null,events:[],partner:null,salaryLog:[],jobStart:null,sickLog:[]};
+const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null,pension:null,wtax:null,events:[],partner:null,salaryLog:[],jobStart:null,sickLog:[],taxCountry:'DE'};
 const TYPES={stocks:{label:'Aktien',rate:8},commodities:{label:'Rohstoffe',rate:3},bonds:{label:'Anleihen',rate:2},cash:{label:'Geld',rate:0},property:{label:'Immobilie',rate:2},debt:{label:'Kredit / Schulden',rate:3.5}};
 const OPP_RATE=8; // Rendite, mit der Bargeld als Opportunität verglichen wird
 
@@ -488,6 +490,7 @@ function load(){
   u.wtax=(u.wtax&&typeof u.wtax==='object')?{on:!!u.wtax.on,gs:Math.min(100,Math.max(0,+u.wtax.gs||0)),tf:+u.wtax.tf===30?30:0,pb:+u.wtax.pb===2000?2000:1000}:null;
   u.events=(Array.isArray(u.events)?u.events:[]).filter(x=>x&&isFinite(+x.amount)&&+x.year>=2000&&+x.year<=2300).slice(0,12).map(x=>({id:String(x.id||Math.random().toString(36).slice(2,8)),name:String(x.name||'').slice(0,30),kind:x.kind==='sav'?'sav':'once',year:Math.round(+x.year),amount:+x.amount,years:Math.max(1,Math.min(60,Math.round(+x.years)||1))}));
   u.partner=(u.partner&&typeof u.partner==='object'&&u.partner.on)?{on:true,name:String(u.partner.name||'').slice(0,30),salary:Math.max(0,+u.partner.salary||0),savings:Math.max(0,+u.partner.savings||0)}:null;
+  u.taxCountry='DE';
   u.salaryLog=(Array.isArray(u.salaryLog)?u.salaryLog:[]).filter(x=>x&&/^\d{4}-\d\d$/.test(x.date)&&isFinite(+x.net)&&+x.net>0).slice(0,240).map(x=>({date:x.date,gross:Math.max(0,+x.gross||0),net:+x.net})).sort((a,b)=>a.date<b.date?-1:1);
   u.jobStart=/^\d{4}-\d\d$/.test(u.jobStart)?u.jobStart:null;
   u.sickLog=(Array.isArray(u.sickLog)?u.sickLog:[]).filter(x=>x&&/^\d{4}-\d\d$/.test(x.from)&&/^\d{4}-\d\d$/.test(x.to)&&x.from<=x.to&&isFinite(+x.net)&&+x.net>0).slice(0,24).map(x=>({from:x.from,to:x.to,net:+x.net})).sort((a,b)=>a.from<b.from?-1:1);
@@ -840,15 +843,16 @@ const TIP={
   currentIncome:'Das Einkommen deines Vermögens durch die sichere Entnahmerate.',desiredIncomeNotInflationAdjusted:'Dein Einkommen bei Zielerreichung nicht inflationsbereinigt',
   partTime:'Netto bei reduziertem Brutto. Niedrigere Steuern und Abgaben sind berücksichtigt (Schätzung).'
 };
+const TM=()=>`<i class="tm" role="img" aria-label="${tl('Enthält deutsche Steuern','Includes German taxes')}" title="${tl('Enthält deutsche Steuern','Includes German taxes')}"></i>`;
 function field(f){
   const val=typeof f.value==='number'?nf(f.value,Number.isInteger(f.value)?0:2):f.value;
-  const inner=`<div class="lb">${esc(f.label)}${f.tooltip?tipHtml(f.tooltip):''}</div>${f.href?`<span class="ed">${I.edit}</span>`:''}<div class="v">${EN_&&f.unit==='€'?'<small>€</small>':''}${esc(val)}${f.unit&&!(EN_&&f.unit==='€')?`<small>${esc(f.unit)}</small>`:''}</div>`;
+  const inner=`<div class="lb">${esc(f.label)}${f.tax?TM():''}${f.tooltip?tipHtml(f.tooltip):''}</div>${f.href?`<span class="ed">${I.edit}</span>`:''}<div class="v">${EN_&&f.unit==='€'?'<small>€</small>':''}${esc(val)}${f.unit&&!(EN_&&f.unit==='€')?`<small>${esc(f.unit)}</small>`:''}</div>`;
   return f.href?`<a class="stat" href="${f.href}">${inner}</a>`:`<div class="stat${f.off?' off':''}">${inner}</div>`;
 }
 const FIELDS={
   salary(){const s=+U.salary||0;return[
-    {label:'Teilzeitgehalt (80%)',value:plain(Math.round(partNet(.8))),unit:'€',tooltip:TIP.partTime},
-    {label:'Teilzeitgehalt (60%)',value:plain(Math.round(partNet(.6))),unit:'€',tooltip:TIP.partTime}]},
+    {label:'Teilzeitgehalt (80%)',value:plain(Math.round(partNet(.8))),unit:'€',tax:true,tooltip:TIP.partTime},
+    {label:'Teilzeitgehalt (60%)',value:plain(Math.round(partNet(.6))),unit:'€',tax:true,tooltip:TIP.partTime}]},
   config(){
     const c=[
       {label:'Gesamtes Vermögen',href:'#edit/assets',value:plain(assetsValue()),unit:'€',tooltip:TIP.assets},
@@ -1497,7 +1501,7 @@ function renderReport(){
   const ev=(U.events||[]).map(e=>`${esc(e.name)} (${e.year}): ${e.kind==='sav'?(e.amount>0?'+':'−')+eur(Math.abs(e.amount))+tl(' pro Monat',' per month'):(e.amount>0?'+':'−')+eur(Math.abs(e.amount))}`);
   el.className='card rp';
   el.innerHTML=`<p class="fine">Fin-Boy · ${new Date().toLocaleDateString(LOC)}${demo?' · '+tl('Beispieldaten','Sample data'):''}</p><h1>${head}</h1>
-  ${hasGoal?`<p>${tl(`${eur(U.desiredIncome)} pro Monat${U.partner?' (Haushalt)':''}, dafür sind etwa <b>${eur(goal)}</b> Vermögen nötig.`,`€${nf(U.desiredIncome,0)} per month${U.partner?' (household)':''}, which takes roughly <b>€${nf(goal,0)}</b> in assets.`)}</p>`:''}
+  ${hasGoal?`<p>${tl(`${eur(U.desiredIncome)} pro Monat${U.partner?' (Haushalt)':''}, dafür sind etwa <b>${eur(goal)}</b>${U.wtax&&U.wtax.on?TM():''} Vermögen nötig.`,`€${nf(U.desiredIncome,0)} per month${U.partner?' (household)':''}, which takes roughly <b>€${nf(goal,0)}</b>${U.wtax&&U.wtax.on?TM():''} in assets.`)}</p>`:''}
   ${svg}
   <table>${row(tl('Vermögen heute','Assets today'),eur(assetsValue()))}${row(tl('Sparrate pro Monat','Savings per month'),eur(SAV()))}${HSAL()?row(tl('Nettogehalt pro Monat','Net salary per month'),eur(HSAL())):''}${row(tl('Sichere Entnahmerate','Safe withdrawal rate'),nf(+U.safeWithdrawalRate||3.5,1)+(EN_?'%':' %'))}${row(tl('Erwartete Rendite (gewichtet)','Expected return (weighted)'),nf(weightedGrowth(),1)+(EN_?'%':' %'))}${row(tl('Inflation / Gehaltserhöhung','Inflation / salary increase'),nf(+U.inflationAdjustmentRate,1)+' / '+nf(+U.salaryAdjustmentRate,1)+(EN_?'%':' %'))}${U.pension&&U.age?row(tl('Rente','Pension'),eur(U.pension.amount)+tl(' ab ',' from age ')+U.pension.age):''}${U.wtax&&U.wtax.on?row(tl('Steuern bei Entnahme','Tax on withdrawals'),'26,375 %'.replace(',',EN_?'.':',')):''}${mc}</table>
   ${ms.length?`<h2>${tl('Meilensteine','Milestones')}</h2><p>${ms.join('<br>')}</p>`:''}
@@ -1575,7 +1579,7 @@ const TOOLS=[
    const adv=sv>0&&ns>0?ks.filter(k=>need[k]>0.5).map(k=>`${tr(TYPES[k].label)}: ${nf(sv*need[k]/ns,0)} €`).join(' · '):'';
    const maxDrift=Math.max(...ks.map(k=>Math.abs(cur[k]/tot*100-tg[k])));
    return rows+`<p class="help">${maxDrift<5?tl('Du liegst nah am Ziel.','You are close to your target.'):tl('Es gibt deutliche Abweichungen.','There is a clear drift.')}</p>`+(adv?`<div class="kv"><span>${tl('Nächste Sparrate aufteilen','Split your next savings')}</span><b>${adv}</b></div><p class="help">${tl('Diese Aufteilung bringt dich am schnellsten zum Ziel, ohne zu verkaufen. Die Anteile der Sparrate legst du unter Vermögenswerte fest.','This split gets you to the target fastest without selling. You set the savings shares under assets.')}</p>`:'')}},
- {id:'tax',title:()=>tl('Sparerpauschbetrag und Vorabpauschale','Tax allowance and advance lump sum'),intro:()=>tl('Der Sparerpauschbetrag (1.000 € pro Person) ist der jährliche Freibetrag für Kapitalerträge. Auf thesaurierende ETFs fällt zusätzlich die Vorabpauschale an, eine Mindestbesteuerung, die im Januar abgebucht wird, auch ohne Verkauf. Hier siehst du, wie viel vom Freibetrag frei bleibt.','The saver\'s allowance (€1,000 per person) is the yearly tax-free amount for investment income. Accumulating ETFs also trigger the Vorabpauschale, a minimum tax that is debited in January even if you sell nothing. Here you see how much of the allowance remains.'),
+ {id:'tax',tax:true,title:()=>tl('Sparerpauschbetrag und Vorabpauschale','Tax allowance and advance lump sum'),intro:()=>tl('Der Sparerpauschbetrag (1.000 € pro Person) ist der jährliche Freibetrag für Kapitalerträge. Auf thesaurierende ETFs fällt zusätzlich die Vorabpauschale an, eine Mindestbesteuerung, die im Januar abgebucht wird, auch ohne Verkauf. Hier siehst du, wie viel vom Freibetrag frei bleibt.','The saver\'s allowance (€1,000 per person) is the yearly tax-free amount for investment income. Accumulating ETFs also trigger the Vorabpauschale, a minimum tax that is debited in January even if you sell nothing. Here you see how much of the allowance remains.'),
   fields:[['tax','used',()=>tl('Dieses Jahr schon genutzt (Zinsen, Dividenden, realisierte Gewinne, €)','Already used this year (interest, dividends, realised gains, €)'),'€'],['tax','vol',()=>tl('Fondsvermögen am 1.1. (€, 0 = deine Aktien automatisch)','Fund value on 1 Jan (€, 0 = your stocks automatically)'),'€']],
   out:()=>{const w=U.wtax||{},pb=w.pb||1000,tf=(w.tf===undefined?30:w.tf)/100,used=tv('tax','used'),left=Math.max(0,pb-used),auto=U.assets.filter(a=>a.type==='stocks').reduce((s,a)=>s+Math.max(0,a.value),0),vol=tv('tax','vol')||auto;
    const BZ=3.2,basis=vol*BZ/100*.7,gain=vol*(growthRate()),vp=Math.min(basis,Math.max(0,gain)),taxable=vp*(1-tf),afterUsed=Math.max(0,taxable-left),tax=afterUsed*WT_R;
@@ -1583,7 +1587,7 @@ const TOOLS=[
 ];
 function renderTools(){
   const el=document.getElementById('toolList');
-  el.innerHTML=TOOLS.map(t=>`<div class="card tcl" id="tl_${t.id}"><div class="card-head"><h2>${t.title()}</h2></div><p class="intro">${t.intro()}</p>${t.fields.map(([g,k,lb,u])=>`<div class="wi-row" style="margin-bottom:10px"><label for="tf_${g}_${k}">${lb()}</label>${u?inp(`id="tf_${g}_${k}" data-g="${g}" data-k="${k}" inputmode="decimal" value="${deNum(tv(g,k))}"`,u):`<input id="tf_${g}_${k}" data-g="${g}" data-k="${k}" inputmode="decimal" value="${deNum(tv(g,k))}">`}</div>`).join('')}<div class="out" id="to_${t.id}"></div></div>`).join('');
+  el.innerHTML=TOOLS.map(t=>`<div class="card tcl" id="tl_${t.id}"><div class="card-head"><h2>${t.title()}${t.tax?TM():''}</h2></div><p class="intro">${t.intro()}</p>${t.fields.map(([g,k,lb,u])=>`<div class="wi-row" style="margin-bottom:10px"><label for="tf_${g}_${k}">${lb()}</label>${u?inp(`id="tf_${g}_${k}" data-g="${g}" data-k="${k}" inputmode="decimal" value="${deNum(tv(g,k))}"`,u):`<input id="tf_${g}_${k}" data-g="${g}" data-k="${k}" inputmode="decimal" value="${deNum(tv(g,k))}">`}</div>`).join('')}<div class="out" id="to_${t.id}"></div></div>`).join('');
   const upd=()=>{TOOLS.forEach(t=>{document.getElementById('to_'+t.id).innerHTML=t.out()});const b=document.getElementById('rbAdd');if(b)b.onclick=addRentBuy};upd();
   el.querySelectorAll('input[data-g]').forEach(i=>i.addEventListener('input',()=>{const v=num(i.value);if(isNaN(v))return;UI.tv=UI.tv||{};UI.tv[i.dataset.g]={...(UI.tv[i.dataset.g]||{}),[i.dataset.k]:v};saveUI();upd()}));
 }
@@ -1666,7 +1670,7 @@ function renderSalHero(){
     const seg=[[nt,'var(--accent)',tl('Netto','Net')],[tx,'var(--warn)',tl('Steuern','Taxes')],[sv,'var(--s2)',tl('Sozialabgaben','Social security')]];if(ot>1)seg.push([ot,'var(--text2)',tl('VL, bAV','VL, company pension')]);
     bar=`<div class="bar2" role="img" aria-label="${tl('Aufteilung des Bruttos','Split of your gross pay')}">${seg.map(x=>`<i style="width:${p(x[0])}%;background:${x[1]}"></i>`).join('')}</div><div class="bl">${seg.map(x=>`<span><s style="background:${x[1]}"></s>${x[2]} <b>${nf(x[0]/12,0)} €</b> (${nf(x[0]/G*100,0)}${EN_?'%':' %'})</span>`).join('')}</div>`;
   }
-  el.innerHTML=`<div class="cols"><div class="col"><span>${tl('Brutto pro Monat','Gross per month')}</span><label class="shin"><input id="shGrossIn" style="width:${Math.max(3,String(has?deNum(Math.round(gm*100)/100):'').length)+.3}ch" inputmode="decimal" placeholder="0" value="${has?deNum(Math.round(gm*100)/100):''}" aria-label="${tl('Brutto pro Monat','Gross per month')}"><em>€</em></label></div><div class="arr" aria-hidden="true">→</div><div class="col net"><span>${tl('Netto pro Monat (berechnet)','Net per month (calculated)')}</span><div class="big">${nf(net,0)} €</div></div></div>${bar}${has&&(t.mode==='angestellt'||t.mode==='beamter')?`<div class="vlrow"><label for="shVl">${tl('VL pro Monat','VL per month')}</label><div class="shin sm"><input id="shVl" inputmode="decimal" placeholder="0" value="${deNum(t.vl||0)||''}"><em>€</em></div><label class="chk tx" style="margin:0"><input type="checkbox" id="shVlag"${t.vlag?' checked':''}> <span>${tl('zahlt der Arbeitgeber zusätzlich','paid by my employer on top')}</span></label></div>`:''}${has?'':`<a class="lk" href="#edit/salary">${tl('Netto direkt eingeben','Enter net pay directly')}</a>`}<p class="help" style="margin:10px 0 0">${tl('Das Netto folgt aus deinen Angaben im Brutto-Netto-Rechner weiter unten (Steuerklasse, Krankenkasse und so weiter).','The net pay comes from the details in the gross-to-net calculator below (tax class, health fund and so on).')}</p>`;
+  el.innerHTML=`<div class="cols"><div class="col"><span>${tl('Brutto pro Monat','Gross per month')}</span><label class="shin"><input id="shGrossIn" style="width:${Math.max(3,String(has?deNum(Math.round(gm*100)/100):'').length)+.3}ch" inputmode="decimal" placeholder="0" value="${has?deNum(Math.round(gm*100)/100):''}" aria-label="${tl('Brutto pro Monat','Gross per month')}"><em>€</em></label></div><div class="arr" aria-hidden="true">→</div><div class="col net"><span>${tl('Netto pro Monat (berechnet)','Net per month (calculated)')}${TM()}</span><div class="big">${nf(net,0)} €</div></div></div>${bar}${has&&(t.mode==='angestellt'||t.mode==='beamter')?`<div class="vlrow"><label for="shVl">${tl('VL pro Monat','VL per month')}</label><div class="shin sm"><input id="shVl" inputmode="decimal" placeholder="0" value="${deNum(t.vl||0)||''}"><em>€</em></div><label class="chk tx" style="margin:0"><input type="checkbox" id="shVlag"${t.vlag?' checked':''}> <span>${tl('zahlt der Arbeitgeber zusätzlich','paid by my employer on top')}</span></label></div>`:''}${has?'':`<a class="lk" href="#edit/salary">${tl('Netto direkt eingeben','Enter net pay directly')}</a>`}<p class="help" style="margin:10px 0 0">${tl('Das Netto folgt aus deinen Angaben im Brutto-Netto-Rechner weiter unten (Steuerklasse, Krankenkasse und so weiter).','The net pay comes from the details in the gross-to-net calculator below (tax class, health fund and so on).')}</p>`;
   document.getElementById('shGrossIn').addEventListener('input',e=>{e.target.style.width=(Math.max(3,e.target.value.length)+.3)+'ch'});
   const apply=f=>{
     if(!needSave()){renderSalHero();return}
@@ -1805,7 +1809,7 @@ function renderStx(){
   const out=()=>{const r=stxCalc(),o=document.getElementById('sxOut'),t=U.tax;
     if(!r){o.innerHTML=`<p class="help">${tl('Trage oben im Brutto-Netto-Rechner dein Brutto ein (Angestellte oder Beamte), dann kann ich die Erstattung schätzen.','Enter your gross pay in the gross-to-net calculator above (employees or civil servants) and I can estimate the refund.')}</p>`;return}
     const e=r.refund,pen=r.wk>1230;
-    o.innerHTML=`<div class="kv"><span>${tl('Entfernungspauschale','Commuting allowance')}</span><b>${nf(r.commute,0)} €</b></div><div class="kv"><span>${tl('Homeoffice-Pauschale','Home-office allowance')}</span><b>${nf(r.home,0)} €</b></div><div class="kv"><span>${tl('Werbungskosten gesamt','Total work-related expenses')}</span><b>${nf(r.wk,0)} €</b></div><div class="kv"><span>${tl('Angesetzt (mind. Pauschale 1.230 €)','Applied (at least the 1,230 € flat rate)')}</span><b>${nf(r.A.asm.wk,0)} €</b></div><div class="kv"><span>${tl('Gezahlte Lohnsteuer, Soli, Kirchensteuer','Withheld tax, solidarity, church tax')}</span><b>${nf(r.A.asm.paid,0)} €</b></div><div class="kv"><span>${tl('Steuer laut Veranlagung','Tax per assessment')}</span><b>${nf(r.A.asm.tax+r.A.asm.soli+r.A.asm.church,0)} €</b></div><div class="taxnet" style="margin-top:12px"><span>${e>=0?tl('Geschätzte Erstattung pro Jahr','Estimated refund per year'):tl('Geschätzte Nachzahlung pro Jahr','Estimated additional payment per year')}</span><b>${nf(Math.abs(e),0)} €</b><small>${pen?tl(`davon ${nf(e-r.base,0)} € durch deine Angaben`,`of which €${nf(e-r.base,0)} from your entries`):tl('Deine Kosten liegen unter der Pauschale, sie bringen nichts extra.','Your costs are below the flat rate, so they add nothing.')}</small></div><p class="help">${tl('Grobe Schätzung für Angestellte ohne Kinderfreibetrag-Günstigerprüfung, außergewöhnliche Belastungen und Nebeneinkünfte. Die Pendlerpauschale ist hier nicht auf 4.500 € gedeckelt (gilt nur ohne Auto). Das Finanzamt entscheidet am Ende.','A rough estimate for employees, without the child-allowance comparison, extraordinary burdens or side income. The commuting allowance is not capped at €4,500 here (the cap applies if you do not drive). The tax office has the final say.')}</p>`};
+    o.innerHTML=`<div class="kv"><span>${tl('Entfernungspauschale','Commuting allowance')}</span><b>${nf(r.commute,0)} €</b></div><div class="kv"><span>${tl('Homeoffice-Pauschale','Home-office allowance')}</span><b>${nf(r.home,0)} €</b></div><div class="kv"><span>${tl('Werbungskosten gesamt','Total work-related expenses')}</span><b>${nf(r.wk,0)} €</b></div><div class="kv"><span>${tl('Angesetzt (mind. Pauschale 1.230 €)','Applied (at least the 1,230 € flat rate)')}</span><b>${nf(r.A.asm.wk,0)} €</b></div><div class="kv"><span>${tl('Gezahlte Lohnsteuer, Soli, Kirchensteuer','Withheld tax, solidarity, church tax')}</span><b>${nf(r.A.asm.paid,0)} €</b></div><div class="kv"><span>${tl('Steuer laut Veranlagung','Tax per assessment')}</span><b>${nf(r.A.asm.tax+r.A.asm.soli+r.A.asm.church,0)} €</b></div><div class="taxnet" style="margin-top:12px"><span>${e>=0?tl('Geschätzte Erstattung pro Jahr','Estimated refund per year'):tl('Geschätzte Nachzahlung pro Jahr','Estimated additional payment per year')}${TM()}</span><b>${nf(Math.abs(e),0)} €</b><small>${pen?tl(`davon ${nf(e-r.base,0)} € durch deine Angaben`,`of which €${nf(e-r.base,0)} from your entries`):tl('Deine Kosten liegen unter der Pauschale, sie bringen nichts extra.','Your costs are below the flat rate, so they add nothing.')}</small></div><p class="help">${tl('Grobe Schätzung für Angestellte ohne Kinderfreibetrag-Günstigerprüfung, außergewöhnliche Belastungen und Nebeneinkünfte. Die Pendlerpauschale ist hier nicht auf 4.500 € gedeckelt (gilt nur ohne Auto). Das Finanzamt entscheidet am Ende.','A rough estimate for employees, without the child-allowance comparison, extraordinary burdens or side income. The commuting allowance is not capped at €4,500 here (the cap applies if you do not drive). The tax office has the final say.')}</p>`};
   el.querySelectorAll('input[data-k]').forEach(i=>i.addEventListener('input',()=>{const v=num(i.value);if(isNaN(v))return;UI.tv=UI.tv||{};UI.tv.st={...(UI.tv.st||{}),[i.dataset.k]:v};saveUI();out()}));
   out();
 }
@@ -1965,7 +1969,7 @@ function calcTax(t,bump=0){
 }
 function renderTax(){
   const card=document.getElementById('taxCard'),head=document.getElementById('taxH');
-  head.textContent=tl('Brutto-Netto-Rechner','Gross-to-net calculator');
+  head.innerHTML=tl('Brutto-Netto-Rechner','Gross-to-net calculator')+TM();
   const t={...TAXDEF,...(U.tax||{})},n=(v)=>deNum(v);
   const opt=(arr,cur)=>arr.map(([v,l])=>`<option value="${v}"${String(v)===String(cur)?' selected':''}>${l}</option>`).join('');
   const row=(id,label,inner,cls='')=>`<div class="wi-row tx ${cls}" data-f="${id}"><label for="tx_${id}">${label}</label>${inner}</div>`;
@@ -1973,6 +1977,8 @@ function renderTax(){
   const sel=(id,arr)=>`<select id="tx_${id}">${opt(arr,t[id])}</select>`;
   const chk=(id,label)=>`<label class="chk tx" data-f="${id}"><input type="checkbox" id="tx_${id}"${t[id]?' checked':''}> <span>${label}</span></label>`;
   card.innerHTML=`<p>${tl('Rechnet dein Brutto-Gehalt in Netto um, inklusive Steuern und Sozialabgaben. Das ist eine Schätzung nach deutschem Recht 2026 und kann von deiner Abrechnung abweichen.','Converts your gross pay to net, including taxes and social contributions. This is an estimate under German law for 2026 and may differ from your payslip.')}</p>
+  <div class="wi-row" style="margin-bottom:4px"><label for="tx_country">${tl('Steuerland','Tax country')}</label><select id="tx_country"><option value="DE" selected>${tl('Deutschland','Germany')}</option></select></div>
+  <p class="help" style="margin:0 0 4px">${TM()} ${tl('Dieser gelbe Punkt markiert berechnete Werte, in die deutsche Steuern einfließen. Weitere Länder kommen später.','This yellow dot marks calculated values that include German taxes. More countries will follow later.')}</p>
   <div class="txgrid">
   ${row('mode',tl('Art der Beschäftigung','Type of employment'),sel('mode',[['angestellt',tl('Angestellt','Employee')],['beamter',tl('Beamter / Beamtin','Civil servant')],['minijob','Minijob'],['selbst',tl('Selbstständig / Freiberuflich','Self-employed')]]))}
   ${row('gross',tl('Brutto','Gross'),num('gross'))}
@@ -2025,10 +2031,10 @@ function showTax(t){
   const m=v=>nf(v/12,0)+' €',y=v=>nf(v,0)+' €',pct=v=>nf(v*100,1)+(EN_?'%':' %');
   const burden=R.gross>0?1-R.net/R.gross:0,R2=calcTax(t,1000),marg=1-(R2.net-R.net)/1000,avgTax=R.gross>0?(R.tax+R.soli+R.church)/R.gross:0;
   const L_=[[tl('Brutto','Gross'),R.gross],[R.bav?tl('Betriebliche Altersvorsorge','Company pension'):null,-R.bav],[tl('Lohn-/Einkommensteuer','Income tax'),-R.tax],[tl('Solidaritätszuschlag','Solidarity surcharge'),-R.soli],[R.church?tl('Kirchensteuer','Church tax'):null,-R.church],[tl('Rentenversicherung','Pension insurance'),-R.rv],[R.av?tl('Arbeitslosenversicherung','Unemployment insurance'):null,-R.av],[R.kv?tl('Krankenversicherung','Health insurance'):null,-R.kv],[R.pv?tl('Pflegeversicherung','Long-term care insurance'):null,-R.pv],[R.vl?tl('VL (in dein Depot)','VL (into your depot)'):null,-R.vl]].filter(x=>x[0]);
-  el.innerHTML=`<div class="taxnet"><span>${tl('Netto pro Monat (Ø)','Net per month (avg.)')}</span><b>${m(R.net)}</b><small>${tl('Netto pro Jahr','Net per year')}: ${y(R.net)}</small></div>
+  el.innerHTML=`<div class="taxnet"><span>${tl('Netto pro Monat (Ø)','Net per month (avg.)')}${TM()}</span><b>${m(R.net)}</b><small>${tl('Netto pro Jahr','Net per year')}: ${y(R.net)}</small></div>
   <div class="tbl-wrap"><table class="tbl taxtbl"><thead><tr><th></th><th>${tl('pro Monat','per month')}</th><th>${tl('pro Jahr','per year')}</th></tr></thead><tbody>
   ${L_.map(r=>`<tr><td>${r[0]}</td><td>${m(r[1])}</td><td>${y(r[1])}</td></tr>`).join('')}
-  <tr class="sum"><td>${tl('Netto','Net')}</td><td>${m(R.net)}</td><td>${y(R.net)}</td></tr></tbody></table></div>
+  <tr class="sum"><td>${tl('Netto','Net')}${TM()}</td><td>${m(R.net)}</td><td>${y(R.net)}</td></tr></tbody></table></div>
   <div class="stats taxstats"><div class="stat"><div class="lb">${tl('Abgabenquote','Total deductions')}</div><div class="v">${pct(burden)}</div></div><div class="stat"><div class="lb">${tl('Steuersatz Ø','Average tax rate')}</div><div class="v">${pct(avgTax)}</div></div>${R.mini?'':`<div class="stat"><div class="lb">${tl('Vom nächsten Euro bleiben','Of your next euro you keep')}</div><div class="v">${nf((1-marg)*100,0)} ${tl('Cent','cents')}</div></div>`}${R.agTotal>R.gross?`<div class="stat"><div class="lb">${tl('Arbeitgeber-Gesamtkosten','Total employer cost')}</div><div class="v">${m(R.agTotal)}</div></div>`:''}</div>
   ${R.vl?`<p class="help">${tl('VL gehen vor der Auszahlung in dein Depot und sind kein Verlust. Rechne sie in deine Sparrate ein, damit sie nicht doppelt fehlen.','VL go into your depot before payout and are not lost. Count them in your savings rate so they are not missing twice.')}</p>`:''}
   ${R.zuschuss?`<p class="help">${tl('Der Arbeitgeberzuschuss zur Privatversicherung ('+y(R.zuschuss)+' pro Jahr) ist schon abgezogen.','The employer subsidy for private insurance ('+y(R.zuschuss)+' per year) is already deducted.')}</p>`:''}
