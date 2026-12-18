@@ -1,8 +1,0 @@
-#!/bin/bash
-
-## Description: Initial command for setting everything up from scratch
-## Usage: big-bang
-## Example: ddev big-bang
-
-
-ddev composer install
