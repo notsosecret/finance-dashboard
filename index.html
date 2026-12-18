@@ -411,7 +411,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 4.0 · Stand 18.12.2026 17:29</p>
+  <p id="ver">Version 4.1 · Stand 18.12.2026 17:43</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -1117,7 +1117,7 @@ function drawChart(){
   for(const e of c.evm){const ex=x(e.i);g+=`<line x1="${ex}" x2="${ex}" y1="${T}" y2="${T+ih}" stroke="var(--text2)" stroke-opacity=".5" stroke-dasharray="2 4"/><text x="${ex+4}" y="${T+ih-6}" style="fill:var(--text2);font-size:10px">${esc(e.name)}</text>`}
   for(const s of VS)g+=`<path class="ln" d="${path(d[s.k])}" stroke="${s.c}"/>`;
   for(const e of EX)g+=`<path class="ln" style="stroke-width:1.6" stroke="var(--text2)" stroke-dasharray="${e.dash}" d="${path(e.vals)}"/>`;
-  if(!hid.has('actual')&&c.act.length){g+=`<path class="ln" style="stroke-width:1.2" stroke="var(--text)" stroke-opacity=".55" d="${c.act.map((a,k)=>(k?'L':'M')+x(a.i).toFixed(1)+' '+y(a.v).toFixed(1)).join('')}"/>`;for(const a of c.act)g+=`<circle cx="${x(a.i)}" cy="${y(a.v)}" r="3.5" fill="var(--text)" stroke="var(--surface)" stroke-width="1.5"><title>${a.date}: ${nf(a.v,0)} €</title></circle>`}
+  if(!hid.has('actual')&&c.act.length){g+=`<path class="ln" style="stroke-width:1.2" stroke="var(--text)" stroke-opacity=".55" d="${c.act.map((a,k)=>(k?'L':'M')+x(a.i).toFixed(1)+' '+y(a.v).toFixed(1)).join('')}"/>`;for(const a of c.act)g+=`<circle cx="${x(a.i)}" cy="${y(a.v)}" r="10" fill="var(--text)" fill-opacity=".14"/><circle cx="${x(a.i)}" cy="${y(a.v)}" r="5.5" fill="var(--text)" stroke="var(--surface)" stroke-width="2.5"><title>${a.date}: ${nf(a.v,0)} €</title></circle>`;const la=c.act[c.act.length-1],lx=x(la.i),lt=tl('Ist','Actual')+' '+shortNum(la.v)+' €';g+=`<text x="${lx<L+60?lx-4:lx}" y="${Math.max(T+12,y(la.v)-18)}" text-anchor="${lx<L+60?'start':'middle'}" style="fill:var(--text);font-weight:600;font-size:11px;paint-order:stroke;stroke:var(--surface);stroke-width:3px">${lt}</text>`}
   if(!hid.has('total'))for(const m of c.ms){const mx=x(m.i);if(mx<sl+L||mx>sl+W-4||m.t>max)continue;g+=`<circle cx="${mx}" cy="${y(m.t)}" r="3.5" fill="var(--surface)" stroke="var(--text2)" stroke-width="1.5"/><text x="${mx}" y="${y(m.t)-9}" text-anchor="middle" style="font-size:10px">${shortNum(m.t)}</text>`}
   for(const s of VS)g+=`<circle cx="${x(n-1)}" cy="${y(d[s.k][n-1])}" r="4.5" fill="${s.c}" stroke="var(--surface)" stroke-width="2"/>`;
   g+=`<line id="cross" y1="${T}" y2="${T+ih}" stroke="var(--text2)" stroke-opacity=".6" visibility="hidden"/>`;
