@@ -216,7 +216,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
 #langBtn{margin-left:auto;margin-right:10px;min-height:34px;padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font:700 .78rem system-ui,sans-serif;cursor:pointer}
 #taxCard{display:grid;gap:12px}#taxCard>p{margin:0}
 .txgrid{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:640px){.txgrid{grid-template-columns:1fr 1fr}}
-.tx[hidden]{display:none!important}.chk.tx{display:flex;align-items:center;gap:10px;font-weight:500;margin:0}.chk input{display:inline-block;width:22px;min-height:22px;flex:none}
+.exrow{display:grid;grid-template-columns:1fr 120px auto;gap:8px;align-items:center;margin-top:10px}.exrow .exn{min-width:0}.exsum{margin-top:14px;font-variant-numeric:tabular-nums}.exsum b{font-size:1.2rem}.tx[hidden]{display:none!important}.chk.tx{display:flex;align-items:center;gap:10px;font-weight:500;margin:0}.chk input{display:inline-block;width:22px;min-height:22px;flex:none}
 .taxnet{display:grid;gap:2px;padding:14px;border-radius:14px;background:var(--accent-wash);margin-top:4px}.taxnet span{font-size:.85rem;color:var(--text2)}.taxnet b{font-size:2rem;letter-spacing:-.02em}.taxnet small{color:var(--text2)}
 .taxtbl td:not(:first-child),.taxtbl th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.taxtbl .sum td{font-weight:700;border-top:2px solid var(--axis)}
 .taxstats{margin-top:4px}
@@ -242,6 +242,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
 
   <!-- Übersicht -->
   <section class="view" id="v-overview">
+    <div id="ck" class="card bk" hidden><p id="ckTxt"></p><div class="actions" style="margin-top:0"><a class="btn sm" href="#checkup">Check-up starten</a><button class="btn alt sm" type="button" id="ckLater">Später erinnern</button></div></div>
     <div id="bk" class="card bk" hidden><p id="bkTxt"></p><div class="actions" style="margin-top:0"><button class="btn sm" type="button" id="bkNow">Jetzt sichern</button><button class="btn alt sm" type="button" id="bkLater">Später erinnern</button></div></div>
     <div class="card hero">
       <div class="hero-top">
@@ -312,6 +313,8 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
       <div class="actions"><button class="btn" type="button" id="logAdd">Eintragen</button><button class="btn alt" type="button" id="logFill">Aktuellen Wert übernehmen</button></div>
       <div class="loglist" id="logList"></div>
     </div>
+    <div class="sec"><h2>Jahres-Check-up</h2></div>
+    <div class="card"><p>Einmal im Jahr alle Werte auf den aktuellen Stand bringen. Das dauert eine Minute und hält den Plan ehrlich.</p><div class="actions"><a class="btn" href="#checkup">Check-up starten</a></div></div>
     <div class="sec"><h2>Erhöhung durch Wertsteigerung</h2></div>
     <div class="card tcard" data-inc="idle"></div>
     <div class="sec"><h2>Erhöhung durch Sparrate</h2></div>
@@ -326,6 +329,8 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <div class="stats" data-fields="salary"></div>
     <div class="sec"><h2 id="taxH"></h2></div>
     <div class="card" id="taxCard"></div>
+    <div class="sec"><h2>Monatliche Ausgaben</h2></div>
+    <div class="card" id="exCard"></div>
   </section>
 
   <!-- Profil -->
@@ -345,6 +350,11 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
   </section>
 
   <!-- Ersteinrichtung und Formulare -->
+  <section class="view" id="v-checkup">
+    <div class="head"><h1>Jahres-Check-up</h1></div>
+    <div class="card" id="ckCard"></div>
+  </section>
+
   <section class="view" id="v-wizard-start">
     <div class="card intro">
       <p class="eyebrow">Ersteinrichtung</p>
@@ -359,7 +369,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 2.7 · Stand 18.12.2026 03:56</p>
+  <p id="ver">Version 2.8 · Stand 18.12.2026 04:05</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -380,14 +390,16 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
    RecommendationService.php und FieldService.php der alten App.
    ========================================================================= */
 const KEY='finboy';
-const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null};
-const TYPES={stocks:{label:'Aktien',rate:8},commodities:{label:'Rohstoffe',rate:3},bonds:{label:'Anleihen',rate:2},cash:{label:'Geld',rate:0}};
+const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null};
+const TYPES={stocks:{label:'Aktien',rate:8},commodities:{label:'Rohstoffe',rate:3},bonds:{label:'Anleihen',rate:2},cash:{label:'Geld',rate:0},property:{label:'Immobilie',rate:2},debt:{label:'Kredit / Schulden',rate:3.5}};
 const OPP_RATE=8; // Rendite, mit der Bargeld als Opportunität verglichen wird
 
 function load(){
   let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
   const u={...DEFAULTS,...d};
   u.tax=(u.tax&&typeof u.tax==='object')?u.tax:null;
+  u.expenses=(Array.isArray(u.expenses)?u.expenses:[]).filter(x=>x&&isFinite(+x.amount)).slice(0,30).map(x=>({name:String(x.name||'').slice(0,40),amount:Math.max(0,+x.amount)}));
+  u.checkup=/^\d{4}-\d\d-\d\d$/.test(u.checkup)?u.checkup:null;
   u.age=(+u.age>=16&&+u.age<=110)?Math.round(+u.age):null;
   u.assets=Array.isArray(u.assets)?u.assets.map(normAsset).filter(Boolean):[];
   u.log=(Array.isArray(u.log)?u.log:[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&isFinite(+x.value)).map(x=>({date:x.date,value:+x.value})).sort((a,b)=>a.date<b.date?-1:1);
@@ -494,6 +506,9 @@ const D={
 'Bitte gib gültige Zahlen ein.':'Please enter valid numbers.','Bitte wähle ein Datum.':'Please choose a date.','Bitte gib eine gültige Zahl ein.':'Please enter a valid number.','Der Wert muss größer oder gleich 0 sein.':'The value must be 0 or greater.','Der Wert muss größer als 0 sein.':'The value must be greater than 0.',
 'Ausblenden':'Hide','Im Diagramm':'Show on chart','Eintrag löschen':'Delete entry','Szenario löschen':'Delete scenario','Fin-Boy Sicherung':'Fin-Boy backup','Ersteinrichtung · Fin-Boy':'Setup · Fin-Boy'
 };
+Object.assign(D,{'Immobilie':'Property','Kredit / Schulden':'Loan / debt','Monatliche Ausgaben':'Monthly expenses','Jahres-Check-up':'Yearly check-up','Check-up starten':'Start check-up','Deine erfassten Ausgaben':'Your tracked expenses',
+'Einmal im Jahr alle Werte auf den aktuellen Stand bringen. Das dauert eine Minute und hält den Plan ehrlich.':'Once a year, bring all values up to date. It takes a minute and keeps the plan honest.',
+'Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.':'Enter the outstanding amount as a positive number. The return here is the interest rate, and a share of your savings acts as repayment.'});
 const P=[
  [/^In (\d+) Jahr(?:en)?$/,m=>'In '+yp(m[1])],
  [/^(.+) · (\S+) € Einkommen pro Monat$/,m=>m[1]+' · '+m[2]+' € income per month'],
@@ -510,7 +525,7 @@ const P=[
  [/^(\d+) J\.$/,m=>m[1]+' y'],[/^>60 J\.$/,()=>'>60 y'],
  [/^Median (\d.*)$/,m=>'Median '+m[1]],[/^Durchschnitt (\d.*)$/,m=>'Average '+m[1]],
  [/^(\d+) % des Wegs geschafft$/,m=>m[1]+'% of the way there'],
- [/^(Aktien|Rohstoffe|Anleihen|Geld) \((.+)%\)$/,m=>D[m[1]]+' ('+m[2]+'%)'],
+ [/^(Aktien|Rohstoffe|Anleihen|Geld|Immobilie|Kredit \/ Schulden) \((.+)%\)$/,m=>D[m[1]]+' ('+m[2]+'%)'],
  [/^Deine letzte Sicherung ist (\d+) Tage alt\. Deine Daten liegen nur in diesem Browser\.$/,m=>'Your last backup is '+m[1]+' days old. Your data only lives in this browser.'],
  [/^Letzte Sicherung: (.+)$/,m=>'Last backup: '+m[1]],
  [/^Die Anteile der Sparrate müssen zusammen 100 % ergeben \(aktuell (.+) %\)\.$/,m=>'The shares of your savings rate must add up to 100% (currently '+m[1]+'%).'],
@@ -575,7 +590,7 @@ function growthOf(a,overrideCash=false){
 }
 function weightedGrowthFor(key,excludeCash=false,overrideCash=false){
   let num=0,den=0;
-  for(const a of U.assets){if(excludeCash&&a.type==='cash')continue;num+=growthOf(a,overrideCash)*a[key];den+=a[key]}
+  for(const a of U.assets){if((excludeCash&&a.type==='cash')||(a.type==='debt'&&key==='value'))continue;num+=growthOf(a,overrideCash)*a[key];den+=a[key]}
   return den>0?num/den:0;
 }
 const weightedGrowth=()=>weightedGrowthFor('value');
@@ -809,8 +824,8 @@ function mcZ(){
 }
 function mcSigma(){
   if(MCs!==null)return MCs;
-  const V={stocks:16,commodities:15,bonds:5,cash:1};let n=0,d=0;
-  for(const a of U.assets){n+=(V[a.type]||10)*a.value;d+=a.value}
+  const V={stocks:16,commodities:15,bonds:5,cash:1,property:8,debt:0};let n=0,d=0;
+  for(const a of U.assets){if(a.value<=0)continue;n+=(V[a.type]||10)*a.value;d+=a.value}
   return d>0?Math.round(n/d):12;
 }
 function mcRun(v0,W,rr,sig,bands){
@@ -909,7 +924,7 @@ function renderCompare(){
 }
 function renderOverview(){
   withWI(()=>{renderHero();renderMs();renderProgress();renderChart();renderMC();renderWithdrawal()});
-  renderWI();renderScenarios();renderCompare();renderBackup();
+  renderWI();renderScenarios();renderCompare();renderCheckupBanner();renderBackup();
   document.querySelectorAll('#segReal button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.real==='1')===UI.real)));
 }
 function renderStatus(root){
@@ -1073,10 +1088,12 @@ function renderForm(name,wizardStep){
     const row=a=>{const el=document.createElement('div');el.className='asset';
       el.innerHTML=`<h3>Vermögenswert<button type="button" class="btn danger sm del">Löschen</button></h3>
         <div><label>Typ</label><select name="type" required><option value="">Typ auswählen</option>${Object.entries(TYPES).map(([k,t])=>`<option value="${k}"${a.type===k?' selected':''}>${t.label} (${t.rate}%)</option>`).join('')}</select></div>
-        <div class="two"><div><label>Wert</label>${inp(`name="value" inputmode="decimal" placeholder="0" value="${deNum(a.value)}"`,'€')}</div>
+        <p class="help dh" hidden>Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.</p>
+        <div class="two"><div><label>Wert</label>${inp(`name="value" inputmode="decimal" placeholder="0" value="${deNum(a.type==='debt'?-a.value:a.value)}"`,'€')}</div>
         <div><label>Anteil Sparrate</label>${inp(`name="alloc" inputmode="decimal" placeholder="0" value="${deNum(a.savingsRateAllocation)}"`,'%')}</div></div>
         <div><label>Erwartete Rendite p. a.</label>${inp(`name="growth" inputmode="decimal" placeholder="Standard des Typs" value="${deNum(a.growthRate)}"`,'%')}</div>`;
-      el.querySelector('select').addEventListener('change',e=>{const t=TYPES[e.target.value];if(t)el.querySelector('[name=growth]').value=t.rate});
+      const dh=()=>{el.querySelector('.dh').hidden=el.querySelector('select').value!=='debt'};dh();
+      el.querySelector('select').addEventListener('change',e=>{const t=TYPES[e.target.value];if(t)el.querySelector('[name=growth]').value=t.rate;dh()});
       el.querySelector('.del').addEventListener('click',()=>el.remove());
       list.insertBefore(el,list.querySelector('.addcard'));};
     list.innerHTML='<button type="button" class="addcard">+ Vermögenswert hinzufügen</button>';
@@ -1099,6 +1116,7 @@ function renderPresets(){
   const s=+U.salary||0,sr=+U.savingsRate||0;
   let p=[['Medianeinkommen',2400],['Durchschnittseinkommen',2700],['Barista FIRE',1500],['Lean FIRE',2000],['Fat FIRE',7500]];
   if(s)p=p.concat([['Teilzeit Kompensierung (80%)',Math.round(s-partNet(.8))],['Teilzeit Kompensierung (60%)',Math.round(s-partNet(.6))],['Dein aktuelles Gehalt',Math.round(s)],['Deine aktuellen Ausgaben',Math.round(s-sr)]]);
+  const ex=expTotal();if(ex>0)p.push(['Deine erfassten Ausgaben',Math.round(ex)]);
   p.sort((a,b)=>a[1]-b[1]);
   const box=document.getElementById('presets');
   box.innerHTML=p.map(([l,v])=>{const pct=progress(v);return`<button type="button" class="preset" data-v="${v}" title="${pct} % des Wegs geschafft"><b>${esc(l)}</b><span>${nf(v,0)} €</span><div class="track"><i style="width:${pct}%"></i></div></button>`}).join('');
@@ -1109,11 +1127,12 @@ function saveForm(name){
   if(F.assets){
     const rows=[...document.querySelectorAll('#alist .asset')],out=[];let sum=0;
     for(const r of rows){
-      const type=r.querySelector('[name=type]').value,value=num(r.querySelector('[name=value]').value);
+      const type=r.querySelector('[name=type]').value;let value=num(r.querySelector('[name=value]').value);
       const allocRaw=r.querySelector('[name=alloc]').value,alloc=allocRaw.trim()?num(allocRaw):0,gRaw=r.querySelector('[name=growth]').value,g=gRaw.trim()?num(gRaw):null;
       if(!type){err.textContent='Bitte wähle für jeden Vermögenswert einen Typ.';return false}
       if(isNaN(value)){err.textContent='Bitte trage für jeden Vermögenswert einen Wert ein.';return false}
       if(isNaN(alloc)||(g!==null&&isNaN(g))){err.textContent='Bitte gib gültige Zahlen ein.';return false}
+      if(type==='debt')value=-Math.abs(value);
       sum+=alloc;out.push({type,value,savingsRateAllocation:alloc,growthRate:g});
     }
     if(out.length&&Math.abs(sum-100)>1e-9){err.textContent=`Die Anteile der Sparrate müssen zusammen 100 % ergeben (aktuell ${nf(sum,2)} %).`;return false}
@@ -1149,6 +1168,64 @@ document.getElementById('cmpGo').addEventListener('click',()=>{
   U=load();U.age=v;save();renderOverview();
 });
 document.getElementById('cmpAge').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('cmpGo').click()}});
+
+/* ---------- Ausgaben ---------- */
+const EXDEF=['Miete / Wohnen','Lebensmittel','Versicherungen','Mobilität','Freizeit','Sonstiges'];
+const expTotal=()=>(U.expenses||[]).reduce((s,x)=>s+(+x.amount||0),0);
+let EXR=null;
+function renderExpenses(){
+  const el=document.getElementById('exCard');
+  if(!EXR||demo)EXR=U.expenses.length?U.expenses.map(x=>({...x})):EXDEF.map(n=>({name:tl(n,{'Miete / Wohnen':'Rent / housing','Lebensmittel':'Groceries','Versicherungen':'Insurance','Mobilität':'Transport','Freizeit':'Leisure','Sonstiges':'Other'}[n]),amount:0}));
+  el.innerHTML=`<p>${tl('Trage ein, was du pro Monat ausgibst. Daraus lässt sich dein Wunscheinkommen und damit deine FIRE-Zahl ableiten.','Enter what you spend per month. From that you can derive your desired income and with it your FIRE number.')}</p><div id="exRows"></div><button type="button" class="addcard" id="exAdd">${tl('+ Kategorie hinzufügen','+ Add category')}</button><div id="exSum"></div>`;
+  const rows=document.getElementById('exRows');
+  const addRow=(x,i)=>{const d=document.createElement('div');d.className='exrow';
+    d.innerHTML=`<input class="exn" value="${esc(x.name)}" maxlength="40" aria-label="${tl('Kategorie','Category')}"><div class="inp"><input class="exa" inputmode="decimal" placeholder="0" value="${deNum(x.amount||'')}" aria-label="${tl('Betrag pro Monat','Amount per month')}"><em>€</em></div><button type="button" class="btn alt sm" aria-label="${tl('Entfernen','Remove')}">×</button>`;
+    const upd=()=>{if(!needSave())return;EXR[i].name=d.querySelector('.exn').value;const n=num(d.querySelector('.exa').value);EXR[i].amount=isNaN(n)?0:Math.max(0,n);persistExp();sumExp()};
+    d.querySelectorAll('input').forEach(i2=>i2.addEventListener('change',upd));
+    d.querySelector('button').addEventListener('click',()=>{if(!needSave())return;EXR.splice(i,1);persistExp();renderExpenses()});
+    rows.appendChild(d)};
+  EXR.forEach(addRow);
+  document.getElementById('exAdd').addEventListener('click',()=>{if(!needSave())return;EXR.push({name:'',amount:0});renderExpenses();const r=document.querySelectorAll('#exRows .exn');r[r.length-1].focus()});
+  sumExp();
+}
+function persistExp(){U=load();U.expenses=EXR.filter(x=>x.amount>0).map(x=>({name:x.name.trim()||tl('Ausgabe','Expense'),amount:x.amount}));save()}
+function sumExp(){
+  const t=EXR.reduce((s,x)=>s+(+x.amount||0),0),el=document.getElementById('exSum');
+  if(!t){el.innerHTML='';return}
+  const s=+U.salary||0,pct=s>0?Math.round(t/s*100):null,goal=t*12*100/(+U.safeWithdrawalRate||3.5);
+  el.innerHTML=`<div class="exsum"><b>${nf(t,0)} €</b> ${tl('pro Monat','per month')}${pct!==null?` · ${tl(`${pct} % deines Nettogehalts`,`${pct}% of your net pay`)}`:''}</div><p class="help">${tl(`Mit ${nf(t,0)} € pro Monat brauchst du bei ${nf(+U.safeWithdrawalRate||3.5,1)} % Entnahmerate ein Vermögen von etwa <b>${nf(goal,0)} €</b>.`,`At €${nf(t,0)} per month and a ${nf(+U.safeWithdrawalRate||3.5,1)}% withdrawal rate you need roughly <b>€${nf(goal,0)}</b> in assets.`)}</p><div class="actions"><button class="btn" type="button" id="exUse">${tl('Als Wunscheinkommen übernehmen','Use as desired income')}</button><button class="btn alt" type="button" id="exUse10">${tl('Mit 10 % Puffer übernehmen','Use with 10% buffer')}</button></div>`;
+  const use=f=>{if(!needSave())return;U=load();U.desiredIncome=Math.round(t*f);save();toast(tl('Wunscheinkommen aktualisiert','Desired income updated'))};
+  document.getElementById('exUse').addEventListener('click',()=>use(1));
+  document.getElementById('exUse10').addEventListener('click',()=>use(1.1));
+}
+/* ---------- Jahres-Check-up ---------- */
+function renderCheckup(){
+  const el=document.getElementById('ckCard');
+  if(!U.assets.length){el.innerHTML=`<p>${tl('Du hast noch keine Vermögenswerte angelegt.','You have no assets yet.')}</p><div class="actions"><a class="btn" href="#edit/assets">${tl('Vermögenswerte anlegen','Add assets')}</a></div>`;return}
+  const last=U.checkup?tl(`Letzter Check-up: ${new Date(U.checkup).toLocaleDateString(LOC)}.`,`Last check-up: ${new Date(U.checkup).toLocaleDateString(LOC)}.`):'';
+  el.innerHTML=`<p>${tl('Trage den aktuellen Stand jedes Vermögenswerts ein. Beim Speichern landet die Summe auch im tatsächlichen Verlauf.','Enter the current value of each asset. When you save, the total is also added to your actual history.')} ${last}</p><div id="ckRows"></div><div class="exsum" id="ckSum"></div><div class="err" id="ckErr" role="alert"></div><div class="actions"><button class="btn" type="button" id="ckSave">${tl('Speichern','Save')}</button><a class="btn alt" href="#overview">${tl('Abbrechen','Cancel')}</a></div>`;
+  const rows=document.getElementById('ckRows'),sum=()=>{let t=0;rows.querySelectorAll('input').forEach((i,k)=>{const v=num(i.value);if(!isNaN(v))t+=U.assets[k].type==='debt'?-Math.abs(v):v});document.getElementById('ckSum').innerHTML=tl('Gesamtvermögen','Total assets')+': <b>'+nf(t,0)+' €</b>'};
+  U.assets.forEach((a,k)=>{const d=document.createElement('div');d.className='wi-row';d.style.marginTop='12px';
+    d.innerHTML=`<label for="ck${k}">${esc(TYPES[a.type].label)}${U.assets.filter(b=>b.type===a.type).length>1?' '+(U.assets.slice(0,k+1).filter(b=>b.type===a.type).length):''} (€)</label>${inp(`id="ck${k}" inputmode="decimal" value="${deNum(a.type==='debt'?-a.value:a.value)}"`,'€')}`;
+    d.querySelector('input').addEventListener('input',sum);rows.appendChild(d)});
+  sum();
+  document.getElementById('ckSave').addEventListener('click',()=>{
+    if(!needSave())return;const vals=[...rows.querySelectorAll('input')].map(i=>num(i.value));
+    if(vals.some(isNaN)){document.getElementById('ckErr').textContent=tl('Bitte gib überall eine gültige Zahl ein.','Please enter a valid number everywhere.');return}
+    U=load();U.assets.forEach((a,k)=>{a.value=a.type==='debt'?-Math.abs(vals[k]):vals[k]});
+    const t=U.assets.reduce((s,a)=>s+a.value,0),dt=today();
+    U.log=U.log.filter(x=>x.date!==dt);U.log.push({date:dt,value:t});U.log.sort((a,b)=>a.date<b.date?-1:1);U.checkup=dt;save();
+    toast(tl('Check-up gespeichert','Check-up saved'));location.hash='#overview'});
+}
+function renderCheckupBanner(){
+  const el=document.getElementById('ck');
+  if(demo||!U.wizardCompleted||!U.assets.length){el.hidden=true;return}
+  const now=Date.now(),base=U.checkup?new Date(U.checkup).getTime():(UI.seen||now),days=Math.floor((now-base)/864e5);
+  el.hidden=!(days>365&&now>(UI.cksnooze||0));
+  if(!el.hidden)document.getElementById('ckTxt').textContent=tl(`Dein letzter Check-up ist ${days} Tage her. Zeit, die Werte zu aktualisieren.`,`Your last check-up was ${days} days ago. Time to update your values.`);
+}
+document.getElementById('ckLater').addEventListener('click',()=>{UI.cksnooze=Date.now()+14*864e5;saveUI();document.getElementById('ck').hidden=true});
+
 function needSave(){if(demo){toast('Starte zuerst die Ersteinrichtung');return false}return true}
 document.getElementById('scSave').addEventListener('click',()=>{
   if(!needSave())return;
@@ -1363,6 +1440,7 @@ function route(){
     if(i<0){show('wizard-start');document.title=tr('Ersteinrichtung · Fin-Boy')}
     else{renderForm(arg,i);show('form');document.title=tr('Ersteinrichtung · Fin-Boy')}
   }else if(page==='edit'&&FORMS[arg]){renderForm(arg,null);show('form');document.title=tr(FORMS[arg].title)+' · Fin-Boy'}
+  else if(page==='checkup'){show('checkup');document.title=tr('Jahres-Check-up')+' · Fin-Boy';renderCheckup()}
   else{
     const map={overview:'Übersicht',assets:'Vermögen',salary:'Gehalt',profile:'Profil',recommendations:'Smart-Check'};
     const p=map[page]?page:'overview';const el=document.getElementById('v-'+p);
@@ -1370,7 +1448,7 @@ function route(){
     renderStatus(el);renderFields(el);
     if(p==='overview'){renderOverview();setChartView(false)}
     if(p==='assets')renderLog();
-    if(p==='salary')renderTax();
+    if(p==='salary'){EXR=null;renderTax();renderExpenses()}
     if(p==='profile')document.getElementById('bkInfo').textContent=UI.backup?'Letzte Sicherung: '+new Date(UI.backup).toLocaleDateString(LOC):'Noch keine Sicherung erstellt.';
     if(p==='recommendations')renderRecs();
   }
