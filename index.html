@@ -182,6 +182,25 @@ a.rec:hover{border-color:var(--s1)}
 .tcard{padding:6px 8px}
 .tcard .tbl th{position:static}
 details.taxdet{margin-top:22px}details.taxdet summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;cursor:pointer;list-style:none;margin-bottom:10px}details.taxdet summary::-webkit-details-marker{display:none}details.taxdet summary h2{margin:0}details.taxdet summary svg{flex:none;transition:transform .15s}details.taxdet[open] summary svg{transform:rotate(90deg)}
+#home{display:grid;gap:16px;margin:16px 0}
+.quick{display:flex;gap:10px;justify-content:space-between}
+.quick a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--text);font-size:.78rem;font-weight:600;text-align:center}
+.quick .qi{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;background:var(--surface);border:2px solid var(--border)}
+.quick a:active .qi{transform:scale(.94)}
+.hsec{margin:6px 0 -6px;font-size:1.35rem;font-weight:700}
+.tipcard{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text);padding:16px 18px;border:2px solid transparent;border-radius:var(--r);background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--s1),#b79cf0,var(--s2)) border-box}
+.tipcard .big{font-size:2.6rem;font-weight:800;line-height:1;letter-spacing:-.03em;background:linear-gradient(135deg,var(--s1),#b79cf0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tipcard b{display:block;font-size:1.05rem}.tipcard span.sm{font-size:.86rem;color:var(--text2)}
+.alist{padding:0;overflow:hidden}
+.alist a,.alist .tot{display:flex;align-items:center;gap:14px;padding:16px 18px;text-decoration:none;color:var(--text);min-height:60px}
+.alist a+a{border-top:1px solid var(--border)}
+.alist .ai{font-size:1.6rem;width:34px;text-align:center;flex:none}
+.alist .an{flex:1;min-width:0;font-weight:600}
+.alist .an small{display:block;font-weight:400;color:var(--text2);font-size:.8rem}
+.alist .av{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.alist .av.neg{color:var(--bad)}
+.alist svg{width:18px;height:18px;flex:none;color:var(--text2);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.alist .tot{border-top:1px solid var(--border);font-size:1.05rem;font-weight:700;justify-content:space-between}
 details.adv{margin-top:16px}
 details.adv summary{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);font-weight:600;font-size:.9rem;cursor:pointer;list-style:none}
 details.adv summary::-webkit-details-marker{display:none}
@@ -263,6 +282,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
       </div>
       <div><div class="prog-l" id="progL"></div><div class="track" id="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
     </div>
+    <div id="home"></div>
     <div class="card chartcard">
       <div class="card-head"><h2>Vermögensentwicklung</h2>
         <div class="seg" id="segReal" role="group" aria-label="Werte"><button type="button" data-real="0" aria-pressed="true">Nominal</button><button type="button" data-real="1" aria-pressed="false" title="Auf heutige Kaufkraft umgerechnet">Heutige €</button></div>
@@ -417,7 +437,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 4.6 · Stand 18.12.2026 18:36</p>
+  <p id="ver">Version 4.7 · Stand 18.12.2026 18:40</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -1007,7 +1027,22 @@ function renderCompare(){
   const diff=g[3]>0?(me/g[3]-1)*100:0,bar=(cl,t,v)=>`<div class="cb ${cl}"><div class="l"><span>${t}</span><b>${nf(v,0)} €</b></div><div class="t"><i style="width:${(v/mx*100).toFixed(1)}%"></i></div></div>`;
   out.innerHTML=`<p>${tl(`In der Altersgruppe <b>${lbl}</b> liegt dein Vermögen <b class="${diff>=0?'up':'dn'}">${nf(Math.abs(diff),0)} % ${diff>=0?'über':'unter'} dem Median</b>.`,`In the age group <b>${lbl}</b> your assets are <b class="${diff>=0?'up':'dn'}">${nf(Math.abs(diff),0)}% ${diff>=0?'above':'below'} the median</b>.`)}</p><div class="cbars">${bar('me','Du',me)}${bar('','Median '+lbl,g[3])}${bar('','Durchschnitt '+lbl,g[2])}</div><p class="help">Vergleichswerte sind das Nettovermögen privater Haushalte in Deutschland 2021 inklusive Immobilien und Betriebsvermögen (Bundesbank, Panel on Household Finances). Fin-Boy erfasst nur deine hier eingetragenen Vermögenswerte, außerdem sind Haushalte nicht dasselbe wie einzelne Personen. Nimm den Vergleich als grobe Orientierung. Der Durchschnitt liegt weit über dem Median, weil wenige sehr Vermögende ihn nach oben ziehen.</p>`;
 }
+function renderHome(){
+  const el=document.getElementById('home');if(!el)return;
+  const IC={stocks:'📈',commodities:'🪙',bonds:'🧾',cash:'💶',property:'🏠',debt:'💳'},g={};
+  for(const a of U.assets){const k=a.type in TYPES?a.type:'cash';g[k]=g[k]||{n:0,v:0};g[k].n++;g[k].v+=+a.value||0}
+  const tot=Object.values(g).reduce((s,x)=>s+x.v,0),go=I.go;
+  const q=[['#salary','💼',tl('Gehalt','Salary')],['#assets','🏦',tl('Vermögen','Assets')],['#tools','🧰',tl('Werkzeuge','Tools')],['#checkup','✅',tl('Check-up','Check-up')],['#report','📄',tl('Plan','Plan')]];
+  const rs=recommendations().filter(r=>r.result),rc=rs[0];
+  const rows=Object.entries(g).sort((a,b)=>Math.abs(b[1].v)-Math.abs(a[1].v)).map(([k,x])=>`<a href="#assets"><span class="ai">${IC[k]||'💶'}</span><span class="an">${tl(TYPES[k].label,tr(TYPES[k].label))}<small>${x.n} ${x.n===1?tl('Position','position'):tl('Positionen','positions')}</small></span><span class="av${x.v<0?' neg':''}">${nf(x.v,0)} €</span>${go}</a>`).join('');
+  el.innerHTML=`<nav class="quick" aria-label="${tl('Schnellzugriff','Shortcuts')}">${q.map(x=>`<a href="${x[0]}"><span class="qi" aria-hidden="true">${x[1]}</span>${x[2]}</a>`).join('')}</nav>
+  <h2 class="hsec">${tl('Tipps','Tips')}</h2>
+  <a class="tipcard" href="#report"><span class="big">${String(new Date().getFullYear()).slice(2)}</span><span><b>${tl('Dein Plan in Zahlen','Your plan in numbers')}</b><span class="sm">${tl('Zusammenfassung ansehen und teilen','View and share your summary')}</span></span></a>
+  ${rc?`<a class="tipcard" href="#edit/${rc.form}"><span class="big">!</span><span><b>${esc(tl(rc.yes,tr(rc.yes)))}</b><span class="sm">${tl('Jetzt beheben','Fix it now')}</span></span></a>`:''}
+  <div class="card alist">${rows||`<a href="#assets"><span class="ai">➕</span><span class="an">${tl('Vermögenswerte anlegen','Add assets')}</span>${go}</a>`}<div class="tot"><span>${tl('Gesamtsumme','Total')}</span><span class="av${tot<0?' neg':''}">${nf(tot,0)} €</span></div></div>`;
+}
 function renderOverview(){
+  renderHome();
   withWI(()=>{renderHero();renderMs();renderProgress();renderChart();renderMC();renderWithdrawal()});
   renderWI();renderScenarios();renderCompare();renderCheckupBanner();renderMonthly();renderBackup();
   document.querySelectorAll('#segReal button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.real==='1')===UI.real)));
