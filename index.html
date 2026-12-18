@@ -214,6 +214,12 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
 #demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:16px;padding:14px 16px;border-radius:var(--r);border:1px solid var(--s1);background:var(--accent-wash)}
 #demo p{flex:1 1 240px;color:var(--text);font-size:.92rem}
 #langBtn{margin-left:auto;margin-right:10px;min-height:34px;padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font:700 .78rem system-ui,sans-serif;cursor:pointer}
+#taxCard{display:grid;gap:12px}#taxCard>p{margin:0}
+.txgrid{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:640px){.txgrid{grid-template-columns:1fr 1fr}}
+.tx[hidden]{display:none!important}.chk.tx{display:flex;align-items:center;gap:10px;font-weight:500;margin:0}.chk input{display:inline-block;width:22px;min-height:22px;flex:none}
+.taxnet{display:grid;gap:2px;padding:14px;border-radius:14px;background:var(--accent-wash);margin-top:4px}.taxnet span{font-size:.85rem;color:var(--text2)}.taxnet b{font-size:2rem;letter-spacing:-.02em}.taxnet small{color:var(--text2)}
+.taxtbl td:not(:first-child),.taxtbl th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.taxtbl .sum td{font-weight:700;border-top:2px solid var(--axis)}
+.taxstats{margin-top:4px}
 #ver{color:var(--text2);font-size:.78rem;text-align:center;margin:36px 0 8px;opacity:.8}
 #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--page);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.9rem;display:none;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 @media(min-width:768px){#toast{bottom:32px}}
@@ -318,6 +324,8 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
   <section class="view" id="v-salary">
     <div class="head"><h1>Gehalt</h1></div>
     <div class="stats" data-fields="salary"></div>
+    <div class="sec"><h2 id="taxH"></h2></div>
+    <div class="card" id="taxCard"></div>
   </section>
 
   <!-- Profil -->
@@ -351,7 +359,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 2.5 · Stand 18.12.2026 03:45</p>
+  <p id="ver">Version 2.6 · Stand 18.12.2026 03:50</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -372,13 +380,14 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
    RecommendationService.php und FieldService.php der alten App.
    ========================================================================= */
 const KEY='finboy';
-const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null};
+const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null};
 const TYPES={stocks:{label:'Aktien',rate:8},commodities:{label:'Rohstoffe',rate:3},bonds:{label:'Anleihen',rate:2},cash:{label:'Geld',rate:0}};
 const OPP_RATE=8; // Rendite, mit der Bargeld als Opportunität verglichen wird
 
 function load(){
   let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
   const u={...DEFAULTS,...d};
+  u.tax=(u.tax&&typeof u.tax==='object')?u.tax:null;
   u.age=(+u.age>=16&&+u.age<=110)?Math.round(+u.age):null;
   u.assets=Array.isArray(u.assets)?u.assets.map(normAsset).filter(Boolean):[];
   u.log=(Array.isArray(u.log)?u.log:[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&isFinite(+x.value)).map(x=>({date:x.date,value:+x.value})).sort((a,b)=>a.date<b.date?-1:1);
@@ -1181,6 +1190,150 @@ document.getElementById('resetBtn').addEventListener('click',()=>{
 });
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2200)}
 
+/* ---------- Brutto-Netto-Rechner (Deutschland, Rechtsstand 2026, Schätzung) ---------- */
+const TAXC={grund:12348,bbgRV:101400,bbgKV:69750,rvAN:.093,avAN:.013,kv:.073,kvAll:.146,pvAN:.018,pvANsn:.023,pvAG:.018,pvAGsn:.013,kfb:9756,soliFrei:20350,mini:603,midi:2000,F:.6619};
+const STATES=[['BW','Baden-Württemberg',8],['BY','Bayern',8],['BE','Berlin',9],['BB','Brandenburg',9],['HB','Bremen',9],['HH','Hamburg',9],['HE','Hessen',9],['MV','Mecklenburg-Vorpommern',9],['NI','Niedersachsen',9],['NW','Nordrhein-Westfalen',9],['RP','Rheinland-Pfalz',9],['SL','Saarland',9],['SN','Sachsen',9],['ST','Sachsen-Anhalt',9],['SH','Schleswig-Holstein',9],['TH','Thüringen',9]];
+const TAXDEF={mode:'angestellt',gross:0,period:'month',salaries:12,bonus:0,klass:1,state:'BE',church:false,kids:0,kids25:0,kv:'gkv',zusatz:2.9,pkv:0,bav:0,werbung:1230,freibetrag:0,vorsorge:0,rvfrei:false};
+function ESt(z){z=Math.floor(z);if(z<=TAXC.grund)return 0;if(z<=17799){const y=(z-12348)/1e4;return Math.floor((914.51*y+1400)*y)}if(z<=69878){const w=(z-17799)/1e4;return Math.floor((173.1*w+2397)*w+1034.87)}if(z<=277825)return Math.floor(.42*z-11135.63);return Math.floor(.45*z-19470.38)}
+function taxV(zve,k){ // Jahres-Lohn-/Einkommensteuer für die Steuerklasse
+  zve=Math.max(0,zve);
+  if(k===3)return 2*ESt(zve/2);
+  if(k===5||k===6){ // vereinfachter Programmablaufplan für V/VI
+    const W1=14071,W3=222260,base=x=>Math.max(2*(ESt(1.25*x)-ESt(.75*x)),Math.floor(x*.14));
+    if(zve<=W1)return base(zve);
+    return base(W1)+Math.floor((Math.min(zve,W3)-W1)*.42)+(zve>W3?Math.floor((zve-W3)*.45):0);
+  }
+  return ESt(zve);
+}
+function calcTax(t,bump=0){
+  const st=STATES.find(s=>s[0]===t.state)||STATES[2],sn=t.state==='SN',kids=+t.kids||0,kids25=Math.min(kids,+t.kids25||0),age=U.age||30;
+  const childless=kids===0&&age>=23,zus=(+t.zusatz||0)/100,k=+t.klass||1;
+  const kfbN=(k===2||k===3)?kids:(k===1||k===4)?kids*.5:0;
+  let A,mode=t.mode,mini=false;
+  const g=+t.gross||0;
+  if(mode==='selbst'||t.period==='year')A=g+(+t.bonus||0);else A=g*(+t.salaries||12)+(+t.bonus||0);
+  A+=bump;
+  if(mode==='minijob'){if(g<=TAXC.mini)mini=true;else mode='angestellt'}
+  const R={mode,A,mini,rows:[]};
+  const pvANrate=(sn?TAXC.pvANsn:TAXC.pvAN)+(childless?.006:0)-.0025*Math.min(Math.max(kids25-1,0),4),pvAGrate=sn?TAXC.pvAGsn:TAXC.pvAG;
+  const kfbAmt=kfbN*TAXC.kfb/2*(1); // pro Zähler 0,5 = halber Betrag
+  let tax=0,soli=0,church=0,rv=0,av=0,kvA=0,pvA=0,pkvNet=0,zuschuss=0,bav=0,agTotal=0;
+  if(mini){
+    rv=t.rvfrei?0:g*12*.036;R.net=g*12-rv;R.rv=rv;R.agTotal=g*12*1.3;R.tax=0;R.soli=0;R.church=0;R.kv=0;R.pv=0;R.av=0;R.bav=0;R.zuschuss=0;R.gross=g*12;return R;
+  }
+  const pkvM=+t.pkv||0;
+  if(mode==='selbst'){
+    const G=A;
+    kvA=t.kv==='gkv'?Math.min(G,TAXC.bbgKV)*(TAXC.kvAll+zus):pkvM*12*.8;
+    pvA=t.kv==='gkv'?Math.min(G,TAXC.bbgKV)*(.036+(childless?.006:0)):pkvM*12*.2;
+    const vor=Math.min((+t.vorsorge||0)*12,30000);
+    const zve=G-36-kvA-pvA-vor-(+t.freibetrag||0);
+    tax=k===3?2*ESt(zve/2):ESt(zve);
+    const basis=k===3?2*ESt(Math.max(0,zve-kfbN*TAXC.kfb/2)/2):ESt(Math.max(0,zve-kfbN*TAXC.kfb/2)),fr=k===3?TAXC.soliFrei*2:TAXC.soliFrei;
+    soli=basis<=fr?0:Math.min(.055*basis,.119*(basis-fr));church=t.church?basis*st[2]/100:0;
+    R.gross=G;R.tax=tax;R.soli=soli;R.church=church;R.rv=0;R.av=0;R.kv=kvA;R.pv=pvA;R.bav=0;R.zuschuss=0;R.agTotal=G;
+    R.net=G-tax-soli-church-kvA-pvA;R.zve=zve;return R;
+  }
+  const bavY=Math.min((+t.bav||0)*12,A),taxFreeBav=Math.min(bavY,.08*TAXC.bbgRV),svFreeBav=Math.min(bavY,.04*TAXC.bbgRV);
+  const Atax=A-taxFreeBav,Asv=A-svFreeBav;
+  const beamter=mode==='beamter';
+  const AE=Asv/12,midi=!beamter&&AE>TAXC.mini&&AE<=TAXC.midi;
+  const redBE=ae=>TAXC.F*TAXC.mini+(TAXC.midi/(TAXC.midi-TAXC.mini)-TAXC.mini/(TAXC.midi-TAXC.mini)*TAXC.F)*(ae-TAXC.mini);
+  const agRV=.093,agAV=.013,agKV=.073+zus/2;
+  if(!beamter){
+    if(midi){
+      const be=redBE(AE);
+      rv=Math.max(0,.186*be-agRV*AE)*12;av=Math.max(0,.026*be-agAV*AE)*12;
+      if(t.kv==='gkv'){kvA=Math.max(0,(.146+zus)*be-agKV*AE)*12;pvA=Math.max(0,(pvAGrate+pvANrate)*be-pvAGrate*AE)*12}
+    }else{
+      rv=Math.min(Asv,TAXC.bbgRV)*TAXC.rvAN;av=Math.min(Asv,TAXC.bbgRV)*TAXC.avAN;
+      if(t.kv==='gkv'){kvA=Math.min(Asv,TAXC.bbgKV)*(.073+zus/2);pvA=Math.min(Asv,TAXC.bbgKV)*pvANrate}
+    }
+  }
+  if(t.kv==='pkv'||beamter){
+    const sub=beamter?0:Math.min(pkvM/2,(agKV*TAXC.bbgKV+pvAGrate*TAXC.bbgKV)/12);
+    zuschuss=sub*12;pkvNet=Math.max(0,pkvM-sub)*12;
+  }
+  // Vorsorgepauschale (vereinfacht): RV voll, Kranken-/Pflege-Basis voll, Mindestpauschale 12 % bis 1.900 € (3.000 € Klasse III)
+  const kvpv=(t.kv==='gkv'&&!beamter)?kvA*(.07+zus/2)/(.073+zus/2||1)+pvA:pkvNet;
+  const vp=rv+Math.max(kvpv+av,Math.min(.12*Atax,k===3?3000:1900));
+  const ent=k===2?4260+240*Math.max(0,kids-1):0;
+  const zve=Math.max(0,Atax-Math.max(1230,+t.werbung||0)-(k===3?72:36)-vp-(+t.freibetrag||0)-ent);
+  tax=taxV(zve,k);
+  const kz=(k===5||k===6)?0:kfbAmt,bz=Math.max(0,zve-kz),basis=taxV(bz,k),fr=k===3?TAXC.soliFrei*2:TAXC.soliFrei;
+  soli=basis<=fr?0:Math.min(.055*basis,.119*(basis-fr));church=t.church?basis*st[2]/100:0;
+  agTotal=A+(beamter?0:(Math.min(Asv,TAXC.bbgRV)*(agRV+agAV)+(t.kv==='gkv'?Math.min(Asv,TAXC.bbgKV)*(agKV+pvAGrate):zuschuss)));
+  R.gross=A;R.tax=tax;R.soli=soli;R.church=church;R.rv=rv;R.av=av;R.kv=kvA+(t.kv==='pkv'||beamter?pkvNet:0);R.pv=pvA;R.bav=bavY;R.zuschuss=zuschuss;R.agTotal=agTotal;R.zve=zve;R.midi=midi;
+  R.net=A-bavY-tax-soli-church-rv-av-R.kv-pvA;
+  return R;
+}
+function renderTax(){
+  const card=document.getElementById('taxCard'),head=document.getElementById('taxH');
+  head.textContent=tl('Brutto-Netto-Rechner','Gross-to-net calculator');
+  const t={...TAXDEF,...(U.tax||{})},n=(v)=>deNum(v);
+  const opt=(arr,cur)=>arr.map(([v,l])=>`<option value="${v}"${String(v)===String(cur)?' selected':''}>${l}</option>`).join('');
+  const row=(id,label,inner,cls='')=>`<div class="wi-row tx ${cls}" data-f="${id}"><label for="tx_${id}">${label}</label>${inner}</div>`;
+  const num=(id,ph='0')=>`<input id="tx_${id}" inputmode="decimal" placeholder="${ph}" value="${n(t[id])}" autocomplete="off">`;
+  const sel=(id,arr)=>`<select id="tx_${id}">${opt(arr,t[id])}</select>`;
+  const chk=(id,label)=>`<label class="chk tx" data-f="${id}"><input type="checkbox" id="tx_${id}"${t[id]?' checked':''}> <span>${label}</span></label>`;
+  card.innerHTML=`<p>${tl('Rechnet dein Brutto-Gehalt in Netto um, inklusive Steuern und Sozialabgaben. Das ist eine Schätzung nach deutschem Recht 2026 und kann von deiner Abrechnung abweichen.','Converts your gross pay to net, including taxes and social contributions. This is an estimate under German law for 2026 and may differ from your payslip.')}</p>
+  <div class="txgrid">
+  ${row('mode',tl('Art der Beschäftigung','Type of employment'),sel('mode',[['angestellt',tl('Angestellt','Employee')],['beamter',tl('Beamter / Beamtin','Civil servant')],['minijob','Minijob'],['selbst',tl('Selbstständig / Freiberuflich','Self-employed')]]))}
+  ${row('gross',tl('Brutto','Gross'),num('gross'))}
+  ${row('period',tl('Bezogen auf','Per'),sel('period',[['month',tl('Monat','month')],['year',tl('Jahr','year')]]))}
+  ${row('salaries',tl('Gehälter pro Jahr','Salaries per year'),sel('salaries',[[12,'12'],[13,'13'],[14,'14']]))}
+  ${row('bonus',tl('Bonus / Einmalzahlung pro Jahr (€)','Bonus / one-off payment per year (€)'),num('bonus'))}
+  ${row('klass',tl('Steuerklasse','Tax class'),sel('klass',[[1,tl('I (ledig)','I (single)')],[2,tl('II (alleinerziehend)','II (single parent)')],[3,tl('III (verheiratet, Partner V)','III (married, partner V)')],[4,tl('IV (verheiratet)','IV (married)')],[5,tl('V (verheiratet, Partner III)','V (married, partner III)')],[6,tl('VI (Zweitjob)','VI (second job)')]]))}
+  ${row('state',tl('Bundesland','State'),sel('state',STATES.map(s=>[s[0],s[1]])))}
+  ${row('kids',tl('Kinder (Anzahl)','Children (number)'),sel('kids',[0,1,2,3,4,5,6].map(v=>[v,v])))}
+  ${row('kids25',tl('davon unter 25 Jahre (Pflegeversicherung)','of which under 25 (long-term care insurance)'),sel('kids25',[0,1,2,3,4,5,6].map(v=>[v,v])))}
+  ${row('kv',tl('Krankenversicherung','Health insurance'),sel('kv',[['gkv',tl('Gesetzlich','Statutory')],['pkv',tl('Privat','Private')]]))}
+  ${row('zusatz',tl('Zusatzbeitrag Krankenkasse (%)','Health fund extra contribution (%)'),num('zusatz','2,9'))}
+  ${row('pkv',tl('Privatversicherung: Beitrag Kranken- und Pflege pro Monat (€)','Private insurance: health and care premium per month (€)'),num('pkv'))}
+  ${row('bav',tl('Betriebliche Altersvorsorge pro Monat (€)','Company pension per month (€)'),num('bav'))}
+  ${row('vorsorge',tl('Altersvorsorge pro Monat, steuerlich absetzbar (€)','Pension saving per month, tax-deductible (€)'),num('vorsorge'))}
+  ${row('werbung',tl('Werbungskosten pro Jahr (€, mindestens 1.230)','Work-related expenses per year (€, at least 1,230)'),num('werbung','1230'))}
+  ${row('freibetrag',tl('Zusätzlicher Freibetrag pro Jahr (€)','Additional allowance per year (€)'),num('freibetrag'))}
+  </div>
+  ${chk('church',tl('Ich zahle Kirchensteuer','I pay church tax'))}
+  ${chk('rvfrei',tl('Minijob: von der Rentenversicherung befreit','Minijob: exempt from pension insurance'))}
+  <div id="taxOut"></div>`;
+  const root=card,vis=()=>{const m=root.querySelector('#tx_mode').value,kv=root.querySelector('#tx_kv').value,per=root.querySelector('#tx_period').value;
+    const show={gross:1,mode:1,state:1,kids:1,kids25:1,church:1,period:m!=='selbst',salaries:(m==='angestellt'||m==='beamter')&&per==='month',bonus:m!=='minijob',klass:m!=='minijob',kv:m!=='minijob'&&m!=='beamter',zusatz:kv==='gkv'&&m!=='beamter'&&m!=='minijob',pkv:kv==='pkv'||m==='beamter',bav:m==='angestellt',vorsorge:m==='selbst',werbung:m==='angestellt'||m==='beamter',freibetrag:m!=='minijob',rvfrei:m==='minijob'};
+    root.querySelectorAll('[data-f]').forEach(e=>{e.hidden=!show[e.dataset.f]});
+    const g=root.querySelector('[data-f=gross] label');g.textContent=m==='selbst'?tl('Gewinn pro Jahr (€)','Profit per year (€)'):m==='minijob'?tl('Verdienst pro Monat (€)','Earnings per month (€)'):tl('Brutto (€)','Gross (€)');
+    if(m==='minijob'){root.querySelector('#tx_period').value='month'}
+  };
+  const read=()=>{const v=id=>root.querySelector('#tx_'+id),nn=id=>{const x=num0(v(id).value);return isNaN(x)?0:x};
+    const m=v('mode').value,tt={mode:m,gross:nn('gross'),period:m==='selbst'?'year':m==='minijob'?'month':v('period').value,salaries:+v('salaries').value,bonus:nn('bonus'),klass:+v('klass').value,state:v('state').value,church:v('church').checked,kids:+v('kids').value,kids25:+v('kids25').value,kv:v('kv').value,zusatz:nn('zusatz'),pkv:nn('pkv'),bav:nn('bav'),werbung:nn('werbung')||1230,freibetrag:nn('freibetrag'),vorsorge:nn('vorsorge'),rvfrei:v('rvfrei').checked};
+    if(tt.kids25>tt.kids)tt.kids25=tt.kids;return tt};
+  const out=()=>{const tt=read();vis();showTax(tt);if(!demo){U=load();U.tax=tt;save()}else U.tax=tt};
+  card.oninput=card.onchange=out;
+  vis();showTax(t);
+}
+const num0=s=>num(s);
+function showTax(t){
+  const el=document.getElementById('taxOut'),R=calcTax(t);
+  if(!(R.gross>0)){el.innerHTML=`<p class="help" style="margin-top:12px">${tl('Trage dein Brutto ein, dann siehst du dein Netto.','Enter your gross pay to see your net pay.')}</p>`;return}
+  const m=v=>nf(v/12,0)+' €',y=v=>nf(v,0)+' €',pct=v=>nf(v*100,1)+(EN_?'%':' %');
+  const burden=R.gross>0?1-R.net/R.gross:0,R2=calcTax(t,1000),marg=1-(R2.net-R.net)/1000,avgTax=R.gross>0?(R.tax+R.soli+R.church)/R.gross:0;
+  const L_=[[tl('Brutto','Gross'),R.gross],[R.bav?tl('Betriebliche Altersvorsorge','Company pension'):null,-R.bav],[tl('Lohn-/Einkommensteuer','Income tax'),-R.tax],[tl('Solidaritätszuschlag','Solidarity surcharge'),-R.soli],[R.church?tl('Kirchensteuer','Church tax'):null,-R.church],[tl('Rentenversicherung','Pension insurance'),-R.rv],[R.av?tl('Arbeitslosenversicherung','Unemployment insurance'):null,-R.av],[R.kv?tl('Krankenversicherung','Health insurance'):null,-R.kv],[R.pv?tl('Pflegeversicherung','Long-term care insurance'):null,-R.pv]].filter(x=>x[0]);
+  el.innerHTML=`<div class="taxnet"><span>${tl('Netto pro Monat (Ø)','Net per month (avg.)')}</span><b>${m(R.net)}</b><small>${tl('Netto pro Jahr','Net per year')}: ${y(R.net)}</small></div>
+  <div class="tbl-wrap"><table class="tbl taxtbl"><thead><tr><th></th><th>${tl('pro Monat','per month')}</th><th>${tl('pro Jahr','per year')}</th></tr></thead><tbody>
+  ${L_.map(r=>`<tr><td>${r[0]}</td><td>${m(r[1])}</td><td>${y(r[1])}</td></tr>`).join('')}
+  <tr class="sum"><td>${tl('Netto','Net')}</td><td>${m(R.net)}</td><td>${y(R.net)}</td></tr></tbody></table></div>
+  <div class="stats taxstats"><div class="stat"><div class="lb">${tl('Abgabenquote','Total deductions')}</div><div class="v">${pct(burden)}</div></div><div class="stat"><div class="lb">${tl('Steuersatz Ø','Average tax rate')}</div><div class="v">${pct(avgTax)}</div></div>${R.mini?'':`<div class="stat"><div class="lb">${tl('Vom nächsten Euro bleiben','Of your next euro you keep')}</div><div class="v">${nf((1-marg)*100,0)} ${tl('Cent','cents')}</div></div>`}${R.agTotal>R.gross?`<div class="stat"><div class="lb">${tl('Arbeitgeber-Gesamtkosten','Total employer cost')}</div><div class="v">${m(R.agTotal)}</div></div>`:''}</div>
+  ${R.zuschuss?`<p class="help">${tl('Der Arbeitgeberzuschuss zur Privatversicherung ('+y(R.zuschuss)+' pro Jahr) ist schon abgezogen.','The employer subsidy for private insurance ('+y(R.zuschuss)+' per year) is already deducted.')}</p>`:''}
+  ${R.mini?`<p class="help">${tl('Minijob: keine Lohnsteuer für dich, der Arbeitgeber zahlt Pauschalen.','Minijob: no income tax for you, the employer pays flat contributions.')}</p>`:''}
+  ${R.midi?`<p class="help">${tl('Übergangsbereich (Midijob): reduzierte Sozialabgaben.','Transition zone (midijob): reduced social contributions.')}</p>`:''}
+  <div class="actions"><button class="btn" type="button" id="taxUse">${tl('Als aktuelles Gehalt übernehmen','Use as current salary')}</button></div>
+  <p class="help">${tl('Schätzung nach Rechtsstand 2026: Steuertarif, Soli, Beitragsbemessungsgrenzen. Sonderfälle wie Mehrfachbeschäftigung, Faktorverfahren, Verlustverrechnung, Kurzarbeit oder Renteneintritt sind nicht abgebildet. Steuerklasse V und VI sind vereinfacht, die Vorsorgepauschale ist angenähert. Lass wichtige Entscheidungen von einer Steuerberatung prüfen.','Estimate based on 2026 rules: tax tariff, solidarity surcharge, contribution ceilings. Special cases such as several jobs, the factor method, loss offsetting, short-time work or retirement are not covered. Tax classes V and VI are simplified and the pension allowance is approximated. Have important decisions checked by a tax advisor.')}</p>`;
+  document.getElementById('taxUse').onclick=()=>{
+    if(demo){toast(tl('Starte zuerst die Ersteinrichtung','Start the setup first'));return}
+    U=load();U.salary=Math.round(R.net/12);U.tax=t;save();toast(tl('Gehalt übernommen','Salary updated'));renderFields(document.getElementById('v-salary'));
+  };
+}
+
 /* ---------- Router ---------- */
 let cur='';
 function show(id){document.querySelectorAll('main>.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id))}
@@ -1207,6 +1360,7 @@ function route(){
     renderStatus(el);renderFields(el);
     if(p==='overview'){renderOverview();setChartView(false)}
     if(p==='assets')renderLog();
+    if(p==='salary')renderTax();
     if(p==='profile')document.getElementById('bkInfo').textContent=UI.backup?'Letzte Sicherung: '+new Date(UI.backup).toLocaleDateString(LOC):'Noch keine Sicherung erstellt.';
     if(p==='recommendations')renderRecs();
   }
