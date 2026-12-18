@@ -453,7 +453,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 5.1 · Stand 18.12.2026 18:59</p>
+  <p id="ver">Version 5.2 · Stand 18.12.2026 19:10</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -1753,9 +1753,10 @@ function showSalHist(){
   L.forEach((x,i)=>items.push({d:x.date+'-01',h:`<span class="d">${mLbl(x.date)}</span><span><b>${nf(x.net,0)} €</b> ${tl('netto','net')}${x.gross?` · ${nf(x.gross,0)} € ${tl('brutto','gross')}`:''}</span><button class="btn alt sm" type="button" data-shdel="${i}" aria-label="${tl('Löschen','Delete')}">×</button>`}));
   K.forEach((k,i)=>items.push({d:k.from+'-01',h:`<span class="d">${mLbl(k.from)}${k.to!==k.from?' – '+mLbl(k.to):''}</span><span><b>${nf(k.net,0)} €</b> ${tl('Krankengeld','sick pay')}</span><button class="btn alt sm" type="button" data-kdel="${i}" aria-label="${tl('Löschen','Delete')}">×</button>`}));
   items.sort((a,b)=>a.d<b.d?1:-1);
-  html+=`<div class="loglist">${items.map(x=>`<div class="logrow">${x.h}</div>`).join('')}</div>`+(L.length?`<div class="actions"><button class="btn alt sm" type="button" id="shUse">${tl('Aktuelles Netto als Gehalt übernehmen','Use current net as salary')}</button></div>`:'');
+  html+=`<details class="adv" id="shLd"${window.__shOpen?' open':''}><summary><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>${tl('Einträge','Entries')} (${items.length})</summary><div class="loglist" style="margin-top:10px">${items.map(x=>`<div class="logrow">${x.h}</div>`).join('')}</div></details>`+(L.length?`<div class="actions"><button class="btn alt sm" type="button" id="shUse">${tl('Aktuelles Netto als Gehalt übernehmen','Use current net as salary')}</button></div>`:'');
   if(K.length)html=html.replace('<div style="margin-top:12px">',`<label class="chk tx" style="margin:10px 0 0"><input type="checkbox" id="shNoSick"${UI.noSick?'':' checked'}> <span>${tl('Krankengeld im Diagramm anzeigen','Show sick pay in the chart')}</span></label><div style="margin-top:12px">`);
   o.innerHTML=html;
+  const ld=document.getElementById('shLd');if(ld)ld.addEventListener('toggle',()=>{window.__shOpen=ld.open});
   const ns=document.getElementById('shNoSick');if(ns)ns.onchange=()=>{UI.noSick=!ns.checked;saveUI();showSalHist()};
   o.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!needSave())return;
     if(b.dataset.shdel!==undefined){U=load();U.salaryLog.splice(+b.dataset.shdel,1);save();showSalHist()}
