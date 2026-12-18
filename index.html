@@ -466,7 +466,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 5.6 · Stand 18.12.2026 19:23</p>
+  <p id="ver">Version 5.7 · Stand 18.12.2026 19:26</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -790,23 +790,55 @@ const deltaAssetIncrease=(div=1,idle=false)=>assetIncrease(div,idle)*growthRate(
 const incomeNotInflationAdjusted=(income,years)=>income*Math.pow(1+U.inflationAdjustmentRate/100,years);
 
 /* ---------- Smart-Check (RecommendationService) ---------- */
+const monthlyCost=()=>expTotal()>0?expTotal():Math.max(0,HSAL()-SAV());
+const eurS=v=>nf(Math.round(v),0)+(EN_?' €':' €');
+const posAssets=()=>U.assets.reduce((x,a)=>x+Math.max(0,a.value),0);
 const RECS={
   salaryNotSet:{type:2,form:'salary',yes:'Gehalt ist nicht gesetzt',no:'Gehalt ist gesetzt',test:()=>!U.salary},
   savingsRateNotSet:{type:2,form:'savingsRate',yes:'Sparrate ist nicht gesetzt',no:'Sparrate ist gesetzt',test:()=>!U.savingsRate},
   desiredIncomeNotSet:{type:2,form:'desiredIncome',yes:'Gewünschtes Einkommen ist nicht gesetzt',no:'Gewünschtes Einkommen ist gesetzt',test:()=>!U.desiredIncome},
   assetsNotSet:{type:2,form:'assets',yes:'Vermögenswerte sind nicht gesetzt',no:'Vermögenswerte sind gesetzt',test:()=>U.assets.length===0},
-  salaryTooLow:{type:1,form:'salary',yes:'Gehalt ist zu niedrig (< 1500 €)',no:'Gehalt ist ausreichend (> 1500 €)',test:()=>!!U.salary&&U.salary<=1500},
-  savingsRateTooLow:{type:1,form:'savingsRate',yes:'Die Sparrate ist zu niedrig im Vergleich zu deinem Gehalt (< 20%)',no:'Die Sparrate ist ein angemessener Wert im Vergleich zu deinem Gehalt (> 20%)',test:()=>!!HSAL()&&!!SAV()&&SAV()/HSAL()<=0.2},
-  yearsToGoalTooHigh:{type:1,form:'desiredIncome',yes:'Es dauert zu lange dein Ziel zu erreichen (> 50 Jahre)',no:'Die Zeit bis zum Ziel ist nicht zu hoch (< 50 Jahre)',test:()=>yearsToGoal()>=50},
-  opportunityCostsTooHigh:{type:1,form:'assets',yes:'Die Opportunitätskosten sind höher als 10.000 € oder 15% der Endsumme',no:'Die Opportunitätskosten sind nicht zu hoch',test:()=>{
+  savingsAboveIncome:{type:2,form:'savingsRate',skip:()=>!HSAL()||!SAV(),test:()=>SAV()>HSAL(),
+    yes:()=>tl(`Deine Sparrate (${eurS(SAV())}) ist höher als dein Netto (${eurS(HSAL())}). Das passt nicht zusammen, prüfe bitte beide Werte.`,`Your savings rate (${eurS(SAV())}) is higher than your net pay (${eurS(HSAL())}). That does not add up, please check both values.`),no:()=>''},
+  savingsRateTooLow:{type:1,form:'savingsRate',skip:()=>!HSAL()||!SAV()||SAV()>HSAL(),test:()=>SAV()/HSAL()<0.2,
+    yes:()=>{const p=Math.round(SAV()/HSAL()*100);return tl(`Du sparst ${p} % deines Nettos. Ab etwa 20 % kommst du spürbar schneller an dein Ziel.`,`You save ${p}% of your net pay. From about 20% you reach your goal noticeably sooner.`)},
+    no:()=>{const p=Math.round(SAV()/HSAL()*100);return tl(`Du sparst ${p} % deines Nettos. Das ist eine solide Quote.`,`You save ${p}% of your net pay. That is a solid rate.`)}},
+  emergencyFund:{type:1,form:'assets',skip:()=>!(monthlyCost()>0),test:()=>cashValue()<3*monthlyCost(),
+    yes:()=>{const m=cashValue()/monthlyCost();return tl(`Dein Notgroschen reicht für ${nf(Math.max(0,m),1)} Monate. Empfohlen sind 3 bis 6 Monatsausgaben auf einem Tagesgeldkonto, bevor du mehr investierst.`,`Your emergency fund covers ${nf(Math.max(0,m),1)} months. Keep 3 to 6 months of spending in an easy-access account before you invest more.`)},
+    no:()=>tl(`Dein Notgroschen deckt ${nf(cashValue()/monthlyCost(),1)} Monate Ausgaben ab.`,`Your emergency fund covers ${nf(cashValue()/monthlyCost(),1)} months of spending.`)},
+  cashDrag:{type:1,form:'assets',skip:()=>posAssets()<=0||!(monthlyCost()>0),test:()=>{const extra=cashValue()-6*monthlyCost();return extra>5000&&extra/posAssets()>0.2},
+    yes:()=>{const extra=cashValue()-6*monthlyCost();return tl(`Etwa ${eurS(extra)} liegen über deinen 6 Monatsausgaben hinaus als Bargeld. Das sind ${Math.round(extra/posAssets()*100)} % deines Vermögens, die durch Inflation an Kaufkraft verlieren.`,`About ${eurS(extra)} sits in cash beyond 6 months of spending. That is ${Math.round(extra/posAssets()*100)}% of your assets losing purchasing power to inflation.`)},
+    no:()=>tl('Du hältst nicht übermäßig viel Bargeld.','You are not holding excessive cash.')},
+  expensiveDebt:{type:1,form:'assets',skip:()=>!U.assets.some(a=>a.type==='debt'&&a.value<0),test:()=>U.assets.some(a=>a.type==='debt'&&a.value<0&&growthOf(a)>=5),
+    yes:()=>{const d=U.assets.filter(a=>a.type==='debt'&&a.value<0&&growthOf(a)>=5).sort((a,b)=>growthOf(b)-growthOf(a))[0];return tl(`Du hast Schulden über ${eurS(-d.value)} mit ${nf(growthOf(d),1)} % Zinsen. Tilgen bringt dir diese Rendite sicher, meist mehr als Investieren.`,`You carry debt of ${eurS(-d.value)} at ${nf(growthOf(d),1)}% interest. Paying it off earns you that return risk-free, usually more than investing.`)},
+    no:()=>tl('Deine Schulden sind günstig verzinst (unter 5 %).','Your debt is cheap (under 5% interest).')},
+  concentration:{type:1,form:'assets',skip:()=>posAssets()<20000,test:()=>U.assets.some(a=>a.type!=='stocks'&&a.type!=='debt'&&a.value/posAssets()>0.8),
+    yes:()=>{const a=U.assets.filter(x=>x.type!=='stocks'&&x.type!=='debt').sort((p,q)=>q.value-p.value)[0];return tl(`${Math.round(a.value/posAssets()*100)} % deines Vermögens stecken in einer Anlageart (${TYPES[a.type].label}). Streue breiter, um das Risiko zu senken.`,`${Math.round(a.value/posAssets()*100)}% of your assets sit in one asset class (${tr(TYPES[a.type].label)}). Spread them wider to lower the risk.`)},
+    no:()=>tl('Dein Vermögen ist nicht auf eine einzige Anlageart konzentriert.','Your assets are not concentrated in a single asset class.')},
+  taxAllowance:{type:1,form:'tools',skip:()=>cty()!=='DE'||U.assets.filter(a=>a.type==='stocks').reduce((x,a)=>x+Math.max(0,a.value),0)*growthRate()<500,test:()=>true,
+    yes:()=>{const v=U.assets.filter(a=>a.type==='stocks').reduce((x,a)=>x+Math.max(0,a.value),0);return tl(`Dein Depot wirft etwa ${eurS(v*growthRate())} Ertrag pro Jahr ab. Der Sparerpauschbetrag von 1.000 € (2.000 € für Paare) bleibt nur steuerfrei, wenn du bei deiner Bank einen Freistellungsauftrag eingerichtet hast.`,`Your depot yields roughly ${eurS(v*growthRate())} per year. The €1,000 saver allowance (€2,000 for couples) only stays tax-free if you set up an exemption order with your bank.`)},no:()=>''},
+  goalAboveIncome:{type:1,form:'desiredIncome',skip:()=>!HSAL()||!U.desiredIncome,test:()=>U.desiredIncome>HSAL()*1.3,
+    yes:()=>tl(`Dein Wunscheinkommen (${eurS(U.desiredIncome)}) liegt deutlich über deinem heutigen Netto (${eurS(HSAL())}). Das ist ehrgeizig und braucht entsprechend viel Vermögen.`,`Your desired income (${eurS(U.desiredIncome)}) is well above your current net pay (${eurS(HSAL())}). That is ambitious and takes a lot of capital.`),
+    no:()=>tl('Dein Wunscheinkommen liegt im Rahmen deines heutigen Nettos.','Your desired income is in line with your current net pay.')},
+  yearsToGoalTooHigh:{type:1,form:'savingsRate',skip:()=>!U.desiredIncome,test:()=>yearsToGoal()>=40,
+    yes:()=>tl(`Bis zum Ziel dauert es ${yearsToGoal()} Jahre. Eine höhere Sparrate, mehr Rendite oder ein niedrigeres Wunscheinkommen verkürzt das deutlich.`,`It takes ${yearsToGoal()} years to reach your goal. A higher savings rate, more return or a lower desired income shortens that a lot.`),
+    no:()=>yearsToGoal()>0?tl(`Dein Ziel ist in ${yearsToGoal()} Jahren erreichbar.`,`Your goal is within reach in ${yearsToGoal()} years.`):tl('Dein Ziel ist bereits erreicht.','You have already reached your goal.')},
+  pensionMissing:{type:1,form:'tools',skip:()=>!(+U.age>0)||!(U.desiredIncome>0),test:()=>!U.pension||!(+U.pension.amount>0),
+    yes:()=>tl('Du hast keine gesetzliche Rente eingetragen. Mit ihr brauchst du später deutlich weniger Vermögen. Trage sie unter Werkzeuge ein.','You have not entered a state pension. With it you need much less capital later. Add it under Tools.'),
+    no:()=>tl('Deine erwartete Rente ist in der Planung berücksichtigt.','Your expected pension is part of the plan.')},
+  opportunityCostsTooHigh:{type:1,form:'assets',skip:()=>!(yearsToGoal()>0),test:()=>{
     const y=yearsToGoal(),w=endAmountForYears(y);if(!w)return false;
-    const o=endAmountForYears(y,true)-w;return o/w>0.15||o>10000}}
+    const o=endAmountForYears(y,true)-w;return o/w>0.15||o>10000},
+    yes:()=>{const y=yearsToGoal(),w=endAmountForYears(y),o=endAmountForYears(y,true)-w;return tl(`Bargeld kostet dich bis zum Ziel etwa ${eurS(o)} (${Math.round(o/w*100)} % mehr Endvermögen), wenn es stattdessen investiert wäre.`,`Holding cash costs you about ${eurS(o)} by your goal (${Math.round(o/w*100)}% more final wealth) compared with investing it.`)},
+    no:()=>tl('Dein Bargeld kostet dich keine nennenswerte Rendite.','Your cash is not costing you meaningful returns.')}
 };
 function recommendations(){
-  const r=Object.entries(RECS).map(([k,v])=>({key:k,...v,result:v.test()}));
+  const f=x=>typeof x==='function'?x():x;
+  const r=Object.entries(RECS).filter(([k,v])=>!(v.skip&&v.skip())).map(([k,v])=>{const res=!!v.test();return{key:k,...v,result:res,yes:res?f(v.yes):'',no:res?'':f(v.no)}});
   const rank=x=>(x.result?0:2)+(x.type===2?0:1);
   return r.sort((a,b)=>rank(a)-rank(b));
 }
+const recHref=r=>r.form==='tools'?'#tools':'#edit/'+r.form;
 const highestRecType=()=>recommendations().reduce((h,r)=>r.result&&r.type>h?r.type:h,0);
 
 /* ---------- Formatierung ---------- */
@@ -1075,7 +1107,7 @@ function renderHome(){
   el.innerHTML=`<nav class="quick" aria-label="${tl('Schnellzugriff','Shortcuts')}">${q.map(x=>`<a href="${x[0]}"><span class="qi" aria-hidden="true">${x[1]}</span>${x[2]}</a>`).join('')}</nav>
   <h2 class="hsec">${tl('Tipps','Tips')}</h2>
   <a class="tipcard" href="#report"><span class="big">${String(new Date().getFullYear()).slice(2)}</span><span><b>${tl('Dein Plan in Zahlen','Your plan in numbers')}</b><span class="sm">${tl('Zusammenfassung ansehen und teilen','View and share your summary')}</span></span></a>
-  ${rc?`<a class="tipcard" href="#edit/${rc.form}"><span class="big">!</span><span><b>${esc(tl(rc.yes,tr(rc.yes)))}</b><span class="sm">${tl('Jetzt beheben','Fix it now')}</span></span></a>`:''}
+  ${rc?`<a class="tipcard" href="${recHref(rc)}"><span class="big">!</span><span><b>${esc(tl(rc.yes,tr(rc.yes)))}</b><span class="sm">${tl('Jetzt beheben','Fix it now')}</span></span></a>`:''}
   <div class="card alist">${rows||`<a href="#assets"><span class="ai">➕</span><span class="an">${tl('Vermögenswerte anlegen','Add assets')}</span>${go}</a>`}<div class="tot"><span>${tl('Gesamtsumme','Total')}</span><span class="av${tot<0?' neg':''}">${nf(tot,0)} €</span></div></div>`;
 }
 function renderOverview(){
@@ -1089,10 +1121,10 @@ function renderStatus(root){
   root.querySelectorAll('[data-status]').forEach(a=>{a.className='chip l'+t;a.innerHTML=`${icon}<span>${txt}</span>${t?I.go:''}`});
 }
 function renderRecs(){
-  document.getElementById('recs').innerHTML=recommendations().map(r=>{
-    const l=r.result?(r.type===2?2:1):0,icon=[I.ok,I.warn,I.bad][l],txt=esc(r.result?r.yes:r.no);
-    return r.result?`<a class="rec l${l}" href="#edit/${r.form}"><span class="ic">${icon}</span><p>${txt}</p><span class="go">Beheben ${I.go}</span></a>`:`<div class="rec l0"><span class="ic">${icon}</span><p>${txt}</p></div>`;
-  }).join('');
+  const all=recommendations(),bad=all.filter(r=>r.result),ok=all.filter(r=>!r.result&&r.no);
+  const item=r=>{const l=r.result?(r.type===2?2:1):0,icon=[I.ok,I.warn,I.bad][l],txt=esc(r.result?r.yes:r.no);
+    return r.result?`<a class="rec l${l}" href="${recHref(r)}"><span class="ic">${icon}</span><p>${txt}</p><span class="go">${tl('Beheben','Fix')} ${I.go}</span></a>`:`<div class="rec l0"><span class="ic">${icon}</span><p>${txt}</p></div>`};
+  document.getElementById('recs').innerHTML=(bad.length?bad.map(item).join(''):`<div class="rec l0"><span class="ic">${I.ok}</span><p>${tl('Alles im grünen Bereich: Aktuell gibt es keine Vorschläge.','All clear: there are no suggestions right now.')}</p></div>`)+(ok.length?`<details class="adv" style="margin-top:6px"><summary><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>${tl('Das läuft gut','What is going well')} (${ok.length})</summary><div style="display:grid;gap:12px;margin-top:10px">${ok.map(item).join('')}</div></details>`:'');
 }
 function renderProgress(){
   const p=progress(),since=timeSinceStart();
