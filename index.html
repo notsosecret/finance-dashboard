@@ -246,6 +246,7 @@ details.setrow>summary::-webkit-details-marker{display:none}
 .setrow .an{flex:1;min-width:0;display:flex;flex-direction:column}.setrow .an b{font-size:1rem}.setrow .an small{color:var(--text2);font-size:.82rem;margin-top:2px}
 .setrow>summary svg,a.setrow>svg{flex:none;width:18px;height:18px;color:var(--text2);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
 details.setrow[open]>summary svg{transform:rotate(90deg)}
+.setrow small.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .setrow .sbody{padding:4px 16px 18px;border-top:1px solid var(--border);padding-top:14px}
 details.adv{margin-top:16px}
 details.adv summary{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);font-weight:600;font-size:.9rem;cursor:pointer;list-style:none}
@@ -447,7 +448,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <div class="head"><h1>Werkzeuge</h1></div>
     <p class="help" style="margin:0 0 14px">Kleine Rechner rund um dein Ziel. Jeder erklärt sich selbst, die Werte merkt sich der Browser.</p>
     <div id="toolList"></div>
-    <div class="card tcl" id="csvCard"></div>
+    <div id="csvHost"><div class="card tcl" id="csvCard"></div></div>
   </section>
 
   <section class="view" id="v-report">
@@ -484,7 +485,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 6.0 · Stand 18.12.2026 19:37</p>
+  <p id="ver">Version 6.1 · Stand 18.12.2026 19:41</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -1722,9 +1723,21 @@ const TOOLS=[
    const BZ=3.2,basis=vol*BZ/100*.7,gain=vol*(growthRate()),vp=Math.min(basis,Math.max(0,gain)),taxable=vp*(1-tf),afterUsed=Math.max(0,taxable-left),tax=afterUsed*WTR.DE;
    return`<div class="meter"><i style="width:${Math.min(100,used/pb*100)}%"></i></div><div class="kv"><span>${tl('Pauschbetrag','Allowance')}</span><b>${nf(pb,0)} €</b></div><div class="kv"><span>${tl('Genutzt','Used')}</span><b>${nf(used,0)} €</b></div><div class="kv"><span>${tl('Noch frei','Still free')}</span><b>${nf(left,0)} €</b></div><div class="kv"><span>${tl(`Vorabpauschale (Basiszins ${nf(BZ,2)} %)`,`Vorabpauschale (base rate ${nf(BZ,2)}%)`)}</span><b>${nf(vp,0)} €</b></div><div class="kv"><span>${tl('Davon steuerpflichtig (nach Teilfreistellung)','Taxable (after partial exemption)')}</span><b>${nf(taxable,0)} €</b></div><div class="kv"><span>${tl('Geschätzte Steuer im Januar','Estimated tax in January')}</span><b>${nf(tax,0)} €</b></div><p class="help">${tax<=0?tl('Die Vorabpauschale bleibt voraussichtlich durch den Freibetrag gedeckt, wenn du ihn nicht anderweitig aufbrauchst. Erteile der Bank einen Freistellungsauftrag.','The Vorabpauschale is probably covered by your allowance, as long as you do not use it up elsewhere. Give your broker an exemption order.'):tl('Halte auf dem Verrechnungskonto genug Geld bereit, die Bank bucht die Steuer im Januar ab.','Keep enough cash in your settlement account, the broker debits the tax in January.')} ${tl('Der Basiszins 2026 beträgt 3,20 % (BMF-Schreiben vom 13.01.2026). Teilfreistellung und Pauschbetrag übernimmst du aus Profil → Rente und Steuern. Schätzung, kein Steuerbescheid.','The 2026 base rate is 3.20% (BMF letter of 13 Jan 2026). Partial exemption and allowance come from Profile → Pension and taxes. An estimate, not a tax assessment.')}</p>`}}
 ];
+const TICON={ef:'🛟',fire:'🔥',debt:'💳',rb:'🏠',alloc:'🧮',tax:'🧾',csv:'🏦'};
+function foldCard(card,id){
+  const h=card.querySelector('.card-head h2'),ip=card.querySelector('p.intro');if(!h)return card;
+  const d=document.createElement('details');d.className='setrow';d.id=card.id;
+  const intro=ip?ip.textContent.trim():'';
+  d.innerHTML='<summary><span class="ai">'+(TICON[id]||'🧰')+'</span><span class="an"><b>'+h.innerHTML+'</b><small class="clamp">'+esc(intro)+'</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>';
+  const b=document.createElement('div');b.className='sbody tcl';
+  card.querySelector('.card-head').remove();
+  while(card.firstChild)b.appendChild(card.firstChild);
+  d.appendChild(b);card.replaceWith(d);return d;
+}
 function renderTools(){
   const el=document.getElementById('toolList');
   el.innerHTML=TOOLS.map(t=>`<div class="card tcl" id="tl_${t.id}"><div class="card-head"><h2>${t.title()}${t.tax?TM():''}</h2></div><p class="intro">${t.intro()}</p>${t.fields.map(([g,k,lb,u])=>`<div class="wi-row" style="margin-bottom:10px"><label for="tf_${g}_${k}">${lb()}</label>${u?inp(`id="tf_${g}_${k}" data-g="${g}" data-k="${k}" inputmode="decimal" value="${deNum(tv(g,k))}"`,u):`<input id="tf_${g}_${k}" data-g="${g}" data-k="${k}" inputmode="decimal" value="${deNum(tv(g,k))}">`}</div>`).join('')}<div class="out" id="to_${t.id}"></div></div>`).join('');
+  TOOLS.forEach(t=>foldCard(document.getElementById('tl_'+t.id),t.id));
   const upd=()=>{TOOLS.forEach(t=>{document.getElementById('to_'+t.id).innerHTML=t.out()});const b=document.getElementById('rbAdd');if(b)b.onclick=addRentBuy};upd();
   el.querySelectorAll('input[data-g]').forEach(i=>i.addEventListener('input',()=>{const v=num(i.value);if(isNaN(v))return;UI.tv=UI.tv||{};UI.tv[i.dataset.g]={...(UI.tv[i.dataset.g]||{}),[i.dataset.k]:v};saveUI();upd()}));
 }
@@ -1783,8 +1796,10 @@ function parseBank(text){
   const mo=Math.max(1,months.size);return{cat:Object.fromEntries(Object.entries(cat).map(([k,v])=>[k,v/mo])),months:mo,n,skipped};
 }
 function renderCsv(){
+  document.getElementById('csvHost').innerHTML='<div class="card tcl" id="csvCard"></div>';
   const el=document.getElementById('csvCard');
   el.innerHTML=`<div class="card-head"><h2>${tl('Kontoauszug importieren','Import bank statement')}</h2></div><p class="intro">${tl('Lade einen CSV-Export deiner Bank (z. B. Sparkasse oder N26). Die Datei wird nur in deinem Browser gelesen und nicht hochgeladen. Die Ausgaben werden nach Stichworten sortiert und als Monatsdurchschnitt gezeigt. Überweisungen in dein Depot zählen nicht als Ausgabe.','Load a CSV export from your bank (e.g. Sparkasse or N26). The file is only read in your browser and never uploaded. Spending is sorted by keywords and shown as a monthly average. Transfers into your depot do not count as spending.')}</p><label class="btn alt" style="margin:0">${tl('CSV-Datei wählen','Choose CSV file')}<input type="file" id="csvFile" accept=".csv,text/csv,text/plain" hidden></label><div class="out" id="csvOut"></div>`;
+  foldCard(el,'csv');
   const out=document.getElementById('csvOut');
   const show=()=>{if(!CSVR){out.innerHTML='';return}
     const ent=Object.entries(CSVR.cat).sort((a,b)=>b[1]-a[1]),tot=ent.reduce((s,x)=>s+x[1],0);
