@@ -276,7 +276,7 @@ details.adv .stats{margin-top:12px}
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 1.7 · Stand 18.12.2026 03:12</p>
+  <p id="ver">Version 1.8 · Stand 18.12.2026 03:14</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -561,7 +561,7 @@ function renderProgress(){
 /* ---------- Diagramm (ohne Bibliothek, SVG) ---------- */
 function niceMax(v){if(v<=0)return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e}
 function shortNum(v){const a=Math.abs(v);return a>=1e6?nf(v/1e6,a>=1e7?0:1)+' Mio':a>=1e3?nf(v/1e3,0)+' Tsd':nf(v,0)}
-const SER=[{k:'total',name:'Ersparnisse + Zinsen',c:'var(--s1)'},{k:'savings',name:'Ersparnisse',c:'var(--s2)'}];
+const SER=[{k:'total',name:'Zinsen + Einzahlungen',c:'var(--s1)'},{k:'savings',name:'Einzahlungen',c:'var(--s2)'}];
 let chartW=0;const hid=new Set();const vis=()=>SER.filter(s=>!hid.has(s.k));
 function renderChart(){
   const plot=document.getElementById('plot'),tip=document.getElementById('tip');
@@ -612,7 +612,7 @@ function renderChart(){
 }
 document.getElementById('leg').addEventListener('click',e=>{const b=e.target.closest('.lg');if(!b)return;const k=b.dataset.k;hid.has(k)?hid.delete(k):hid.add(k);renderChart();const nb=document.querySelector('#leg .lg[data-k="'+k+'"]');nb&&nb.focus({preventScroll:true})});
 function renderTable(d){
-  document.getElementById('ctable').innerHTML=`<table class="tbl"><thead><tr><th>Jahr</th><th>Ersparnisse</th><th>Ersparnisse + Zinsen</th></tr></thead><tbody>`+
+  document.getElementById('ctable').innerHTML=`<table class="tbl"><thead><tr><th>Jahr</th><th>Einzahlungen</th><th>Zinsen + Einzahlungen</th></tr></thead><tbody>`+
     d.labels.map((l,i)=>`<tr><td>${l}</td><td>${nf(d.savings[i],0)} €</td><td>${nf(d.total[i],0)} €</td></tr>`).join('')+'</tbody></table>';
 }
 function setChartView(table){
