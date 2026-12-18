@@ -393,6 +393,11 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <a class="btn alt noprint" href="#profile">Zurück</a>
   </section>
 
+  <section class="view" id="v-imp">
+    <div class="head"><h1>Gehälter importieren</h1></div>
+    <div class="card" id="impCard"></div>
+  </section>
+
   <section class="view" id="v-checkup">
     <div class="head"><h1>Jahres-Check-up</h1></div>
     <div class="card" id="ckCard"></div>
@@ -412,7 +417,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 4.2 · Stand 18.12.2026 17:53</p>
+  <p id="ver">Version 4.3 · Stand 18.12.2026 18:01</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -557,7 +562,7 @@ const D={
 'Bitte gib gültige Zahlen ein.':'Please enter valid numbers.','Bitte wähle ein Datum.':'Please choose a date.','Bitte gib eine gültige Zahl ein.':'Please enter a valid number.','Der Wert muss größer oder gleich 0 sein.':'The value must be 0 or greater.','Der Wert muss größer als 0 sein.':'The value must be greater than 0.',
 'Ausblenden':'Hide','Im Diagramm':'Show on chart','Eintrag löschen':'Delete entry','Szenario löschen':'Delete scenario','Fin-Boy Sicherung':'Fin-Boy backup','Ersteinrichtung · Fin-Boy':'Setup · Fin-Boy'
 };
-Object.assign(D,{'Als Bild teilen':'Share as image','PNG speichern':'Save PNG','Beträge im Bild verbergen':'Hide amounts in the image','Details und Drucken':'Details and printing','Zusammenfassung als Text teilen':'Share summary as text','Netto direkt eingeben':'Enter net pay directly','Gehaltsverlauf':'Salary history','Steuererklärung (Schätzung)':'Tax return (estimate)','Was ist das?':'What is this?','Jetzt eintragen':'Log now','Erinnere mich, wenn ein neuer Monat beginnt':'Remind me when a new month begins','Monatliche Kalender-Erinnerung laden':'Download monthly calendar reminder','Werkzeuge':'Tools','Kleine Rechner rund um dein Ziel. Jeder erklärt sich selbst, die Werte merkt sich der Browser.':'Small calculators around your goal. Each explains itself, and the browser remembers your values.','Plan teilen':'Share your plan','Plan ansehen':'View plan','Plan':'Plan','Drucken / als PDF speichern':'Print / save as PDF','Zusammenfassung teilen':'Share summary','Zurück':'Back',
+Object.assign(D,{'Gehälter importieren':'Import pay','Als Bild teilen':'Share as image','PNG speichern':'Save PNG','Beträge im Bild verbergen':'Hide amounts in the image','Details und Drucken':'Details and printing','Zusammenfassung als Text teilen':'Share summary as text','Netto direkt eingeben':'Enter net pay directly','Gehaltsverlauf':'Salary history','Steuererklärung (Schätzung)':'Tax return (estimate)','Was ist das?':'What is this?','Jetzt eintragen':'Log now','Erinnere mich, wenn ein neuer Monat beginnt':'Remind me when a new month begins','Monatliche Kalender-Erinnerung laden':'Download monthly calendar reminder','Werkzeuge':'Tools','Kleine Rechner rund um dein Ziel. Jeder erklärt sich selbst, die Werte merkt sich der Browser.':'Small calculators around your goal. Each explains itself, and the browser remembers your values.','Plan teilen':'Share your plan','Plan ansehen':'View plan','Plan':'Plan','Drucken / als PDF speichern':'Print / save as PDF','Zusammenfassung teilen':'Share summary','Zurück':'Back',
 'Eine Seite mit deinem Ziel, den wichtigsten Zahlen und den Annahmen. Zum Drucken, als PDF speichern oder teilen.':'One page with your goal, the key numbers and the assumptions. Print it, save it as a PDF or share it.','Ereignisse':'Events','Paarmodus':'Couples mode','Rente und Steuern':'Pension and taxes','Immobilie':'Property','Kredit / Schulden':'Loan / debt','Monatliche Ausgaben':'Monthly expenses','Jahres-Check-up':'Yearly check-up','Check-up starten':'Start check-up','Deine erfassten Ausgaben':'Your tracked expenses',
 'Einmal im Jahr alle Werte auf den aktuellen Stand bringen. Das dauert eine Minute und hält den Plan ehrlich.':'Once a year, bring all values up to date. It takes a minute and keeps the plan honest.',
 'Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.':'Enter the outstanding amount as a positive number. The return here is the interest rate, and a share of your savings acts as repayment.'});
@@ -1704,6 +1709,20 @@ function showSalHist(){
     else if(b.dataset.jdel!==undefined){U=load();U.jobStart=null;save();document.getElementById('shStart').value='';showSalHist()}};
   const use=document.getElementById('shUse');if(use)use.onclick=()=>{if(!needSave())return;U=load();U.salary=Math.round(base(cur).net);save();toast(tl('Gehalt übernommen','Salary updated'));renderFields(document.getElementById('v-salary'))};
 }
+
+/* ---------- Import von Gehaltseingängen per Link (#importsal/<daten>) ---------- */
+function renderImport(b64){
+  const el=document.getElementById('impCard');let rows=[];
+  try{const t=atob(String(b64||'').replace(/-/g,'+').replace(/_/g,'/'));rows=t.split(';').map(x=>x.split(':')).filter(x=>/^\d{4}-\d\d$/.test(x[0])&&+x[1]>0).map(x=>({date:x[0],net:Math.round(+x[1]*100)/100}))}catch(e){}
+  if(!rows.length){el.innerHTML=`<p>${tl('Der Link enthält keine gültigen Daten.','The link contains no valid data.')}</p><div class="actions"><a class="btn alt" href="#salary">${tl('Zurück','Back')}</a></div>`;return}
+  rows.sort((a,b)=>a.date<b.date?-1:1);const last=rows[rows.length-1];
+  el.innerHTML=`<p>${tl(`${rows.length} Monate mit Gehaltseingang von ${mLbl(rows[0].date)} bis ${mLbl(last.date)}. Letzter Betrag: ${nf(last.net,2)} €. Vorhandene Einträge im selben Monat werden überschrieben, alles andere bleibt.`,`${rows.length} months of pay from ${mLbl(rows[0].date)} to ${mLbl(last.date)}. Latest amount: €${nf(last.net,2)}. Entries for the same month are replaced, everything else stays.`)}</p><div class="actions"><button class="btn" type="button" id="impGo">${tl('Importieren','Import')}</button><a class="btn alt" href="#salary">${tl('Abbrechen','Cancel')}</a></div>`;
+  document.getElementById('impGo').addEventListener('click',()=>{
+    if(!needSave())return;U=load();const m=new Map(U.salaryLog.map(x=>[x.date,x]));
+    for(const r of rows){const o=m.get(r.date);m.set(r.date,{date:r.date,gross:o?o.gross:0,net:r.net})}
+    U.salaryLog=[...m.values()].sort((a,b)=>a.date<b.date?-1:1).slice(0,240);if(!U.jobStart)U.jobStart=rows[0].date;save();toast(tl('Gehälter importiert','Pay imported'));location.hash='#salary';
+  });
+}
 /* ---------- Steuererklärung: Erstattung schätzen ---------- */
 function stxCalc(){
   const t={...TAXDEF,...(U.tax||{})};if(!(+t.gross>0)||!(t.mode==='angestellt'||t.mode==='beamter'))return null;
@@ -1977,6 +1996,7 @@ function route(){
     if(i<0){show('wizard-start');document.title=tr('Ersteinrichtung · Fin-Boy')}
     else{renderForm(arg,i);show('form');document.title=tr('Ersteinrichtung · Fin-Boy')}
   }else if(page==='edit'&&FORMS[arg]){renderForm(arg,null);show('form');document.title=tr(FORMS[arg].title)+' · Fin-Boy'}
+  else if(page==='importsal'){show('imp');document.title=tr('Gehälter importieren')+' · Fin-Boy';renderImport(arg)}
   else if(page==='report'){show('report');document.title=tr('Plan')+' · Fin-Boy';document.getElementById('cvHide').checked=!!UI.hideAmt;renderReport();drawShare()}
   else if(page==='checkup'){show('checkup');document.title=tr('Jahres-Check-up')+' · Fin-Boy';renderCheckup()}
   else{
