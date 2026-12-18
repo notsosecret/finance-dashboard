@@ -213,6 +213,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
 .logrow .up{color:var(--good)}.logrow .dn{color:var(--bad)}
 #demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:16px;padding:14px 16px;border-radius:var(--r);border:1px solid var(--s1);background:var(--accent-wash)}
 #demo p{flex:1 1 240px;color:var(--text);font-size:.92rem}
+#langBtn{margin-left:auto;margin-right:10px;min-height:34px;padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font:700 .78rem system-ui,sans-serif;cursor:pointer}
 #ver{color:var(--text2);font-size:.78rem;text-align:center;margin:36px 0 8px;opacity:.8}
 #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--page);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.9rem;display:none;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 @media(min-width:768px){#toast{bottom:32px}}
@@ -223,6 +224,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
 <header>
   <div class="bar">
     <a class="logo" href="#overview"><img src="data:image/png;base64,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" alt="" width="34" height="34"><span>Fin-Boy</span></a>
+    <button type="button" id="langBtn" class="langbtn" title="Sprache / Language">EN</button>
     <nav id="topnav" aria-label="Hauptnavigation">
       <a href="#overview">Übersicht</a><a href="#assets">Vermögen</a><a href="#salary">Gehalt</a><a href="#profile">Profil</a>
     </nav>
@@ -349,7 +351,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 2.4 · Stand 18.12.2026 03:40</p>
+  <p id="ver">Version 2.5 · Stand 18.12.2026 03:45</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -402,6 +404,139 @@ let U=load(),demo=false;
 const UIK='finboy_ui';let UI={real:false,seen:0,backup:0,snooze:0};
 try{UI={...UI,...JSON.parse(localStorage.getItem(UIK)||'{}')}}catch(e){}
 const saveUI=()=>{try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}};
+/* ---------- Sprachen (Deutsch ist die Quelle, Englisch wird beim Anzeigen übersetzt) ---------- */
+const LANG=UI.lang||((navigator.language||'de').toLowerCase().startsWith('de')?'de':'en');
+const EN_=LANG==='en',LOC=EN_?'en-GB':'de-DE',tl=(d,e)=>EN_?e:d;
+document.documentElement.lang=LANG;
+const yp=n=>n+(+n===1?' year':' years');
+const D={
+/* Navigation und Kopf */
+'Übersicht':'Overview','Vermögen':'Wealth','Gehalt':'Salary','Profil':'Profile','Hauptnavigation':'Main navigation','Navigation':'Navigation','Ansicht':'View','Werte':'Values',
+'Beispieldaten.':'Sample data.','Das sind erfundene Zahlen zum Ausprobieren. Starte die Ersteinrichtung, um deine eigenen einzutragen.':'These are made-up numbers to try things out. Start the setup to enter your own.',
+'Ersteinrichtung starten':'Start setup','Ersteinrichtung':'Setup','Jetzt sichern':'Back up now','Später erinnern':'Remind me later',
+/* Übersicht */
+'Dein Ziel':'Your goal','Vermögensentwicklung':'Wealth over time','Nominal':'Nominal','Heutige €':"Today's €",'Auf heutige Kaufkraft umgerechnet':"Converted to today's purchasing power",'Diagramm':'Chart','Tabelle':'Table',
+'Was wäre wenn?':'What if?','Sparrate pro Monat':'Savings per month','Rendite verändern':'Change return','Als Szenario speichern':'Save as scenario','Szenario speichern':'Save scenario','Zurücksetzen':'Reset',
+'z. B. Sparrate +200 €':'e.g. savings +€200','z. B. 32':'e.g. 32','z. B. 56.000':'e.g. 56,000',
+'Verschiebe die Regler: Ziel, Fortschritt und Diagramm rechnen live mit. Nichts davon wird gespeichert.':'Move the sliders: goal, progress and chart update live. None of this is saved.',
+'Lege zuerst ein Wunscheinkommen fest.':'Set a desired income first.',
+'Vergleich mit Gleichaltrigen':'Compare with your age group','Dein Alter':'Your age','Vergleichen':'Compare',
+'Gib dein Alter ein und sieh, wo dein Vermögen im Vergleich zu anderen Haushalten in Deutschland liegt.':'Enter your age to see how your assets compare with other households in Germany.',
+'Szenarien':'Scenarios','Bis zum Ziel: Bandbreite':'Until the goal: range','Schwankung der Jahresrendite':'Yearly return volatility',
+'Früh (10 %)':'Early (10%)','Typisch (50 %)':'Typical (50%)','Spät (90 %)':'Late (90%)',
+'Zufallsrenditen mit der Schwankung als Standardabweichung, alle Anlagen laufen gleich. "Früh" heißt: In 10 von 100 Fällen geht es schneller, "spät": In 10 von 100 dauert es länger.':'Random returns with the volatility as standard deviation; all holdings move together. "Early" means it is faster in 10 of 100 cases, "late" means it takes longer in 10 of 100.',
+'Nach dem Ziel: Entnahme':'After the goal: withdrawals','Reale Rendite im Ruhestand':'Real return in retirement',
+'Vereinfachte Annahme: Rendite nach Inflation im Mittel konstant, Entnahme steigt mit der Inflation, Schwankung wie oben eingestellt.':'Simplified assumption: the return after inflation stays constant on average, withdrawals rise with inflation, volatility as set above.',
+'Median':'Median','50 % der Fälle':'50% of cases','80 % der Fälle':'80% of cases','Startvermögen':'Starting assets',
+'Deine Zahlen':'Your numbers','Berechnet':'Calculated',
+'Noch kein Ziel':'No goal yet','Wunscheinkommen festlegen':'Set desired income','Ziel erreicht':'Goal reached','Ziel nicht erreichbar':'Goal not reachable',
+'Mit Sparrate und Rendite wächst dein Vermögen nicht bis zum Ziel.':'With your savings rate and return, your assets will not grow to the goal.',
+'Tatsächlich':'Actual','Ziel':'Goal','Du':'You',
+'Zinsen + Einzahlungen':'Interest + deposits','Einzahlungen':'Deposits','Jahr':'Year',
+'Vergleichswerte sind das Nettovermögen privater Haushalte in Deutschland 2021 inklusive Immobilien und Betriebsvermögen (Bundesbank, Panel on Household Finances). Fin-Boy erfasst nur deine hier eingetragenen Vermögenswerte, außerdem sind Haushalte nicht dasselbe wie einzelne Personen. Nimm den Vergleich als grobe Orientierung. Der Durchschnitt liegt weit über dem Median, weil wenige sehr Vermögende ihn nach oben ziehen.':'Reference values are the net worth of private households in Germany in 2021, including property and business assets (Bundesbank, Panel on Household Finances). Fin-Boy only counts the assets you enter here, and households are not the same as individuals. Treat the comparison as a rough guide. The average is far above the median because a few very wealthy households pull it up.',
+/* Smart-Check */
+'Smart-Check':'Smart check','Was bei deinen Zahlen auffällt':'What stands out in your numbers','Alles gut':'All good','Es gibt Vorschläge':'There are suggestions','Es gibt Probleme':'There are problems','Beheben':'Fix',
+'Gehalt ist nicht gesetzt':'Salary is not set','Gehalt ist gesetzt':'Salary is set','Sparrate ist nicht gesetzt':'Savings rate is not set','Sparrate ist gesetzt':'Savings rate is set',
+'Gewünschtes Einkommen ist nicht gesetzt':'Desired income is not set','Gewünschtes Einkommen ist gesetzt':'Desired income is set','Vermögenswerte sind nicht gesetzt':'Assets are not set','Vermögenswerte sind gesetzt':'Assets are set',
+'Gehalt ist zu niedrig (< 1500 €)':'Salary is too low (< €1,500)','Gehalt ist ausreichend (> 1500 €)':'Salary is sufficient (> €1,500)',
+'Die Sparrate ist zu niedrig im Vergleich zu deinem Gehalt (< 20%)':'Your savings rate is too low compared to your salary (< 20%)','Die Sparrate ist ein angemessener Wert im Vergleich zu deinem Gehalt (> 20%)':'Your savings rate is reasonable compared to your salary (> 20%)',
+'Es dauert zu lange dein Ziel zu erreichen (> 50 Jahre)':'It takes too long to reach your goal (> 50 years)','Die Zeit bis zum Ziel ist nicht zu hoch (< 50 Jahre)':'The time to your goal is not too long (< 50 years)',
+'Die Opportunitätskosten sind höher als 10.000 € oder 15% der Endsumme':'Opportunity costs are above €10,000 or 15% of the final amount','Die Opportunitätskosten sind nicht zu hoch':'Opportunity costs are not too high',
+/* Vermögen, Gehalt, Profil */
+'Aktuelles Vermögen':'Current assets','Tatsächlicher Verlauf':'Actual progress',
+'Trage ab und zu dein echtes Gesamtvermögen ein. Es erscheint als Punkte im Diagramm, so siehst du, ob du über oder unter dem Plan liegst.':'Enter your real total assets every now and then. They show up as dots in the chart, so you can see whether you are ahead of or behind the plan.',
+'Gesamtvermögen (€)':'Total assets (€)','Datum':'Date','Eintragen':'Add entry','Aktuellen Wert übernehmen':'Use current value',
+'Erhöhung durch Wertsteigerung':'Increase from asset growth','Erhöhung durch Sparrate':'Increase from savings rate','Gesamte Erhöhung':'Total increase',
+'Zeitraum':'Period','Erhöhung':'Increase','Pro Jahr':'Per year','Pro Monat':'Per month','Pro Tag':'Per day','Pro Arbeitstag':'Per work day',
+'Aktuelles Gehalt':'Current salary','Teilzeitgehalt (80%)':'Part-time salary (80%)','Teilzeitgehalt (60%)':'Part-time salary (60%)',
+'Gesamtes Vermögen':'Total assets','Investiert seit':'Investing since','Aktuelle Sparrate':'Current savings rate','Gewünschtes Einkommen':'Desired income','Einkommen nicht inflationsbereinigt':'Income not inflation-adjusted',
+'Aktuelles Einkommen':'Current income','Gewichtetes Vermögenswachstum':'Weighted asset growth','Aktuelle monatliche Opportunitätskosten':'Current monthly opportunity costs','Opportunitätskosten bis Ziel':'Opportunity costs until goal',
+'Jahre bis Ziel':'Years to goal','Jahre':'years','Datum bei Ziel':'Date at goal','Fortschritt':'Progress',
+'Gehaltserhöhung':'Salary increase','Inflationsrate':'Inflation rate','Sichere Entnahmerate':'Safe withdrawal rate','Starten':'Start',
+'Erweiterte Einstellungen':'Advanced settings','Daten':'Data',
+'Alle Eingaben bleiben nur in diesem Browser gespeichert. Mit einer Sicherung kannst du sie auf ein anderes Gerät mitnehmen oder in Dateien/iCloud ablegen.':'All your entries are stored only in this browser. With a backup you can move them to another device or save them to Files/iCloud.',
+'Sicherung herunterladen':'Download backup','Sicherung laden':'Load backup','Alle Daten löschen':'Delete all data','Noch keine Sicherung erstellt.':'No backup created yet.',
+'Du hast noch keine Sicherung gemacht. Deine Daten liegen nur in diesem Browser.':'You have not made a backup yet. Your data only lives in this browser.',
+/* Tooltips (alte Fin-Boy-Texte, neu formuliert) */
+'Wie viel Einkommen möchtest du monatlich erhalten?':'How much income do you want to receive each month?','Wie viel sparst du monatlich?':'How much do you save each month?','Wie hoch ist dein aktuelles Nettogehalt?':'What is your current net salary?',
+'Seit wann investiert du?':'Since when have you been investing?','Welche Vermögenswerte hast du aktuell?':'Which assets do you hold right now?','Δ ist die Erhöhung in einem bestimmten Zeitraum':'Δ is the increase over a given period',
+'Die Zeit bis zum Ziel abhängig davon, wie lange du schon investierst.':'How far along you are, based on how long you have already been investing.','Das Datum wenn du dein Ziel erreichen wirst.':'The date on which you will reach your goal.',
+'In wie vielen Jahr du dein gewünschtes Einkommen erreichst.':'In how many years you will reach your desired income.','Die Opportunitätskosten inklusive Zinseszins.':'The opportunity costs including compound interest.',
+'Die Opportunitätskosten, die deine Cashbestände erzeugen.':'The opportunity costs caused by your cash holdings.','Die gewichtete Wachstumsrate deines aktuellen Vermögens.':'The weighted growth rate of your current assets.',
+'Das Einkommen deines Vermögens durch die sichere Entnahmerate.':'The income your assets provide at the safe withdrawal rate.','Dein Einkommen bei Zielerreichung nicht inflationsbereinigt':'Your income at the time you reach the goal, not adjusted for inflation',
+/* Wizard und Formulare */
+'Willkommen bei Fin-Boy':'Welcome to Fin-Boy','Vier kurze Schritte, dann siehst du, wann du dein Ziel erreichst.':'Four short steps, then you will see when you reach your goal.','Sparrate':'Savings rate','Vermögenswerte':'Assets','Wunscheinkommen':'Desired income','Los gehts':"Let's go",
+'Wie viel sparst du pro Monat?':'How much do you save per month?','Wie hoch ist dein aktuelles Nettogehalt pro Monat?':'What is your current net salary per month?',
+'Wie viel Einkommen möchtest du pro Monat haben? Wähle eine Vorlage oder trage einen eigenen Wert ein.':'How much income do you want per month? Pick a preset or enter your own value.',
+'Wie viel Prozent Gehaltserhöhung pro Jahr erwartest du? (Wird automatisch auf die Sparrate angewendet)':'What yearly salary increase in percent do you expect? (Applied to your savings rate automatically)',
+'Wie viel Prozent Inflation pro Jahr erwartest du?':'What yearly inflation in percent do you expect?','Wie viel Prozent deines Vermögens möchtest du pro Jahr entnehmen?':'What percentage of your assets do you want to withdraw each year?',
+'Seit wann investierst du ungefähr?':'Roughly since when have you been investing?',
+'Konfiguriere deine aktuellen Vermögenswerte. Ordne deine Sparrate einem oder mehreren zu, zusammen ergibt das 100 %.':'Configure your current assets. Assign your savings rate to one or more of them; together they must add up to 100%.',
+'Inflation':'Inflation',
+'Weiter':'Next','Speichern':'Save','Zurück':'Back','Abbrechen':'Cancel','Vermögenswert':'Asset','Löschen':'Delete','Typ':'Type','Typ auswählen':'Select type','Wert':'Value',
+'Anteil Sparrate':'Share of savings rate','Erwartete Rendite p. a.':'Expected return p.a.','Standard des Typs':'Type default','+ Vermögenswert hinzufügen':'+ Add asset','Vorlagen':'Presets',
+'Aktien':'Stocks','Rohstoffe':'Commodities','Anleihen':'Bonds','Geld':'Cash',
+'Medianeinkommen':'Median net income','Durchschnittseinkommen':'Average net income','Teilzeit Kompensierung (80%)':'Part-time compensation (80%)','Teilzeit Kompensierung (60%)':'Part-time compensation (60%)','Dein aktuelles Gehalt':'Your current salary','Deine aktuellen Ausgaben':'Your current expenses',
+/* Meldungen */
+'Speichern nicht möglich':'Could not save','Gespeichert':'Saved','Eingetragen':'Entry added','Szenario gespeichert':'Scenario saved','Maximal 5 Szenarien':'Maximum 5 scenarios','Verschiebe zuerst einen Regler':'Move a slider first',
+'Starte zuerst die Ersteinrichtung':'Start the setup first','Starte zuerst die Ersteinrichtung, um dein Alter zu speichern':'Start the setup first to save your age','Bitte gib ein Alter zwischen 16 und 110 ein':'Please enter an age between 16 and 110',
+'Bitte gib einen gültigen Betrag ein':'Please enter a valid amount','Bitte wähle ein Datum bis heute':'Please choose a date up to today','Sicherung geladen':'Backup loaded','Die Datei ist keine gültige Fin-Boy-Sicherung':'The file is not a valid Fin-Boy backup',
+'Alle Eingaben in diesem Browser löschen?':'Delete all entries in this browser?','Bitte wähle für jeden Vermögenswert einen Typ.':'Please choose a type for every asset.','Bitte trage für jeden Vermögenswert einen Wert ein.':'Please enter a value for every asset.',
+'Bitte gib gültige Zahlen ein.':'Please enter valid numbers.','Bitte wähle ein Datum.':'Please choose a date.','Bitte gib eine gültige Zahl ein.':'Please enter a valid number.','Der Wert muss größer oder gleich 0 sein.':'The value must be 0 or greater.','Der Wert muss größer als 0 sein.':'The value must be greater than 0.',
+'Ausblenden':'Hide','Im Diagramm':'Show on chart','Eintrag löschen':'Delete entry','Szenario löschen':'Delete scenario','Fin-Boy Sicherung':'Fin-Boy backup','Ersteinrichtung · Fin-Boy':'Setup · Fin-Boy'
+};
+const P=[
+ [/^In (\d+) Jahr(?:en)?$/,m=>'In '+yp(m[1])],
+ [/^(.+) · (\S+) € Einkommen pro Monat$/,m=>m[1]+' · '+m[2]+' € income per month'],
+ [/^(\S+) € pro Monat sind durch dein Vermögen gedeckt$/,m=>m[1]+' € per month is covered by your assets'],
+ [/^Nächster Meilenstein: (\S+) € in weniger als einem Jahr$/,m=>'Next milestone: '+m[1]+' € in less than a year'],
+ [/^Nächster Meilenstein: (\S+) € in ca\. (\d+) Jahr(?:en)? \((\d+)\)$/,m=>'Next milestone: '+m[1]+' € in about '+yp(m[2])+' ('+m[3]+')'],
+ [/^Fortschritt(?: · seit (\d+) Jahr(?:en)? dabei)?$/,m=>'Progress'+(m[1]?' · investing for '+yp(m[1]):'')],
+ [/^Fortschritt (\d+) Prozent$/,m=>'Progress '+m[1]+' percent'],
+ [/^Schritt (\d+) von (\d+)$/,m=>'Step '+m[1]+' of '+m[2]],
+ [/^Ziel erreicht (\d+)$/,m=>'Goal reached '+m[1]],
+ [/^Ziel (\S+) €$/,m=>'Goal '+m[1]+' €'],
+ [/^Vermögen von (\S+) € im Jahr (\d+) auf (\S+) € im Jahr (\d+)$/,m=>'Assets from '+m[1]+' € in '+m[2]+' to '+m[3]+' € in '+m[4]],
+ [/^(\d+) % Erfolgsquote$/,m=>m[1]+'% success rate'],
+ [/^(\d+) J\.$/,m=>m[1]+' y'],[/^>60 J\.$/,()=>'>60 y'],
+ [/^Median (\d.*)$/,m=>'Median '+m[1]],[/^Durchschnitt (\d.*)$/,m=>'Average '+m[1]],
+ [/^(\d+) % des Wegs geschafft$/,m=>m[1]+'% of the way there'],
+ [/^(Aktien|Rohstoffe|Anleihen|Geld) \((.+)%\)$/,m=>D[m[1]]+' ('+m[2]+'%)'],
+ [/^Deine letzte Sicherung ist (\d+) Tage alt\. Deine Daten liegen nur in diesem Browser\.$/,m=>'Your last backup is '+m[1]+' days old. Your data only lives in this browser.'],
+ [/^Letzte Sicherung: (.+)$/,m=>'Last backup: '+m[1]],
+ [/^Die Anteile der Sparrate müssen zusammen 100 % ergeben \(aktuell (.+) %\)\.$/,m=>'The shares of your savings rate must add up to 100% (currently '+m[1]+'%).'],
+ [/^Version (\S+) · Stand (\d\d)\.(\d\d)\.(\d{4}) (\d\d:\d\d)$/,m=>'Version '+m[1]+' · As of '+m[4]+'-'+m[3]+'-'+m[2]+' '+m[5]]
+];
+const trCache=new Map();
+function tr(s){
+  if(!EN_||typeof s!=='string')return s;
+  const core=s.trim();if(!core)return s;
+  let out=trCache.get(core);
+  if(out===undefined){
+    out=D[core];
+    if(out===undefined){for(const[re,f]of P){const m=re.exec(core);if(m){out=f(m);break}}}
+    if(out===undefined)out=core;
+    out=out.replace(/(\d[\d.,]*(?:\s?[kMB])?) €/g,'€$1');
+    trCache.set(core,out);
+  }
+  return out===core?s:s.replace(core,()=>out);
+}
+const TRATTR=['aria-label','title','placeholder','data-tip'];
+function trNode(n){
+  if(n.nodeType===3){const t=tr(n.data);if(t!==n.data)n.data=t;return}
+  if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE')return;
+  for(const a of TRATTR)if(n.hasAttribute(a)){const v=n.getAttribute(a),t=tr(v);if(t!==v)n.setAttribute(a,t)}
+  for(let c=n.firstChild;c;c=c.nextSibling)trNode(c);
+}
+if(EN_){
+  trNode(document.body);
+  new MutationObserver(ms=>{for(const m of ms){
+    if(m.type==='characterData'){trNode(m.target)}
+    else if(m.type==='attributes'){const v=m.target.getAttribute(m.attributeName),t=tr(v);if(v!==null&&t!==v)m.target.setAttribute(m.attributeName,t)}
+    else m.addedNodes.forEach(trNode);
+  }}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TRATTR});
+}
+
 /* Was-wäre-wenn: verändert U nur während des Rechnens und Zeichnens */
 const WI={sav:null,ret:0};let inWI=false;
 const wiActive=()=>WI.sav!==null||WI.ret!==0;
@@ -514,10 +649,10 @@ function recommendations(){
 const highestRecType=()=>recommendations().reduce((h,r)=>r.result&&r.type>h?r.type:h,0);
 
 /* ---------- Formatierung ---------- */
-const nf=(n,d)=>(+n||0).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const nf=(n,d)=>(+n||0).toLocaleString(LOC,{minimumFractionDigits:d,maximumFractionDigits:d});
 function fmt(n,round=null,mult=null){if(mult)n*=mult;return nf(n,round??(n>100?0:2))}
-const plain=n=>(+n||0).toLocaleString('de-DE',{maximumFractionDigits:2});
-const monthYear=d=>d.toLocaleDateString('de-DE',{month:'long',year:'numeric'});
+const plain=n=>(+n||0).toLocaleString(LOC,{maximumFractionDigits:2});
+const monthYear=d=>d.toLocaleDateString(LOC,{month:'long',year:'numeric'});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- Icons (eigene Linien-Icons, 24er Raster) ---------- */
@@ -560,7 +695,7 @@ const TIP={
 };
 function field(f){
   const val=typeof f.value==='number'?nf(f.value,Number.isInteger(f.value)?0:2):f.value;
-  const inner=`<div class="lb">${esc(f.label)}${f.tooltip?tipHtml(f.tooltip):''}</div>${f.href?`<span class="ed">${I.edit}</span>`:''}<div class="v">${esc(val)}${f.unit?`<small>${esc(f.unit)}</small>`:''}</div>`;
+  const inner=`<div class="lb">${esc(f.label)}${f.tooltip?tipHtml(f.tooltip):''}</div>${f.href?`<span class="ed">${I.edit}</span>`:''}<div class="v">${EN_&&f.unit==='€'?'<small>€</small>':''}${esc(val)}${f.unit&&!(EN_&&f.unit==='€')?`<small>${esc(f.unit)}</small>`:''}</div>`;
   return f.href?`<a class="stat" href="${f.href}">${inner}</a>`:`<div class="stat${f.off?' off':''}">${inner}</div>`;
 }
 const FIELDS={
@@ -640,7 +775,7 @@ function renderMs(){
   const y=Math.max(0,i-since),yy=Math.ceil(y);
   el.textContent='Nächster Meilenstein: '+nf(t,0)+' € '+(y<1?'in weniger als einem Jahr':'in ca. '+yy+(yy===1?' Jahr':' Jahren')+' ('+(new Date().getFullYear()+yy)+')');
 }
-const yrsText=y=>y>0?'in '+y+(y===1?' Jahr':' Jahren'):(assetsValue()>=U.desiredIncome*12*100/(+U.safeWithdrawalRate||3.5)?'sofort erreicht':'nicht erreichbar');
+const yrsText=y=>y>0?tl('in '+y+(y===1?' Jahr':' Jahren'),'in '+yp(y)):(assetsValue()>=U.desiredIncome*12*100/(+U.safeWithdrawalRate||3.5)?tl('sofort erreicht','reached already'):tl('nicht erreichbar','not reachable'));
 function renderWI(){
   const sav=document.getElementById('wiSav'),ret=document.getElementById('wiRet');
   sav.max=Math.max(500,Math.ceil(U.savingsRate*2/100)*100);
@@ -651,7 +786,7 @@ function renderWI(){
   if(!(U.desiredIncome>0)){res.textContent='Lege zuerst ein Wunscheinkommen fest.';return}
   if(!wiActive()){res.textContent='Verschiebe die Regler: Ziel, Fortschritt und Diagramm rechnen live mit. Nichts davon wird gespeichert.';return}
   const a=yrsText(yearsToGoal()),b=withWI(()=>yrsText(yearsToGoal()));
-  res.innerHTML='Ziel <b>'+b+'</b> statt '+a+'.';
+  res.innerHTML=tl('Ziel <b>'+b+'</b> statt '+a+'.','Goal <b>'+b+'</b> (now: '+a+').');
 }
 /* ---------- Monte-Carlo: 2.000 Zufallspfade mit festem Seed, damit Regler ruhig bleiben ---------- */
 const MCN=2000;let MCZ=null,MCs=null;
@@ -703,9 +838,9 @@ function renderMC(){
   const sig=mcSigma(),sl=document.getElementById('mcSig');sl.value=sig;
   document.getElementById('mcSigV').textContent=nf(sig,0)+' %';
   const res=mcAccum(sig,goal),q=f=>res[Math.min(MCN-1,Math.floor(f*MCN))],yr=new Date().getFullYear();
-  const f=y=>isFinite(y)?'in '+y+(y===1?' Jahr':' Jahren')+' ('+(yr+y)+')':'nach mehr als 60 Jahren oder nie';
+  const f=y=>isFinite(y)?tl('in '+y+(y===1?' Jahr':' Jahren'),'in '+yp(y))+' ('+(yr+y)+')':tl('nach mehr als 60 Jahren oder nie','after more than 60 years or never');
   const hit=res.filter(isFinite).length/MCN;
-  document.getElementById('mcText').innerHTML='Die Börse läuft nicht gleichmäßig. Mit einer Schwankung von '+nf(sig,0)+' % pro Jahr erreichen <b>'+nf(hit*100,0)+' %</b> von '+nf(MCN,0)+' Simulationen dein Ziel. Ohne Schwankung: '+f(y0)+'.';
+  document.getElementById('mcText').innerHTML=tl('Die Börse läuft nicht gleichmäßig. Mit einer Schwankung von '+nf(sig,0)+' % pro Jahr erreichen <b>'+nf(hit*100,0)+' %</b> von '+nf(MCN,0)+' Simulationen dein Ziel. Ohne Schwankung: '+f(y0)+'.','Markets do not move smoothly. With a yearly volatility of '+nf(sig,0)+'%, <b>'+nf(hit*100,0)+'%</b> of '+nf(MCN,0)+' simulations reach your goal. Without volatility: '+f(y0)+'.');
   document.getElementById('mcRange').innerHTML=[['Früh (10 %)',q(.1)],['Typisch (50 %)',q(.5)],['Spät (90 %)',q(.9)]].map(x=>`<div class="rg"><span>${x[0]}</span><b>${isFinite(x[1])?x[1]+' J.':'>60 J.'}</b><small>${isFinite(x[1])?yr+x[1]:'–'}</small></div>`).join('');
   document.getElementById('mcNote').textContent='Zufallsrenditen mit der Schwankung als Standardabweichung, alle Anlagen laufen gleich. "Früh" heißt: In 10 von 100 Fällen geht es schneller, "spät": In 10 von 100 dauert es länger.';
 }
@@ -721,9 +856,9 @@ function renderWithdrawal(){
   const v0=base.total[n0-1],yr=new Date().getFullYear()+yearsToGoal();
   let v=v0,dep=-1;for(let k=1;k<=WDH;k++){v=v*(1+rr/100)-W;if(v<=0){v=0;dep=k;break}}
   const mc=mcRun(v0,W,rr,sig,true),pct=Math.round(mc.succ*100),lvl=pct>=90?0:pct>=75?1:2,icon=[I.ok,I.warn,I.bad][lvl];
-  document.getElementById('wdText').innerHTML='Ab '+yr+' entnimmst du <b>'+nf(U.desiredIncome,0)+' € pro Monat</b>. '+(dep>0?'Ohne Schwankungen reicht das Vermögen ca. <b>'+dep+' Jahre</b> (bis '+(yr+dep)+').':'Ohne Schwankungen reicht das Vermögen mindestens <b>'+WDH+' Jahre</b>.');
+  document.getElementById('wdText').innerHTML=tl('Ab '+yr+' entnimmst du <b>'+nf(U.desiredIncome,0)+' € pro Monat</b>. '+(dep>0?'Ohne Schwankungen reicht das Vermögen ca. <b>'+dep+' Jahre</b> (bis '+(yr+dep)+').':'Ohne Schwankungen reicht das Vermögen mindestens <b>'+WDH+' Jahre</b>.'),'From '+yr+' you withdraw <b>€'+nf(U.desiredIncome,0)+' per month</b>. '+(dep>0?'Without volatility your assets last about <b>'+yp(dep)+'</b> (until '+(yr+dep)+').':'Without volatility your assets last at least <b>'+WDH+' years</b>.'));
   const b=mc.bands,worst=b.findIndex((x,k)=>k>0&&x[0]<=0),safe=mcSafeW(v0,rr,sig)/12;
-  document.getElementById('wdRisk').innerHTML=`<span class="chip l${lvl}">${icon}<span>${pct} % Erfolgsquote</span></span><span class="wdr">In ${nf(pct,0)} von 100 Simulationen reicht das Geld ${WDH} Jahre.${worst>0?' Im schlechtesten Zehntel ist es nach ca. <b>'+worst+' Jahren</b> weg.':''} Für 90 % Sicherheit wären etwa <b>${nf(safe,0)} €</b> pro Monat drin.</span>`;
+  document.getElementById('wdRisk').innerHTML=`<span class="chip l${lvl}">${icon}<span>${pct} % Erfolgsquote</span></span><span class="wdr">${tl(`In ${nf(pct,0)} von 100 Simulationen reicht das Geld ${WDH} Jahre.${worst>0?' Im schlechtesten Zehntel ist es nach ca. <b>'+worst+' Jahren</b> weg.':''} Für 90 % Sicherheit wären etwa <b>${nf(safe,0)} €</b> pro Monat drin.`,`In ${nf(pct,0)} of 100 simulations the money lasts ${WDH} years.${worst>0?' In the worst tenth it runs out after about <b>'+worst+' years</b>.':''} For 90% certainty you could withdraw about <b>€${nf(safe,0)}</b> per month.`)}</span>`;
   const cap=Math.max(v0*4,1),Y=x=>(66-Math.min(x,cap)/cap*60).toFixed(1),X=k=>(k/WDH*300).toFixed(1);
   const ks=[...Array(WDH+1).keys()],poly=(lo,hi)=>'M'+ks.map(k=>X(k)+' '+Y(b[k][hi])).join('L')+'L'+ks.slice().reverse().map(k=>X(k)+' '+Y(b[k][lo])).join('L')+'Z';
   document.getElementById('wdSpark').innerHTML=`<svg viewBox="0 0 300 70" preserveAspectRatio="none"><path d="${poly(0,4)}" fill="var(--s1)" fill-opacity=".12"/><path d="${poly(1,3)}" fill="var(--s1)" fill-opacity=".2"/><line x1="0" x2="300" y1="${Y(v0)}" y2="${Y(v0)}" stroke="var(--text2)" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/><path d="M${ks.map(k=>X(k)+' '+Y(b[k][2])).join('L')}" fill="none" stroke="var(--s1)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="axl"><span>${yr}</span><span>${yr+35}</span><span>${yr+WDH}</span></div><div class="fanleg"><span><i style="background:var(--s1)"></i>Median</span><span><i style="background:var(--s1);opacity:.35"></i>50 % der Fälle</span><span><i style="background:var(--s1);opacity:.15"></i>80 % der Fälle</span><span><i style="border-top:1.5px dashed var(--text2);height:0;background:none"></i>Startvermögen</span></div>`;
@@ -742,15 +877,15 @@ function renderScenarios(){
   el.hidden=!list.length;
   document.getElementById('scList').innerHTML=list.map(sc=>{
     const y=withU(deriveU(b,sc.sav,sc.ret),()=>yrsText(yearsToGoal()));
-    return `<div class="scrow"><div class="nm"><b>${esc(sc.name)}</b><span>${nf(sc.sav,0)} € Sparrate · Rendite ${sc.ret>0?'+':''}${nf(sc.ret,1)} Pkt · Ziel ${y}</span></div><div class="btns"><button class="btn alt sm" type="button" data-act="show" data-id="${esc(sc.id)}" aria-pressed="${scShown.has(sc.id)}">${scShown.has(sc.id)?'Ausblenden':'Im Diagramm'}</button><button class="btn alt sm" type="button" data-act="del" data-id="${esc(sc.id)}" aria-label="Szenario löschen">Löschen</button></div></div>`}).join('');
+    return `<div class="scrow"><div class="nm"><b>${esc(sc.name)}</b><span>${tl(`${nf(sc.sav,0)} € Sparrate · Rendite ${sc.ret>0?'+':''}${nf(sc.ret,1)} Pkt · Ziel ${y}`,`€${nf(sc.sav,0)} savings · return ${sc.ret>0?'+':''}${nf(sc.ret,1)} pts · goal ${y}`)}</span></div><div class="btns"><button class="btn alt sm" type="button" data-act="show" data-id="${esc(sc.id)}" aria-pressed="${scShown.has(sc.id)}">${scShown.has(sc.id)?'Ausblenden':'Im Diagramm'}</button><button class="btn alt sm" type="button" data-act="del" data-id="${esc(sc.id)}" aria-label="Szenario löschen">Löschen</button></div></div>`}).join('');
 }
 function renderLog(){
   const el=document.getElementById('logList'),L=U.log;
   document.getElementById('logDate').value=document.getElementById('logDate').value||today();
   if(!L.length){el.innerHTML='';return}
   const first=L[0],last=L[L.length-1],d=last.value-first.value;
-  el.innerHTML=(L.length>1?`<p class="help" style="margin-bottom:6px">Seit ${new Date(first.date).toLocaleDateString('de-DE')}: <b class="${d>=0?'up':'dn'}">${d>=0?'+':''}${nf(d,0)} €</b>${first.value>0?' ('+(d>=0?'+':'')+nf(d/first.value*100,1)+' %)':''}</p>`:'')+
-    L.map((e,i)=>{const p=i?e.value-L[i-1].value:null;return `<div class="logrow"><span class="d">${new Date(e.date).toLocaleDateString('de-DE')}</span><span><b>${nf(e.value,0)} €</b>${p===null?'':` <span class="${p>=0?'up':'dn'}">${p>=0?'+':''}${nf(p,0)}</span>`}</span><button class="btn alt sm" type="button" data-del="${i}" aria-label="Eintrag löschen">×</button></div>`}).reverse().join('');
+  el.innerHTML=(L.length>1?`<p class="help" style="margin-bottom:6px">${tl('Seit','Since')} ${new Date(first.date).toLocaleDateString(LOC)}: <b class="${d>=0?'up':'dn'}">${d>=0?'+':''}${nf(d,0)} €</b>${first.value>0?' ('+(d>=0?'+':'')+nf(d/first.value*100,1)+(EN_?'%':' %')+')':''}</p>`:'')+
+    L.map((e,i)=>{const p=i?e.value-L[i-1].value:null;return `<div class="logrow"><span class="d">${new Date(e.date).toLocaleDateString(LOC)}</span><span><b>${nf(e.value,0)} €</b>${p===null?'':` <span class="${p>=0?'up':'dn'}">${p>=0?'+':''}${nf(p,0)}</span>`}</span><button class="btn alt sm" type="button" data-del="${i}" aria-label="Eintrag löschen">×</button></div>`}).reverse().join('');
 }
 /* Nettovermögen privater Haushalte in Deutschland nach Alter der Referenzperson, PHF 2021 (Bundesbank) */
 const PHF=[[16,24,32000,11400],[25,34,112900,18700],[35,44,213300,65200],[45,54,441200,154700],[55,64,424500,229300],[65,74,372000,231000],[75,200,343600,129500]];
@@ -760,7 +895,7 @@ function renderCompare(){
   if(!age){out.innerHTML='<p class="help">Gib dein Alter ein und sieh, wo dein Vermögen im Vergleich zu anderen Haushalten in Deutschland liegt.</p>';return}
   const g=PHF.find(x=>age>=x[0]&&age<=x[1]),me=assetsValue(),lbl=g[1]>100?g[0]+'+':g[0]+'–'+g[1],mx=Math.max(me,g[2],g[3],1);
   const diff=g[3]>0?(me/g[3]-1)*100:0,bar=(cl,t,v)=>`<div class="cb ${cl}"><div class="l"><span>${t}</span><b>${nf(v,0)} €</b></div><div class="t"><i style="width:${(v/mx*100).toFixed(1)}%"></i></div></div>`;
-  out.innerHTML=`<p>In der Altersgruppe <b>${lbl}</b> liegt dein Vermögen <b class="${diff>=0?'up':'dn'}">${nf(Math.abs(diff),0)} % ${diff>=0?'über':'unter'} dem Median</b>.</p><div class="cbars">${bar('me','Du',me)}${bar('','Median '+lbl,g[3])}${bar('','Durchschnitt '+lbl,g[2])}</div><p class="help">Vergleichswerte sind das Nettovermögen privater Haushalte in Deutschland 2021 inklusive Immobilien und Betriebsvermögen (Bundesbank, Panel on Household Finances). Fin-Boy erfasst nur deine hier eingetragenen Vermögenswerte, außerdem sind Haushalte nicht dasselbe wie einzelne Personen. Nimm den Vergleich als grobe Orientierung. Der Durchschnitt liegt weit über dem Median, weil wenige sehr Vermögende ihn nach oben ziehen.</p>`;
+  out.innerHTML=`<p>${tl(`In der Altersgruppe <b>${lbl}</b> liegt dein Vermögen <b class="${diff>=0?'up':'dn'}">${nf(Math.abs(diff),0)} % ${diff>=0?'über':'unter'} dem Median</b>.`,`In the age group <b>${lbl}</b> your assets are <b class="${diff>=0?'up':'dn'}">${nf(Math.abs(diff),0)}% ${diff>=0?'above':'below'} the median</b>.`)}</p><div class="cbars">${bar('me','Du',me)}${bar('','Median '+lbl,g[3])}${bar('','Durchschnitt '+lbl,g[2])}</div><p class="help">Vergleichswerte sind das Nettovermögen privater Haushalte in Deutschland 2021 inklusive Immobilien und Betriebsvermögen (Bundesbank, Panel on Household Finances). Fin-Boy erfasst nur deine hier eingetragenen Vermögenswerte, außerdem sind Haushalte nicht dasselbe wie einzelne Personen. Nimm den Vergleich als grobe Orientierung. Der Durchschnitt liegt weit über dem Median, weil wenige sehr Vermögende ihn nach oben ziehen.</p>`;
 }
 function renderOverview(){
   withWI(()=>{renderHero();renderMs();renderProgress();renderChart();renderMC();renderWithdrawal()});
@@ -786,7 +921,7 @@ function renderProgress(){
 
 /* ---------- Diagramm (ohne Bibliothek, SVG) ---------- */
 function niceMax(v){if(v<=0)return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e;return(f<=1?1:f<=2?2:f<=4?4:f<=5?5:f<=8?8:10)*e}
-function shortNum(v){const a=Math.abs(v);return a>=1e9?nf(v/1e9,a>=1e10?0:1)+' Mrd':a>=1e6?nf(v/1e6,a>=1e7?0:1)+' Mio':a>=1e3?nf(v/1e3,0)+' Tsd':nf(v,0)}
+function shortNum(v){const a=Math.abs(v);return a>=1e9?nf(v/1e9,a>=1e10?0:1)+tl(' Mrd','B'):a>=1e6?nf(v/1e6,a>=1e7?0:1)+tl(' Mio','M'):a>=1e3?nf(v/1e3,0)+tl(' Tsd','k'):nf(v,0)}
 const SER=[{k:'total',name:'Zinsen + Einzahlungen',c:'var(--s1)'},{k:'savings',name:'Einzahlungen',c:'var(--s2)'}];
 let chartW=0;const hid=new Set();const vis=()=>SER.filter(s=>!hid.has(s.k));
 let C=null;
@@ -853,7 +988,7 @@ function renderChartRaw(){
   const lg=(k,key,name)=>`<button type="button" class="lg${hid.has(k)?' off':''}" data-k="${k}" aria-pressed="${!hid.has(k)}">${key}${name}</button>`;
   const goalShown=goal0&&goal0<=Math.max(1,...d.total)*3;
   document.getElementById('leg').innerHTML=SER.map(s=>lg(s.k,`<i style="background:${s.c}"></i>`,s.name)).join('')+(act.length?lg('actual','<i style="width:9px;height:9px;border-radius:50%;background:var(--text)"></i>','Tatsächlich'):'')+ex.map(e=>lg(e.k,`<i style="height:0;border-top:2px dashed var(--text2);background:none"></i>`,esc(e.name))).join('')+(goalShown?lg('goal','<i style="height:0;border-top:1.5px dashed var(--text2);background:none"></i>','Ziel'):'');
-  const h=document.getElementById('chint');if(h)h.textContent=(wiActive()?'Was-wäre-wenn aktiv. ':'')+(UI.real?'Heutige Kaufkraft. ':'')+(totW>W+4?`Seitlich wischen: bis ${d.labels[n-1]} (${n-1-timeSinceStart()} Jahre in die Zukunft)`:'');
+  const h=document.getElementById('chint');if(h)h.textContent=(wiActive()?tl('Was-wäre-wenn aktiv. ','What-if active. '):'')+(UI.real?tl('Heutige Kaufkraft. ',"Today's purchasing power. "):'')+(totW>W+4?tl(`Seitlich wischen: bis ${d.labels[n-1]} (${n-1-timeSinceStart()} Jahre in die Zukunft)`,`Swipe sideways: up to ${d.labels[n-1]} (${n-1-timeSinceStart()} years ahead)`):'');
   drawChart();
 }
 function drawChart(){
@@ -911,8 +1046,8 @@ const FORMS={
   assets:{title:'Vermögenswerte',label:'Konfiguriere deine aktuellen Vermögenswerte. Ordne deine Sparrate einem oder mehreren zu, zusammen ergibt das 100 %.',assets:true}
 };
 const WIZARD=['savingsRate','assets','desiredIncome','startDate'];
-const num=s=>{s=String(s??'').trim();if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s)};
-const deNum=v=>v===null||v===undefined||v===''?'':String(Math.round(v*100)/100).replace('.',',');
+const num=s=>{s=String(s??'').trim();if(!s)return NaN;if(EN_){s=s.replace(/,/g,'');return Number(s)}if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s)};
+const deNum=v=>v===null||v===undefined||v===''?'':String(Math.round(v*100)/100).replace('.',tl(',','.'));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const inp=(attrs,unit)=>`<div class="inp"><input ${attrs}><em>${unit}</em></div>`;
 
@@ -986,9 +1121,9 @@ function saveForm(name){
 /* ---------- Daten sichern / laden ---------- */
 async function doExport(){
   const name='finboy-sicherung-'+today()+'.json',json=JSON.stringify({app:'finboy',version:1,data:U},null,2);
-  const mark=()=>{UI.backup=Date.now();saveUI();document.getElementById('bk').hidden=true;const i=document.getElementById('bkInfo');if(i)i.textContent='Letzte Sicherung: '+new Date(UI.backup).toLocaleDateString('de-DE')};
+  const mark=()=>{UI.backup=Date.now();saveUI();document.getElementById('bk').hidden=true;const i=document.getElementById('bkInfo');if(i)i.textContent='Letzte Sicherung: '+new Date(UI.backup).toLocaleDateString(LOC)};
   try{const f=new File([json],name,{type:'application/json'});
-    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Fin-Boy Sicherung'});mark();return}
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:tr('Fin-Boy Sicherung')});mark();return}
   }catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);mark();
 }
@@ -1041,7 +1176,7 @@ document.getElementById('importFile').addEventListener('change',async e=>{
   catch(_){toast('Die Datei ist keine gültige Fin-Boy-Sicherung')}
 });
 document.getElementById('resetBtn').addEventListener('click',()=>{
-  if(!confirm('Alle Eingaben in diesem Browser löschen?'))return;
+  if(!confirm(tr('Alle Eingaben in diesem Browser löschen?')))return;
   try{localStorage.removeItem(KEY)}catch(e){}location.hash='#overview';route();
 });
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2200)}
@@ -1062,22 +1197,24 @@ function route(){
   document.querySelectorAll('#topnav a,#botnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page));
   if(page==='setup'){
     const i=WIZARD.indexOf(arg);
-    if(i<0){show('wizard-start');document.title='Ersteinrichtung · Fin-Boy'}
-    else{renderForm(arg,i);show('form');document.title='Ersteinrichtung · Fin-Boy'}
-  }else if(page==='edit'&&FORMS[arg]){renderForm(arg,null);show('form');document.title=FORMS[arg].title+' · Fin-Boy'}
+    if(i<0){show('wizard-start');document.title=tr('Ersteinrichtung · Fin-Boy')}
+    else{renderForm(arg,i);show('form');document.title=tr('Ersteinrichtung · Fin-Boy')}
+  }else if(page==='edit'&&FORMS[arg]){renderForm(arg,null);show('form');document.title=tr(FORMS[arg].title)+' · Fin-Boy'}
   else{
     const map={overview:'Übersicht',assets:'Vermögen',salary:'Gehalt',profile:'Profil',recommendations:'Smart-Check'};
     const p=map[page]?page:'overview';const el=document.getElementById('v-'+p);
-    show(p);document.title=map[p]+' · Fin-Boy';
+    show(p);document.title=tr(map[p])+' · Fin-Boy';
     renderStatus(el);renderFields(el);
     if(p==='overview'){renderOverview();setChartView(false)}
     if(p==='assets')renderLog();
-    if(p==='profile')document.getElementById('bkInfo').textContent=UI.backup?'Letzte Sicherung: '+new Date(UI.backup).toLocaleDateString('de-DE'):'Noch keine Sicherung erstellt.';
+    if(p==='profile')document.getElementById('bkInfo').textContent=UI.backup?'Letzte Sicherung: '+new Date(UI.backup).toLocaleDateString(LOC):'Noch keine Sicherung erstellt.';
     if(p==='recommendations')renderRecs();
   }
   scrollTo(0,0);
 }
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+document.getElementById('langBtn').textContent=EN_?'DE':'EN';
+document.getElementById('langBtn').addEventListener('click',()=>{UI.lang=EN_?'de':'en';saveUI();location.reload()});
 addEventListener('hashchange',route);
 addEventListener('storage',e=>{if(e.key===KEY||e.key===null)route()}); // Änderungen aus einem anderen Tab übernehmen
 route();
