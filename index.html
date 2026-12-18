@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Fin-Boy: dein finanzieller Begleiter. Vermögen, Sparrate und Ziel-Einkommen planen, alles lokal im Browser.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fin-Boy">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
 <title>Fin-Boy</title>
@@ -323,7 +328,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 2.1 · Stand 18.12.2026 03:31</p>
+  <p id="ver">Version 2.2 · Stand 18.12.2026 03:32</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -977,6 +982,7 @@ function route(){
   }
   scrollTo(0,0);
 }
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 addEventListener('hashchange',route);
 addEventListener('storage',e=>{if(e.key===KEY||e.key===null)route()}); // Änderungen aus einem anderen Tab übernehmen
 route();
