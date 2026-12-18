@@ -198,6 +198,10 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
 #wdSpark svg{display:block;width:100%;height:64px}
 .bk{display:grid;gap:10px;margin-bottom:14px;border-color:color-mix(in srgb,var(--warn) 50%,var(--border))}.bk p{margin:0}
 #heroMs{margin-top:4px;font-size:.9rem}
+.cmpcard{margin-top:14px;display:grid;gap:12px}.cmpcard h2,.cmpcard p{margin:0}
+.cmpage{display:flex;gap:10px;align-items:flex-end}.cmpage .wi-row{flex:1;min-width:0}.cmpage .btn{flex:none}
+.cbars{display:grid;gap:10px}.cb .l{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;margin-bottom:4px}.cb .l b{font-variant-numeric:tabular-nums}
+.cb .t{height:10px;border-radius:999px;background:var(--surface2);overflow:hidden}.cb .t i{display:block;height:100%;border-radius:999px;background:var(--axis);min-width:3px}.cb.me .t i{background:var(--s1)}
 .scrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 0;border-top:1px solid var(--border)}.scrow:first-child{border-top:0;padding-top:0}
 .scrow .nm{flex:1 1 150px;min-width:0}.scrow .nm b{display:block;overflow-wrap:anywhere}.scrow .nm span{font-size:.82rem;color:var(--text2)}
 .scrow .btns{display:flex;gap:6px}
@@ -251,6 +255,11 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
         <div class="actions" style="margin:0"><button class="btn sm" type="button" id="scSave">Szenario speichern</button><button class="btn alt sm" type="button" id="wiReset">Zurücksetzen</button></div>
       </div>
     </details>
+    <div class="card cmpcard" id="cmp">
+      <div><h2>Vergleich mit Gleichaltrigen</h2></div>
+      <div class="cmpage"><div class="wi-row"><label for="cmpAge">Dein Alter</label><input id="cmpAge" type="number" inputmode="numeric" min="16" max="110" placeholder="z. B. 32"></div><button class="btn" type="button" id="cmpGo">Vergleichen</button></div>
+      <div id="cmpOut"></div>
+    </div>
     <div class="card" id="sc" hidden style="margin-top:14px"><h2 style="margin-bottom:10px">Szenarien</h2><div id="scList"></div></div>
     <div class="card wdcard" id="wd" hidden>
       <div><h2>Nach dem Ziel: Entnahme</h2></div>
@@ -328,7 +337,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 2.2 · Stand 18.12.2026 03:32</p>
+  <p id="ver">Version 2.3 · Stand 18.12.2026 03:35</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -349,13 +358,14 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
    RecommendationService.php und FieldService.php der alten App.
    ========================================================================= */
 const KEY='finboy';
-const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[]};
+const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null};
 const TYPES={stocks:{label:'Aktien',rate:8},commodities:{label:'Rohstoffe',rate:3},bonds:{label:'Anleihen',rate:2},cash:{label:'Geld',rate:0}};
 const OPP_RATE=8; // Rendite, mit der Bargeld als Opportunität verglichen wird
 
 function load(){
   let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
   const u={...DEFAULTS,...d};
+  u.age=(+u.age>=16&&+u.age<=110)?Math.round(+u.age):null;
   u.assets=Array.isArray(u.assets)?u.assets.map(normAsset).filter(Boolean):[];
   u.log=(Array.isArray(u.log)?u.log:[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&isFinite(+x.value)).map(x=>({date:x.date,value:+x.value})).sort((a,b)=>a.date<b.date?-1:1);
   u.scenarios=(Array.isArray(u.scenarios)?u.scenarios:[]).filter(x=>x&&x.id&&isFinite(+x.sav)&&isFinite(+x.ret)).slice(0,5).map(x=>({id:String(x.id),name:String(x.name||'Szenario').slice(0,30),sav:+x.sav,ret:+x.ret}));
@@ -369,7 +379,7 @@ function normAsset(a){
 const hasSaved=()=>{try{return localStorage.getItem(KEY)!==null}catch(e){return false}};
 function demoData(){ // Beispieldaten, solange noch nichts gespeichert ist (wird nie gespeichert)
   const y=new Date().getFullYear()-5;
-  return{...DEFAULTS,salary:3200,savingsRate:900,desiredIncome:2500,startDate:y+'-03-01',wizardCompleted:true,assets:[
+  return{...DEFAULTS,salary:3200,savingsRate:900,age:32,desiredIncome:2500,startDate:y+'-03-01',wizardCompleted:true,assets:[
     {type:'stocks',value:38000,savingsRateAllocation:70,growthRate:null},
     {type:'bonds',value:9000,savingsRateAllocation:20,growthRate:null},
     {type:'commodities',value:4000,savingsRateAllocation:10,growthRate:null},
@@ -675,9 +685,19 @@ function renderLog(){
   el.innerHTML=(L.length>1?`<p class="help" style="margin-bottom:6px">Seit ${new Date(first.date).toLocaleDateString('de-DE')}: <b class="${d>=0?'up':'dn'}">${d>=0?'+':''}${nf(d,0)} €</b>${first.value>0?' ('+(d>=0?'+':'')+nf(d/first.value*100,1)+' %)':''}</p>`:'')+
     L.map((e,i)=>{const p=i?e.value-L[i-1].value:null;return `<div class="logrow"><span class="d">${new Date(e.date).toLocaleDateString('de-DE')}</span><span><b>${nf(e.value,0)} €</b>${p===null?'':` <span class="${p>=0?'up':'dn'}">${p>=0?'+':''}${nf(p,0)}</span>`}</span><button class="btn alt sm" type="button" data-del="${i}" aria-label="Eintrag löschen">×</button></div>`}).reverse().join('');
 }
+/* Nettovermögen privater Haushalte in Deutschland nach Alter der Referenzperson, PHF 2021 (Bundesbank) */
+const PHF=[[16,24,32000,11400],[25,34,112900,18700],[35,44,213300,65200],[45,54,441200,154700],[55,64,424500,229300],[65,74,372000,231000],[75,200,343600,129500]];
+function renderCompare(){
+  const age=U.age,inp=document.getElementById('cmpAge'),out=document.getElementById('cmpOut');
+  if(document.activeElement!==inp)inp.value=age||'';
+  if(!age){out.innerHTML='<p class="help">Gib dein Alter ein und sieh, wo dein Vermögen im Vergleich zu anderen Haushalten in Deutschland liegt.</p>';return}
+  const g=PHF.find(x=>age>=x[0]&&age<=x[1]),me=assetsValue(),lbl=g[1]>100?g[0]+'+':g[0]+'–'+g[1],mx=Math.max(me,g[2],g[3],1);
+  const diff=g[3]>0?(me/g[3]-1)*100:0,bar=(cl,t,v)=>`<div class="cb ${cl}"><div class="l"><span>${t}</span><b>${nf(v,0)} €</b></div><div class="t"><i style="width:${(v/mx*100).toFixed(1)}%"></i></div></div>`;
+  out.innerHTML=`<p>In der Altersgruppe <b>${lbl}</b> liegt dein Vermögen <b class="${diff>=0?'up':'dn'}">${nf(Math.abs(diff),0)} % ${diff>=0?'über':'unter'} dem Median</b>.</p><div class="cbars">${bar('me','Du',me)}${bar('','Median '+lbl,g[3])}${bar('','Durchschnitt '+lbl,g[2])}</div><p class="help">Vergleichswerte sind das Nettovermögen privater Haushalte in Deutschland 2021 inklusive Immobilien und Betriebsvermögen (Bundesbank, Panel on Household Finances). Fin-Boy erfasst nur deine hier eingetragenen Vermögenswerte, außerdem sind Haushalte nicht dasselbe wie einzelne Personen. Nimm den Vergleich als grobe Orientierung. Der Durchschnitt liegt weit über dem Median, weil wenige sehr Vermögende ihn nach oben ziehen.</p>`;
+}
 function renderOverview(){
   withWI(()=>{renderHero();renderMs();renderProgress();renderChart();renderWithdrawal()});
-  renderWI();renderScenarios();renderBackup();
+  renderWI();renderScenarios();renderCompare();renderBackup();
   document.querySelectorAll('#segReal button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.real==='1')===UI.real)));
 }
 function renderStatus(root){
@@ -910,6 +930,13 @@ document.getElementById('bkNow').addEventListener('click',doExport);
 document.getElementById('bkLater').addEventListener('click',()=>{UI.snooze=Date.now()+7*864e5;saveUI();document.getElementById('bk').hidden=true});
 document.getElementById('wiSav').addEventListener('input',e=>{const v=+e.target.value;WI.sav=v===U.savingsRate?null:v;renderOverview()});
 document.getElementById('wiRet').addEventListener('input',e=>{WI.ret=+e.target.value;renderOverview()});
+document.getElementById('cmpGo').addEventListener('click',()=>{
+  const v=Math.round(num(document.getElementById('cmpAge').value));
+  if(!(v>=16&&v<=110)){toast('Bitte gib ein Alter zwischen 16 und 110 ein');return}
+  if(demo){toast('Starte zuerst die Ersteinrichtung, um dein Alter zu speichern');return}
+  U=load();U.age=v;save();renderOverview();
+});
+document.getElementById('cmpAge').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('cmpGo').click()}});
 function needSave(){if(demo){toast('Starte zuerst die Ersteinrichtung');return false}return true}
 document.getElementById('scSave').addEventListener('click',()=>{
   if(!needSave())return;
