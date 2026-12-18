@@ -359,7 +359,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 2.6 · Stand 18.12.2026 03:50</p>
+  <p id="ver">Version 2.7 · Stand 18.12.2026 03:56</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -471,7 +471,7 @@ const D={
 'Seit wann investiert du?':'Since when have you been investing?','Welche Vermögenswerte hast du aktuell?':'Which assets do you hold right now?','Δ ist die Erhöhung in einem bestimmten Zeitraum':'Δ is the increase over a given period',
 'Die Zeit bis zum Ziel abhängig davon, wie lange du schon investierst.':'How far along you are, based on how long you have already been investing.','Das Datum wenn du dein Ziel erreichen wirst.':'The date on which you will reach your goal.',
 'In wie vielen Jahr du dein gewünschtes Einkommen erreichst.':'In how many years you will reach your desired income.','Die Opportunitätskosten inklusive Zinseszins.':'The opportunity costs including compound interest.',
-'Die Opportunitätskosten, die deine Cashbestände erzeugen.':'The opportunity costs caused by your cash holdings.','Die gewichtete Wachstumsrate deines aktuellen Vermögens.':'The weighted growth rate of your current assets.',
+'Die Opportunitätskosten, die deine Cashbestände erzeugen.':'The opportunity costs caused by your cash holdings.','Netto bei reduziertem Brutto. Niedrigere Steuern und Abgaben sind berücksichtigt (Schätzung).':'Net pay at reduced gross pay. Lower taxes and contributions are taken into account (estimate).','Die gewichtete Wachstumsrate deines aktuellen Vermögens.':'The weighted growth rate of your current assets.',
 'Das Einkommen deines Vermögens durch die sichere Entnahmerate.':'The income your assets provide at the safe withdrawal rate.','Dein Einkommen bei Zielerreichung nicht inflationsbereinigt':'Your income at the time you reach the goal, not adjusted for inflation',
 /* Wizard und Formulare */
 'Willkommen bei Fin-Boy':'Welcome to Fin-Boy','Vier kurze Schritte, dann siehst du, wann du dein Ziel erreichst.':'Four short steps, then you will see when you reach your goal.','Sparrate':'Savings rate','Vermögenswerte':'Assets','Wunscheinkommen':'Desired income','Los gehts':"Let's go",
@@ -700,7 +700,8 @@ const TIP={
   progress:'Die Zeit bis zum Ziel abhängig davon, wie lange du schon investierst.',dateAtGoal:'Das Datum wenn du dein Ziel erreichen wirst.',
   yearsToGoal:'In wie vielen Jahr du dein gewünschtes Einkommen erreichst.',opportunityCostsUntilGoal:'Die Opportunitätskosten inklusive Zinseszins.',
   monthlyOpportunityCosts:'Die Opportunitätskosten, die deine Cashbestände erzeugen.',weightedAssetGrowth:'Die gewichtete Wachstumsrate deines aktuellen Vermögens.',
-  currentIncome:'Das Einkommen deines Vermögens durch die sichere Entnahmerate.',desiredIncomeNotInflationAdjusted:'Dein Einkommen bei Zielerreichung nicht inflationsbereinigt'
+  currentIncome:'Das Einkommen deines Vermögens durch die sichere Entnahmerate.',desiredIncomeNotInflationAdjusted:'Dein Einkommen bei Zielerreichung nicht inflationsbereinigt',
+  partTime:'Netto bei reduziertem Brutto. Niedrigere Steuern und Abgaben sind berücksichtigt (Schätzung).'
 };
 function field(f){
   const val=typeof f.value==='number'?nf(f.value,Number.isInteger(f.value)?0:2):f.value;
@@ -710,8 +711,8 @@ function field(f){
 const FIELDS={
   salary(){const s=+U.salary||0;return[
     {label:'Aktuelles Gehalt',href:'#edit/salary',value:plain(s),unit:'€'},
-    {label:'Teilzeitgehalt (80%)',value:plain(s*.8),unit:'€'},
-    {label:'Teilzeitgehalt (60%)',value:plain(s*.6),unit:'€'}]},
+    {label:'Teilzeitgehalt (80%)',value:plain(Math.round(partNet(.8))),unit:'€',tooltip:TIP.partTime},
+    {label:'Teilzeitgehalt (60%)',value:plain(Math.round(partNet(.6))),unit:'€',tooltip:TIP.partTime}]},
   config(){
     const c=[
       {label:'Gesamtes Vermögen',href:'#edit/assets',value:plain(assetsValue()),unit:'€',tooltip:TIP.assets},
@@ -1097,7 +1098,7 @@ function renderForm(name,wizardStep){
 function renderPresets(){
   const s=+U.salary||0,sr=+U.savingsRate||0;
   let p=[['Medianeinkommen',2400],['Durchschnittseinkommen',2700],['Barista FIRE',1500],['Lean FIRE',2000],['Fat FIRE',7500]];
-  if(s)p=p.concat([['Teilzeit Kompensierung (80%)',Math.round(s*.2)],['Teilzeit Kompensierung (60%)',Math.round(s*.4)],['Dein aktuelles Gehalt',Math.round(s)],['Deine aktuellen Ausgaben',Math.round(s-sr)]]);
+  if(s)p=p.concat([['Teilzeit Kompensierung (80%)',Math.round(s-partNet(.8))],['Teilzeit Kompensierung (60%)',Math.round(s-partNet(.6))],['Dein aktuelles Gehalt',Math.round(s)],['Deine aktuellen Ausgaben',Math.round(s-sr)]]);
   p.sort((a,b)=>a[1]-b[1]);
   const box=document.getElementById('presets');
   box.innerHTML=p.map(([l,v])=>{const pct=progress(v);return`<button type="button" class="preset" data-v="${v}" title="${pct} % des Wegs geschafft"><b>${esc(l)}</b><span>${nf(v,0)} €</span><div class="track"><i style="width:${pct}%"></i></div></button>`}).join('');
@@ -1312,6 +1313,15 @@ function renderTax(){
   vis();showTax(t);
 }
 const num0=s=>num(s);
+/* Netto bei Teilzeit: Brutto skalieren und echte Steuern/Abgaben rechnen, auf das gespeicherte Gehalt kalibriert */
+function partNet(f){
+  const s=+U.salary||0;if(!s)return 0;
+  let t=U.tax&&+U.tax.gross>0?{...TAXDEF,...U.tax}:null;
+  if(!t||t.mode==='minijob'){let lo=s,hi=s*3;for(let i=0;i<40;i++){const mid=(lo+hi)/2;if(calcTax({...TAXDEF,gross:mid}).net/12<s)lo=mid;else hi=mid}t={...TAXDEF,gross:(lo+hi)/2}}
+  const at=x=>calcTax({...t,gross:t.gross*x,bonus:(+t.bonus||0)*x,bav:(+t.bav||0)*x,freibetrag:t.freibetrag}).net/12;
+  const full=at(1);
+  return full>0?s*at(f)/full:s*f;
+}
 function showTax(t){
   const el=document.getElementById('taxOut'),R=calcTax(t);
   if(!(R.gross>0)){el.innerHTML=`<p class="help" style="margin-top:12px">${tl('Trage dein Brutto ein, dann siehst du dein Netto.','Enter your gross pay to see your net pay.')}</p>`;return}
