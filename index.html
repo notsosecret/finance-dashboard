@@ -219,6 +219,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
 .exrow{display:grid;grid-template-columns:1fr 120px auto;gap:8px;align-items:center;margin-top:10px}.exrow .exn{min-width:0}.exsum{margin-top:14px;font-variant-numeric:tabular-nums}.exsum b{font-size:1.2rem}.rp h1{font-size:1.5rem;margin:0 0 4px}.rp table{width:100%;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}.rp td{padding:6px 0;border-top:1px solid var(--border)}.rp td:last-child{text-align:right;font-weight:600}.rp h2{font-size:1.05rem;margin:18px 0 4px}.rp svg{width:100%;height:120px}.rp .fine{font-size:.8rem;color:var(--text2)}
 @media print{header,#demo,#botnav,#topnav,.noprint,#toast,.toast{display:none!important}body{background:#fff!important}.view{display:none!important}#v-report{display:block!important}#v-report .card{border:0!important;box-shadow:none!important;padding:0!important}}
 .intro{font-size:.9rem;color:var(--text2);margin:0 0 12px}.tcl{margin-bottom:14px}.tcl .out{margin-top:14px}.tcl .meter{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:8px 0}.tcl .meter i{display:block;height:100%;background:var(--s1)}.tcl .kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--border);font-variant-numeric:tabular-nums}.tcl .kv b{text-align:right}
+.fi{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}.fi summary{cursor:pointer;color:var(--text2);font-size:.85rem;font-weight:600}.fi p{margin:8px 0 0;font-size:.9rem;color:var(--text2)}
 .tx[hidden]{display:none!important}.chk.tx{display:flex;align-items:center;gap:10px;font-weight:500;margin:0}.chk input{display:inline-block;width:22px;min-height:22px;flex:none}
 .taxnet{display:grid;gap:2px;padding:14px;border-radius:14px;background:var(--accent-wash);margin-top:4px}.taxnet span{font-size:.85rem;color:var(--text2)}.taxnet b{font-size:2rem;letter-spacing:-.02em}.taxnet small{color:var(--text2)}
 .taxtbl td:not(:first-child),.taxtbl th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.taxtbl .sum td{font-weight:700;border-top:2px solid var(--axis)}
@@ -245,6 +246,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
 
   <!-- Übersicht -->
   <section class="view" id="v-overview">
+    <div id="mr" class="card bk" hidden><p id="mrTxt"></p><div class="actions" style="margin-top:0"><a class="btn sm" href="#assets">Jetzt eintragen</a><button class="btn alt sm" type="button" id="mrLater">Später erinnern</button></div></div>
     <div id="ck" class="card bk" hidden><p id="ckTxt"></p><div class="actions" style="margin-top:0"><a class="btn sm" href="#checkup">Check-up starten</a><button class="btn alt sm" type="button" id="ckLater">Später erinnern</button></div></div>
     <div id="bk" class="card bk" hidden><p id="bkTxt"></p><div class="actions" style="margin-top:0"><button class="btn sm" type="button" id="bkNow">Jetzt sichern</button><button class="btn alt sm" type="button" id="bkLater">Später erinnern</button></div></div>
     <div class="card hero">
@@ -314,6 +316,8 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
       <div class="wi-row" style="margin-top:12px"><label for="logVal">Gesamtvermögen (€)</label><input id="logVal" inputmode="decimal" placeholder="z. B. 56.000" autocomplete="off"></div>
       <div class="wi-row" style="margin-top:12px"><label for="logDate">Datum</label><input type="date" id="logDate"></div>
       <div class="actions"><button class="btn" type="button" id="logAdd">Eintragen</button><button class="btn alt" type="button" id="logFill">Aktuellen Wert übernehmen</button></div>
+      <label class="chk tx" style="margin-top:14px"><input type="checkbox" id="mrOn"> <span id="mrOnL">Erinnere mich, wenn ein neuer Monat beginnt</span></label>
+      <div class="actions"><button class="btn alt sm" type="button" id="mrIcs">Monatliche Kalender-Erinnerung laden</button></div>
       <div class="loglist" id="logList"></div>
     </div>
     <div class="sec"><h2>Ereignisse</h2></div>
@@ -365,6 +369,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <div class="head"><h1>Werkzeuge</h1></div>
     <p class="help" style="margin:0 0 14px">Kleine Rechner rund um dein Ziel. Jeder erklärt sich selbst, die Werte merkt sich der Browser.</p>
     <div id="toolList"></div>
+    <div class="card tcl" id="csvCard"></div>
   </section>
 
   <section class="view" id="v-report">
@@ -391,7 +396,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 3.4 · Stand 18.12.2026 15:11</p>
+  <p id="ver">Version 3.5 · Stand 18.12.2026 15:14</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -533,7 +538,7 @@ const D={
 'Bitte gib gültige Zahlen ein.':'Please enter valid numbers.','Bitte wähle ein Datum.':'Please choose a date.','Bitte gib eine gültige Zahl ein.':'Please enter a valid number.','Der Wert muss größer oder gleich 0 sein.':'The value must be 0 or greater.','Der Wert muss größer als 0 sein.':'The value must be greater than 0.',
 'Ausblenden':'Hide','Im Diagramm':'Show on chart','Eintrag löschen':'Delete entry','Szenario löschen':'Delete scenario','Fin-Boy Sicherung':'Fin-Boy backup','Ersteinrichtung · Fin-Boy':'Setup · Fin-Boy'
 };
-Object.assign(D,{'Werkzeuge':'Tools','Kleine Rechner rund um dein Ziel. Jeder erklärt sich selbst, die Werte merkt sich der Browser.':'Small calculators around your goal. Each explains itself, and the browser remembers your values.','Plan teilen':'Share your plan','Plan ansehen':'View plan','Plan':'Plan','Drucken / als PDF speichern':'Print / save as PDF','Zusammenfassung teilen':'Share summary','Zurück':'Back',
+Object.assign(D,{'Was ist das?':'What is this?','Jetzt eintragen':'Log now','Erinnere mich, wenn ein neuer Monat beginnt':'Remind me when a new month begins','Monatliche Kalender-Erinnerung laden':'Download monthly calendar reminder','Werkzeuge':'Tools','Kleine Rechner rund um dein Ziel. Jeder erklärt sich selbst, die Werte merkt sich der Browser.':'Small calculators around your goal. Each explains itself, and the browser remembers your values.','Plan teilen':'Share your plan','Plan ansehen':'View plan','Plan':'Plan','Drucken / als PDF speichern':'Print / save as PDF','Zusammenfassung teilen':'Share summary','Zurück':'Back',
 'Eine Seite mit deinem Ziel, den wichtigsten Zahlen und den Annahmen. Zum Drucken, als PDF speichern oder teilen.':'One page with your goal, the key numbers and the assumptions. Print it, save it as a PDF or share it.','Ereignisse':'Events','Paarmodus':'Couples mode','Rente und Steuern':'Pension and taxes','Immobilie':'Property','Kredit / Schulden':'Loan / debt','Monatliche Ausgaben':'Monthly expenses','Jahres-Check-up':'Yearly check-up','Check-up starten':'Start check-up','Deine erfassten Ausgaben':'Your tracked expenses',
 'Einmal im Jahr alle Werte auf den aktuellen Stand bringen. Das dauert eine Minute und hält den Plan ehrlich.':'Once a year, bring all values up to date. It takes a minute and keeps the plan honest.',
 'Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.':'Enter the outstanding amount as a positive number. The return here is the interest rate, and a share of your savings acts as repayment.'});
@@ -981,7 +986,7 @@ function renderCompare(){
 }
 function renderOverview(){
   withWI(()=>{renderHero();renderMs();renderProgress();renderChart();renderMC();renderWithdrawal()});
-  renderWI();renderScenarios();renderCompare();renderCheckupBanner();renderBackup();
+  renderWI();renderScenarios();renderCompare();renderCheckupBanner();renderMonthly();renderBackup();
   document.querySelectorAll('#segReal button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.real==='1')===UI.real)));
 }
 function renderStatus(root){
@@ -1463,6 +1468,66 @@ function addRentBuy(){
   U=load();U.assets.push({type:'property',value:p.price,savingsRateAllocation:0,growthRate:p.appr});if(r.loan>0)U.assets.push({type:'debt',value:-r.loan,savingsRateAllocation:0,growthRate:p.rate});
   save();toast(tl('Zu deinen Vermögenswerten hinzugefügt','Added to your assets'));
 }
+
+/* ---------- Kurzeinführung zu jedem Feature ---------- */
+const FI=[['.hero','Dein Ziel: Es ist erreicht, wenn dein Vermögen dein Wunscheinkommen über die sichere Entnahmerate tragen kann. Die nötige Summe ist Wunscheinkommen × 12 ÷ Entnahmerate.','Your goal is reached when your assets can carry your desired income through the safe withdrawal rate. The required amount is desired income × 12 ÷ withdrawal rate.'],
+['.chartcard','Das Diagramm zeigt dein Vermögen Jahr für Jahr: Zinsen + Einzahlungen und nur Einzahlungen. Wische seitlich bis 100 Jahre voraus, tippe auf die Legende, um Linien auszublenden. "Heutige Kaufkraft" rechnet die Inflation heraus.','The chart shows your assets year by year: interest + deposits and deposits only. Swipe sideways up to 100 years ahead and tap the legend to hide lines. "Today\'s €" removes inflation.'],
+['#wi','Schiebe Sparrate und Rendite und sieh sofort, wie sich dein Ziel verschiebt, ohne deine Daten zu ändern. Gute Varianten speicherst du als Szenario.','Move savings and return and see right away how your goal shifts, without changing your data. Save good variants as scenarios.'],
+['#cmp','Vergleicht dein Vermögen mit dem mittleren Haushalt deiner Altersgruppe (Bundesbank-Studie 2021). Eine grobe Orientierung, kein Urteil.','Compares your assets with the typical household in your age group (Bundesbank study 2021). A rough guide, not a verdict.'],
+['#sc','Gespeicherte Was-wäre-wenn-Pläne, bis zu fünf. Blende sie als gestrichelte Linien ins Diagramm ein, um sie mit deinem Plan zu vergleichen.','Saved what-if plans, up to five. Show them as dashed lines in the chart to compare them with your plan.'],
+['#mc','Eine Simulation mit 2.000 zufälligen Börsenverläufen. Statt einer glatten Linie siehst du, wie früh oder spät du dein Ziel typischerweise erreichst.','A simulation with 2,000 random market paths. Instead of one smooth line you see how early or late you typically reach your goal.'],
+['#wd','Prüft, ob das Vermögen nach dem Ziel reicht: Du entnimmst jeden Monat dein Wunscheinkommen, die Simulation zeigt, in wie vielen Fällen das Geld 70 Jahre hält.','Checks whether your assets last after the goal: you withdraw your desired income every month and the simulation shows in how many cases the money lasts 70 years.']];
+for(const[sel,de,en] of FI){const el=document.querySelector(sel);if(!el)continue;const d=document.createElement('details');d.className='fi';d.innerHTML='<summary>'+tl('Was ist das?','What is this?')+'</summary><p>'+tl(de,en)+'</p>';el.appendChild(d)}
+/* ---------- Monatliche Erinnerung ---------- */
+function renderMonthly(){
+  const el=document.getElementById('mr'),now=new Date(),ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  if(demo||!U.wizardCompleted||!UI.mr){el.hidden=true;return}
+  const last=U.log.length?U.log[U.log.length-1].date.slice(0,7):'';
+  el.hidden=!(last<ym&&Date.now()>(UI.mrSnooze||0));
+  if(!el.hidden)document.getElementById('mrTxt').textContent=tl('Ein neuer Monat hat begonnen. Trage kurz deinen aktuellen Kontostand ein, dann siehst du, ob du im Plan bist.','A new month has begun. Enter your current balance to see whether you are on plan.');
+}
+document.getElementById('mrLater').addEventListener('click',()=>{UI.mrSnooze=Date.now()+3*864e5;saveUI();document.getElementById('mr').hidden=true});
+document.getElementById('mrOn').addEventListener('change',e=>{UI.mr=e.target.checked;saveUI()});
+document.getElementById('mrIcs').addEventListener('click',()=>{
+  const d=new Date(),p=n=>String(n).padStart(2,'0'),dt=d.getFullYear()+p(d.getMonth()+1)+'01',body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Fin-Boy//DE','BEGIN:VEVENT','UID:finboy-monthly@fin-boy','DTSTAMP:'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'T000000Z','DTSTART;VALUE=DATE:'+dt,'RRULE:FREQ=MONTHLY','SUMMARY:'+tl('Fin-Boy: Kontostand eintragen','Fin-Boy: log your balance'),'DESCRIPTION:https://notsosecret.github.io/finance-dashboard/#assets','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Fin-Boy','TRIGGER:PT9H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download='finboy-erinnerung.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+/* ---------- Kontoauszug-Import (CSV, bleibt im Browser) ---------- */
+const CSVCAT=[['Miete / Wohnen',/miete|hausverwalt|wohnung|stadtwerke|strom|vattenfall|e\.on|eon |gas |wasser|telekom|vodafone|o2 |internet|nebenkosten|rundfunk|beitragsservice/],['Lebensmittel',/rewe|edeka|aldi|lidl|penny|kaufland|netto|rossmann|\bdm\b|bäckerei|backerei|supermarkt|bio company|denn's|getränke/],['Versicherungen',/versicherung|allianz|huk|ergo|axa|debeka|krankenkasse|techniker|\baok\b|barmer|dak |signal iduna|haftpflicht/],['Mobilität',/bahn|tankstelle|aral|shell|esso|\bbvg\b|mvv|uber|flixbus|parkhaus|deutschlandticket|sixt|bolt|lime|tier /],['Freizeit',/netflix|spotify|prime|kino|restaurant|café|cafe|steam|ticket|fitness|mcfit|urban sports|disney|apple\.com|youtube|lieferando|wolt|bar |pizza/]],
+ CSVSKIP=/trade republic|scalable|finvesto|depot|sparplan|wertpapier|umbuchung|tagesgeld|eigene[rn]? konto|kreditkartenabrechnung/;
+let CSVR=null;
+function csvRows(t){
+  t=t.replace(/^\uFEFF/,'');const first=t.split(/\r?\n/).slice(0,5).join('\n'),sep=(first.match(/;/g)||[]).length>=(first.match(/,/g)||[]).length?';':',';
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===sep){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);f='';if(row.some(x=>x.trim()))rows.push(row);row=[]}else f+=c}
+  row.push(f);if(row.some(x=>x.trim()))rows.push(row);return rows;
+}
+function csvAmt(x){x=String(x).replace(/[^\d,.\-+]/g,'');if(x.includes(','))x=x.replace(/\./g,'').replace(',','.');const v=parseFloat(x);return isNaN(v)?null:v}
+function csvDate(x){x=String(x).trim();let m=x.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2,4})/);if(m)return(m[3].length===2?'20'+m[3]:m[3])+'-'+m[2].padStart(2,'0');m=x.match(/^(\d{4})-(\d\d)/);return m?m[1]+'-'+m[2]:null}
+function parseBank(text){
+  const rows=csvRows(text);let h=rows.findIndex(r=>r.some(c=>/^(betrag|amount)/i.test(c.trim())));if(h<0)return null;
+  const H=rows[h].map(c=>c.trim().toLowerCase()),col=re=>H.findIndex(c=>re.test(c)),ia=col(/^(betrag|amount)/),id=col(/datum|buchungstag|^date|tag$/),
+    ip=H.map((c,i)=>/(begünstigter|beguenstigter|zahlungspflichtiger|payee|empfänger|name|verwendungszweck|payment reference|buchungstext|beschreibung)/.test(c)?i:-1).filter(i=>i>=0);
+  if(ia<0||id<0)return null;
+  const cat={},months=new Set();let n=0,skipped=0;
+  for(const r of rows.slice(h+1)){const a=csvAmt(r[ia]),dm=csvDate(r[id]);if(a===null||!dm)continue;months.add(dm);if(a>=0)continue;
+    const txt=ip.map(i=>r[i]||'').join(' ').toLowerCase();if(CSVSKIP.test(txt)){skipped++;continue}
+    let c='Sonstiges';for(const[k,re]of CSVCAT)if(re.test(txt)){c=k;break}cat[c]=(cat[c]||0)+(-a);n++}
+  const mo=Math.max(1,months.size);return{cat:Object.fromEntries(Object.entries(cat).map(([k,v])=>[k,v/mo])),months:mo,n,skipped};
+}
+function renderCsv(){
+  const el=document.getElementById('csvCard');
+  el.innerHTML=`<div class="card-head"><h2>${tl('Kontoauszug importieren','Import bank statement')}</h2></div><p class="intro">${tl('Lade einen CSV-Export deiner Bank (z. B. Sparkasse oder N26). Die Datei wird nur in deinem Browser gelesen und nicht hochgeladen. Die Ausgaben werden nach Stichworten sortiert und als Monatsdurchschnitt gezeigt. Überweisungen in dein Depot zählen nicht als Ausgabe.','Load a CSV export from your bank (e.g. Sparkasse or N26). The file is only read in your browser and never uploaded. Spending is sorted by keywords and shown as a monthly average. Transfers into your depot do not count as spending.')}</p><label class="btn alt" style="margin:0">${tl('CSV-Datei wählen','Choose CSV file')}<input type="file" id="csvFile" accept=".csv,text/csv,text/plain" hidden></label><div class="out" id="csvOut"></div>`;
+  const out=document.getElementById('csvOut');
+  const show=()=>{if(!CSVR){out.innerHTML='';return}
+    const ent=Object.entries(CSVR.cat).sort((a,b)=>b[1]-a[1]),tot=ent.reduce((s,x)=>s+x[1],0);
+    out.innerHTML=ent.map(([k,v])=>`<div class="kv"><span>${tr(k)}</span><b>${nf(v,0)} €</b></div>`).join('')+`<div class="kv"><span>${tl('Summe pro Monat','Total per month')}</span><b>${nf(tot,0)} €</b></div><p class="help">${tl(`Ausgewertet: ${CSVR.n} Abbuchungen aus ${CSVR.months} Monat(en)${CSVR.skipped?`, ${CSVR.skipped} Depot- und Umbuchungen übersprungen`:''}. Kontrolliere die Zuordnung, die Stichwörter sind eine Näherung.`,`Read: ${CSVR.n} debits from ${CSVR.months} month(s)${CSVR.skipped?`, ${CSVR.skipped} depot and internal transfers skipped`:''}. Check the sorting, the keywords are approximate.`)}</p><div class="actions"><button class="btn" type="button" id="csvUse">${tl('Als meine Ausgaben übernehmen','Use as my expenses')}</button></div>`;
+    document.getElementById('csvUse').onclick=()=>{if(!needSave())return;U=load();U.expenses=ent.map(([k,v])=>({name:k,amount:Math.round(v)}));save();EXR=null;toast(tl('Ausgaben übernommen (Gehalt-Seite)','Expenses saved (Salary page)'))}};
+  document.getElementById('csvFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const r=parseBank(String(rd.result));if(!r||!r.n){out.innerHTML=`<p class="err">${tl('Ich konnte keine Ausgaben erkennen. Die Datei braucht Spalten für Datum und Betrag.','I could not find any spending. The file needs columns for date and amount.')}</p>`;CSVR=null;return}CSVR=r;show()};rd.readAsText(f,'utf-8')});
+  show();
+}
 /* ---------- Jahres-Check-up ---------- */
 function renderCheckup(){
   const el=document.getElementById('ckCard');
@@ -1715,8 +1780,8 @@ function route(){
     show(p);document.title=tr(map[p])+' · Fin-Boy';
     renderStatus(el);renderFields(el);
     if(p==='overview'){renderOverview();setChartView(false)}
-    if(p==='assets'){renderLog();renderEvents()}
-    if(p==='tools')renderTools();
+    if(p==='assets'){renderLog();renderEvents();document.getElementById('mrOn').checked=!!UI.mr}
+    if(p==='tools'){renderTools();renderCsv()}
     if(p==='salary'){EXR=null;renderTax();renderExpenses()}
     if(p==='profile'){renderPension();renderPartner()}
     if(p==='profile')document.getElementById('bkInfo').textContent=UI.backup?'Letzte Sicherung: '+new Date(UI.backup).toLocaleDateString(LOC):'Noch keine Sicherung erstellt.';
