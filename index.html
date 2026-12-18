@@ -469,9 +469,9 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <div class="card intro">
       <p class="eyebrow">Ersteinrichtung</p>
       <h1 style="margin-top:4px">Willkommen bei Fin-Boy</h1>
-      <p style="margin-top:8px">Vier kurze Schritte, dann siehst du, wann du dein Ziel erreichst.</p>
+      <p style="margin-top:8px">Fünf kurze Schritte, dann siehst du, wann du dein Ziel erreichst.</p>
       <ol><li>Sparrate</li><li>Vermögenswerte</li><li>Wunscheinkommen</li><li>Investiert seit</li></ol>
-      <a class="btn" href="#setup/savingsRate">Los gehts</a>
+      <a class="btn" href="#setup/tax">Los gehts</a>
     </div>
   </section>
 
@@ -479,7 +479,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 6.11 · Stand 18.12.2026 20:21</p>
+  <p id="ver">Version 6.12 · Stand 18.12.2026 20:23</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -610,7 +610,7 @@ const D={
 'Die Opportunitätskosten, die deine Cashbestände erzeugen.':'The opportunity costs caused by your cash holdings.','Netto bei reduziertem Brutto. Niedrigere Steuern und Abgaben sind berücksichtigt (Schätzung).':'Net pay at reduced gross pay. Lower taxes and contributions are taken into account (estimate).','Die gewichtete Wachstumsrate deines aktuellen Vermögens.':'The weighted growth rate of your current assets.',
 'Das Einkommen deines Vermögens durch die sichere Entnahmerate.':'The income your assets provide at the safe withdrawal rate.','Dein Einkommen bei Zielerreichung nicht inflationsbereinigt':'Your income at the time you reach the goal, not adjusted for inflation',
 /* Wizard und Formulare */
-'Willkommen bei Fin-Boy':'Welcome to Fin-Boy','Vier kurze Schritte, dann siehst du, wann du dein Ziel erreichst.':'Four short steps, then you will see when you reach your goal.','Sparrate':'Savings rate','Vermögenswerte':'Assets','Wunscheinkommen':'Desired income','Los gehts':"Let's go",
+'Willkommen bei Fin-Boy':'Welcome to Fin-Boy','Fünf kurze Schritte, dann siehst du, wann du dein Ziel erreichst.':'Five short steps, then you will see when you reach your goal.','Sparrate':'Savings rate','Vermögenswerte':'Assets','Wunscheinkommen':'Desired income','Los gehts':"Let's go",
 'Wie viel sparst du pro Monat?':'How much do you save per month?','Wie hoch ist dein aktuelles Nettogehalt pro Monat?':'What is your current net salary per month?',
 'Wie viel Einkommen möchtest du pro Monat haben? Wähle eine Vorlage oder trage einen eigenen Wert ein.':'How much income do you want per month? Pick a preset or enter your own value.',
 'Wie viel Prozent Gehaltserhöhung pro Jahr erwartest du? (Wird automatisch auf die Sparrate angewendet)':'What yearly salary increase in percent do you expect? (Applied to your savings rate automatically)',
@@ -634,7 +634,7 @@ Object.assign(D,{'Gehälter importieren':'Import pay','Als Bild teilen':'Share a
 'Eine Seite mit deinem Ziel, den wichtigsten Zahlen und den Annahmen. Zum Drucken, als PDF speichern oder teilen.':'One page with your goal, the key numbers and the assumptions. Print it, save it as a PDF or share it.','Ereignisse':'Events','Paarmodus':'Couples mode','Rente und Steuern':'Pension and taxes','Immobilie':'Property','Kredit / Schulden':'Loan / debt','Monatliche Ausgaben':'Monthly expenses','Jahres-Check-up':'Yearly check-up','Check-up starten':'Start check-up','Deine erfassten Ausgaben':'Your tracked expenses',
 'Einmal im Jahr alle Werte auf den aktuellen Stand bringen. Das dauert eine Minute und hält den Plan ehrlich.':'Once a year, bring all values up to date. It takes a minute and keeps the plan honest.',
 'Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.':'Enter the outstanding amount as a positive number. The return here is the interest rate, and a share of your savings acts as repayment.'});
-Object.assign(D,{'Finanzielle Freiheit':'Financial freedom','Land':'Country','Rente und Altersvorsorge':'Pension and retirement savings','Erwartete Rente':'Expected pension','Gesetzliche Rente':'State pension','Altersvorsorgedepot':'Altersvorsorgedepot (retirement depot)','Steuern bei der Entnahme':'Tax on withdrawals','So stehst du im Vergleich zu deiner Altersgruppe':'How you compare with your age group','Gespeicherte Was-wäre-wenn-Pläne':'Saved what-if plans','Wie früh oder spät du dein Ziel erreichen kannst':'How early or late you may reach your goal','Reicht dein Geld im Ruhestand?':'Will your money last in retirement?','Eingaben, die dein Plan verwendet':'Inputs your plan uses','Ergebnisse aus deinen Eingaben':'Results from your inputs','Mehr':'More','Echten Kontostand eintragen und mit dem Plan vergleichen':'Log your real balance and compare it with the plan','Erbschaft, Hauskauf oder Auszeit einplanen':'Plan an inheritance, a house purchase or a break','Einmal im Jahr alle Werte auf den neuesten Stand bringen':'Bring all values up to date once a year','Wie dein Vermögen wächst':'How your wealth grows','Wertsteigerung, Sparrate und Gesamterhöhung':'Asset growth, savings and total increase','Durch Wertsteigerung':'From asset growth','Durch Sparrate':'From savings','Insgesamt':'In total','Details':'Details','Vom Brutto zum Netto im Detail':'Gross to net in detail','Brutto und Netto pro Monat, Erhöhungen, Krankengeld':'Gross and net per month, raises, sick pay','Was du vom Finanzamt zurückbekommen könntest':'What you might get back from the tax office','Wohin dein Geld jeden Monat geht':'Where your money goes each month','Einstellungen':'Settings','Daten und Sicherung':'Data and backup','Zusammenfassung ansehen, drucken oder teilen':'View, print or share your summary'});
+Object.assign(D,{'Finanzielle Freiheit':'Financial freedom','Gehalt und Steuern':'Salary and taxes','Trage dein Brutto-Gehalt und deine Steuerangaben ein. Fin-Boy rechnet daraus dein Netto aus. Du kannst alles später im Bereich Gehalt ändern.':'Enter your gross salary and tax details. Fin-Boy calculates your net pay from them. You can change everything later under Salary.','Land':'Country','Rente und Altersvorsorge':'Pension and retirement savings','Erwartete Rente':'Expected pension','Gesetzliche Rente':'State pension','Altersvorsorgedepot':'Altersvorsorgedepot (retirement depot)','Steuern bei der Entnahme':'Tax on withdrawals','So stehst du im Vergleich zu deiner Altersgruppe':'How you compare with your age group','Gespeicherte Was-wäre-wenn-Pläne':'Saved what-if plans','Wie früh oder spät du dein Ziel erreichen kannst':'How early or late you may reach your goal','Reicht dein Geld im Ruhestand?':'Will your money last in retirement?','Eingaben, die dein Plan verwendet':'Inputs your plan uses','Ergebnisse aus deinen Eingaben':'Results from your inputs','Mehr':'More','Echten Kontostand eintragen und mit dem Plan vergleichen':'Log your real balance and compare it with the plan','Erbschaft, Hauskauf oder Auszeit einplanen':'Plan an inheritance, a house purchase or a break','Einmal im Jahr alle Werte auf den neuesten Stand bringen':'Bring all values up to date once a year','Wie dein Vermögen wächst':'How your wealth grows','Wertsteigerung, Sparrate und Gesamterhöhung':'Asset growth, savings and total increase','Durch Wertsteigerung':'From asset growth','Durch Sparrate':'From savings','Insgesamt':'In total','Details':'Details','Vom Brutto zum Netto im Detail':'Gross to net in detail','Brutto und Netto pro Monat, Erhöhungen, Krankengeld':'Gross and net per month, raises, sick pay','Was du vom Finanzamt zurückbekommen könntest':'What you might get back from the tax office','Wohin dein Geld jeden Monat geht':'Where your money goes each month','Einstellungen':'Settings','Daten und Sicherung':'Data and backup','Zusammenfassung ansehen, drucken oder teilen':'View, print or share your summary'});
 const P=[
  [/^In (\d+) Jahr(?:en)?$/,m=>'In '+yp(m[1])],
  [/^(.+) · (\S+) € Einkommen pro Monat$/,m=>m[1]+' · '+m[2]+' € income per month'],
@@ -1330,9 +1330,10 @@ const FORMS={
   inflationAdjustmentRate:{title:'Inflation',label:'Wie viel Prozent Inflation pro Jahr erwartest du?',unit:'%'},
   safeWithdrawalRate:{title:'Sichere Entnahmerate',label:'Wie viel Prozent deines Vermögens möchtest du pro Jahr entnehmen?',unit:'%',gt:0},
   startDate:{title:'Investiert seit',label:'Seit wann investierst du ungefähr?',date:true},
+  tax:{title:'Gehalt und Steuern',label:'Trage dein Brutto-Gehalt und deine Steuerangaben ein. Fin-Boy rechnet daraus dein Netto aus. Du kannst alles später im Bereich Gehalt ändern.',tax:true},
   assets:{title:'Vermögenswerte',label:'Konfiguriere deine aktuellen Vermögenswerte. Ordne deine Sparrate einem oder mehreren zu, zusammen ergibt das 100 %.',assets:true}
 };
-const WIZARD=['savingsRate','assets','desiredIncome','startDate'];
+const WIZARD=['tax','savingsRate','assets','desiredIncome','startDate'];
 const num=s=>{s=String(s??'').trim();if(!s)return NaN;if(EN_){s=s.replace(/,/g,'');return Number(s)}if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s)};
 const deNum=v=>v===null||v===undefined||v===''?'':String(Math.round(v*100)/100).replace('.',tl(',','.'));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -1380,6 +1381,9 @@ function renderForm(name,wizardStep){
     list.querySelector('.addcard').addEventListener('click',()=>{row({type:'',value:'',savingsRateAllocation:'',growthRate:null},true);sumUp();const l=list.querySelectorAll('.asset');const sel=l[l.length-1].querySelector('select');sel.scrollIntoView({block:'center'});sel.focus({preventScroll:true})});
     U.assets.forEach(a=>row(a,U.assets.length<=1));
     sumUp();
+  }else if(F.tax){
+    form.innerHTML=`${head}<h2 id="taxHwz" hidden></h2><div class="card tcl" id="taxCardwz"></div>${actions}`;
+    renderTax('wz');
   }else if(F.date){
     form.innerHTML=`${head}<input id="fin" type="date" max="${today()}" value="${U.startDate||today()}" aria-label="${F.title}">${actions}`;
   }else{
@@ -1419,6 +1423,7 @@ function saveForm(name){
     if(out.length&&Math.abs(sum-100)>1e-9){err.textContent=`Die Anteile der Sparrate müssen zusammen 100 % ergeben (aktuell ${nf(sum,2)} %).`;return false}
     U.assets=out;save();return true;
   }
+  if(F.tax)return true;
   const v=document.getElementById('fin').value;
   if(F.date){if(!v){err.textContent='Bitte wähle ein Datum.';return false}U.startDate=v;save();return true}
   const n=num(v);
@@ -2233,17 +2238,17 @@ function calcTax(t,bump=0){
   if(cty()==='CH')return calcTaxCH(t,bump);
   return calcTaxDE(t,bump);
 }
-function renderTax(){
-  const card=document.getElementById('taxCard'),head=document.getElementById('taxH');
+function renderTax(S=''){
+  const card=document.getElementById('taxCard'+S),head=document.getElementById('taxH'+S);
   head.innerHTML=tl('Brutto-Netto-Rechner','Gross-to-net calculator')+TM();
   const t={...TAXDEF,...(U.tax||{})},n=(v)=>deNum(v);
   const opt=(arr,cur)=>arr.map(([v,l])=>`<option value="${v}"${String(v)===String(cur)?' selected':''}>${l}</option>`).join('');
-  const row=(id,label,inner,cls='')=>`<div class="wi-row tx ${cls}" data-f="${id}"><label for="tx_${id}">${label}</label>${inner}</div>`;
-  const num=(id,ph='0')=>`<input id="tx_${id}" inputmode="decimal" placeholder="${ph}" value="${n(t[id])}" autocomplete="off">`;
-  const sel=(id,arr)=>`<select id="tx_${id}">${opt(arr,t[id])}</select>`;
-  const chk=(id,label)=>`<label class="chk tx" data-f="${id}"><input type="checkbox" id="tx_${id}"${t[id]?' checked':''}> <span>${label}</span></label>`;
+  const row=(id,label,inner,cls='')=>`<div class="wi-row tx ${cls}" data-f="${id}"><label for="tx${S}_${id}">${label}</label>${inner}</div>`;
+  const num=(id,ph='0')=>`<input id="tx${S}_${id}" inputmode="decimal" placeholder="${ph}" value="${n(t[id])}" autocomplete="off">`;
+  const sel=(id,arr)=>`<select id="tx${S}_${id}">${opt(arr,t[id])}</select>`;
+  const chk=(id,label)=>`<label class="chk tx" data-f="${id}"><input type="checkbox" id="tx${S}_${id}"${t[id]?' checked':''}> <span>${label}</span></label>`;
   card.innerHTML=`<p>${tl('Rechnet dein Brutto-Gehalt in Netto um, inklusive Steuern und Sozialabgaben. Das ist eine Schätzung nach Recht in '+ctyName()+' 2026 und kann von deiner Abrechnung abweichen.','Converts your gross pay to net, including taxes and social contributions. This is an estimate under the 2026 rules for '+ctyName()+' and may differ from your payslip.')}</p>
-  <div class="wi-row" style="margin-bottom:4px"><label for="tx_country">${tl('Steuerland','Tax country')}</label><select id="tx_country">${['DE','AT','CH'].map(c=>`<option value="${c}"${cty()===c?' selected':''}>${tl(CTY[c][0],CTY[c][1])}</option>`).join('')}</select></div>
+  <div class="wi-row" style="margin-bottom:4px"><label for="tx${S}_country">${tl('Steuerland','Tax country')}</label><select id="tx${S}_country">${['DE','AT','CH'].map(c=>`<option value="${c}"${cty()===c?' selected':''}>${tl(CTY[c][0],CTY[c][1])}</option>`).join('')}</select></div>
   <p class="help" style="margin:0 0 4px">${TM()} ${tl('Dieser gelbe Punkt markiert berechnete Werte, in die '+CTY[cty()][2]+' Steuern einfließen.','This yellow dot marks calculated values that include '+CTY[cty()][3]+' taxes.')}</p>
   <div class="txgrid">
   ${row('mode',tl('Art der Beschäftigung','Type of employment'),sel('mode',[['angestellt',tl('Angestellt','Employee')],['beamter',tl('Beamter / Beamtin','Civil servant')],['minijob','Minijob'],['selbst',tl('Selbstständig / Freiberuflich','Self-employed')]]))}
@@ -2268,24 +2273,24 @@ function renderTax(){
   ${chk('vlag',tl('Mein Arbeitgeber zahlt die VL zusätzlich zum Brutto (VWL AG-Anteil, steuer- und beitragspflichtig)','My employer pays the VL on top of my gross (taxable and subject to contributions)'))}
   ${chk('church',tl('Ich zahle Kirchensteuer','I pay church tax'))}
   ${chk('rvfrei',tl('Minijob: von der Rentenversicherung befreit','Minijob: exempt from pension insurance'))}
-  <div id="taxOut"></div>`;
-  const root=card,vis=()=>{const m=root.querySelector('#tx_mode').value,kv=root.querySelector('#tx_kv').value,per=root.querySelector('#tx_period').value;
+  <div id="taxOut${S}"></div>`;
+  const root=card,vis=()=>{const m=root.querySelector('#tx'+S+'_mode').value,kv=root.querySelector('#tx'+S+'_kv').value,per=root.querySelector('#tx'+S+'_period').value;
     const show={gross:1,mode:1,state:1,kids:1,kids25:1,church:1,period:m!=='selbst',salaries:(m==='angestellt'||m==='beamter')&&per==='month',bonus:m!=='minijob',klass:m!=='minijob',kv:m!=='minijob'&&m!=='beamter',zusatz:kv==='gkv'&&m!=='beamter'&&m!=='minijob',pkv:kv==='pkv'||m==='beamter',bav:m==='angestellt',vl:m==='angestellt'||m==='beamter',vlag:m==='angestellt'||m==='beamter',vorsorge:m==='selbst',werbung:m==='angestellt'||m==='beamter',freibetrag:m!=='minijob',rvfrei:m==='minijob'};
-    if(cty()!=='DE'){for(const k in show)show[k]=0;Object.assign(show,{gross:1,period:1,salaries:per==='month',bonus:1,kids:1,ctax:cty()==='CH'});root.querySelector('#tx_mode').value='angestellt'}
+    if(cty()!=='DE'){for(const k in show)show[k]=0;Object.assign(show,{gross:1,period:1,salaries:per==='month',bonus:1,kids:1,ctax:cty()==='CH'});root.querySelector('#tx'+S+'_mode').value='angestellt'}
     root.querySelectorAll('[data-f]').forEach(e=>{e.hidden=!show[e.dataset.f]});
     const g=root.querySelector('[data-f=gross] label');g.textContent=m==='selbst'?tl('Gewinn pro Jahr (€)','Profit per year (€)'):m==='minijob'?tl('Verdienst pro Monat (€)','Earnings per month (€)'):tl('Brutto (€)','Gross (€)');
-    if(m==='minijob'){root.querySelector('#tx_period').value='month'}
+    if(m==='minijob'){root.querySelector('#tx'+S+'_period').value='month'}
   };
-  const read=()=>{const v=id=>root.querySelector('#tx_'+id),nn=id=>{const x=num0(v(id).value);return isNaN(x)?0:x};
+  const read=()=>{const v=id=>root.querySelector('#tx'+S+'_'+id),nn=id=>{const x=num0(v(id).value);return isNaN(x)?0:x};
     const m=cty()==='DE'?v('mode').value:'angestellt',tt={ctax:nn('ctax'),mode:m,gross:nn('gross'),period:m==='selbst'?'year':m==='minijob'?'month':v('period').value,salaries:+v('salaries').value,bonus:nn('bonus'),klass:+v('klass').value,state:v('state').value,church:v('church').checked,kids:+v('kids').value,kids25:+v('kids25').value,kv:v('kv').value,zusatz:nn('zusatz'),pkv:nn('pkv'),bav:nn('bav'),vl:nn('vl'),vlag:v('vlag').checked,werbung:nn('werbung')||1230,freibetrag:nn('freibetrag'),vorsorge:nn('vorsorge'),rvfrei:v('rvfrei').checked};
     if(tt.kids25>tt.kids)tt.kids25=tt.kids;return tt};
   const out=()=>{
-    const cs=root.querySelector('#tx_country').value;
+    const cs=root.querySelector('#tx'+S+'_country').value;
     if(cs!==cty()){
-      applyCountry(cs);renderCtyBtn();renderTax();renderSalHero();renderFields(document.getElementById('v-salary'));return}
-    const tt=read();vis();showTax(tt);if(!demo){U=load();U.tax=tt;if(+tt.gross>0)U.salary=Math.round(calcTax(tt).net/12);save()}else U.tax=tt;renderSalHero();renderFields(document.getElementById('v-salary'))};
+      applyCountry(cs);renderCtyBtn();renderTax(S);renderSalHero();renderFields(document.getElementById('v-salary'));return}
+    const tt=read();vis();showTax(tt,S);if(!demo){U=load();U.tax=tt;if(+tt.gross>0)U.salary=Math.round(calcTax(tt).net/12);save()}else U.tax=tt;renderSalHero();renderFields(document.getElementById('v-salary'))};
   card.oninput=card.onchange=out;
-  vis();showTax(t);
+  vis();showTax(t,S);
 }
 const num0=s=>num(s);
 /* Netto bei Teilzeit: Brutto skalieren und echte Steuern/Abgaben rechnen, auf das gespeicherte Gehalt kalibriert */
@@ -2297,8 +2302,8 @@ function partNet(f){
   const full=at(1);
   return full>0?s*at(f)/full:s*f;
 }
-function showTax(t){
-  const el=document.getElementById('taxOut'),R=calcTax(t);
+function showTax(t,S=''){
+  const el=document.getElementById('taxOut'+S),R=calcTax(t);
   if(!(R.gross>0)){el.innerHTML=`<p class="help" style="margin-top:12px">${tl('Trage dein Brutto ein, dann siehst du dein Netto.','Enter your gross pay to see your net pay.')}</p>`;return}
   const m=v=>nf(v/12,0)+' €',y=v=>nf(v,0)+' €',pct=v=>nf(v*100,1)+(EN_?'%':' %');
   const burden=R.gross>0?1-R.net/R.gross:0,R2=calcTax(t,1000),marg=1-(R2.net-R.net)/1000,avgTax=R.gross>0?(R.tax+R.soli+R.church)/R.gross:0;
@@ -2313,9 +2318,9 @@ function showTax(t){
   ${R.mini?`<p class="help">${tl('Minijob: keine Lohnsteuer für dich, der Arbeitgeber zahlt Pauschalen.','Minijob: no income tax for you, the employer pays flat contributions.')}</p>`:''}
   ${R.midi?`<p class="help">${tl('Übergangsbereich (Midijob): reduzierte Sozialabgaben.','Transition zone (midijob): reduced social contributions.')}</p>`:''}
   ${R.cty==='AT'?`<p class="help">${tl('Österreich: 14 Gehälter, Sozialversicherung bis zur Höchstbeitragsgrundlage, Sonderzahlungen mit 6 % (bis zum Jahressechstel), Verkehrsabsetzbetrag und Familienbonus Plus (2.000 € pro Kind). Ohne Pendlerpauschale und weitere Absetzbeträge.','Austria: 14 salaries, social insurance up to the maximum contribution base, special payments at 6 % (up to the annual sixth), transport tax credit and Familienbonus Plus (€2,000 per child). Commuter allowance and other credits are not included.')}</p>`:R.cty==='CH'?`<p class="help">${tl('Schweiz: Bundessteuer nach Grundtarif (vereinfacht, für Alleinstehende), Kanton und Gemeinde über deinen Ø-Satz, Pensionskasse und Nichtberufsunfall geschätzt. Krankenkassenprämien sind nicht enthalten, sie zahlst du separat.','Switzerland: federal tax under the basic scale (simplified, single persons), cantonal and communal tax via your average rate, pension fund and non-occupational accident estimated. Health insurance premiums are not included, you pay them separately.')}</p>`:''}
-  <div class="actions"><button class="btn" type="button" id="taxUse">${tl('Als aktuelles Gehalt übernehmen','Use as current salary')}</button></div>
+  <div class="actions"><button class="btn" type="button" id="taxUse${S}">${tl('Als aktuelles Gehalt übernehmen','Use as current salary')}</button></div>
   <p class="help">${tl('Schätzung nach Rechtsstand 2026: Steuertarif, Soli, Beitragsbemessungsgrenzen. Sonderfälle wie Mehrfachbeschäftigung, Faktorverfahren, Verlustverrechnung, Kurzarbeit oder Renteneintritt sind nicht abgebildet. Steuerklasse V und VI sind vereinfacht, die Vorsorgepauschale ist angenähert. Lass wichtige Entscheidungen von einer Steuerberatung prüfen.','Estimate based on 2026 rules: tax tariff, solidarity surcharge, contribution ceilings. Special cases such as several jobs, the factor method, loss offsetting, short-time work or retirement are not covered. Tax classes V and VI are simplified and the pension allowance is approximated. Have important decisions checked by a tax advisor.')}</p>`;
-  document.getElementById('taxUse').onclick=()=>{
+  document.getElementById('taxUse'+S).onclick=()=>{
     if(demo){toast(tl('Starte zuerst die Ersteinrichtung','Start the setup first'));return}
     U=load();U.salary=Math.round(R.net/12);U.tax=t;save();toast(tl('Gehalt übernommen','Salary updated'));renderFields(document.getElementById('v-salary'));
   };
