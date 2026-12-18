@@ -249,6 +249,8 @@ details.setrow[open]>summary svg{transform:rotate(90deg)}
 .sh .at span{display:block;font-size:.8rem;color:var(--text2)}.sh .at b{display:block;font-size:2.2rem;font-weight:800;letter-spacing:-.03em;line-height:1.15}.sh .at b.neg{color:var(--bad,#c0392b)}
 .sh .alst{margin-top:14px}.sh .ar{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--border)}.sh .ar:first-child{border-top:0}.sh .ar .ai{font-size:1.4rem;width:30px;text-align:center}.sh .ar .an{flex:1;min-width:0;display:flex;flex-direction:column}.sh .ar .an small{color:var(--text2);font-size:.78rem}.sh .ar .av{font-weight:700}.sh .ar .av.neg{color:var(--bad,#c0392b)}
 h3.mh{font-size:.9rem;color:var(--text2);margin:14px 0 6px}
+details.setrow[hidden]{display:none}
+.setrow .sbody.wdcard,.setrow .sbody.cmpcard{margin-top:0}
 .setrow small.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .setrow .sbody{padding:4px 16px 18px;border-top:1px solid var(--border);padding-top:14px}
 details.adv{margin-top:16px}
@@ -354,31 +356,26 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
         <div class="actions" style="margin:0"><button class="btn sm" type="button" id="scSave">Szenario speichern</button><button class="btn alt sm" type="button" id="wiReset">Zurücksetzen</button></div>
       </div>
     </details>
-    <div class="card cmpcard" id="cmp">
-      <div><h2>Vergleich mit Gleichaltrigen</h2></div>
+    <details class="setrow" id="cmp"><summary><span class="ai">👥</span><span class="an"><b>Vergleich mit Gleichaltrigen</b><small>So stehst du im Vergleich zu deiner Altersgruppe</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody cmpcard">
       <div class="cmpage"><div class="wi-row"><label for="cmpAge">Dein Alter</label><input id="cmpAge" type="number" inputmode="numeric" min="16" max="110" placeholder="z. B. 32"></div><button class="btn" type="button" id="cmpGo">Vergleichen</button></div>
       <div id="cmpOut"></div>
-    </div>
-    <div class="card" id="sc" hidden style="margin-top:14px"><h2 style="margin-bottom:10px">Szenarien</h2><div id="scList"></div></div>
-    <div class="card wdcard" id="mc" hidden>
-      <div><h2>Bis zum Ziel: Bandbreite</h2></div>
+    </div></details>
+    <details class="setrow" id="sc" hidden><summary><span class="ai">🧪</span><span class="an"><b>Szenarien</b><small>Gespeicherte Was-wäre-wenn-Pläne</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody"><div id="scList"></div></div></details>
+    <details class="setrow" id="mc" hidden><summary><span class="ai">🎲</span><span class="an"><b>Bis zum Ziel: Bandbreite</b><small>Wie früh oder spät du dein Ziel erreichen kannst</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody wdcard">
       <p id="mcText"></p>
       <div class="rgs" id="mcRange"></div>
       <div class="wi-row"><label for="mcSig">Schwankung der Jahresrendite <b id="mcSigV"></b></label><input type="range" id="mcSig" min="0" max="25" step="1"></div>
       <p class="help" id="mcNote"></p>
-    </div>
-    <div class="card wdcard" id="wd" hidden>
-      <div><h2>Nach dem Ziel: Entnahme</h2></div>
+    </div></details>
+    <details class="setrow" id="wd" hidden><summary><span class="ai">🏖️</span><span class="an"><b>Nach dem Ziel: Entnahme</b><small>Reicht dein Geld im Ruhestand?</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody wdcard">
       <p id="wdText"></p>
       <div class="wdrisk" id="wdRisk"></div>
       <div id="wdSpark" aria-hidden="true"></div>
       <div class="wi-row"><label for="wdRet">Reale Rendite im Ruhestand <b id="wdRetV"></b></label><input type="range" id="wdRet" min="-2" max="8" step="0.5"></div>
       <p class="help" id="wdNote"></p>
-    </div>
-    <div class="sec"><h2>Deine Zahlen</h2></div>
-    <div class="stats" data-fields="config"></div>
-    <div class="sec"><h2>Berechnet</h2></div>
-    <div class="stats" data-fields="calculated"></div>
+    </div></details>
+    <details class="setrow"><summary><span class="ai">🔢</span><span class="an"><b>Deine Zahlen</b><small>Eingaben, die dein Plan verwendet</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody"><div class="stats" data-fields="config"></div></div></details>
+    <details class="setrow"><summary><span class="ai">🧮</span><span class="an"><b>Berechnet</b><small>Ergebnisse aus deinen Eingaben</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody"><div class="stats" data-fields="calculated"></div></div></details>
   </section>
 
   <!-- Smart-Check -->
@@ -480,7 +477,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 6.3 · Stand 18.12.2026 19:46</p>
+  <p id="ver">Version 6.5 · Stand 18.12.2026 19:54</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -632,7 +629,7 @@ Object.assign(D,{'Gehälter importieren':'Import pay','Als Bild teilen':'Share a
 'Eine Seite mit deinem Ziel, den wichtigsten Zahlen und den Annahmen. Zum Drucken, als PDF speichern oder teilen.':'One page with your goal, the key numbers and the assumptions. Print it, save it as a PDF or share it.','Ereignisse':'Events','Paarmodus':'Couples mode','Rente und Steuern':'Pension and taxes','Immobilie':'Property','Kredit / Schulden':'Loan / debt','Monatliche Ausgaben':'Monthly expenses','Jahres-Check-up':'Yearly check-up','Check-up starten':'Start check-up','Deine erfassten Ausgaben':'Your tracked expenses',
 'Einmal im Jahr alle Werte auf den aktuellen Stand bringen. Das dauert eine Minute und hält den Plan ehrlich.':'Once a year, bring all values up to date. It takes a minute and keeps the plan honest.',
 'Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.':'Enter the outstanding amount as a positive number. The return here is the interest rate, and a share of your savings acts as repayment.'});
-Object.assign(D,{'Finanzielle Freiheit':'Financial freedom','Mehr':'More','Echten Kontostand eintragen und mit dem Plan vergleichen':'Log your real balance and compare it with the plan','Erbschaft, Hauskauf oder Auszeit einplanen':'Plan an inheritance, a house purchase or a break','Einmal im Jahr alle Werte auf den neuesten Stand bringen':'Bring all values up to date once a year','Wie dein Vermögen wächst':'How your wealth grows','Wertsteigerung, Sparrate und Gesamterhöhung':'Asset growth, savings and total increase','Durch Wertsteigerung':'From asset growth','Durch Sparrate':'From savings','Insgesamt':'In total','Details':'Details','Vom Brutto zum Netto im Detail':'Gross to net in detail','Brutto und Netto pro Monat, Erhöhungen, Krankengeld':'Gross and net per month, raises, sick pay','Was du vom Finanzamt zurückbekommen könntest':'What you might get back from the tax office','Wohin dein Geld jeden Monat geht':'Where your money goes each month','Einstellungen':'Settings','Daten und Sicherung':'Data and backup','Zusammenfassung ansehen, drucken oder teilen':'View, print or share your summary'});
+Object.assign(D,{'Finanzielle Freiheit':'Financial freedom','So stehst du im Vergleich zu deiner Altersgruppe':'How you compare with your age group','Gespeicherte Was-wäre-wenn-Pläne':'Saved what-if plans','Wie früh oder spät du dein Ziel erreichen kannst':'How early or late you may reach your goal','Reicht dein Geld im Ruhestand?':'Will your money last in retirement?','Eingaben, die dein Plan verwendet':'Inputs your plan uses','Ergebnisse aus deinen Eingaben':'Results from your inputs','Mehr':'More','Echten Kontostand eintragen und mit dem Plan vergleichen':'Log your real balance and compare it with the plan','Erbschaft, Hauskauf oder Auszeit einplanen':'Plan an inheritance, a house purchase or a break','Einmal im Jahr alle Werte auf den neuesten Stand bringen':'Bring all values up to date once a year','Wie dein Vermögen wächst':'How your wealth grows','Wertsteigerung, Sparrate und Gesamterhöhung':'Asset growth, savings and total increase','Durch Wertsteigerung':'From asset growth','Durch Sparrate':'From savings','Insgesamt':'In total','Details':'Details','Vom Brutto zum Netto im Detail':'Gross to net in detail','Brutto und Netto pro Monat, Erhöhungen, Krankengeld':'Gross and net per month, raises, sick pay','Was du vom Finanzamt zurückbekommen könntest':'What you might get back from the tax office','Wohin dein Geld jeden Monat geht':'Where your money goes each month','Einstellungen':'Settings','Daten und Sicherung':'Data and backup','Zusammenfassung ansehen, drucken oder teilen':'View, print or share your summary'});
 const P=[
  [/^In (\d+) Jahr(?:en)?$/,m=>'In '+yp(m[1])],
  [/^(.+) · (\S+) € Einkommen pro Monat$/,m=>m[1]+' · '+m[2]+' € income per month'],
@@ -831,9 +828,6 @@ const RECS={
   concentration:{type:1,form:'assets',skip:()=>posAssets()<20000,test:()=>U.assets.some(a=>a.type!=='stocks'&&a.type!=='debt'&&a.value/posAssets()>0.8),
     yes:()=>{const a=U.assets.filter(x=>x.type!=='stocks'&&x.type!=='debt').sort((p,q)=>q.value-p.value)[0];return tl(`${Math.round(a.value/posAssets()*100)} % deines Vermögens stecken in einer Anlageart (${TYPES[a.type].label}). Streue breiter, um das Risiko zu senken.`,`${Math.round(a.value/posAssets()*100)}% of your assets sit in one asset class (${tr(TYPES[a.type].label)}). Spread them wider to lower the risk.`)},
     no:()=>tl('Dein Vermögen ist nicht auf eine einzige Anlageart konzentriert.','Your assets are not concentrated in a single asset class.')},
-  goalAboveIncome:{type:1,form:'desiredIncome',skip:()=>!HSAL()||!U.desiredIncome,test:()=>U.desiredIncome>HSAL()*1.3,
-    yes:()=>tl(`Dein Wunscheinkommen (${eurS(U.desiredIncome)}) liegt deutlich über deinem heutigen Netto (${eurS(HSAL())}). Das ist ehrgeizig und braucht entsprechend viel Vermögen.`,`Your desired income (${eurS(U.desiredIncome)}) is well above your current net pay (${eurS(HSAL())}). That is ambitious and takes a lot of capital.`),
-    no:()=>tl('Dein Wunscheinkommen liegt im Rahmen deines heutigen Nettos.','Your desired income is in line with your current net pay.')},
   yearsToGoalTooHigh:{type:1,form:'savingsRate',skip:()=>!U.desiredIncome,test:()=>yearsToGoal()>=40,
     yes:()=>tl(`Bis zum Ziel dauert es ${yearsToGoal()} Jahre. Eine höhere Sparrate, mehr Rendite oder ein niedrigeres Wunscheinkommen verkürzt das deutlich.`,`It takes ${yearsToGoal()} years to reach your goal. A higher savings rate, more return or a lower desired income shortens that a lot.`),
     no:()=>yearsToGoal()>0?tl(`Dein Ziel ist in ${yearsToGoal()} Jahren erreichbar.`,`Your goal is within reach in ${yearsToGoal()} years.`):tl('Dein Ziel ist bereits erreicht.','You have already reached your goal.')},
@@ -1759,7 +1753,7 @@ const FI=[['.hero','Dein Ziel: Es ist erreicht, wenn dein Vermögen dein Wunsche
 ['#sc','Gespeicherte Was-wäre-wenn-Pläne, bis zu fünf. Blende sie als gestrichelte Linien ins Diagramm ein, um sie mit deinem Plan zu vergleichen.','Saved what-if plans, up to five. Show them as dashed lines in the chart to compare them with your plan.'],
 ['#mc','Eine Simulation mit 2.000 zufälligen Börsenverläufen. Statt einer glatten Linie siehst du, wie früh oder spät du dein Ziel typischerweise erreichst.','A simulation with 2,000 random market paths. Instead of one smooth line you see how early or late you typically reach your goal.'],
 ['#wd','Prüft, ob das Vermögen nach dem Ziel reicht: Du entnimmst jeden Monat dein Wunscheinkommen, die Simulation zeigt, in wie vielen Fällen das Geld 70 Jahre hält.','Checks whether your assets last after the goal: you withdraw your desired income every month and the simulation shows in how many cases the money lasts 70 years.']];
-for(const[sel,de,en] of FI){const el=document.querySelector(sel);if(!el)continue;const d=document.createElement('details');d.className='fi';d.innerHTML='<summary>'+tl('Was ist das?','What is this?')+'</summary><p>'+tl(de,en)+'</p>';el.appendChild(d)}
+for(const[sel,de,en] of FI){const el=document.querySelector(sel);if(!el)continue;const d=document.createElement('details');d.className='fi';d.innerHTML='<summary>'+tl('Was ist das?','What is this?')+'</summary><p>'+tl(de,en)+'</p>';(el.querySelector(':scope>.sbody')||el).appendChild(d)}
 /* ---------- Monatliche Erinnerung ---------- */
 function renderMonthly(){
   const el=document.getElementById('mr'),now=new Date(),ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
