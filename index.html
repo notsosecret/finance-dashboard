@@ -53,6 +53,19 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--page)
 @media(min-width:768px){#topnav{display:flex}#botnav{display:none}}
 body.wiz #topnav,body.wiz #botnav{display:none!important}
 main{max-width:1040px;margin:0 auto;padding:20px 16px 8px}
+html{-webkit-text-size-adjust:100%}body{min-height:100dvh;touch-action:manipulation}
+header{padding-top:env(safe-area-inset-top)}
+main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+@media(max-width:480px){
+main{padding-top:14px}
+.card{padding:16px}
+.hero{gap:12px}.hero h1{font-size:1.9rem}.hero .sub{font-size:.92rem;margin-top:2px}
+.hero-top{gap:8px}.chip{font-size:.8rem;padding:5px 10px 5px 8px}
+.quick .qi{width:52px;height:52px;font-size:1.4rem}.quick a{font-size:.74rem}
+.hsec{font-size:1.2rem}.tipcard{padding:13px 16px}.tipcard .big{font-size:2.2rem}
+.alist a,.alist .tot{padding:13px 16px;min-height:54px}
+#home{gap:12px;margin:12px 0}
+}
 .view{display:none}.view.on{display:block}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
 .sec{margin:28px 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
@@ -437,7 +450,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 4.7 · Stand 18.12.2026 18:40</p>
+  <p id="ver">Version 4.8 · Stand 18.12.2026 18:42</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
