@@ -230,6 +230,15 @@ details.taxdet{margin-top:22px}details.taxdet summary{display:flex;align-items:c
 .alist .tot{border-top:1px solid var(--border);font-size:1.05rem;font-weight:700;justify-content:space-between}
 .tm{display:inline-block;width:.62em;height:.62em;min-width:8px;min-height:8px;margin-left:.45em;border-radius:50%;background:#f7c600;box-shadow:0 0 0 2px color-mix(in srgb,#f7c600 28%,transparent);vertical-align:.08em;flex:none}
 .stat .lb .tm{width:8px;height:8px}
+#ctyModal{position:fixed;inset:0;z-index:60;display:grid;place-items:end center}#ctyModal[hidden]{display:none}
+#ctyModal .mbk{position:absolute;inset:0;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#ctyModal .mpn{position:relative;width:min(100%,460px);background:var(--surface);border:1px solid var(--border);border-radius:22px 22px 0 0;padding:22px 18px calc(20px + env(safe-area-inset-bottom));display:grid;gap:10px;max-height:92dvh;overflow:auto}
+@media(min-width:640px){#ctyModal{place-items:center}#ctyModal .mpn{border-radius:22px}}
+@media(prefers-reduced-motion:no-preference){#ctyModal .mpn{animation:ctyup .22s ease-out}}@keyframes ctyup{from{transform:translateY(30px);opacity:0}}
+#ctyModal h2{margin:0;font-size:1.3rem}#ctyModal .help{margin:0 0 4px}
+.ctyopt{display:flex;align-items:center;gap:14px;text-align:left;padding:14px;border-radius:16px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;cursor:pointer;min-height:68px}
+.ctyopt:hover{border-color:var(--s1)}.ctyopt.on{border-color:var(--s1);background:var(--accent-wash)}
+.ctyopt .fl{font-size:2rem;line-height:1}.ctyopt .tx2{display:flex;flex-direction:column}.ctyopt b{font-size:1.05rem}.ctyopt small{color:var(--text2);font-size:.82rem;line-height:1.3}
 details.adv{margin-top:16px}
 details.adv summary{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);font-weight:600;font-size:.9rem;cursor:pointer;list-style:none}
 details.adv summary::-webkit-details-marker{display:none}
@@ -262,6 +271,9 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
 .logrow .up{color:var(--good)}.logrow .dn{color:var(--bad)}
 #demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:16px;padding:14px 16px;border-radius:var(--r);border:1px solid var(--s1);background:var(--accent-wash)}
 #demo p{flex:1 1 240px;color:var(--text);font-size:.92rem}
+#ctyBtn{margin-left:auto;margin-right:8px;min-width:38px;min-height:34px;padding:2px 8px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-size:1.15rem;line-height:1;cursor:pointer}
+#ctyBtn.empty{border-style:dashed;background:transparent}
+#ctyBtn+#langBtn{margin-left:0}
 #langBtn{margin-left:auto;margin-right:10px;min-height:34px;padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font:700 .78rem system-ui,sans-serif;cursor:pointer}
 #taxCard{display:grid;gap:12px}#taxCard>p{margin:0}
 .txgrid{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:640px){.txgrid{grid-template-columns:1fr 1fr}}
@@ -289,6 +301,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
 <header>
   <div class="bar">
     <a class="logo" href="#overview" aria-label="Fin-Boy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82ff"/><stop offset="1" stop-color="#7c4dff"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lgG)"/><g transform="translate(256 256) scale(1) translate(-256 -256)"><g fill="#fff" fill-opacity=".24"><rect x="98" y="296" width="72" height="104" rx="20"/><rect x="220" y="244" width="72" height="156" rx="20"/><rect x="342" y="184" width="72" height="216" rx="20"/></g><path d="M96 338L212 236l78 58L410 150" fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/><circle cx="410" cy="150" r="40" fill="#fff"/><circle cx="410" cy="150" r="18" fill="#3b6dff"/></g></svg><span class="brand"><b>Fin-Boy</b><small id="tagl">Finanzielle Freiheit</small></span></a>
+    <button type="button" id="ctyBtn" class="empty" aria-label="Steuerland wählen"></button>
     <button type="button" id="langBtn" class="langbtn" title="Sprache / Language">EN</button>
     <nav id="topnav" aria-label="Hauptnavigation">
       <a href="#overview">Übersicht</a><a href="#assets">Vermögen</a><a href="#salary">Gehalt</a><a href="#tools">Werkzeuge</a><a href="#profile">Profil</a>
@@ -466,7 +479,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 5.7 · Stand 18.12.2026 19:26</p>
+  <p id="ver">Version 5.8 · Stand 18.12.2026 19:29</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -476,6 +489,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
   <a href="#tools"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M104 40H56a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m0 64H56V56h48Zm96-64h-48a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m0 64h-48V56h48Zm-96 32H56a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16v-48a16 16 0 0 0-16-16m0 64H56v-48h48Zm96-64h-48a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16v-48a16 16 0 0 0-16-16m0 64h-48v-48h48Z"/></svg>Werkzeuge</a>
   <a href="#profile"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m88-29.84q.06-2.16 0-4.32l14.92-18.64a8 8 0 0 0 1.48-7.06a107.2 107.2 0 0 0-10.88-26.25a8 8 0 0 0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186 40.54a8 8 0 0 0-3.94-6a107.7 107.7 0 0 0-26.25-10.87a8 8 0 0 0-7.06 1.49L130.16 40h-4.32L107.2 25.11a8 8 0 0 0-7.06-1.48a107.6 107.6 0 0 0-26.25 10.88a8 8 0 0 0-3.93 6l-2.64 23.76q-1.56 1.49-3 3L40.54 70a8 8 0 0 0-6 3.94a107.7 107.7 0 0 0-10.87 26.25a8 8 0 0 0 1.49 7.06L40 125.84v4.32L25.11 148.8a8 8 0 0 0-1.48 7.06a107.2 107.2 0 0 0 10.88 26.25a8 8 0 0 0 6 3.93l23.72 2.64q1.49 1.56 3 3L70 215.46a8 8 0 0 0 3.94 6a107.7 107.7 0 0 0 26.25 10.87a8 8 0 0 0 7.06-1.49L125.84 216q2.16.06 4.32 0l18.64 14.92a8 8 0 0 0 7.06 1.48a107.2 107.2 0 0 0 26.25-10.88a8 8 0 0 0 3.93-6l2.64-23.72q1.56-1.48 3-3l23.78-2.8a8 8 0 0 0 6-3.94a107.7 107.7 0 0 0 10.87-26.25a8 8 0 0 0-1.49-7.06Zm-16.1-6.5a74 74 0 0 1 0 8.68a8 8 0 0 0 1.74 5.48l14.19 17.73a91.6 91.6 0 0 1-6.23 15l-22.6 2.56a8 8 0 0 0-5.1 2.64a74 74 0 0 1-6.14 6.14a8 8 0 0 0-2.64 5.1l-2.51 22.58a91.3 91.3 0 0 1-15 6.23l-17.74-14.19a8 8 0 0 0-5-1.75h-.48a74 74 0 0 1-8.68 0a8 8 0 0 0-5.48 1.74l-17.78 14.2a91.6 91.6 0 0 1-15-6.23L82.89 187a8 8 0 0 0-2.64-5.1a74 74 0 0 1-6.14-6.14a8 8 0 0 0-5.1-2.64l-22.58-2.52a91.3 91.3 0 0 1-6.23-15l14.19-17.74a8 8 0 0 0 1.74-5.48a74 74 0 0 1 0-8.68a8 8 0 0 0-1.74-5.48L40.2 100.45a91.6 91.6 0 0 1 6.23-15L69 82.89a8 8 0 0 0 5.1-2.64a74 74 0 0 1 6.14-6.14A8 8 0 0 0 82.89 69l2.51-22.57a91.3 91.3 0 0 1 15-6.23l17.74 14.19a8 8 0 0 0 5.48 1.74a74 74 0 0 1 8.68 0a8 8 0 0 0 5.48-1.74l17.77-14.19a91.6 91.6 0 0 1 15 6.23L173.11 69a8 8 0 0 0 2.64 5.1a74 74 0 0 1 6.14 6.14a8 8 0 0 0 5.1 2.64l22.58 2.51a91.3 91.3 0 0 1 6.23 15l-14.19 17.74a8 8 0 0 0-1.74 5.53Z"/></svg>Profil</a>
 </nav>
+<div id="ctyModal" hidden></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -488,7 +502,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
    RecommendationService.php und FieldService.php der alten App.
    ========================================================================= */
 const KEY='finboy';
-const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null,pension:null,wtax:null,events:[],partner:null,salaryLog:[],jobStart:null,sickLog:[],taxCountry:'DE'};
+const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null,pension:null,wtax:null,events:[],partner:null,salaryLog:[],jobStart:null,sickLog:[],taxCountry:null};
 const TYPES={stocks:{label:'Aktien',rate:8},commodities:{label:'Rohstoffe',rate:3},bonds:{label:'Anleihen',rate:2},cash:{label:'Geld',rate:0},property:{label:'Immobilie',rate:2},debt:{label:'Kredit / Schulden',rate:3.5}};
 const OPP_RATE=8; // Rendite, mit der Bargeld als Opportunität verglichen wird
 
@@ -501,7 +515,7 @@ function load(){
   u.wtax=(u.wtax&&typeof u.wtax==='object')?{on:!!u.wtax.on,gs:Math.min(100,Math.max(0,+u.wtax.gs||0)),tf:+u.wtax.tf===30?30:0,pb:+u.wtax.pb===2000?2000:1000}:null;
   u.events=(Array.isArray(u.events)?u.events:[]).filter(x=>x&&isFinite(+x.amount)&&+x.year>=2000&&+x.year<=2300).slice(0,12).map(x=>({id:String(x.id||Math.random().toString(36).slice(2,8)),name:String(x.name||'').slice(0,30),kind:x.kind==='sav'?'sav':'once',year:Math.round(+x.year),amount:+x.amount,years:Math.max(1,Math.min(60,Math.round(+x.years)||1))}));
   u.partner=(u.partner&&typeof u.partner==='object'&&u.partner.on)?{on:true,name:String(u.partner.name||'').slice(0,30),salary:Math.max(0,+u.partner.salary||0),savings:Math.max(0,+u.partner.savings||0)}:null;
-  u.taxCountry=['DE','AT','CH'].includes(u.taxCountry)?u.taxCountry:'DE';
+  u.taxCountry=['DE','AT','CH'].includes(u.taxCountry)?u.taxCountry:null;
   u.salaryLog=(Array.isArray(u.salaryLog)?u.salaryLog:[]).filter(x=>x&&/^\d{4}-\d\d$/.test(x.date)&&isFinite(+x.net)&&+x.net>0).slice(0,240).map(x=>({date:x.date,gross:Math.max(0,+x.gross||0),net:+x.net})).sort((a,b)=>a.date<b.date?-1:1);
   u.jobStart=/^\d{4}-\d\d$/.test(u.jobStart)?u.jobStart:null;
   u.sickLog=(Array.isArray(u.sickLog)?u.sickLog:[]).filter(x=>x&&/^\d{4}-\d\d$/.test(x.from)&&/^\d{4}-\d\d$/.test(x.to)&&x.from<=x.to&&isFinite(+x.net)&&+x.net>0).slice(0,24).map(x=>({from:x.from,to:x.to,net:+x.net})).sort((a,b)=>a.from<b.from?-1:1);
@@ -888,7 +902,29 @@ const TIP={
   partTime:'Netto bei reduziertem Brutto. Niedrigere Steuern und Abgaben sind berücksichtigt (Schätzung).'
 };
 const CTY={DE:['Deutschland','Germany','deutsche','German'],AT:['Österreich','Austria','österreichische','Austrian'],CH:['Schweiz','Switzerland','Schweizer','Swiss']};
-const cty=()=>(U&&CTY[U.taxCountry])?U.taxCountry:'DE';
+const cty=()=>{const c=(U&&U.taxCountry)||UI.cty;return CTY[c]?c:'DE'};
+const ctyChosen=()=>!!CTY[(U&&U.taxCountry)||UI.cty];
+const FLAG={DE:'🇩🇪',AT:'🇦🇹',CH:'🇨🇭'};
+function applyCountry(cs){
+  if(!CTY[cs])return;const prev=cty(),was=ctyChosen();UI.cty=cs;saveUI();
+  const adj=tt=>{if(cs!==prev||!was){tt.salaries=cs==='AT'?14:cs==='CH'?13:12;tt.mode='angestellt'}return tt};
+  if(hasSaved()){U=load();U.taxCountry=cs;if(U.tax){U.tax=adj({...TAXDEF,...U.tax});if(+U.tax.gross>0)U.salary=Math.round(calcTax(U.tax).net/12)}save()}
+  else{U.taxCountry=cs;if(U.tax)U.tax=adj({...TAXDEF,...U.tax})}
+}
+function renderCtyBtn(){
+  const b=document.getElementById('ctyBtn');if(!b)return;const ok=ctyChosen();
+  b.textContent=ok?FLAG[cty()]:'';b.classList.toggle('empty',!ok);
+  b.setAttribute('aria-label',ok?tl('Steuerland: '+CTY[cty()][0]+'. Ändern','Tax country: '+CTY[cty()][1]+'. Change'):tl('Steuerland wählen','Choose tax country'));
+  b.title=b.getAttribute('aria-label');
+}
+function openCty(required){
+  const m=document.getElementById('ctyModal'),cur=ctyChosen()?cty():null;
+  const desc={DE:tl('Lohnsteuer, Soli, Sozialabgaben, Abgeltungsteuer','Income tax, solidarity surcharge, social security, flat tax on gains'),AT:tl('Lohnsteuer, 14 Gehälter, Sozialversicherung, KESt 27,5 %','Income tax, 14 salaries, social insurance, 27.5 % tax on gains'),CH:tl('Bundes-, Kantons- und Gemeindesteuer, AHV, Pensionskasse','Federal, cantonal and communal tax, AHV, pension fund')};
+  m.innerHTML=`<div class="mbk"${required?'':' data-close'}></div><div class="mpn" role="dialog" aria-modal="true" aria-labelledby="ctyH"><h2 id="ctyH">${tl('Wähle dein Steuerland','Choose your tax country')}</h2><p class="help">${required?tl('Fin-Boy rechnet Netto, Steuern und Entnahmesteuer nach den Regeln deines Landes. Du kannst es später oben ändern.','Fin-Boy calculates net pay, taxes and withdrawal tax under the rules of your country. You can change it later at the top.'):tl('Das ändert die Steuerberechnung in der ganzen App.','This changes the tax calculation across the app.')}</p>${['DE','AT','CH'].map(c=>`<button type="button" class="ctyopt${c===cur?' on':''}" data-c="${c}"><span class="fl">${FLAG[c]}</span><span class="tx2"><b>${tl(CTY[c][0],CTY[c][1])}</b><small>${desc[c]}</small></span></button>`).join('')}${required?'':`<button type="button" class="btn alt" data-close style="margin-top:6px">${tl('Abbrechen','Cancel')}</button>`}</div>`;
+  m.hidden=false;m.dataset.req=required?'1':'';document.body.classList.add('menuopen');
+  const f=m.querySelector('.ctyopt.on')||m.querySelector('.ctyopt');f&&f.focus();
+}
+function closeCty(){const m=document.getElementById('ctyModal');m.hidden=true;m.dataset.req='';document.body.classList.remove('menuopen');const b=document.getElementById('ctyBtn');b&&b.focus()}
 const ctyName=()=>tl(CTY[cty()][0],CTY[cty()][1]);
 const taxHint=()=>tl('Enthält '+CTY[cty()][2]+' Steuern','Includes '+CTY[cty()][3]+' taxes');
 const TM=()=>`<i class="tm" role="img" aria-label="${taxHint()}" title="${taxHint()}"></i>`;
@@ -2131,8 +2167,8 @@ function renderTax(){
     if(tt.kids25>tt.kids)tt.kids25=tt.kids;return tt};
   const out=()=>{
     const cs=root.querySelector('#tx_country').value;
-    if(cs!==cty()){if(!needSave()){root.querySelector('#tx_country').value=cty();return}
-      U=load();U.taxCountry=cs;const tt0={...TAXDEF,...(U.tax||{})};tt0.salaries=cs==='AT'?14:cs==='CH'?13:12;tt0.mode='angestellt';U.tax=tt0;if(+tt0.gross>0)U.salary=Math.round(calcTax(tt0).net/12);save();renderTax();renderSalHero();renderFields(document.getElementById('v-salary'));return}
+    if(cs!==cty()){
+      applyCountry(cs);renderCtyBtn();renderTax();renderSalHero();renderFields(document.getElementById('v-salary'));return}
     const tt=read();vis();showTax(tt);if(!demo){U=load();U.tax=tt;if(+tt.gross>0)U.salary=Math.round(calcTax(tt).net/12);save()}else U.tax=tt;renderSalHero();renderFields(document.getElementById('v-salary'))};
   card.oninput=card.onchange=out;
   vis();showTax(t);
@@ -2211,10 +2247,15 @@ function route(){
 }
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 document.getElementById('langBtn').textContent=EN_?'DE':'EN';
+renderCtyBtn();
+document.getElementById('ctyBtn').addEventListener('click',()=>openCty(false));
+document.getElementById('ctyModal').addEventListener('click',e=>{const o=e.target.closest('.ctyopt');if(o){const c=o.dataset.c,changed=c!==cty()||!ctyChosen();applyCountry(c);closeCty();renderCtyBtn();if(changed)location.reload();return}if(e.target.closest('[data-close]'))closeCty()});
+document.addEventListener('keydown',e=>{const m=document.getElementById('ctyModal');if(!m.hidden&&e.key==='Escape'&&!m.dataset.req)closeCty()});
 document.getElementById('langBtn').addEventListener('click',()=>{UI.lang=EN_?'de':'en';saveUI();location.reload()});
 addEventListener('hashchange',route);
 addEventListener('storage',e=>{if(e.key===KEY||e.key===null)route()}); // Änderungen aus einem anderen Tab übernehmen
 route();
+if(!ctyChosen())openCty(true);
 </script>
 </body>
 </html>
