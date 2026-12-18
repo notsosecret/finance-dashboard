@@ -27,7 +27,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;background:var(--page);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body{margin:0;min-height:100vh;background:var(--page);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 @media(min-width:768px){body{padding-bottom:32px}}
 a{color:inherit}
 h1{margin:0;font-size:1.6rem;line-height:1.2;font-weight:650;letter-spacing:-.015em}
@@ -45,16 +45,22 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--page)
 .brand{display:flex;flex-direction:column;line-height:1.1}
 .brand b{font-size:1.2rem;font-weight:750;letter-spacing:-.02em}
 .brand small{font-size:.7rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text2);margin-top:3px}
-#topnav{display:none;gap:4px}
-#topnav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--text2);font-weight:550;font-size:.95rem}
-#topnav a:hover{background:var(--surface2);color:var(--text)}
-#topnav a.on{background:var(--accent-wash);color:var(--accent-ink)}
-#botnav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-#botnav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:12px;text-decoration:none;font-size:.7rem;font-weight:550;color:var(--text2)}
-#botnav a.on{color:var(--accent-ink);background:var(--accent-wash)}
-#botnav svg{width:1.5em;height:1.5em}
-@media(min-width:768px){#topnav{display:flex}#botnav{display:none}}
-body.wiz #topnav,body.wiz #botnav{display:none!important}
+#menuBtn{flex:none;width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);cursor:pointer;padding:0}
+#menuBtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+body.wiz #menuBtn{display:none!important}
+#menu{position:fixed;inset:0;z-index:50}#menu[hidden]{display:none}
+#menu .mbk{position:absolute;inset:0;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#menu .mpn{position:absolute;top:0;right:0;bottom:0;width:min(86vw,340px);background:var(--surface);border-left:1px solid var(--border);padding:calc(12px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.25)}
+@media(prefers-reduced-motion:no-preference){#menu .mpn{animation:mslide .2s ease-out}#menu .mbk{animation:mfade .2s}}
+@keyframes mslide{from{transform:translateX(100%)}}@keyframes mfade{from{opacity:0}}
+#menu .mh{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 10px;font-weight:700;font-size:1.1rem}
+#menu .ml{margin:12px 8px 4px;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text2)}
+#menu a{display:flex;align-items:center;gap:14px;padding:11px 12px;min-height:48px;border-radius:14px;text-decoration:none;color:var(--text);font-weight:600}
+#menu a:hover{background:var(--surface2)}
+#menu a.on{background:var(--accent-wash);color:var(--accent-ink)}
+#menu a svg{width:24px;height:24px;flex:none}
+#menu a svg.st{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.menuopen{overflow:hidden}
 main{max-width:1040px;margin:0 auto;padding:20px 16px 8px}
 html{-webkit-text-size-adjust:100%}body{min-height:100dvh;touch-action:manipulation}
 header{padding-top:env(safe-area-inset-top)}
@@ -254,7 +260,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
 .txgrid{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:640px){.txgrid{grid-template-columns:1fr 1fr}}
 input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/70% no-repeat;border-color:var(--accent)}
 .exrow{display:grid;grid-template-columns:1fr 120px auto;gap:8px;align-items:center;margin-top:10px}.exrow .exn{min-width:0}.exsum{margin-top:14px;font-variant-numeric:tabular-nums}.exsum b{font-size:1.2rem}.rp h1{font-size:1.5rem;margin:0 0 4px}.rp table{width:100%;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}.rp td{padding:6px 0;border-top:1px solid var(--border)}.rp td:last-child{text-align:right;font-weight:600}.rp h2{font-size:1.05rem;margin:18px 0 4px}.rp svg{width:100%;height:120px}.rp .fine{font-size:.8rem;color:var(--text2)}
-@media print{header,#demo,#botnav,#topnav,.noprint,#toast,.toast{display:none!important}body{background:#fff!important}.view{display:none!important}#v-report{display:block!important}.noprint{display:none!important}#shareCv{display:block;width:100%;max-width:520px;margin:0 auto}#v-report .card{border:0!important;box-shadow:none!important;padding:0!important}}
+@media print{header,#demo,#menuBtn,#menu,.noprint,#toast,.toast{display:none!important}body{background:#fff!important}.view{display:none!important}#v-report{display:block!important}.noprint{display:none!important}#shareCv{display:block;width:100%;max-width:520px;margin:0 auto}#v-report .card{border:0!important;box-shadow:none!important;padding:0!important}}
 .intro{font-size:.9rem;color:var(--text2);margin:0 0 12px}.tcl{margin-bottom:14px}.tcl .out{margin-top:14px}.tcl .meter{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:8px 0}.tcl .meter i{display:block;height:100%;background:var(--s1)}.tcl .kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--border);font-variant-numeric:tabular-nums}.tcl .kv b{text-align:right}
 .fi{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}.fi summary{cursor:pointer;color:var(--text2);font-size:.85rem;font-weight:600}.fi p{margin:8px 0 0;font-size:.9rem;color:var(--text2)}
 .sh{padding:18px;background:linear-gradient(145deg,var(--accent-wash),var(--surface) 70%);margin-bottom:14px}.sh .cols{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}.sh .col span{display:block;font-size:.8rem;color:var(--text2);margin-bottom:4px}.sh .big{font-size:1.7rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}.sh .col.net .big{color:var(--accent-ink)}.sh .arr{color:var(--text2);padding-bottom:8px}
@@ -267,7 +273,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
 .taxtbl td:not(:first-child),.taxtbl th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.taxtbl .sum td{font-weight:700;border-top:2px solid var(--axis)}
 .taxstats{margin-top:4px}
 #ver{color:var(--text2);font-size:.78rem;text-align:center;margin:36px 0 8px;opacity:.8}
-#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--page);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.9rem;display:none;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--page);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.9rem;display:none;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 @media(min-width:768px){#toast{bottom:32px}}
 .tbl td:first-child{color:var(--text2)}
 </style>
@@ -277,9 +283,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
   <div class="bar">
     <a class="logo" href="#overview" aria-label="Fin-Boy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82ff"/><stop offset="1" stop-color="#7c4dff"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lgG)"/><g transform="translate(256 256) scale(1) translate(-256 -256)"><g fill="#fff" fill-opacity=".24"><rect x="98" y="296" width="72" height="104" rx="20"/><rect x="220" y="244" width="72" height="156" rx="20"/><rect x="342" y="184" width="72" height="216" rx="20"/></g><path d="M96 338L212 236l78 58L410 150" fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/><circle cx="410" cy="150" r="40" fill="#fff"/><circle cx="410" cy="150" r="18" fill="#3b6dff"/></g></svg><span class="brand"><b>Fin-Boy</b><small id="tagl">Finanzielle Freiheit</small></span></a>
     <button type="button" id="langBtn" class="langbtn" title="Sprache / Language">EN</button>
-    <nav id="topnav" aria-label="Hauptnavigation">
-      <a href="#overview">Übersicht</a><a href="#assets">Vermögen</a><a href="#salary">Gehalt</a><a href="#tools">Werkzeuge</a><a href="#profile">Profil</a>
-    </nav>
+    <button type="button" id="menuBtn" aria-label="Menü" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
 
@@ -453,16 +457,10 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 4.9 · Stand 18.12.2026 18:46</p>
+  <p id="ver">Version 5.0 · Stand 18.12.2026 18:55</p>
 </main>
 
-<nav id="botnav" aria-label="Navigation">
-  <a href="#overview"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M216 40h-80V24a8 8 0 0 0-16 0v16H40a16 16 0 0 0-16 16v120a16 16 0 0 0 16 16h39.36l-21.61 27a8 8 0 0 0 12.5 10l29.59-37h56.32l29.59 37a8 8 0 1 0 12.5-10l-21.61-27H216a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m0 136H40V56h176zm-112-56v24a8 8 0 0 1-16 0v-24a8 8 0 0 1 16 0m32-16v40a8 8 0 0 1-16 0v-40a8 8 0 0 1 16 0m32-16v56a8 8 0 0 1-16 0V88a8 8 0 0 1 16 0"/></svg>Übersicht</a>
-  <a href="#assets"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M232 208a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V48a8 8 0 0 1 16 0v108.69l50.34-50.35a8 8 0 0 1 11.32 0L128 132.69L180.69 80H160a8 8 0 0 1 0-16h40a8 8 0 0 1 8 8v40a8 8 0 0 1-16 0V91.31l-58.34 58.35a8 8 0 0 1-11.32 0L96 123.31l-56 56V200h184a8 8 0 0 1 8 8"/></svg>Vermögen</a>
-  <a href="#salary"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M230.33 141.06a24.43 24.43 0 0 0-21.24-4.23l-41.84 9.62A28 28 0 0 0 140 112H89.94a31.82 31.82 0 0 0-22.63 9.37L44.69 144H16a16 16 0 0 0-16 16v40a16 16 0 0 0 16 16h104a8 8 0 0 0 1.94-.24l64-16a7 7 0 0 0 1.19-.4L226 182.82l.44-.2a24.6 24.6 0 0 0 3.93-41.56ZM16 160h24v40H16Zm203.43 8.21l-38 16.18L119 200H56v-44.69l22.63-22.62A15.86 15.86 0 0 1 89.94 128H140a12 12 0 0 1 0 24h-28a8 8 0 0 0 0 16h32a8.3 8.3 0 0 0 1.79-.2l67-15.41l.31-.08a8.6 8.6 0 0 1 6.3 15.9ZM164 96a36 36 0 0 0 5.9-.48a36 36 0 1 0 28.22-47A36 36 0 1 0 164 96m60-12a20 20 0 1 1-20-20a20 20 0 0 1 20 20m-60-44a20 20 0 0 1 19.25 14.61a36 36 0 0 0-15 24.93A20.4 20.4 0 0 1 164 80a20 20 0 0 1 0-40"/></svg>Gehalt</a>
-  <a href="#tools"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M104 40H56a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m0 64H56V56h48Zm96-64h-48a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m0 64h-48V56h48Zm-96 32H56a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16v-48a16 16 0 0 0-16-16m0 64H56v-48h48Zm96-64h-48a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16v-48a16 16 0 0 0-16-16m0 64h-48v-48h48Z"/></svg>Werkzeuge</a>
-  <a href="#profile"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m88-29.84q.06-2.16 0-4.32l14.92-18.64a8 8 0 0 0 1.48-7.06a107.2 107.2 0 0 0-10.88-26.25a8 8 0 0 0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186 40.54a8 8 0 0 0-3.94-6a107.7 107.7 0 0 0-26.25-10.87a8 8 0 0 0-7.06 1.49L130.16 40h-4.32L107.2 25.11a8 8 0 0 0-7.06-1.48a107.6 107.6 0 0 0-26.25 10.88a8 8 0 0 0-3.93 6l-2.64 23.76q-1.56 1.49-3 3L40.54 70a8 8 0 0 0-6 3.94a107.7 107.7 0 0 0-10.87 26.25a8 8 0 0 0 1.49 7.06L40 125.84v4.32L25.11 148.8a8 8 0 0 0-1.48 7.06a107.2 107.2 0 0 0 10.88 26.25a8 8 0 0 0 6 3.93l23.72 2.64q1.49 1.56 3 3L70 215.46a8 8 0 0 0 3.94 6a107.7 107.7 0 0 0 26.25 10.87a8 8 0 0 0 7.06-1.49L125.84 216q2.16.06 4.32 0l18.64 14.92a8 8 0 0 0 7.06 1.48a107.2 107.2 0 0 0 26.25-10.88a8 8 0 0 0 3.93-6l2.64-23.72q1.56-1.48 3-3l23.78-2.8a8 8 0 0 0 6-3.94a107.7 107.7 0 0 0 10.87-26.25a8 8 0 0 0-1.49-7.06Zm-16.1-6.5a74 74 0 0 1 0 8.68a8 8 0 0 0 1.74 5.48l14.19 17.73a91.6 91.6 0 0 1-6.23 15l-22.6 2.56a8 8 0 0 0-5.1 2.64a74 74 0 0 1-6.14 6.14a8 8 0 0 0-2.64 5.1l-2.51 22.58a91.3 91.3 0 0 1-15 6.23l-17.74-14.19a8 8 0 0 0-5-1.75h-.48a74 74 0 0 1-8.68 0a8 8 0 0 0-5.48 1.74l-17.78 14.2a91.6 91.6 0 0 1-15-6.23L82.89 187a8 8 0 0 0-2.64-5.1a74 74 0 0 1-6.14-6.14a8 8 0 0 0-5.1-2.64l-22.58-2.52a91.3 91.3 0 0 1-6.23-15l14.19-17.74a8 8 0 0 0 1.74-5.48a74 74 0 0 1 0-8.68a8 8 0 0 0-1.74-5.48L40.2 100.45a91.6 91.6 0 0 1 6.23-15L69 82.89a8 8 0 0 0 5.1-2.64a74 74 0 0 1 6.14-6.14A8 8 0 0 0 82.89 69l2.51-22.57a91.3 91.3 0 0 1 15-6.23l17.74 14.19a8 8 0 0 0 5.48 1.74a74 74 0 0 1 8.68 0a8 8 0 0 0 5.48-1.74l17.77-14.19a91.6 91.6 0 0 1 15 6.23L173.11 69a8 8 0 0 0 2.64 5.1a74 74 0 0 1 6.14 6.14a8 8 0 0 0 5.1 2.64l22.58 2.51a91.3 91.3 0 0 1 6.23 15l-14.19 17.74a8 8 0 0 0-1.74 5.53Z"/></svg>Profil</a>
-</nav>
+<div id="menu" hidden><div class="mbk" data-close></div><div class="mpn" role="dialog" aria-modal="true" id="mpn"></div></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -2036,6 +2034,25 @@ function showTax(t){
 /* ---------- Router ---------- */
 let cur='';
 function show(id){document.querySelectorAll('main>.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id))}
+
+/* ---------- Burger-Menü ---------- */
+const MENU_IC={"overview": "<svg aria-hidden=\"true\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"M216 40h-80V24a8 8 0 0 0-16 0v16H40a16 16 0 0 0-16 16v120a16 16 0 0 0 16 16h39.36l-21.61 27a8 8 0 0 0 12.5 10l29.59-37h56.32l29.59 37a8 8 0 1 0 12.5-10l-21.61-27H216a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m0 136H40V56h176zm-112-56v24a8 8 0 0 1-16 0v-24a8 8 0 0 1 16 0m32-16v40a8 8 0 0 1-16 0v-40a8 8 0 0 1 16 0m32-16v56a8 8 0 0 1-16 0V88a8 8 0 0 1 16 0\"/></svg>", "assets": "<svg aria-hidden=\"true\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"M232 208a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V48a8 8 0 0 1 16 0v108.69l50.34-50.35a8 8 0 0 1 11.32 0L128 132.69L180.69 80H160a8 8 0 0 1 0-16h40a8 8 0 0 1 8 8v40a8 8 0 0 1-16 0V91.31l-58.34 58.35a8 8 0 0 1-11.32 0L96 123.31l-56 56V200h184a8 8 0 0 1 8 8\"/></svg>", "salary": "<svg aria-hidden=\"true\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"M230.33 141.06a24.43 24.43 0 0 0-21.24-4.23l-41.84 9.62A28 28 0 0 0 140 112H89.94a31.82 31.82 0 0 0-22.63 9.37L44.69 144H16a16 16 0 0 0-16 16v40a16 16 0 0 0 16 16h104a8 8 0 0 0 1.94-.24l64-16a7 7 0 0 0 1.19-.4L226 182.82l.44-.2a24.6 24.6 0 0 0 3.93-41.56ZM16 160h24v40H16Zm203.43 8.21l-38 16.18L119 200H56v-44.69l22.63-22.62A15.86 15.86 0 0 1 89.94 128H140a12 12 0 0 1 0 24h-28a8 8 0 0 0 0 16h32a8.3 8.3 0 0 0 1.79-.2l67-15.41l.31-.08a8.6 8.6 0 0 1 6.3 15.9ZM164 96a36 36 0 0 0 5.9-.48a36 36 0 1 0 28.22-47A36 36 0 1 0 164 96m60-12a20 20 0 1 1-20-20a20 20 0 0 1 20 20m-60-44a20 20 0 0 1 19.25 14.61a36 36 0 0 0-15 24.93A20.4 20.4 0 0 1 164 80a20 20 0 0 1 0-40\"/></svg>", "tools": "<svg aria-hidden=\"true\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"M104 40H56a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m0 64H56V56h48Zm96-64h-48a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m0 64h-48V56h48Zm-96 32H56a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16v-48a16 16 0 0 0-16-16m0 64H56v-48h48Zm96-64h-48a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16v-48a16 16 0 0 0-16-16m0 64h-48v-48h48Z\"/></svg>", "profile": "<svg aria-hidden=\"true\" viewBox=\"0 0 256 256\"><path fill=\"currentColor\" d=\"M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m88-29.84q.06-2.16 0-4.32l14.92-18.64a8 8 0 0 0 1.48-7.06a107.2 107.2 0 0 0-10.88-26.25a8 8 0 0 0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186 40.54a8 8 0 0 0-3.94-6a107.7 107.7 0 0 0-26.25-10.87a8 8 0 0 0-7.06 1.49L130.16 40h-4.32L107.2 25.11a8 8 0 0 0-7.06-1.48a107.6 107.6 0 0 0-26.25 10.88a8 8 0 0 0-3.93 6l-2.64 23.76q-1.56 1.49-3 3L40.54 70a8 8 0 0 0-6 3.94a107.7 107.7 0 0 0-10.87 26.25a8 8 0 0 0 1.49 7.06L40 125.84v4.32L25.11 148.8a8 8 0 0 0-1.48 7.06a107.2 107.2 0 0 0 10.88 26.25a8 8 0 0 0 6 3.93l23.72 2.64q1.49 1.56 3 3L70 215.46a8 8 0 0 0 3.94 6a107.7 107.7 0 0 0 26.25 10.87a8 8 0 0 0 7.06-1.49L125.84 216q2.16.06 4.32 0l18.64 14.92a8 8 0 0 0 7.06 1.48a107.2 107.2 0 0 0 26.25-10.88a8 8 0 0 0 3.93-6l2.64-23.72q1.56-1.48 3-3l23.78-2.8a8 8 0 0 0 6-3.94a107.7 107.7 0 0 0 10.87-26.25a8 8 0 0 0-1.49-7.06Zm-16.1-6.5a74 74 0 0 1 0 8.68a8 8 0 0 0 1.74 5.48l14.19 17.73a91.6 91.6 0 0 1-6.23 15l-22.6 2.56a8 8 0 0 0-5.1 2.64a74 74 0 0 1-6.14 6.14a8 8 0 0 0-2.64 5.1l-2.51 22.58a91.3 91.3 0 0 1-15 6.23l-17.74-14.19a8 8 0 0 0-5-1.75h-.48a74 74 0 0 1-8.68 0a8 8 0 0 0-5.48 1.74l-17.78 14.2a91.6 91.6 0 0 1-15-6.23L82.89 187a8 8 0 0 0-2.64-5.1a74 74 0 0 1-6.14-6.14a8 8 0 0 0-5.1-2.64l-22.58-2.52a91.3 91.3 0 0 1-6.23-15l14.19-17.74a8 8 0 0 0 1.74-5.48a74 74 0 0 1 0-8.68a8 8 0 0 0-1.74-5.48L40.2 100.45a91.6 91.6 0 0 1 6.23-15L69 82.89a8 8 0 0 0 5.1-2.64a74 74 0 0 1 6.14-6.14A8 8 0 0 0 82.89 69l2.51-22.57a91.3 91.3 0 0 1 15-6.23l17.74 14.19a8 8 0 0 0 5.48 1.74a74 74 0 0 1 8.68 0a8 8 0 0 0 5.48-1.74l17.77-14.19a91.6 91.6 0 0 1 15 6.23L173.11 69a8 8 0 0 0 2.64 5.1a74 74 0 0 1 6.14 6.14a8 8 0 0 0 5.1 2.64l22.58 2.51a91.3 91.3 0 0 1 6.23 15l-14.19 17.74a8 8 0 0 0-1.74 5.53Z\"/></svg>"};
+const st=p=>`<svg class="st" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+Object.assign(MENU_IC,{recommendations:st('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>'),report:st('<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/>'),checkup:st('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'),setup:st('<path d="M12 3l2.1 5.4L20 9l-4.5 3.8L17 19l-5-3-5 3 1.5-6.2L4 9l5.9-.6z"/>')});
+function buildMenu(){
+  const main=[['overview',tl('Übersicht','Overview')],['assets',tl('Vermögen','Wealth')],['salary',tl('Gehalt','Salary')],['tools',tl('Werkzeuge','Tools')],['profile',tl('Profil','Profile')]],more=[['recommendations',tl('Vorschläge','Suggestions')],['report',tl('Plan teilen','Share plan')],['checkup',tl('Jahres-Check-up','Yearly check-up')]].concat(hasSaved()?[]:[['setup',tl('Ersteinrichtung','Setup')]]);
+  const li=a=>`<a href="#${a[0]}">${MENU_IC[a[0]]}<span>${a[1]}</span></a>`;
+  document.getElementById('mpn').innerHTML=`<div class="mh"><span>${tl('Menü','Menu')}</span><button type="button" id="menuX" class="btn alt sm" aria-label="${tl('Menü schließen','Close menu')}">×</button></div><div class="ml">${tl('Hauptmenü','Main')}</div>${main.map(li).join('')}<div class="ml">${tl('Mehr','More')}</div>${more.map(li).join('')}`;
+  document.getElementById('menuBtn').setAttribute('aria-label',tl('Menü','Menu'));
+}
+function setMenu(open){
+  const m=document.getElementById('menu'),b=document.getElementById('menuBtn');m.hidden=!open;b.setAttribute('aria-expanded',String(open));document.body.classList.toggle('menuopen',open);
+  if(open){const a=m.querySelector('a.on')||m.querySelector('a');a&&a.focus()}else b.focus();
+}
+buildMenu();
+document.getElementById('menuBtn').addEventListener('click',()=>setMenu(true));
+document.getElementById('menu').addEventListener('click',e=>{if(e.target.closest('[data-close],#menuX,a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('menu').hidden)setMenu(false)});
 function route(){
   let h=location.hash.replace(/^#\/?/,'')||'overview';
   const[page,arg]=h.split('/');
@@ -2047,7 +2064,7 @@ function route(){
   if(page==='overview'&&!demo&&!U.wizardCompleted){location.replace('#setup');return}
   document.body.classList.toggle('wiz',page==='setup');
   cur=page;
-  document.querySelectorAll('#topnav a,#botnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page));
+  document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page));
   if(page==='setup'){
     const i=WIZARD.indexOf(arg);
     if(i<0){show('wizard-start');document.title=tr('Ersteinrichtung · Fin-Boy')}
