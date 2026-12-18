@@ -453,7 +453,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 5.2 · Stand 18.12.2026 19:10</p>
+  <p id="ver">Version 5.3 · Stand 18.12.2026 19:13</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -1688,7 +1688,8 @@ function renderSalHist(){
   <h3 class="shh">${tl('Gehalt ab einem Monat (Einstieg oder Erhöhung)','Pay from a month (start or raise)')}</h3>
   <div class="wi-row"><label for="shDate">${tl('Gilt ab Monat','Applies from month')}</label><input type="month" id="shDate" max="${ym}" value="${ym}"></div>
   <div class="wi-row" style="margin-top:10px"><label for="shGross">${tl('Brutto pro Monat (€)','Gross per month (€)')}</label><input id="shGross" inputmode="decimal" placeholder="0"></div>
-  <div class="wi-row" style="margin-top:10px"><label for="shNet">${tl('Netto pro Monat (€)','Net per month (€)')}</label><input id="shNet" inputmode="decimal" placeholder="0"></div>
+  <div class="wi-row" style="margin-top:10px"><label for="shNet">${tl('Netto pro Monat (€), optional','Net per month (€), optional')}</label><input id="shNet" inputmode="decimal" placeholder="${tl('wird aus dem Brutto berechnet','calculated from gross')}"></div>
+  <p class="help" style="margin:6px 0 0">${tl('Ohne Netto rechnet Fin-Boy mit deinen Angaben aus dem Brutto-Netto-Rechner (Steuerklasse, Kasse und so weiter) nach den aktuellen Regeln. Für frühere Jahre ist das nur eine Näherung.','Without net pay, Fin-Boy calculates it from the gross using your gross-to-net calculator settings (tax class, health fund and so on) under current rules. For earlier years that is only an approximation.')}</p>
   <div class="actions"><button class="btn" type="button" id="shAdd">${tl('Eintragen','Add entry')}</button><button class="btn alt" type="button" id="shFill">${tl('Aus Rechner übernehmen','Fill from calculator')}</button></div><div class="err" id="shErr" role="alert"></div>
   <h3 class="shh">${tl('Krankengeld-Phase','Sick-pay period')}</h3>
   <p class="help" style="margin:0 0 8px">${tl('Wenn die Krankenkasse statt des Gehalts gezahlt hat, meist weniger.','When the health insurer paid instead of your employer, usually less.')}</p>
@@ -1702,8 +1703,15 @@ function renderSalHist(){
     const err=document.getElementById('shErr');err.textContent='';if(!needSave())return;
     const d=document.getElementById('shDate').value,g=num(document.getElementById('shGross').value||'0'),n=num(document.getElementById('shNet').value);
     if(!/^\d{4}-\d\d$/.test(d)||d>ym){err.textContent=tl('Bitte wähle einen Monat bis heute.','Please choose a month up to today.');return}
-    if(!(n>0)||isNaN(g)||g<0){err.textContent=tl('Bitte gib mindestens das Netto ein.','Please enter at least the net pay.');return}
-    U=load();U.salaryLog=U.salaryLog.filter(x=>x.date!==d);U.salaryLog.push({date:d,gross:g,net:n});U.salaryLog.sort((a,b)=>a.date<b.date?-1:1);save();toast(tl('Eingetragen','Added'));showSalHist();
+    if(isNaN(g)||g<0||(!(g>0)&&!(n>0))){err.textContent=tl('Bitte gib mindestens das Brutto ein.','Please enter at least the gross pay.');return}
+    let net=n;
+    if(!(net>0)){
+      const t0={...TAXDEF,...(U.tax||{})};
+      if(t0.mode!=='angestellt'&&t0.mode!=='beamter'){err.textContent=tl('Für diese Beschäftigungsart bitte das Netto eintragen.','For this type of employment please enter the net pay.');return}
+      net=Math.round(calcTax({...t0,gross:g,period:'month',salaries:12,bonus:0}).net/12*100)/100;
+      if(!(net>0)){err.textContent=tl('Das Netto konnte nicht berechnet werden.','Could not calculate the net pay.');return}
+    }
+    U=load();U.salaryLog=U.salaryLog.filter(x=>x.date!==d);U.salaryLog.push({date:d,gross:g,net});U.salaryLog.sort((a,b)=>a.date<b.date?-1:1);save();toast(tl('Eingetragen','Added'));showSalHist();
   });
   document.getElementById('kgAdd').addEventListener('click',()=>{
     const err=document.getElementById('kgErr');err.textContent='';if(!needSave())return;
