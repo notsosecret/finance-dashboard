@@ -313,6 +313,8 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
       <div class="actions"><button class="btn" type="button" id="logAdd">Eintragen</button><button class="btn alt" type="button" id="logFill">Aktuellen Wert übernehmen</button></div>
       <div class="loglist" id="logList"></div>
     </div>
+    <div class="sec"><h2>Ereignisse</h2></div>
+    <div class="card" id="evCard"></div>
     <div class="sec"><h2>Jahres-Check-up</h2></div>
     <div class="card"><p>Einmal im Jahr alle Werte auf den aktuellen Stand bringen. Das dauert eine Minute und hält den Plan ehrlich.</p><div class="actions"><a class="btn" href="#checkup">Check-up starten</a></div></div>
     <div class="sec"><h2>Erhöhung durch Wertsteigerung</h2></div>
@@ -340,6 +342,8 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <details class="adv"><summary><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Erweiterte Einstellungen</summary><div class="stats" data-fields="calculation"></div></details>
     <div class="sec"><h2>Rente und Steuern</h2></div>
     <div class="card" id="pnCard"></div>
+    <div class="sec"><h2>Paarmodus</h2></div>
+    <div class="card" id="ptCard"></div>
     <div class="sec"><h2>Daten</h2></div>
     <div class="card">
       <p>Alle Eingaben bleiben nur in diesem Browser gespeichert. Mit einer Sicherung kannst du sie auf ein anderes Gerät mitnehmen oder in Dateien/iCloud ablegen.</p><p class="help" id="bkInfo" style="margin-top:8px"></p>
@@ -371,7 +375,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 2.9 · Stand 18.12.2026 04:08</p>
+  <p id="ver">Version 3.0 · Stand 18.12.2026 04:11</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -392,7 +396,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
    RecommendationService.php und FieldService.php der alten App.
    ========================================================================= */
 const KEY='finboy';
-const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null,pension:null,wtax:null};
+const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null,pension:null,wtax:null,events:[],partner:null};
 const TYPES={stocks:{label:'Aktien',rate:8},commodities:{label:'Rohstoffe',rate:3},bonds:{label:'Anleihen',rate:2},cash:{label:'Geld',rate:0},property:{label:'Immobilie',rate:2},debt:{label:'Kredit / Schulden',rate:3.5}};
 const OPP_RATE=8; // Rendite, mit der Bargeld als Opportunität verglichen wird
 
@@ -403,6 +407,8 @@ function load(){
   u.expenses=(Array.isArray(u.expenses)?u.expenses:[]).filter(x=>x&&isFinite(+x.amount)).slice(0,30).map(x=>({name:String(x.name||'').slice(0,40),amount:Math.max(0,+x.amount)}));
   u.pension=(u.pension&&+u.pension.amount>0&&+u.pension.age>=40&&+u.pension.age<=80)?{amount:+u.pension.amount,age:Math.round(+u.pension.age)}:null;
   u.wtax=(u.wtax&&typeof u.wtax==='object')?{on:!!u.wtax.on,gs:Math.min(100,Math.max(0,+u.wtax.gs||0)),tf:+u.wtax.tf===30?30:0,pb:+u.wtax.pb===2000?2000:1000}:null;
+  u.events=(Array.isArray(u.events)?u.events:[]).filter(x=>x&&isFinite(+x.amount)&&+x.year>=2000&&+x.year<=2300).slice(0,12).map(x=>({id:String(x.id||Math.random().toString(36).slice(2,8)),name:String(x.name||'').slice(0,30),kind:x.kind==='sav'?'sav':'once',year:Math.round(+x.year),amount:+x.amount,years:Math.max(1,Math.min(60,Math.round(+x.years)||1))}));
+  u.partner=(u.partner&&typeof u.partner==='object'&&u.partner.on)?{on:true,name:String(u.partner.name||'').slice(0,30),salary:Math.max(0,+u.partner.salary||0),savings:Math.max(0,+u.partner.savings||0)}:null;
   u.checkup=/^\d{4}-\d\d-\d\d$/.test(u.checkup)?u.checkup:null;
   u.age=(+u.age>=16&&+u.age<=110)?Math.round(+u.age):null;
   u.assets=Array.isArray(u.assets)?u.assets.map(normAsset).filter(Boolean):[];
@@ -510,7 +516,7 @@ const D={
 'Bitte gib gültige Zahlen ein.':'Please enter valid numbers.','Bitte wähle ein Datum.':'Please choose a date.','Bitte gib eine gültige Zahl ein.':'Please enter a valid number.','Der Wert muss größer oder gleich 0 sein.':'The value must be 0 or greater.','Der Wert muss größer als 0 sein.':'The value must be greater than 0.',
 'Ausblenden':'Hide','Im Diagramm':'Show on chart','Eintrag löschen':'Delete entry','Szenario löschen':'Delete scenario','Fin-Boy Sicherung':'Fin-Boy backup','Ersteinrichtung · Fin-Boy':'Setup · Fin-Boy'
 };
-Object.assign(D,{'Rente und Steuern':'Pension and taxes','Immobilie':'Property','Kredit / Schulden':'Loan / debt','Monatliche Ausgaben':'Monthly expenses','Jahres-Check-up':'Yearly check-up','Check-up starten':'Start check-up','Deine erfassten Ausgaben':'Your tracked expenses',
+Object.assign(D,{'Ereignisse':'Events','Paarmodus':'Couples mode','Rente und Steuern':'Pension and taxes','Immobilie':'Property','Kredit / Schulden':'Loan / debt','Monatliche Ausgaben':'Monthly expenses','Jahres-Check-up':'Yearly check-up','Check-up starten':'Start check-up','Deine erfassten Ausgaben':'Your tracked expenses',
 'Einmal im Jahr alle Werte auf den aktuellen Stand bringen. Das dauert eine Minute und hält den Plan ehrlich.':'Once a year, bring all values up to date. It takes a minute and keeps the plan honest.',
 'Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.':'Enter the outstanding amount as a positive number. The return here is the interest rate, and a share of your savings acts as repayment.'});
 const P=[
@@ -598,16 +604,24 @@ function weightedGrowthFor(key,excludeCash=false,overrideCash=false){
   return den>0?num/den:0;
 }
 const weightedGrowth=()=>weightedGrowthFor('value');
-const totalMonthlySavings=()=>U.assets.reduce((s,a)=>s+a.savingsRateAllocation/100*U.savingsRate,0);
+const SAV=()=>(+U.savingsRate||0)+(U.partner&&U.partner.on?+U.partner.savings||0:0);
+const HSAL=()=>(+U.salary||0)+(U.partner&&U.partner.on?+U.partner.salary||0:0);
+/* Ereignisse: Schritt j = j Jahre ab jetzt */
+function evAt(j){
+  const Y=new Date().getFullYear()+j;let ds=0,once=0;
+  for(const e of U.events||[]){if(e.kind==='once'){if(e.year===Y)once+=e.amount}else if(Y>=e.year&&Y<e.year+e.years)ds+=e.amount*12}
+  return{ds,once};
+}
+const totalMonthlySavings=()=>U.assets.reduce((s,a)=>s+a.savingsRateAllocation/100*SAV(),0);
 const opportunityCosts=(div=1)=>cashValue()*(OPP_RATE/100/div);
 const assetsForCalc=(overrideCash=false)=>U.assets.map(a=>({value:a.value,rate:growthOf(a,overrideCash),alloc:a.savingsRateAllocation}));
 
 /* ---------- Rechenlogik (Calculator) ---------- */
 const growthRate=()=>weightedGrowth()/100;
 const modifier=()=>(+U.salaryAdjustmentRate)-(+U.inflationAdjustmentRate);
-function updateAssetsForYear(list){
-  const m=modifier();
-  for(const a of list){a.value=a.value*(1+(m+a.rate)/100);a.value+=U.savingsRate*12*a.alloc/100}
+function updateAssetsForYear(list,j=0){
+  const m=modifier(),ev=j?evAt(j):{ds:0,once:0},S=Math.max(0,SAV()*12+ev.ds);
+  for(const a of list){a.value=a.value*(1+(m+a.rate)/100);a.value+=(S+ev.once)*a.alloc/100}
 }
 const total=list=>list.reduce((s,a)=>s+a.value,0);
 const dataCache=new Map();
@@ -647,14 +661,14 @@ function computeChartData(desired,extra=0){
   if(!monthly&&(1+growthRate())<=(1+U.inflationAdjustmentRate/100))return d;
   const list=assetsForCalc();let years=0,cur=0;const m=modifier();
   while(cur<goalAt(des,years)){
-    updateAssetsForYear(list);cur=total(list);years++;
+    updateAssetsForYear(list,years+1);cur=total(list);years++;
     d.total.push(cur);
     d.savings.push(start+monthly*Math.pow(1+m/100,years)*12*years);
     d.labels.push(year+years);
     if(years>999)break;
   }
   if(years<=999)for(let e=0;e<extra;e++){
-    updateAssetsForYear(list);years++;
+    updateAssetsForYear(list,years+1);years++;
     d.total.push(total(list));
     d.savings.push(start+monthly*Math.pow(1+m/100,years)*12*years);
     d.labels.push(year+years);
@@ -668,11 +682,11 @@ function progress(desired){
 const yearsToGoal=()=>chartData().labels.length-timeSinceStart()-1;
 function endAmountForYears(years,overrideCash=false){
   const list=assetsForCalc(overrideCash);let cur=0;
-  for(let y=1;y<=years;y++){updateAssetsForYear(list);cur=total(list)}
+  for(let y=1;y<=years;y++){updateAssetsForYear(list,y);cur=total(list)}
   return cur;
 }
 const opportunityCostsForYears=(y=1)=>endAmountForYears(y,true)-endAmountForYears(y);
-function assetIncrease(div=1,idle=false){return assetsValue()*growthRate()/div+(idle?0:U.savingsRate*12/div)}
+function assetIncrease(div=1,idle=false){return assetsValue()*growthRate()/div+(idle?0:SAV()*12/div)}
 const deltaAssetIncrease=(div=1,idle=false)=>assetIncrease(div,idle)*growthRate()/div;
 const incomeNotInflationAdjusted=(income,years)=>income*Math.pow(1+U.inflationAdjustmentRate/100,years);
 
@@ -683,7 +697,7 @@ const RECS={
   desiredIncomeNotSet:{type:2,form:'desiredIncome',yes:'Gewünschtes Einkommen ist nicht gesetzt',no:'Gewünschtes Einkommen ist gesetzt',test:()=>!U.desiredIncome},
   assetsNotSet:{type:2,form:'assets',yes:'Vermögenswerte sind nicht gesetzt',no:'Vermögenswerte sind gesetzt',test:()=>U.assets.length===0},
   salaryTooLow:{type:1,form:'salary',yes:'Gehalt ist zu niedrig (< 1500 €)',no:'Gehalt ist ausreichend (> 1500 €)',test:()=>!!U.salary&&U.salary<=1500},
-  savingsRateTooLow:{type:1,form:'savingsRate',yes:'Die Sparrate ist zu niedrig im Vergleich zu deinem Gehalt (< 20%)',no:'Die Sparrate ist ein angemessener Wert im Vergleich zu deinem Gehalt (> 20%)',test:()=>!!U.salary&&!!U.savingsRate&&U.savingsRate/U.salary<=0.2},
+  savingsRateTooLow:{type:1,form:'savingsRate',yes:'Die Sparrate ist zu niedrig im Vergleich zu deinem Gehalt (< 20%)',no:'Die Sparrate ist ein angemessener Wert im Vergleich zu deinem Gehalt (> 20%)',test:()=>!!HSAL()&&!!SAV()&&SAV()/HSAL()<=0.2},
   yearsToGoalTooHigh:{type:1,form:'desiredIncome',yes:'Es dauert zu lange dein Ziel zu erreichen (> 50 Jahre)',no:'Die Zeit bis zum Ziel ist nicht zu hoch (< 50 Jahre)',test:()=>yearsToGoal()>=50},
   opportunityCostsTooHigh:{type:1,form:'assets',yes:'Die Opportunitätskosten sind höher als 10.000 € oder 15% der Endsumme',no:'Die Opportunitätskosten sind nicht zu hoch',test:()=>{
     const y=yearsToGoal(),w=endAmountForYears(y);if(!w)return false;
@@ -868,12 +882,12 @@ function mcRun(v0,W,rr,sig,bands){
 }
 function mcSafeW(v0,rr,sig,target=.9){let lo=0,hi=v0*.3;for(let i=0;i<14;i++){const mid=(lo+hi)/2;if(mcRun(v0,mid,rr,sig,false).succ>=target)lo=mid;else hi=mid}return lo}
 function mcAccum(sig,goal){
-  const Z=mcZ(),m=modifier(),S=U.savingsRate*12,A=U.assets.map(a=>({v:a.value,r:growthOf(a),s:S*a.savingsRateAllocation/100})),res=new Float64Array(MCN);
+  const Z=mcZ(),m=modifier(),A=U.assets.map(a=>({v:a.value,r:growthOf(a),al:a.savingsRateAllocation/100})),res=new Float64Array(MCN),EVS=Array.from({length:60},(_,k)=>{const e=evAt(k+1);return{s:Math.max(0,SAV()*12+e.ds),once:e.once}});
   for(let p=0;p<MCN;p++){
     const v=A.map(a=>a.v);res[p]=Infinity;
     for(let t=1;t<=60;t++){
-      const z=Z[p*100+t-1];let tot=0;
-      for(let i=0;i<A.length;i++){v[i]=v[i]*Math.max(0,1+(m+A[i].r+sig*z)/100)+A[i].s;tot+=v[i]}
+      const z=Z[p*100+t-1],S=EVS[t-1];let tot=0;
+      for(let i=0;i<A.length;i++){v[i]=v[i]*Math.max(0,1+(m+A[i].r+sig*z)/100)+(S.s+S.once)*A[i].al;tot+=v[i]}
       if(tot>=goal){res[p]=t;break}
     }
   }
@@ -1033,7 +1047,8 @@ function renderChartRaw(){
   const H=scr.clientHeight;
   svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${totW} ${H}`);
   const ih=H-T-B;
-  C={d,n,gi,ms,act,ex,W,H,L,R,T,B,iwV,ppy,totW,ih,goalRaw:goal0,x:i=>L+ppy*i,VS:vis(),y:null};
+  const evm=(U.events||[]).map(e=>({i:e.year-d.labels[0],name:e.name||(e.kind==='sav'?tl('Sparrate','Savings'):tl('Ereignis','Event'))})).filter(e=>e.i>0&&e.i<n);
+  C={evm,d,n,gi,ms,act,ex,W,H,L,R,T,B,iwV,ppy,totW,ih,goalRaw:goal0,x:i=>L+ppy*i,VS:vis(),y:null};
   svg.setAttribute('aria-label',`Vermögen von ${nf(d.total[0],0)} € im Jahr ${d.labels[0]} auf ${nf(d.total[n-1],0)} € im Jahr ${d.labels[n-1]}`);
   const lg=(k,key,name)=>`<button type="button" class="lg${hid.has(k)?' off':''}" data-k="${k}" aria-pressed="${!hid.has(k)}">${key}${name}</button>`;
   const goalShown=goal0&&goal0<=Math.max(1,...d.total)*3;
@@ -1061,6 +1076,7 @@ function drawChart(){
   for(const s of VS)g+=`<path d="${path(d[s.k])}L${x(n-1).toFixed(1)} ${y(0)}L${x(0).toFixed(1)} ${y(0)}Z" fill="${s.c}" fill-opacity=".10"/>`;
   if(goal){const gy=y(goal);g+=`<line class="ref" x1="${L}" x2="${totW-R}" y1="${gy}" y2="${gy}"/><text x="${sl+L+4}" y="${gy-6}" style="fill:var(--text);font-weight:600">Ziel ${shortNum(goal)} €</text>`}
   if(gi>0&&gi<n-1){const gx=x(gi);g+=`<line class="ref" x1="${gx}" x2="${gx}" y1="${T}" y2="${T+ih}"/><text x="${gx-5}" y="${T+12}" text-anchor="end" style="fill:var(--text);font-weight:600">Ziel erreicht ${d.labels[gi]}</text>`}
+  for(const e of c.evm){const ex=x(e.i);g+=`<line x1="${ex}" x2="${ex}" y1="${T}" y2="${T+ih}" stroke="var(--text2)" stroke-opacity=".5" stroke-dasharray="2 4"/><text x="${ex+4}" y="${T+ih-6}" style="fill:var(--text2);font-size:10px">${esc(e.name)}</text>`}
   for(const s of VS)g+=`<path class="ln" d="${path(d[s.k])}" stroke="${s.c}"/>`;
   for(const e of EX)g+=`<path class="ln" style="stroke-width:1.6" stroke="var(--text2)" stroke-dasharray="${e.dash}" d="${path(e.vals)}"/>`;
   if(!hid.has('actual')&&c.act.length){g+=`<path class="ln" style="stroke-width:1.2" stroke="var(--text)" stroke-opacity=".55" d="${c.act.map((a,k)=>(k?'L':'M')+x(a.i).toFixed(1)+' '+y(a.v).toFixed(1)).join('')}"/>`;for(const a of c.act)g+=`<circle cx="${x(a.i)}" cy="${y(a.v)}" r="3.5" fill="var(--text)" stroke="var(--surface)" stroke-width="1.5"><title>${a.date}: ${nf(a.v,0)} €</title></circle>`}
@@ -1138,7 +1154,7 @@ function renderForm(name,wizardStep){
   const first=form.querySelector('#fin');if(first&&!wiz)setTimeout(()=>first.focus({preventScroll:true}),0);
 }
 function renderPresets(){
-  const s=+U.salary||0,sr=+U.savingsRate||0;
+  const s=HSAL(),sr=SAV();
   let p=[['Medianeinkommen',2400],['Durchschnittseinkommen',2700],['Barista FIRE',1500],['Lean FIRE',2000],['Fat FIRE',7500]];
   if(s)p=p.concat([['Teilzeit Kompensierung (80%)',Math.round(s-partNet(.8))],['Teilzeit Kompensierung (60%)',Math.round(s-partNet(.6))],['Dein aktuelles Gehalt',Math.round(s)],['Deine aktuellen Ausgaben',Math.round(s-sr)]]);
   const ex=expTotal();if(ex>0)p.push(['Deine erfassten Ausgaben',Math.round(ex)]);
@@ -1217,7 +1233,7 @@ function persistExp(){U=load();U.expenses=EXR.filter(x=>x.amount>0).map(x=>({nam
 function sumExp(){
   const t=EXR.reduce((s,x)=>s+(+x.amount||0),0),el=document.getElementById('exSum');
   if(!t){el.innerHTML='';return}
-  const s=+U.salary||0,pct=s>0?Math.round(t/s*100):null,goal=goalAt(t,0);
+  const s=HSAL(),pct=s>0?Math.round(t/s*100):null,goal=goalAt(t,0);
   el.innerHTML=`<div class="exsum"><b>${nf(t,0)} €</b> ${tl('pro Monat','per month')}${pct!==null?` · ${tl(`${pct} % deines Nettogehalts`,`${pct}% of your net pay`)}`:''}</div><p class="help">${tl(`Mit ${nf(t,0)} € pro Monat brauchst du bei ${nf(+U.safeWithdrawalRate||3.5,1)} % Entnahmerate ein Vermögen von etwa <b>${nf(goal,0)} €</b>.`,`At €${nf(t,0)} per month and a ${nf(+U.safeWithdrawalRate||3.5,1)}% withdrawal rate you need roughly <b>€${nf(goal,0)}</b> in assets.`)}</p><div class="actions"><button class="btn" type="button" id="exUse">${tl('Als Wunscheinkommen übernehmen','Use as desired income')}</button><button class="btn alt" type="button" id="exUse10">${tl('Mit 10 % Puffer übernehmen','Use with 10% buffer')}</button></div>`;
   const use=f=>{if(!needSave())return;U=load();U.desiredIncome=Math.round(t*f);save();toast(tl('Wunscheinkommen aktualisiert','Desired income updated'))};
   document.getElementById('exUse').addEventListener('click',()=>use(1));
@@ -1262,6 +1278,54 @@ function sumPension(){
   if(U.wtax&&U.wtax.on){const gm=wtGross(d*12)/12;t+=`<br><span class="help">${tl(`Für ${nf(d,0)} € netto entnimmst du etwa ${nf(gm,0)} € brutto pro Monat.`,`For €${nf(d,0)} net you withdraw roughly €${nf(gm,0)} gross per month.`)}</span>`}
   if(Math.abs(g-plain0)>1)t+=`<br><span class="help">${tl(`Ohne Rente und Steuern wären es ${nf(plain0,0)} €.`,`Without pension and taxes it would be €${nf(plain0,0)}.`)}</span>`;
   el.innerHTML=t;
+}
+
+/* ---------- Ereignisse ---------- */
+function renderEvents(){
+  const el=document.getElementById('evCard'),yr=new Date().getFullYear();
+  const desc=e=>e.kind==='sav'?tl(`Sparrate ${e.amount>0?'+':''}${nf(e.amount,0)} € pro Monat, ${e.years} ${e.years===1?'Jahr':'Jahre'} ab ${e.year}`,`Savings ${e.amount>0?'+':'−'}€${nf(Math.abs(e.amount),0)} per month for ${e.years} ${e.years===1?'year':'years'} from ${e.year}`):tl(`${e.amount>0?'+':''}${nf(e.amount,0)} € einmalig in ${e.year}`,`${e.amount>0?'+':'−'}€${nf(Math.abs(e.amount),0)} one-off in ${e.year}`);
+  el.innerHTML=`<p>${tl('Plane Einschnitte ein: Erbe, Hauskauf, Auszeit oder eine Phase mit anderer Sparrate. Sie erscheinen als gepunktete Linien im Diagramm.','Plan for big changes: an inheritance, buying a house, a career break or a phase with a different savings rate. They show up as dotted lines in the chart.')}</p>
+  <div class="evlist">${(U.events||[]).map(e=>`<div class="logrow"><span class="d">${esc(e.name||'–')}</span><span>${desc(e)}</span><button class="btn alt sm" type="button" data-evdel="${esc(e.id)}" aria-label="${tl('Löschen','Delete')}">×</button></div>`).join('')}</div>
+  <div class="wi-row" style="margin-top:14px"><label for="evName">${tl('Name','Name')}</label><input id="evName" maxlength="30" placeholder="${tl('z. B. Sabbatical','e.g. Sabbatical')}"></div>
+  <div class="wi-row" style="margin-top:12px"><label for="evKind">${tl('Art','Type')}</label><select id="evKind"><option value="in">${tl('Einmalige Einnahme (z. B. Erbe)','One-off income (e.g. inheritance)')}</option><option value="out">${tl('Einmalige Ausgabe (z. B. Hauskauf)','One-off expense (e.g. house)')}</option><option value="sav">${tl('Sparrate ändern (pro Monat)','Change savings (per month)')}</option></select></div>
+  <div class="wi-row" style="margin-top:12px"><label for="evYear">${tl('Jahr','Year')}</label><input id="evYear" type="number" inputmode="numeric" min="${yr+1}" max="${yr+80}" placeholder="${yr+5}"></div>
+  <div class="wi-row" style="margin-top:12px"><label for="evAmt" id="evAmtL">${tl('Betrag (€)','Amount (€)')}</label><input id="evAmt" inputmode="decimal" placeholder="0"></div>
+  <div class="wi-row" style="margin-top:12px" id="evYrsW" hidden><label for="evYrs">${tl('Dauer (Jahre)','Duration (years)')}</label><input id="evYrs" type="number" inputmode="numeric" min="1" max="60" value="1"></div>
+  <p class="help" id="evHint" hidden>${tl('Negativ eingeben, wenn du weniger sparst, z. B. −900 für eine Pause.','Enter a negative number if you save less, e.g. −900 for a break.')}</p>
+  <div class="err" id="evErr" role="alert"></div><div class="actions"><button class="btn" type="button" id="evAdd">${tl('Ereignis hinzufügen','Add event')}</button></div>`;
+  const kind=document.getElementById('evKind'),sync=()=>{const sv=kind.value==='sav';document.getElementById('evYrsW').hidden=!sv;document.getElementById('evHint').hidden=!sv};kind.addEventListener('change',sync);
+  document.getElementById('evAdd').addEventListener('click',()=>{
+    const err=document.getElementById('evErr');err.textContent='';
+    if(!needSave())return;
+    const k=kind.value,year=Math.round(+document.getElementById('evYear').value),a=num(document.getElementById('evAmt').value),yrs=Math.round(+document.getElementById('evYrs').value)||1;
+    if(!(year>yr&&year<=yr+80)){err.textContent=tl(`Bitte wähle ein Jahr zwischen ${yr+1} und ${yr+80}.`,`Please choose a year between ${yr+1} and ${yr+80}.`);return}
+    if(isNaN(a)||a===0){err.textContent=tl('Bitte gib einen Betrag ein.','Please enter an amount.');return}
+    U=load();if(U.events.length>=12){err.textContent=tl('Maximal 12 Ereignisse.','At most 12 events.');return}
+    U.events.push({id:Date.now().toString(36),name:document.getElementById('evName').value.trim().slice(0,30)||(k==='sav'?tl('Sparrate','Savings'):k==='in'?tl('Einnahme','Income'):tl('Ausgabe','Expense')),kind:k==='sav'?'sav':'once',year,amount:k==='out'?-Math.abs(a):k==='in'?Math.abs(a):a,years:k==='sav'?yrs:1});
+    save();toast(tl('Ereignis hinzugefügt','Event added'));renderEvents();
+  });
+  el.querySelector('.evlist').addEventListener('click',e=>{const b=e.target.closest('[data-evdel]');if(!b||!needSave())return;U=load();U.events=U.events.filter(x=>x.id!==b.dataset.evdel);save();renderEvents()});
+}
+/* ---------- Paarmodus ---------- */
+function renderPartner(){
+  const el=document.getElementById('ptCard'),p=U.partner||{on:false,name:'',salary:'',savings:''};
+  el.innerHTML=`<p>${tl('Plant ihr gemeinsam? Dann zählen beide Gehälter und beide Sparraten, und das Wunscheinkommen gilt für den ganzen Haushalt. Die Vermögenswerte trägst du gemeinsam ein.','Planning together? Then both salaries and both savings rates count, and the desired income applies to the whole household. Enter your assets as a combined total.')}</p>
+  <label class="chk tx" style="margin-top:12px"><input type="checkbox" id="ptOn"${p.on?' checked':''}> <span>${tl('Gemeinsam mit Partner/in planen','Plan together with a partner')}</span></label>
+  <div id="ptBox"${p.on?'':' hidden'}>
+  <div class="wi-row" style="margin-top:12px"><label for="ptName">${tl('Name (optional)','Name (optional)')}</label><input id="ptName" maxlength="30" value="${esc(p.name)}"></div>
+  <div class="wi-row" style="margin-top:12px"><label for="ptSal">${tl('Nettogehalt Partner/in pro Monat (€)','Partner net salary per month (€)')}</label><input id="ptSal" inputmode="decimal" value="${deNum(p.salary)}" placeholder="0"></div>
+  <div class="wi-row" style="margin-top:12px"><label for="ptSav">${tl('Sparrate Partner/in pro Monat (€)','Partner savings per month (€)')}</label><input id="ptSav" inputmode="decimal" value="${deNum(p.savings)}" placeholder="0"></div></div>
+  <div class="exsum" id="ptSum"></div><div class="err" id="ptErr" role="alert"></div>`;
+  const sum=()=>{const e=document.getElementById('ptSum');if(!U.partner){e.innerHTML='';return}const h=HSAL(),sv=SAV();e.innerHTML=tl(`Haushalt: <b>${nf(h,0)} €</b> netto, <b>${nf(sv,0)} €</b> Sparrate${h>0?` (${Math.round(sv/h*100)} %)`:''}`,`Household: <b>€${nf(h,0)}</b> net, <b>€${nf(sv,0)}</b> savings${h>0?` (${Math.round(sv/h*100)}%)`:''}`)};
+  const upd=()=>{
+    const on=document.getElementById('ptOn').checked,sal=num(document.getElementById('ptSal').value||'0'),sv=num(document.getElementById('ptSav').value||'0');
+    document.getElementById('ptBox').hidden=!on;
+    if(on&&(isNaN(sal)||isNaN(sv)||sal<0||sv<0)){document.getElementById('ptErr').textContent=tl('Bitte gib gültige Beträge ein.','Please enter valid amounts.');return}
+    document.getElementById('ptErr').textContent='';
+    if(!needSave()){renderPartner();return}
+    U=load();U.partner=on?{on:true,name:document.getElementById('ptName').value.trim(),salary:sal,savings:sv}:null;save();sum();
+  };
+  el.querySelectorAll('input').forEach(i=>i.addEventListener('change',upd));sum();
 }
 /* ---------- Jahres-Check-up ---------- */
 function renderCheckup(){
@@ -1512,9 +1576,9 @@ function route(){
     show(p);document.title=tr(map[p])+' · Fin-Boy';
     renderStatus(el);renderFields(el);
     if(p==='overview'){renderOverview();setChartView(false)}
-    if(p==='assets')renderLog();
+    if(p==='assets'){renderLog();renderEvents()}
     if(p==='salary'){EXR=null;renderTax();renderExpenses()}
-    if(p==='profile')renderPension();
+    if(p==='profile'){renderPension();renderPartner()}
     if(p==='profile')document.getElementById('bkInfo').textContent=UI.backup?'Letzte Sicherung: '+new Date(UI.backup).toLocaleDateString(LOC):'Noch keine Sicherung erstellt.';
     if(p==='recommendations')renderRecs();
   }
