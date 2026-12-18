@@ -178,7 +178,7 @@ form .row{margin-bottom:8px}
     <form id="form" novalidate></form>
   </section>
 
-  <p id="ver">Version 1.2 · Stand 18.12.2026 02:36</p>
+  <p id="ver">Version 1.3 · Stand 18.12.2026 02:47</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -372,7 +372,7 @@ const FIELDS={
     if(y){const d=new Date();d.setFullYear(d.getFullYear()+y);const p=progress();c.push(
       {label:'Jahre bis Ziel',value:y,unit:'Jahre',tooltip:TIP.yearsToGoal},
       {label:'Datum bei Ziel',value:monthYear(d),tooltip:TIP.dateAtGoal},
-      {label:'Fortschritt',value:p===0?100:p,unit:'%',tooltip:TIP.progress})}
+      {label:'Fortschritt',value:p,unit:'%',tooltip:TIP.progress})}
     return c},
   calculation(){return[
     {label:'Gehaltserhöhung',href:'#edit/salaryAdjustmentRate',value:plain(U.salaryAdjustmentRate),unit:'%'},
