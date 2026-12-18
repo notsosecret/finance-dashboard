@@ -338,6 +338,8 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <div class="head"><h1>Profil</h1></div>
     <div class="stats" data-fields="config"></div>
     <details class="adv"><summary><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Erweiterte Einstellungen</summary><div class="stats" data-fields="calculation"></div></details>
+    <div class="sec"><h2>Rente und Steuern</h2></div>
+    <div class="card" id="pnCard"></div>
     <div class="sec"><h2>Daten</h2></div>
     <div class="card">
       <p>Alle Eingaben bleiben nur in diesem Browser gespeichert. Mit einer Sicherung kannst du sie auf ein anderes Gerät mitnehmen oder in Dateien/iCloud ablegen.</p><p class="help" id="bkInfo" style="margin-top:8px"></p>
@@ -369,7 +371,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 2.8 · Stand 18.12.2026 04:05</p>
+  <p id="ver">Version 2.9 · Stand 18.12.2026 04:08</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -390,7 +392,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
    RecommendationService.php und FieldService.php der alten App.
    ========================================================================= */
 const KEY='finboy';
-const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null};
+const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null,pension:null,wtax:null};
 const TYPES={stocks:{label:'Aktien',rate:8},commodities:{label:'Rohstoffe',rate:3},bonds:{label:'Anleihen',rate:2},cash:{label:'Geld',rate:0},property:{label:'Immobilie',rate:2},debt:{label:'Kredit / Schulden',rate:3.5}};
 const OPP_RATE=8; // Rendite, mit der Bargeld als Opportunität verglichen wird
 
@@ -399,6 +401,8 @@ function load(){
   const u={...DEFAULTS,...d};
   u.tax=(u.tax&&typeof u.tax==='object')?u.tax:null;
   u.expenses=(Array.isArray(u.expenses)?u.expenses:[]).filter(x=>x&&isFinite(+x.amount)).slice(0,30).map(x=>({name:String(x.name||'').slice(0,40),amount:Math.max(0,+x.amount)}));
+  u.pension=(u.pension&&+u.pension.amount>0&&+u.pension.age>=40&&+u.pension.age<=80)?{amount:+u.pension.amount,age:Math.round(+u.pension.age)}:null;
+  u.wtax=(u.wtax&&typeof u.wtax==='object')?{on:!!u.wtax.on,gs:Math.min(100,Math.max(0,+u.wtax.gs||0)),tf:+u.wtax.tf===30?30:0,pb:+u.wtax.pb===2000?2000:1000}:null;
   u.checkup=/^\d{4}-\d\d-\d\d$/.test(u.checkup)?u.checkup:null;
   u.age=(+u.age>=16&&+u.age<=110)?Math.round(+u.age):null;
   u.assets=Array.isArray(u.assets)?u.assets.map(normAsset).filter(Boolean):[];
@@ -506,7 +510,7 @@ const D={
 'Bitte gib gültige Zahlen ein.':'Please enter valid numbers.','Bitte wähle ein Datum.':'Please choose a date.','Bitte gib eine gültige Zahl ein.':'Please enter a valid number.','Der Wert muss größer oder gleich 0 sein.':'The value must be 0 or greater.','Der Wert muss größer als 0 sein.':'The value must be greater than 0.',
 'Ausblenden':'Hide','Im Diagramm':'Show on chart','Eintrag löschen':'Delete entry','Szenario löschen':'Delete scenario','Fin-Boy Sicherung':'Fin-Boy backup','Ersteinrichtung · Fin-Boy':'Setup · Fin-Boy'
 };
-Object.assign(D,{'Immobilie':'Property','Kredit / Schulden':'Loan / debt','Monatliche Ausgaben':'Monthly expenses','Jahres-Check-up':'Yearly check-up','Check-up starten':'Start check-up','Deine erfassten Ausgaben':'Your tracked expenses',
+Object.assign(D,{'Rente und Steuern':'Pension and taxes','Immobilie':'Property','Kredit / Schulden':'Loan / debt','Monatliche Ausgaben':'Monthly expenses','Jahres-Check-up':'Yearly check-up','Check-up starten':'Start check-up','Deine erfassten Ausgaben':'Your tracked expenses',
 'Einmal im Jahr alle Werte auf den aktuellen Stand bringen. Das dauert eine Minute und hält den Plan ehrlich.':'Once a year, bring all values up to date. It takes a minute and keeps the plan honest.',
 'Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.':'Enter the outstanding amount as a positive number. The return here is the interest rate, and a share of your savings acts as repayment.'});
 const P=[
@@ -613,16 +617,36 @@ function chartData(desired,extra=0){
   if(dataCache.size>50)dataCache.clear();
   const d=computeChartData(desired,extra);dataCache.set(key,d);return d;
 }
+/* Entnahmesteuer: Netto-Jahresbetrag -> nötige Brutto-Entnahme (Abgeltungsteuer + Soli = 26,375 %, Pauschbetrag, Teilfreistellung) */
+const WT_R=.26375;
+function wtGross(net){
+  const w=U.wtax;if(!w||!w.on||!(net>0))return net;
+  const f=w.gs/100*(1-w.tf/100),g=(net-WT_R*w.pb)/(1-WT_R*f);
+  return g*f>w.pb?g:net;
+}
+function wtNet(g){const w=U.wtax;if(!w||!w.on)return g;return g-Math.max(0,g*(w.gs/100)*(1-w.tf/100)-w.pb)*WT_R}
+const realR=()=>Math.max(0,(1+growthRate())/(1+(+U.inflationAdjustmentRate||0)/100)-1);
+/* Nötiges Vermögen, wenn der Ruhestand in k Jahren beginnt (Rentenbrücke, Steuern) */
+function goalAt(desired,k=0){
+  if(!(desired>0))return 0;
+  const swr=+U.safeWithdrawalRate||3.5,p=U.pension,age=+U.age,need=n=>wtGross(n*12)*100/swr;
+  if(!p||!age)return need(desired);
+  const B=p.age-(age+k),after=need(Math.max(0,desired-p.amount));
+  if(B<=0)return after;
+  const r=realR(),W=wtGross(desired*12);
+  return W*(r>1e-9?(1-Math.pow(1+r,-B))/r:B)+after/Math.pow(1+r,B);
+}
+const goalAmt=(desired=U.desiredIncome)=>goalAt(desired,Math.max(0,chartData(desired).labels.length-timeSinceStart()-1));
 function computeChartData(desired,extra=0){
   const monthly=totalMonthlySavings();
-  const goal=(desired??U.desiredIncome)*12*100/(+U.safeWithdrawalRate||3.5);
+  const des=desired??U.desiredIncome;
   const start=assetsValue(),since=timeSinceStart(),year=new Date().getFullYear();
   const d={savings:[],total:[],labels:[]};
   for(let i=since;i>0;i--){const v=start-start/since*i;d.savings.push(v);d.total.push(v);d.labels.push(year-i)}
   d.savings.push(start);d.total.push(start);d.labels.push(year);
   if(!monthly&&(1+growthRate())<=(1+U.inflationAdjustmentRate/100))return d;
   const list=assetsForCalc();let years=0,cur=0;const m=modifier();
-  while(cur<goal){
+  while(cur<goalAt(des,years)){
     updateAssetsForYear(list);cur=total(list);years++;
     d.total.push(cur);
     d.savings.push(start+monthly*Math.pow(1+m/100,years)*12*years);
@@ -781,7 +805,7 @@ function renderFields(root){
 function renderHero(){
   const y=yearsToGoal(),t=document.getElementById('heroTitle'),s=document.getElementById('heroSub');
   if(!(U.desiredIncome>0)){t.textContent='Noch kein Ziel';s.innerHTML='<a href="#edit/desiredIncome" style="color:var(--accent-ink);font-weight:600">Wunscheinkommen festlegen</a>';return}
-  const goal=U.desiredIncome*12*100/(+U.safeWithdrawalRate||3.5);
+  const goal=goalAmt();
   if(y<=0){
     if(assetsValue()>=goal){t.textContent='Ziel erreicht';s.textContent=nf(U.desiredIncome,0)+' € pro Monat sind durch dein Vermögen gedeckt'}
     else{t.textContent='Ziel nicht erreichbar';s.textContent='Mit Sparrate und Rendite wächst dein Vermögen nicht bis zum Ziel.'}
@@ -793,14 +817,14 @@ function renderHero(){
 }
 function renderMs(){
   const el=document.getElementById('heroMs'),base=chartData(),since=timeSinceStart(),cur0=assetsValue();
-  const goal=U.desiredIncome>0?U.desiredIncome*12*100/(+U.safeWithdrawalRate||3.5):0;
+  const goal=goalAmt();
   const t=MS.find(v=>v>cur0&&(!goal||v<goal));
   const i=t?crossing(base.total,t,since):-1;
   if(i<0){el.textContent='';return}
   const y=Math.max(0,i-since),yy=Math.ceil(y);
   el.textContent='Nächster Meilenstein: '+nf(t,0)+' € '+(y<1?'in weniger als einem Jahr':'in ca. '+yy+(yy===1?' Jahr':' Jahren')+' ('+(new Date().getFullYear()+yy)+')');
 }
-const yrsText=y=>y>0?tl('in '+y+(y===1?' Jahr':' Jahren'),'in '+yp(y)):(assetsValue()>=U.desiredIncome*12*100/(+U.safeWithdrawalRate||3.5)?tl('sofort erreicht','reached already'):tl('nicht erreichbar','not reachable'));
+const yrsText=y=>y>0?tl('in '+y+(y===1?' Jahr':' Jahren'),'in '+yp(y)):(assetsValue()>=goalAt(U.desiredIncome,0)?tl('sofort erreicht','reached already'):tl('nicht erreichbar','not reachable'));
 function renderWI(){
   const sav=document.getElementById('wiSav'),ret=document.getElementById('wiRet');
   sav.max=Math.max(500,Math.ceil(U.savingsRate*2/100)*100);
@@ -829,12 +853,12 @@ function mcSigma(){
   return d>0?Math.round(n/d):12;
 }
 function mcRun(v0,W,rr,sig,bands){
-  const Z=mcZ(),G=1+rr/100,sg=sig/100,sl=sg>0?Math.sqrt(Math.log(1+sg*sg/(G*G))):0,ml=Math.log(G)-sl*sl/2,H=WDH;
+  const Z=mcZ(),G=1+rr/100,sg=sig/100,sl=sg>0?Math.sqrt(Math.log(1+sg*sg/(G*G))):0,ml=Math.log(G)-sl*sl/2,H=WDH,Aw=Array.isArray(W);
   const cols=bands?Array.from({length:H+1},()=>new Float64Array(MCN)):null;let ok=0;
   for(let p=0;p<MCN;p++){
     let v=v0,dead=false;if(cols)cols[0][p]=v0;
     for(let k=1;k<=H;k++){
-      if(!dead){v=v*(sl?Math.exp(ml+sl*Z[p*100+k-1]):G)-W;if(v<=0){v=0;dead=true}}
+      if(!dead){v=v*(sl?Math.exp(ml+sl*Z[p*100+k-1]):G)-(Aw?W[k-1]:W);if(v<=0){v=0;dead=true}}
       if(cols)cols[k][p]=v;
     }
     if(!dead)ok++;
@@ -855,7 +879,7 @@ function mcAccum(sig,goal){
   }
   res.sort();return res;
 }
-const goalAmount=()=>U.desiredIncome>0?U.desiredIncome*12*100/(+U.safeWithdrawalRate||3.5):0;
+const goalAmount=()=>goalAmt();
 function renderMC(){
   const el=document.getElementById('mc'),goal=goalAmount(),y0=yearsToGoal();
   if(!goal||y0<=0){el.hidden=true;return}
@@ -876,13 +900,14 @@ function renderWithdrawal(){
   if(!goal||base.total[n0-1]<goal||n0<2){el.hidden=true;return}
   el.hidden=false;
   const infl=(+U.inflationAdjustmentRate||0)/100,rr0=Math.round(((1+growthRate())/(1+infl)-1)*200)/2;
-  const rr=WDr===null?Math.max(-2,Math.min(8,rr0)):WDr,W=U.desiredIncome*12,sig=mcSigma();
+  const rr=WDr===null?Math.max(-2,Math.min(8,rr0)):WDr,sig=mcSigma(),yr0=new Date().getFullYear()+yearsToGoal();
+  const ra=(+U.age||0)+yearsToGoal(),pn=U.pension,W=Array.from({length:WDH},(_,k)=>wtGross(12*(pn&&U.age&&ra+k>=pn.age?Math.max(0,U.desiredIncome-pn.amount):U.desiredIncome)));
   document.getElementById('wdRet').value=rr;document.getElementById('wdRetV').textContent=nf(rr,1)+' %';
   const v0=base.total[n0-1],yr=new Date().getFullYear()+yearsToGoal();
-  let v=v0,dep=-1;for(let k=1;k<=WDH;k++){v=v*(1+rr/100)-W;if(v<=0){v=0;dep=k;break}}
+  let v=v0,dep=-1;for(let k=1;k<=WDH;k++){v=v*(1+rr/100)-W[k-1];if(v<=0){v=0;dep=k;break}}
   const mc=mcRun(v0,W,rr,sig,true),pct=Math.round(mc.succ*100),lvl=pct>=90?0:pct>=75?1:2,icon=[I.ok,I.warn,I.bad][lvl];
   document.getElementById('wdText').innerHTML=tl('Ab '+yr+' entnimmst du <b>'+nf(U.desiredIncome,0)+' € pro Monat</b>. '+(dep>0?'Ohne Schwankungen reicht das Vermögen ca. <b>'+dep+' Jahre</b> (bis '+(yr+dep)+').':'Ohne Schwankungen reicht das Vermögen mindestens <b>'+WDH+' Jahre</b>.'),'From '+yr+' you withdraw <b>€'+nf(U.desiredIncome,0)+' per month</b>. '+(dep>0?'Without volatility your assets last about <b>'+yp(dep)+'</b> (until '+(yr+dep)+').':'Without volatility your assets last at least <b>'+WDH+' years</b>.'));
-  const b=mc.bands,worst=b.findIndex((x,k)=>k>0&&x[0]<=0),safe=mcSafeW(v0,rr,sig)/12;
+  const b=mc.bands,worst=b.findIndex((x,k)=>k>0&&x[0]<=0),safe=wtNet(mcSafeW(v0,rr,sig))/12;
   document.getElementById('wdRisk').innerHTML=`<span class="chip l${lvl}">${icon}<span>${pct} % Erfolgsquote</span></span><span class="wdr">${tl(`In ${nf(pct,0)} von 100 Simulationen reicht das Geld ${WDH} Jahre.${worst>0?' Im schlechtesten Zehntel ist es nach ca. <b>'+worst+' Jahren</b> weg.':''} Für 90 % Sicherheit wären etwa <b>${nf(safe,0)} €</b> pro Monat drin.`,`In ${nf(pct,0)} of 100 simulations the money lasts ${WDH} years.${worst>0?' In the worst tenth it runs out after about <b>'+worst+' years</b>.':''} For 90% certainty you could withdraw about <b>€${nf(safe,0)}</b> per month.`)}</span>`;
   const cap=Math.max(v0*4,1),Y=x=>(66-Math.min(x,cap)/cap*60).toFixed(1),X=k=>(k/WDH*300).toFixed(1);
   const ks=[...Array(WDH+1).keys()],poly=(lo,hi)=>'M'+ks.map(k=>X(k)+' '+Y(b[k][hi])).join('L')+'L'+ks.slice().reverse().map(k=>X(k)+' '+Y(b[k][lo])).join('L')+'Z';
@@ -981,7 +1006,7 @@ function renderChartRaw(){
   const plot=document.getElementById('plot'),scr=document.getElementById('scr'),svg=scr.querySelector('svg');
   const W=plot.clientWidth;chartW=W;
   const base=chartData(),span=base.labels.length-1;
-  const goal0=U.desiredIncome>0?U.desiredIncome*12*100/(+U.safeWithdrawalRate||3.5):0;
+  const goal0=goalAmt();
   const reached=goal0>0&&base.total[base.total.length-1]>=goal0&&base.labels.length>1;
   const extra=reached?Math.min(10,Math.max(3,Math.ceil(span*.25))):0;
   const defN=base.labels.length+extra;
@@ -1192,11 +1217,51 @@ function persistExp(){U=load();U.expenses=EXR.filter(x=>x.amount>0).map(x=>({nam
 function sumExp(){
   const t=EXR.reduce((s,x)=>s+(+x.amount||0),0),el=document.getElementById('exSum');
   if(!t){el.innerHTML='';return}
-  const s=+U.salary||0,pct=s>0?Math.round(t/s*100):null,goal=t*12*100/(+U.safeWithdrawalRate||3.5);
+  const s=+U.salary||0,pct=s>0?Math.round(t/s*100):null,goal=goalAt(t,0);
   el.innerHTML=`<div class="exsum"><b>${nf(t,0)} €</b> ${tl('pro Monat','per month')}${pct!==null?` · ${tl(`${pct} % deines Nettogehalts`,`${pct}% of your net pay`)}`:''}</div><p class="help">${tl(`Mit ${nf(t,0)} € pro Monat brauchst du bei ${nf(+U.safeWithdrawalRate||3.5,1)} % Entnahmerate ein Vermögen von etwa <b>${nf(goal,0)} €</b>.`,`At €${nf(t,0)} per month and a ${nf(+U.safeWithdrawalRate||3.5,1)}% withdrawal rate you need roughly <b>€${nf(goal,0)}</b> in assets.`)}</p><div class="actions"><button class="btn" type="button" id="exUse">${tl('Als Wunscheinkommen übernehmen','Use as desired income')}</button><button class="btn alt" type="button" id="exUse10">${tl('Mit 10 % Puffer übernehmen','Use with 10% buffer')}</button></div>`;
   const use=f=>{if(!needSave())return;U=load();U.desiredIncome=Math.round(t*f);save();toast(tl('Wunscheinkommen aktualisiert','Desired income updated'))};
   document.getElementById('exUse').addEventListener('click',()=>use(1));
   document.getElementById('exUse10').addEventListener('click',()=>use(1.1));
+}
+
+/* ---------- Rente und Entnahmesteuer ---------- */
+function renderPension(){
+  const el=document.getElementById('pnCard'),p=U.pension||{amount:'',age:67},w={on:false,gs:50,tf:30,pb:1000,...(U.wtax||{})};
+  const opt=(arr,c)=>arr.map(([v,l])=>`<option value="${v}"${+v===+c?' selected':''}>${l}</option>`).join('');
+  el.innerHTML=`<p>${tl('Die gesetzliche Rente verkürzt den Weg: Du überbrückst nur die Jahre bis zum Rentenbeginn und brauchst danach weniger Vermögen. Alle Beträge in heutiger Kaufkraft.','The state pension shortens the path: you only bridge the years until it starts and need less capital afterwards. All amounts in today\'s money.')}</p>
+  <div class="wi-row" style="margin-top:12px"><label for="pnAge">${tl('Dein Alter','Your age')}</label><input id="pnAge" type="number" inputmode="numeric" min="16" max="110" value="${U.age||''}" placeholder="32"></div>
+  <div class="wi-row" style="margin-top:12px"><label for="pnAmt">${tl('Erwartete Rente pro Monat (netto, €)','Expected pension per month (net, €)')}</label><input id="pnAmt" inputmode="decimal" value="${deNum(p.amount)}" placeholder="0"></div>
+  <div class="wi-row" style="margin-top:12px"><label for="pnFrom">${tl('Rentenbeginn (Alter)','Pension starts at age')}</label><input id="pnFrom" type="number" inputmode="numeric" min="40" max="80" value="${p.age}"></div>
+  <label class="chk tx" style="margin-top:16px"><input type="checkbox" id="wtOn"${w.on?' checked':''}> <span>${tl('Steuern bei der Entnahme berücksichtigen','Account for tax on withdrawals')}</span></label>
+  <div id="wtBox"${w.on?'':' hidden'}>
+  <div class="wi-row" style="margin-top:12px"><label for="wtGs">${tl('Gewinnanteil der Entnahme (%)','Share of each withdrawal that is gain (%)')}</label><input id="wtGs" inputmode="decimal" value="${deNum(w.gs)}"></div>
+  <div class="wi-row" style="margin-top:12px"><label for="wtTf">${tl('Teilfreistellung','Partial exemption')}</label><select id="wtTf">${opt([[30,tl('30 % (Aktienfonds / ETF)','30% (equity funds / ETFs)')],[0,tl('0 % (sonstige Anlagen)','0% (other assets)')]],w.tf)}</select></div>
+  <div class="wi-row" style="margin-top:12px"><label for="wtPb">${tl('Sparerpauschbetrag','Saver\'s allowance')}</label><select id="wtPb">${opt([[1000,tl('1.000 € (Einzelperson)','€1,000 (single)')],[2000,tl('2.000 € (Paar)','€2,000 (couple)')]],w.pb)}</select></div>
+  <p class="help">${tl('Abgeltungsteuer 25 % plus Solidaritätszuschlag, zusammen 26,375 %. Kirchensteuer ist nicht enthalten. Der Gewinnanteil sinkt in der Realität mit der Zeit, 50 % ist ein Mittelwert für lange Anlagedauern.','Flat tax of 25% plus solidarity surcharge, 26.375% in total. Church tax is not included. In reality the gain share changes over time; 50% is a rough average for long holding periods.')}</p></div>
+  <div class="exsum" id="pnSum"></div><div class="err" id="pnErr" role="alert"></div>`;
+  const upd=()=>{
+    const age=Math.round(+document.getElementById('pnAge').value)||null,amt=num(document.getElementById('pnAmt').value),from=Math.round(+document.getElementById('pnFrom').value);
+    document.getElementById('wtBox').hidden=!document.getElementById('wtOn').checked;
+    if(age!==null&&(age<16||age>110)){document.getElementById('pnErr').textContent=tl('Bitte gib ein Alter zwischen 16 und 110 ein.','Please enter an age between 16 and 110.');return}
+    if(amt>0&&!(from>=40&&from<=80)){document.getElementById('pnErr').textContent=tl('Der Rentenbeginn muss zwischen 40 und 80 liegen.','The pension start age must be between 40 and 80.');return}
+    document.getElementById('pnErr').textContent='';
+    if(!needSave()){renderPension();return}
+    U=load();U.age=age;U.pension=(amt>0&&age)?{amount:amt,age:from}:null;
+    U.wtax={on:document.getElementById('wtOn').checked,gs:Math.min(100,Math.max(0,num(document.getElementById('wtGs').value)||0)),tf:+document.getElementById('wtTf').value,pb:+document.getElementById('wtPb').value};
+    save();sumPension();
+  };
+  el.querySelectorAll('input,select').forEach(i=>i.addEventListener('change',upd));
+  sumPension();
+}
+function sumPension(){
+  const el=document.getElementById('pnSum'),d=+U.desiredIncome||0;if(!el)return;
+  if(!d){el.innerHTML='';return}
+  const g=goalAt(d,0),plain0=d*12*100/(+U.safeWithdrawalRate||3.5);
+  let t=tl(`Nötiges Vermögen: <b>${nf(g,0)} €</b>`,`Capital needed: <b>€${nf(g,0)}</b>`);
+  if(U.pension&&!U.age)t+='';
+  if(U.wtax&&U.wtax.on){const gm=wtGross(d*12)/12;t+=`<br><span class="help">${tl(`Für ${nf(d,0)} € netto entnimmst du etwa ${nf(gm,0)} € brutto pro Monat.`,`For €${nf(d,0)} net you withdraw roughly €${nf(gm,0)} gross per month.`)}</span>`}
+  if(Math.abs(g-plain0)>1)t+=`<br><span class="help">${tl(`Ohne Rente und Steuern wären es ${nf(plain0,0)} €.`,`Without pension and taxes it would be €${nf(plain0,0)}.`)}</span>`;
+  el.innerHTML=t;
 }
 /* ---------- Jahres-Check-up ---------- */
 function renderCheckup(){
@@ -1449,6 +1514,7 @@ function route(){
     if(p==='overview'){renderOverview();setChartView(false)}
     if(p==='assets')renderLog();
     if(p==='salary'){EXR=null;renderTax();renderExpenses()}
+    if(p==='profile')renderPension();
     if(p==='profile')document.getElementById('bkInfo').textContent=UI.backup?'Letzte Sicherung: '+new Date(UI.backup).toLocaleDateString(LOC):'Noch keine Sicherung erstellt.';
     if(p==='recommendations')renderRecs();
   }
