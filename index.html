@@ -289,7 +289,8 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
 #ctyBtn .pin{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}#ctyBtn.empty span{font-size:.8rem;font-weight:600}
 #ctyBtn.empty{border-style:dashed}
 #ctyBtn+#langBtn{margin-left:0}
-#langBtn{margin-left:auto;margin-right:10px;min-height:34px;padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font:700 .78rem system-ui,sans-serif;cursor:pointer}
+#langBtn span{display:inline-block;padding:4px 8px;border-radius:999px;color:var(--text2)}#langBtn span.on{background:var(--accent);color:#fff}
+#langBtn{margin-left:auto;margin-right:10px;min-height:34px;padding:2px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font:700 .78rem system-ui,sans-serif;cursor:pointer}
 #taxCard{display:grid;gap:12px}#taxCard>p{margin:0}
 .txgrid{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:640px){.txgrid{grid-template-columns:1fr 1fr}}
 input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/70% no-repeat;border-color:var(--accent)}
@@ -317,7 +318,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
   <div class="bar">
     <a class="logo" href="#overview" aria-label="Fin-Boy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82ff"/><stop offset="1" stop-color="#7c4dff"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lgG)"/><g transform="translate(256 256) scale(1) translate(-256 -256)"><g fill="#fff" fill-opacity=".24"><rect x="98" y="296" width="72" height="104" rx="20"/><rect x="220" y="244" width="72" height="156" rx="20"/><rect x="342" y="184" width="72" height="216" rx="20"/></g><path d="M96 338L212 236l78 58L410 150" fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/><circle cx="410" cy="150" r="40" fill="#fff"/><circle cx="410" cy="150" r="18" fill="#3b6dff"/></g></svg><span class="brand"><b>Fin-Boy</b><small id="tagl">Finanzielle Freiheit</small></span></a>
     <button type="button" id="ctyBtn" class="empty" aria-label="Steuerland wählen"></button>
-    <button type="button" id="langBtn" class="langbtn" title="Sprache / Language">EN</button>
+    <button type="button" id="langBtn" class="langbtn" title="Sprache / Language"><span>EN</span><span>DE</span></button>
     <nav id="topnav" aria-label="Hauptnavigation">
       <a href="#overview">Übersicht</a><a href="#assets">Vermögen</a><a href="#salary">Gehalt</a><a href="#tools">Werkzeuge</a><a href="#profile">Profil</a>
     </nav>
@@ -479,7 +480,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 6.12 · Stand 18.12.2026 20:23</p>
+  <p id="ver">Version 6.13 · Stand 18.12.2026 20:38</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -550,7 +551,7 @@ const UIK='finboy_ui';let UI={real:false,seen:0,backup:0,snooze:0};
 try{UI={...UI,...JSON.parse(localStorage.getItem(UIK)||'{}')}}catch(e){}
 const saveUI=()=>{try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}};
 /* ---------- Sprachen (Deutsch ist die Quelle, Englisch wird beim Anzeigen übersetzt) ---------- */
-const LANG=UI.lang||((navigator.language||'de').toLowerCase().startsWith('de')?'de':'en');
+const LANG=UI.lang||'en';
 const EN_=LANG==='en',LOC=EN_?'en-GB':'de-DE',tl=(d,e)=>EN_?e:d;
 document.documentElement.lang=LANG;
 const yp=n=>n+(+n===1?' year':' years');
@@ -2366,7 +2367,7 @@ function route(){
 }
 addEventListener('error',e=>{if(e&&e.message&&!/ResizeObserver/.test(e.message))showErr('Skript',{message:e.message+' (Zeile '+e.lineno+')'})});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-document.getElementById('langBtn').textContent=EN_?'DE':'EN';
+document.getElementById('langBtn').innerHTML=`<span${EN_?' class="on"':''}>EN</span><span${EN_?'':' class="on"'}>DE</span>`;
 renderCtyBtn();
 document.getElementById('ctyBtn').addEventListener('click',()=>openCty(false));
 document.getElementById('ctyModal').addEventListener('click',e=>{const o=e.target.closest('.ctyopt');if(o){const c=o.dataset.c,changed=c!==cty()||!ctyChosen();applyCountry(c);closeCty();renderCtyBtn();if(changed)location.reload();return}if(e.target.closest('[data-close]'))closeCty()});
