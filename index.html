@@ -415,13 +415,11 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <div class="head"><h1>Gehalt</h1></div>
     <div class="card sh" id="salHero"></div>
     <div class="stats" data-fields="salary"></div>
-    <details class="taxdet" id="taxDet"><summary><h2 id="taxH"></h2><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="card" id="taxCard"></div></details>
-    <div class="sec"><h2>Gehaltsverlauf</h2></div>
-    <div class="card tcl" id="shCard"></div>
-    <div class="sec"><h2>Steuererklärung (Schätzung)</h2></div>
-    <div class="card tcl" id="stCard"></div>
-    <div class="sec"><h2>Monatliche Ausgaben</h2></div>
-    <div class="card" id="exCard"></div>
+    <div class="sec" style="margin-top:22px"><h2>Details</h2></div>
+    <details class="setrow" id="taxDet"><summary><span class="ai">🧮</span><span class="an"><b id="taxH"></b><small>Vom Brutto zum Netto im Detail</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody" id="taxCard"></div></details>
+    <details class="setrow"><summary><span class="ai">📈</span><span class="an"><b>Gehaltsverlauf</b><small>Brutto und Netto pro Monat, Erhöhungen, Krankengeld</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody tcl" id="shCard"></div></details>
+    <details class="setrow"><summary><span class="ai">🧾</span><span class="an"><b>Steuererklärung (Schätzung)</b><small>Was du vom Finanzamt zurückbekommen könntest</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody tcl" id="stCard"></div></details>
+    <details class="setrow"><summary><span class="ai">🛒</span><span class="an"><b>Monatliche Ausgaben</b><small>Wohin dein Geld jeden Monat geht</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody" id="exCard"></div></details>
   </section>
 
   <!-- Profil -->
@@ -485,7 +483,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 6.1 · Stand 18.12.2026 19:41</p>
+  <p id="ver">Version 6.2 · Stand 18.12.2026 19:43</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -637,7 +635,7 @@ Object.assign(D,{'Gehälter importieren':'Import pay','Als Bild teilen':'Share a
 'Eine Seite mit deinem Ziel, den wichtigsten Zahlen und den Annahmen. Zum Drucken, als PDF speichern oder teilen.':'One page with your goal, the key numbers and the assumptions. Print it, save it as a PDF or share it.','Ereignisse':'Events','Paarmodus':'Couples mode','Rente und Steuern':'Pension and taxes','Immobilie':'Property','Kredit / Schulden':'Loan / debt','Monatliche Ausgaben':'Monthly expenses','Jahres-Check-up':'Yearly check-up','Check-up starten':'Start check-up','Deine erfassten Ausgaben':'Your tracked expenses',
 'Einmal im Jahr alle Werte auf den aktuellen Stand bringen. Das dauert eine Minute und hält den Plan ehrlich.':'Once a year, bring all values up to date. It takes a minute and keeps the plan honest.',
 'Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.':'Enter the outstanding amount as a positive number. The return here is the interest rate, and a share of your savings acts as repayment.'});
-Object.assign(D,{'Finanzielle Freiheit':'Financial freedom','Einstellungen':'Settings','Daten und Sicherung':'Data and backup','Zusammenfassung ansehen, drucken oder teilen':'View, print or share your summary'});
+Object.assign(D,{'Finanzielle Freiheit':'Financial freedom','Details':'Details','Vom Brutto zum Netto im Detail':'Gross to net in detail','Brutto und Netto pro Monat, Erhöhungen, Krankengeld':'Gross and net per month, raises, sick pay','Was du vom Finanzamt zurückbekommen könntest':'What you might get back from the tax office','Wohin dein Geld jeden Monat geht':'Where your money goes each month','Einstellungen':'Settings','Daten und Sicherung':'Data and backup','Zusammenfassung ansehen, drucken oder teilen':'View, print or share your summary'});
 const P=[
  [/^In (\d+) Jahr(?:en)?$/,m=>'In '+yp(m[1])],
  [/^(.+) · (\S+) € Einkommen pro Monat$/,m=>m[1]+' · '+m[2]+' € income per month'],
