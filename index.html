@@ -182,7 +182,7 @@ form .row{margin-bottom:8px}
     <form id="form" novalidate></form>
   </section>
 
-  <p id="ver">Version 1.4 · Stand 18.12.2026 02:51</p>
+  <p id="ver">Version 1.5 · Stand 18.12.2026 02:52</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -442,7 +442,7 @@ function renderChart(){
   leg.innerHTML=series.map(([l,,c])=>`<span><i style="background:rgba(${c},.25);border-color:rgb(${c})"></i>${l}</span>`).join('');
   box.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 ${W} ${H}" style="height:${H}px" role="img" aria-label="Verlauf des Vermögens bis zum Ziel">${g}</svg>`);
   box.appendChild(leg);
-  chartState={d,x,L,iw,n};
+  chartState={d,x,L,iw,n,W};
   const svg=box.querySelector('svg'),cross=svg.querySelector('#cross');
   const move=e=>{const r=svg.getBoundingClientRect(),px=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
     const i=Math.max(0,Math.min(n-1,Math.round(n<=1?0:(px-L)/iw*(n-1))));
@@ -453,6 +453,7 @@ function renderChart(){
   svg.addEventListener('mousemove',move);svg.addEventListener('touchmove',move,{passive:true});
   svg.addEventListener('mouseleave',out);svg.addEventListener('touchend',out);
 }
+if(window.ResizeObserver)new ResizeObserver(()=>{if(cur==='overview'&&chartState&&document.getElementById('chart').clientWidth!==chartState.W)renderChart()}).observe(document.getElementById('chart'));
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(cur==='overview')renderChart()},150)});
 
 /* ---------- Formulare ---------- */
@@ -581,8 +582,8 @@ function route(){
 }
 addEventListener('hashchange',route);
 addEventListener('storage',e=>{if(e.key===KEY||e.key===null)route()}); // Änderungen aus einem anderen Tab übernehmen
+document.documentElement.classList.remove('boot'); // vor dem ersten Rendern, sonst ist das Diagramm 0 px groß und wird falsch gemessen
 route();
-document.documentElement.classList.remove('boot');
 </script>
 </body>
 </html>
