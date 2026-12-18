@@ -175,8 +175,19 @@ input:focus,select:focus{outline:2px solid var(--s1);outline-offset:0;border-col
 .pl{margin-top:22px;font-size:.8rem;font-weight:600;color:var(--text2)}
 .assets{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:6px}
 @media(min-width:640px){.assets{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.asset{display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:14px;background:var(--surface2);border:1px solid var(--border)}
-.asset h3{margin:0;display:flex;align-items:center;justify-content:space-between;font-size:.9rem}
+.asset{border-radius:14px;background:var(--surface2);border:1px solid var(--border);overflow:hidden}
+.asset>summary{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:60px;cursor:pointer;list-style:none}
+.asset>summary::-webkit-details-marker{display:none}
+.asset .ai{font-size:1.5rem;width:32px;text-align:center;flex:none}
+.asset .an{flex:1;min-width:0;display:flex;flex-direction:column}.asset .an b{font-size:1rem}.asset .an small{color:var(--text2);font-size:.8rem}
+.asset .av{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.asset>summary svg{flex:none;transition:transform .15s}.asset[open]>summary svg{transform:rotate(90deg)}
+.asset .ab{display:flex;flex-direction:column;gap:12px;padding:4px 14px 14px;border-top:1px solid var(--border);padding-top:14px}
+.asset .ab .del{align-self:flex-start}
+.asum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px 14px;margin:6px 0 4px;border-radius:14px;background:var(--surface2);border:1px solid var(--border)}
+.asum>div{display:flex;flex-direction:column}.asum span{font-size:.75rem;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.05em}.asum b{font-size:1.15rem}.asum b.ok{color:var(--good,#1a9d55)}.asum b.bad{color:var(--bad)}
+.asum .btn{margin-left:auto}
+.actions.stk{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:5;margin:16px -6px 0;padding:10px 6px;background:var(--surface);border-top:1px solid var(--border)}
 .asset .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .addcard{display:flex;align-items:center;justify-content:center;min-height:80px;border:1.5px dashed var(--axis);border-radius:14px;background:none;color:var(--text2);font:600 .95rem system-ui,sans-serif;cursor:pointer}
 .addcard:hover{border-color:var(--s1);color:var(--accent-ink)}
@@ -455,7 +466,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 5.4 · Stand 18.12.2026 19:16</p>
+  <p id="ver">Version 5.5 · Stand 18.12.2026 19:18</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -1226,22 +1237,41 @@ function renderForm(name,wizardStep){
   const actions=`<div class="err" id="ferr" role="alert"></div><div class="actions"><button type="submit" class="btn">${next?'Weiter':'Speichern'}</button><a class="btn alt" href="${back}" data-back="${wiz?'':'1'}">${wiz?'Zurück':'Abbrechen'}</a></div>`;
   const head=`${steps}<h1>${F.title}</h1><p class="help">${F.label}</p>`;
   if(F.assets){
-    form.innerHTML=`${head}<div class="assets" id="alist"></div>${actions}`;
-    const list=document.getElementById('alist');
-    const row=a=>{const el=document.createElement('div');el.className='asset';
-      el.innerHTML=`<h3>Vermögenswert<button type="button" class="btn danger sm del">Löschen</button></h3>
-        <div><label>Typ</label><select name="type" required><option value="">Typ auswählen</option>${Object.entries(TYPES).map(([k,t])=>`<option value="${k}"${a.type===k?' selected':''}>${t.label} (${t.rate}%)</option>`).join('')}</select></div>
+    form.innerHTML=`${head}<div class="asum" id="asum"></div><div class="assets" id="alist"></div>${actions}`;
+    form.querySelector('.actions').classList.add('stk');
+    const list=document.getElementById('alist'),AIC={stocks:'📈',commodities:'🪙',bonds:'🧾',cash:'💶',property:'🏠',debt:'💳'};
+    const sumUp=()=>{
+      let tot=0,al=0;list.querySelectorAll('.asset').forEach(r=>{const t=r.querySelector('[name=type]').value;let v=num(r.querySelector('[name=value]').value);if(isNaN(v))v=0;tot+=t==='debt'?-Math.abs(v):v;const a=num(r.querySelector('[name=alloc]').value);al+=isNaN(a)?0:a});
+      const n=list.querySelectorAll('.asset').length,ok=!n||Math.abs(al-100)<1e-9;
+      document.getElementById('asum').innerHTML=`<div><span>${tl('Gesamtvermögen','Total assets')}</span><b>${nf(tot,0)} €</b></div><div><span>${tl('Sparrate verteilt','Savings rate assigned')}</span><b class="${ok?'ok':'bad'}">${nf(al,2)} %</b></div>${ok?'':`<button type="button" class="btn alt sm" id="abal">${tl('Auf 100 % ausgleichen','Balance to 100 %')}</button>`}`;
+      const b=document.getElementById('abal');if(b)b.addEventListener('click',()=>{
+        const rs=[...list.querySelectorAll('.asset')],vals=rs.map(r=>{const a=num(r.querySelector('[name=alloc]').value);return isNaN(a)?0:a}),sm=vals.reduce((x,y)=>x+y,0);
+        let nv=sm>0?vals.map(v=>Math.round(v*100/sm*100)/100):rs.map(()=>Math.round(10000/rs.length)/100);
+        const diff=Math.round((100-nv.reduce((x,y)=>x+y,0))*100)/100;nv[nv.length-1]=Math.round((nv[nv.length-1]+diff)*100)/100;
+        rs.forEach((r,k)=>{r.querySelector('[name=alloc]').value=deNum(nv[k]);r._upd()});sumUp()});
+    };
+    const row=(a,open)=>{const el=document.createElement('details');el.className='asset';if(open)el.open=true;
+      el.innerHTML=`<summary><span class="ai"></span><span class="an"><b></b><small></small></span><span class="av"></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
+      <div class="ab"><div><label>Typ</label><select name="type" required><option value="">Typ auswählen</option>${Object.entries(TYPES).map(([k,t])=>`<option value="${k}"${a.type===k?' selected':''}>${t.label} (${t.rate}%)</option>`).join('')}</select></div>
         <p class="help dh" hidden>Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.</p>
         <div class="two"><div><label>Wert</label>${inp(`name="value" inputmode="decimal" placeholder="0" value="${deNum(a.type==='debt'?-a.value:a.value)}"`,'€')}</div>
         <div><label>Anteil Sparrate</label>${inp(`name="alloc" inputmode="decimal" placeholder="0" value="${deNum(a.savingsRateAllocation)}"`,'%')}</div></div>
-        <div><label>Erwartete Rendite p. a.</label>${inp(`name="growth" inputmode="decimal" placeholder="Standard des Typs" value="${deNum(a.growthRate)}"`,'%')}</div>`;
-      const dh=()=>{el.querySelector('.dh').hidden=el.querySelector('select').value!=='debt'};dh();
-      el.querySelector('select').addEventListener('change',e=>{const t=TYPES[e.target.value];if(t)el.querySelector('[name=growth]').value=t.rate;dh()});
-      el.querySelector('.del').addEventListener('click',()=>el.remove());
+        <div><label>Erwartete Rendite p. a.</label>${inp(`name="growth" inputmode="decimal" placeholder="Standard des Typs" value="${deNum(a.growthRate)}"`,'%')}</div>
+        <button type="button" class="btn danger sm del">Löschen</button></div>`;
+      const q=x=>el.querySelector(x);
+      const upd=()=>{const t=q('[name=type]').value,tt=TYPES[t];let v=num(q('[name=value]').value);if(isNaN(v))v=0;const al=num(q('[name=alloc]').value);
+        q('.ai').textContent=AIC[t]||'➕';q('.an b').textContent=tt?tr(tt.label):tl('Neuer Vermögenswert','New asset');
+        q('.an small').textContent=`${isNaN(al)?0:nf(al,2)} % ${tl('der Sparrate','of savings rate')}`;
+        q('.av').textContent=nf(t==='debt'?-Math.abs(v):v,0)+' €';q('.dh').hidden=t!=='debt'};
+      el._upd=upd;upd();
+      q('select').addEventListener('change',e=>{const t=TYPES[e.target.value];if(t)q('[name=growth]').value=t.rate;upd();sumUp()});
+      el.addEventListener('input',()=>{upd();sumUp()});
+      q('.del').addEventListener('click',()=>{el.remove();sumUp()});
       list.insertBefore(el,list.querySelector('.addcard'));};
     list.innerHTML='<button type="button" class="addcard">+ Vermögenswert hinzufügen</button>';
-    list.querySelector('.addcard').addEventListener('click',()=>row({type:'',value:'',savingsRateAllocation:'',growthRate:null}));
-    U.assets.forEach(row);
+    list.querySelector('.addcard').addEventListener('click',()=>{row({type:'',value:'',savingsRateAllocation:'',growthRate:null},true);sumUp();const l=list.querySelectorAll('.asset');const sel=l[l.length-1].querySelector('select');sel.scrollIntoView({block:'center'});sel.focus({preventScroll:true})});
+    U.assets.forEach(a=>row(a,U.assets.length<=1));
+    sumUp();
   }else if(F.date){
     form.innerHTML=`${head}<input id="fin" type="date" max="${today()}" value="${U.startDate||today()}" aria-label="${F.title}">${actions}`;
   }else{
