@@ -46,7 +46,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--page)
 #topnav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--text2);font-weight:550;font-size:.95rem}
 #topnav a:hover{background:var(--surface2);color:var(--text)}
 #topnav a.on{background:var(--accent-wash);color:var(--accent-ink)}
-#botnav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+#botnav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 #botnav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:12px;text-decoration:none;font-size:.7rem;font-weight:550;color:var(--text2)}
 #botnav a.on{color:var(--accent-ink);background:var(--accent-wash)}
 #botnav svg{width:1.5em;height:1.5em}
@@ -218,6 +218,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
 .txgrid{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:640px){.txgrid{grid-template-columns:1fr 1fr}}
 .exrow{display:grid;grid-template-columns:1fr 120px auto;gap:8px;align-items:center;margin-top:10px}.exrow .exn{min-width:0}.exsum{margin-top:14px;font-variant-numeric:tabular-nums}.exsum b{font-size:1.2rem}.rp h1{font-size:1.5rem;margin:0 0 4px}.rp table{width:100%;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}.rp td{padding:6px 0;border-top:1px solid var(--border)}.rp td:last-child{text-align:right;font-weight:600}.rp h2{font-size:1.05rem;margin:18px 0 4px}.rp svg{width:100%;height:120px}.rp .fine{font-size:.8rem;color:var(--text2)}
 @media print{header,#demo,#botnav,#topnav,.noprint,#toast,.toast{display:none!important}body{background:#fff!important}.view{display:none!important}#v-report{display:block!important}#v-report .card{border:0!important;box-shadow:none!important;padding:0!important}}
+.intro{font-size:.9rem;color:var(--text2);margin:0 0 12px}.tcl{margin-bottom:14px}.tcl .out{margin-top:14px}.tcl .meter{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:8px 0}.tcl .meter i{display:block;height:100%;background:var(--s1)}.tcl .kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--border);font-variant-numeric:tabular-nums}.tcl .kv b{text-align:right}
 .tx[hidden]{display:none!important}.chk.tx{display:flex;align-items:center;gap:10px;font-weight:500;margin:0}.chk input{display:inline-block;width:22px;min-height:22px;flex:none}
 .taxnet{display:grid;gap:2px;padding:14px;border-radius:14px;background:var(--accent-wash);margin-top:4px}.taxnet span{font-size:.85rem;color:var(--text2)}.taxnet b{font-size:2rem;letter-spacing:-.02em}.taxnet small{color:var(--text2)}
 .taxtbl td:not(:first-child),.taxtbl th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.taxtbl .sum td{font-weight:700;border-top:2px solid var(--axis)}
@@ -234,7 +235,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <a class="logo" href="#overview"><img src="data:image/png;base64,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" alt="" width="34" height="34"><span>Fin-Boy</span></a>
     <button type="button" id="langBtn" class="langbtn" title="Sprache / Language">EN</button>
     <nav id="topnav" aria-label="Hauptnavigation">
-      <a href="#overview">Übersicht</a><a href="#assets">Vermögen</a><a href="#salary">Gehalt</a><a href="#profile">Profil</a>
+      <a href="#overview">Übersicht</a><a href="#assets">Vermögen</a><a href="#salary">Gehalt</a><a href="#tools">Werkzeuge</a><a href="#profile">Profil</a>
     </nav>
   </div>
 </header>
@@ -360,6 +361,12 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
   </section>
 
   <!-- Ersteinrichtung und Formulare -->
+  <section class="view" id="v-tools">
+    <div class="head"><h1>Werkzeuge</h1></div>
+    <p class="help" style="margin:0 0 14px">Kleine Rechner rund um dein Ziel. Jeder erklärt sich selbst, die Werte merkt sich der Browser.</p>
+    <div id="toolList"></div>
+  </section>
+
   <section class="view" id="v-report">
     <div class="card" id="rpCard"></div>
     <div class="actions noprint"><button class="btn" type="button" id="rpPrint">Drucken / als PDF speichern</button><button class="btn alt" type="button" id="rpShare">Zusammenfassung teilen</button><a class="btn alt" href="#profile">Zurück</a></div>
@@ -384,13 +391,14 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 3.1 · Stand 18.12.2026 04:12</p>
+  <p id="ver">Version 3.2 · Stand 18.12.2026 15:04</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
   <a href="#overview"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M216 40h-80V24a8 8 0 0 0-16 0v16H40a16 16 0 0 0-16 16v120a16 16 0 0 0 16 16h39.36l-21.61 27a8 8 0 0 0 12.5 10l29.59-37h56.32l29.59 37a8 8 0 1 0 12.5-10l-21.61-27H216a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m0 136H40V56h176zm-112-56v24a8 8 0 0 1-16 0v-24a8 8 0 0 1 16 0m32-16v40a8 8 0 0 1-16 0v-40a8 8 0 0 1 16 0m32-16v56a8 8 0 0 1-16 0V88a8 8 0 0 1 16 0"/></svg>Übersicht</a>
   <a href="#assets"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M232 208a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V48a8 8 0 0 1 16 0v108.69l50.34-50.35a8 8 0 0 1 11.32 0L128 132.69L180.69 80H160a8 8 0 0 1 0-16h40a8 8 0 0 1 8 8v40a8 8 0 0 1-16 0V91.31l-58.34 58.35a8 8 0 0 1-11.32 0L96 123.31l-56 56V200h184a8 8 0 0 1 8 8"/></svg>Vermögen</a>
   <a href="#salary"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M230.33 141.06a24.43 24.43 0 0 0-21.24-4.23l-41.84 9.62A28 28 0 0 0 140 112H89.94a31.82 31.82 0 0 0-22.63 9.37L44.69 144H16a16 16 0 0 0-16 16v40a16 16 0 0 0 16 16h104a8 8 0 0 0 1.94-.24l64-16a7 7 0 0 0 1.19-.4L226 182.82l.44-.2a24.6 24.6 0 0 0 3.93-41.56ZM16 160h24v40H16Zm203.43 8.21l-38 16.18L119 200H56v-44.69l22.63-22.62A15.86 15.86 0 0 1 89.94 128H140a12 12 0 0 1 0 24h-28a8 8 0 0 0 0 16h32a8.3 8.3 0 0 0 1.79-.2l67-15.41l.31-.08a8.6 8.6 0 0 1 6.3 15.9ZM164 96a36 36 0 0 0 5.9-.48a36 36 0 1 0 28.22-47A36 36 0 1 0 164 96m60-12a20 20 0 1 1-20-20a20 20 0 0 1 20 20m-60-44a20 20 0 0 1 19.25 14.61a36 36 0 0 0-15 24.93A20.4 20.4 0 0 1 164 80a20 20 0 0 1 0-40"/></svg>Gehalt</a>
+  <a href="#tools"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M104 40H56a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m0 64H56V56h48Zm96-64h-48a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m0 64h-48V56h48Zm-96 32H56a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16v-48a16 16 0 0 0-16-16m0 64H56v-48h48Zm96-64h-48a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16v-48a16 16 0 0 0-16-16m0 64h-48v-48h48Z"/></svg>Werkzeuge</a>
   <a href="#profile"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m88-29.84q.06-2.16 0-4.32l14.92-18.64a8 8 0 0 0 1.48-7.06a107.2 107.2 0 0 0-10.88-26.25a8 8 0 0 0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186 40.54a8 8 0 0 0-3.94-6a107.7 107.7 0 0 0-26.25-10.87a8 8 0 0 0-7.06 1.49L130.16 40h-4.32L107.2 25.11a8 8 0 0 0-7.06-1.48a107.6 107.6 0 0 0-26.25 10.88a8 8 0 0 0-3.93 6l-2.64 23.76q-1.56 1.49-3 3L40.54 70a8 8 0 0 0-6 3.94a107.7 107.7 0 0 0-10.87 26.25a8 8 0 0 0 1.49 7.06L40 125.84v4.32L25.11 148.8a8 8 0 0 0-1.48 7.06a107.2 107.2 0 0 0 10.88 26.25a8 8 0 0 0 6 3.93l23.72 2.64q1.49 1.56 3 3L70 215.46a8 8 0 0 0 3.94 6a107.7 107.7 0 0 0 26.25 10.87a8 8 0 0 0 7.06-1.49L125.84 216q2.16.06 4.32 0l18.64 14.92a8 8 0 0 0 7.06 1.48a107.2 107.2 0 0 0 26.25-10.88a8 8 0 0 0 3.93-6l2.64-23.72q1.56-1.48 3-3l23.78-2.8a8 8 0 0 0 6-3.94a107.7 107.7 0 0 0 10.87-26.25a8 8 0 0 0-1.49-7.06Zm-16.1-6.5a74 74 0 0 1 0 8.68a8 8 0 0 0 1.74 5.48l14.19 17.73a91.6 91.6 0 0 1-6.23 15l-22.6 2.56a8 8 0 0 0-5.1 2.64a74 74 0 0 1-6.14 6.14a8 8 0 0 0-2.64 5.1l-2.51 22.58a91.3 91.3 0 0 1-15 6.23l-17.74-14.19a8 8 0 0 0-5-1.75h-.48a74 74 0 0 1-8.68 0a8 8 0 0 0-5.48 1.74l-17.78 14.2a91.6 91.6 0 0 1-15-6.23L82.89 187a8 8 0 0 0-2.64-5.1a74 74 0 0 1-6.14-6.14a8 8 0 0 0-5.1-2.64l-22.58-2.52a91.3 91.3 0 0 1-6.23-15l14.19-17.74a8 8 0 0 0 1.74-5.48a74 74 0 0 1 0-8.68a8 8 0 0 0-1.74-5.48L40.2 100.45a91.6 91.6 0 0 1 6.23-15L69 82.89a8 8 0 0 0 5.1-2.64a74 74 0 0 1 6.14-6.14A8 8 0 0 0 82.89 69l2.51-22.57a91.3 91.3 0 0 1 15-6.23l17.74 14.19a8 8 0 0 0 5.48 1.74a74 74 0 0 1 8.68 0a8 8 0 0 0 5.48-1.74l17.77-14.19a91.6 91.6 0 0 1 15 6.23L173.11 69a8 8 0 0 0 2.64 5.1a74 74 0 0 1 6.14 6.14a8 8 0 0 0 5.1 2.64l22.58 2.51a91.3 91.3 0 0 1 6.23 15l-14.19 17.74a8 8 0 0 0-1.74 5.53Z"/></svg>Profil</a>
 </nav>
 <div id="toast" role="status"></div>
@@ -525,7 +533,7 @@ const D={
 'Bitte gib gültige Zahlen ein.':'Please enter valid numbers.','Bitte wähle ein Datum.':'Please choose a date.','Bitte gib eine gültige Zahl ein.':'Please enter a valid number.','Der Wert muss größer oder gleich 0 sein.':'The value must be 0 or greater.','Der Wert muss größer als 0 sein.':'The value must be greater than 0.',
 'Ausblenden':'Hide','Im Diagramm':'Show on chart','Eintrag löschen':'Delete entry','Szenario löschen':'Delete scenario','Fin-Boy Sicherung':'Fin-Boy backup','Ersteinrichtung · Fin-Boy':'Setup · Fin-Boy'
 };
-Object.assign(D,{'Plan teilen':'Share your plan','Plan ansehen':'View plan','Plan':'Plan','Drucken / als PDF speichern':'Print / save as PDF','Zusammenfassung teilen':'Share summary','Zurück':'Back',
+Object.assign(D,{'Werkzeuge':'Tools','Kleine Rechner rund um dein Ziel. Jeder erklärt sich selbst, die Werte merkt sich der Browser.':'Small calculators around your goal. Each explains itself, and the browser remembers your values.','Plan teilen':'Share your plan','Plan ansehen':'View plan','Plan':'Plan','Drucken / als PDF speichern':'Print / save as PDF','Zusammenfassung teilen':'Share summary','Zurück':'Back',
 'Eine Seite mit deinem Ziel, den wichtigsten Zahlen und den Annahmen. Zum Drucken, als PDF speichern oder teilen.':'One page with your goal, the key numbers and the assumptions. Print it, save it as a PDF or share it.','Ereignisse':'Events','Paarmodus':'Couples mode','Rente und Steuern':'Pension and taxes','Immobilie':'Property','Kredit / Schulden':'Loan / debt','Monatliche Ausgaben':'Monthly expenses','Jahres-Check-up':'Yearly check-up','Check-up starten':'Start check-up','Deine erfassten Ausgaben':'Your tracked expenses',
 'Einmal im Jahr alle Werte auf den aktuellen Stand bringen. Das dauert eine Minute und hält den Plan ehrlich.':'Once a year, bring all values up to date. It takes a minute and keeps the plan honest.',
 'Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.':'Enter the outstanding amount as a positive number. The return here is the interest rate, and a share of your savings acts as repayment.'});
@@ -1373,6 +1381,72 @@ document.getElementById('rpShare').addEventListener('click',async()=>{
   try{if(navigator.share){await navigator.share({title:'Fin-Boy',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(t);toast(tl('In die Zwischenablage kopiert','Copied to clipboard'))}catch(e){toast(tl('Teilen nicht möglich','Sharing is not possible'))}
 });
+
+/* ---------- Werkzeuge (Notgroschen, FIRE-Varianten, Schuldentilgung, Miete oder Kauf) ---------- */
+const TD={coast:{age:60},bar:{inc:1000},debt:{extra:100},rb:{price:400000,eq:80000,rate:3.8,amort:2,fees:9,upkeep:1.2,appr:2,rent:1300,rentInc:2,ret:6,years:25}};
+const tv=(t,k)=>{const v=(UI.tv&&UI.tv[t]&&UI.tv[t][k]);return v===undefined||v===null||isNaN(v)?TD[t][k]:+v};
+function monthsText(m){if(!isFinite(m))return tl('nie','never');const y=Math.floor(m/12),r=m%12;return y?tl(`${y} J. ${r} Mon.`,`${y} y ${r} mo`):tl(`${r} Monate`,`${r} months`)}
+function debtPlan(strategy,extra){
+  const D=U.assets.filter(a=>a.type==='debt'&&a.value<0).map(a=>({b:-a.value,r:growthOf(a)/1200,m:SAV()*a.savingsRateAllocation/100}));
+  const pool0=D.reduce((s,d)=>s+d.m,0)+extra;let months=0,int=0;
+  while(D.some(d=>d.b>0.005)&&months<1200){
+    months++;for(const d of D)if(d.b>0){const i=d.b*d.r;d.b+=i;int+=i}
+    let pool=pool0;for(const d of D)if(d.b>0){const p=Math.min(d.b,d.m);d.b-=p;pool-=p}
+    const act=D.filter(d=>d.b>0).sort(strategy==='avalanche'?(a,b)=>b.r-a.r:(a,b)=>a.b-b.b);
+    for(const d of act){if(pool<=0)break;const p=Math.min(d.b,pool);d.b-=p;pool-=p}
+  }
+  return{months:months>=1200?Infinity:months,int};
+}
+function rentBuy(p){
+  const fees=p.price*p.fees/100,loan=Math.max(0,p.price+fees-p.eq),rate=p.rate/1200,pay=loan*(p.rate+p.amort)/1200,g=Math.pow(1+p.appr/100,1/12),rg=Math.pow(1+p.ret/100,1/12);
+  let bal=loan,val=p.price,rent=p.rent,rp=p.eq,bp=0;
+  for(let m=1;m<=p.years*12;m++){
+    const i=bal*rate,pr=Math.min(bal,Math.max(0,pay-i));bal-=pr;
+    const out=(bal>0||pr>0?i+pr:0)+val*p.upkeep/1200;val*=g;rp*=rg;bp*=rg;
+    const d=out-rent;if(d>0)rp+=d;else bp-=d;
+    if(m%12===0)rent*=1+p.rentInc/100;
+  }
+  return{buy:val-bal+bp,rent:rp,loan,fees};
+}
+const TOOLS=[
+ {id:'ef',title:()=>tl('Notgroschen','Emergency fund'),intro:()=>tl('Ein Puffer in Geld für unvorhergesehene Ausgaben oder Jobverlust. Faustregel: 3 bis 6 Monatsausgaben, sonst muss man im Notfall Anlagen mit Verlust verkaufen.','A cash buffer for surprise expenses or losing your job. Rule of thumb: 3 to 6 months of expenses, otherwise you may have to sell investments at a loss in an emergency.'),fields:[],
+  out:()=>{const ex=expTotal()||Math.max(0,HSAL()-SAV())||+U.desiredIncome||0,cash=cashValue();
+   if(!ex)return`<p class="help">${tl('Trage zuerst Ausgaben auf der Gehalt-Seite ein.','Enter your expenses on the Salary page first.')}</p>`;
+   const m=cash/ex,pct=Math.min(100,m/6*100),lvl=m>=6?tl('Sehr gut abgesichert','Well covered'):m>=3?tl('Solide','Solid'):tl('Zu wenig','Too little');
+   return`<div class="meter"><i style="width:${pct}%"></i></div><div class="kv"><span>${tl('Dein Geld deckt','Your cash covers')}</span><b>${nf(m,1)} ${tl('Monate','months')}</b></div><div class="kv"><span>${tl('Monatliche Ausgaben','Monthly expenses')}</span><b>${nf(ex,0)} €</b></div><div class="kv"><span>${tl('Ziel (6 Monate)','Target (6 months)')}</span><b>${nf(ex*6,0)} €</b></div><div class="kv"><span>${tl('Noch fehlend','Still missing')}</span><b>${nf(Math.max(0,ex*6-cash),0)} €</b></div><p class="help">${lvl}</p>`}},
+ {id:'fire',title:()=>tl('FIRE-Varianten','FIRE variants'),intro:()=>tl('Coast FIRE: Du hast schon genug, damit dein Vermögen ohne weiteres Sparen bis zum Wunschalter wächst. Barista FIRE: Ein Nebenjob deckt einen Teil der Ausgaben, dadurch brauchst du weniger Vermögen.','Coast FIRE: you already have enough for your assets to grow to your goal by a chosen age with no more saving. Barista FIRE: a part-time job covers part of your spending, so you need less capital.'),
+  fields:[['coast','age',()=>tl('Wunschalter für Coast FIRE','Target age for Coast FIRE'),'']  ,['bar','inc',()=>tl('Nebeneinkommen pro Monat (netto, €)','Side income per month (net, €)'),'€']],
+  out:()=>{const d=+U.desiredIncome;if(!d)return`<p class="help">${tl('Lege zuerst ein Wunscheinkommen fest.','Set a desired income first.')}</p>`;
+   const y=yearsToGoal(),age=+U.age,out=[];
+   out.push(`<div class="kv"><span>${tl('Normales FIRE','Regular FIRE')}</span><b>${y>0?tl(`in ${y} Jahren`,`in ${yp(y)}`)+(age?tl(` (mit ${age+y})`,` (age ${age+y})`):''):tl('erreicht','reached')}</b></div>`);
+   const ca=tv('coast','age');
+   if(age&&ca>age){const n=ca-age,need=goalAt(d,n)/Math.pow(1+realR(),n),have=assetsValue();out.push(`<div class="kv"><span>${tl(`Coast-Zahl heute (Rente mit ${ca})`,`Coast number today (retire at ${ca})`)}</span><b>${nf(need,0)} €</b></div><div class="kv"><span>${tl('Dein Vermögen','Your assets')}</span><b class="${have>=need?'up':''}">${nf(have,0)} €</b></div><p class="help">${have>=need?tl('Du bist bereits "coasting": Ab jetzt reicht das Wachstum, du könntest mit dem Sparen aufhören.','You are already coasting: growth alone gets you there, you could stop saving.'):tl(`Es fehlen noch ${nf(need-have,0)} €, danach könntest du aufhören zu sparen.`,`€${nf(need-have,0)} to go, after which you could stop saving.`)}</p>`)}
+   else out.push(`<p class="help">${tl('Für Coast FIRE trage Alter und ein höheres Wunschalter ein (Profil: Alter).','For Coast FIRE enter your age and a higher target age (Profile: age).')}</p>`);
+   const bi=tv('bar','inc');if(bi>0){const dd=Math.max(0,d-bi),yy=chartData(dd).labels.length-timeSinceStart()-1;out.push(`<div class="kv"><span>${tl('Barista-Ziel','Barista goal')}</span><b>${nf(goalAt(dd,Math.max(0,yy)),0)} €</b></div><div class="kv"><span>${tl('Erreicht','Reached')}</span><b>${yy>0?tl(`in ${yy} Jahren`,`in ${yp(yy)}`):tl('jetzt','now')}</b></div>`)}
+   return out.join('')}},
+ {id:'debt',title:()=>tl('Schuldentilgung','Debt payoff'),intro:()=>tl('Vergleicht zwei Strategien: zuerst die Schuld mit dem höchsten Zins tilgen (Lawine) oder zuerst die kleinste (Schneeball). Nutzt deine Kredite aus dem Vermögen, die Sparraten-Anteile gelten als Mindestrate.','Compares two strategies: repay the highest-interest debt first (avalanche) or the smallest first (snowball). Uses the loans from your assets; their savings-rate shares count as minimum payments.'),
+  fields:[['debt','extra',()=>tl('Zusätzliche Tilgung pro Monat (€)','Extra repayment per month (€)'),'€']],
+  out:()=>{if(!U.assets.some(a=>a.type==='debt'&&a.value<0))return`<p class="help">${tl('Du hast keine Kredite angelegt. Füge unter Vermögen einen Vermögenswert vom Typ "Kredit / Schulden" hinzu.','You have no loans yet. Add an asset of type "Loan / debt" under Wealth.')} <a href="#edit/assets">${tl('Vermögenswerte bearbeiten','Edit assets')}</a></p>`;
+   const e=tv('debt','extra'),a=debtPlan('avalanche',e),b=debtPlan('snowball',e);
+   const row=(n,r)=>`<div class="kv"><span>${n}</span><b>${monthsText(r.months)} · ${isFinite(r.months)?nf(r.int,0)+' € '+tl('Zinsen','interest'):'–'}</b></div>`;
+   return row(tl('Lawine (höchster Zins zuerst)','Avalanche (highest rate first)'),a)+row(tl('Schneeball (kleinste Schuld zuerst)','Snowball (smallest first)'),b)+(isFinite(a.months)&&isFinite(b.months)&&b.int-a.int>1?`<p class="help">${tl(`Die Lawine spart ${nf(b.int-a.int,0)} € Zinsen.`,`The avalanche saves €${nf(b.int-a.int,0)} in interest.`)}</p>`:`<p class="help">${tl('Bei dieser Konstellation ist der Unterschied klein oder die Schulden werden nicht getilgt. Erhöhe die Tilgung.','The difference is small here, or the debt is not repaid. Raise the repayment.')}</p>`)}},
+ {id:'rb',title:()=>tl('Miete oder Kauf','Rent or buy'),intro:()=>tl('Vergleicht nach der gewählten Zeit, was dir mehr bleibt: Wohnung kaufen (Kredit, Nebenkosten, Instandhaltung) oder mieten und den Unterschied samt Eigenkapital anlegen. Alle Werte sind Annahmen, ändere sie nach Wunsch.','Compares what you end up with after the chosen time: buy a home (loan, closing costs, upkeep) or rent and invest the difference plus your equity. All values are assumptions; change them freely.'),
+  fields:[['rb','price',()=>tl('Kaufpreis (€)','Purchase price (€)'),'€'],['rb','eq',()=>tl('Eigenkapital (€)','Equity (€)'),'€'],['rb','rate',()=>tl('Kreditzins (% p. a.)','Loan interest (% p.a.)'),'%'],['rb','amort',()=>tl('Tilgung (% p. a.)','Repayment (% p.a.)'),'%'],['rb','fees',()=>tl('Kaufnebenkosten (%)','Closing costs (%)'),'%'],['rb','upkeep',()=>tl('Instandhaltung und Hausgeld (% des Werts p. a.)','Upkeep (% of value p.a.)'),'%'],['rb','appr',()=>tl('Wertsteigerung (% p. a.)','Appreciation (% p.a.)'),'%'],['rb','rent',()=>tl('Kaltmiete pro Monat (€)','Rent per month (€)'),'€'],['rb','rentInc',()=>tl('Mietsteigerung (% p. a.)','Rent increase (% p.a.)'),'%'],['rb','ret',()=>tl('Rendite bei Anlage (% p. a.)','Investment return (% p.a.)'),'%'],['rb','years',()=>tl('Zeitraum (Jahre)','Period (years)'),'']],
+  out:()=>{const p={};for(const k of Object.keys(TD.rb))p[k]=tv('rb',k);p.years=Math.max(1,Math.min(50,Math.round(p.years)));
+   const r=rentBuy(p),buyWins=r.buy>r.rent;
+   return`<div class="kv"><span>${tl('Kredit','Loan')}</span><b>${nf(r.loan,0)} € · ${tl('Nebenkosten','closing costs')} ${nf(r.fees,0)} €</b></div><div class="kv"><span>${tl(`Kaufen: Vermögen nach ${p.years} J.`,`Buy: net worth after ${p.years} y`)}</span><b>${nf(r.buy,0)} €</b></div><div class="kv"><span>${tl(`Mieten: Vermögen nach ${p.years} J.`,`Rent: net worth after ${p.years} y`)}</span><b>${nf(r.rent,0)} €</b></div><p class="help">${buyWins?tl(`Kaufen liegt ${nf(r.buy-r.rent,0)} € vorn.`,`Buying is ahead by €${nf(r.buy-r.rent,0)}.`):tl(`Mieten liegt ${nf(r.rent-r.buy,0)} € vorn.`,`Renting is ahead by €${nf(r.rent-r.buy,0)}.`)} ${tl('Vereinfacht: ohne Steuern, gleichbleibende Zinsen, Überschüsse werden zur gewählten Rendite angelegt.','Simplified: no taxes, fixed interest, surpluses are invested at the chosen return.')}</p><div class="actions"><button class="btn alt" type="button" id="rbAdd">${tl('Als Immobilie und Kredit übernehmen','Add as property and loan')}</button></div><p class="help">${tl('Ziehe das Eigenkapital danach selbst von deinem Geld ab.','Afterwards, deduct the equity from your cash yourself.')}</p>`}}
+];
+function renderTools(){
+  const el=document.getElementById('toolList');
+  el.innerHTML=TOOLS.map(t=>`<div class="card tcl" id="tl_${t.id}"><div class="card-head"><h2>${t.title()}</h2></div><p class="intro">${t.intro()}</p>${t.fields.map(([g,k,lb,u])=>`<div class="wi-row" style="margin-bottom:10px"><label for="tf_${g}_${k}">${lb()}</label>${u?inp(`id="tf_${g}_${k}" data-g="${g}" data-k="${k}" inputmode="decimal" value="${deNum(tv(g,k))}"`,u):`<input id="tf_${g}_${k}" data-g="${g}" data-k="${k}" inputmode="decimal" value="${deNum(tv(g,k))}">`}</div>`).join('')}<div class="out" id="to_${t.id}"></div></div>`).join('');
+  const upd=()=>{TOOLS.forEach(t=>{document.getElementById('to_'+t.id).innerHTML=t.out()});const b=document.getElementById('rbAdd');if(b)b.onclick=addRentBuy};upd();
+  el.querySelectorAll('input[data-g]').forEach(i=>i.addEventListener('input',()=>{const v=num(i.value);if(isNaN(v))return;UI.tv=UI.tv||{};UI.tv[i.dataset.g]={...(UI.tv[i.dataset.g]||{}),[i.dataset.k]:v};saveUI();upd()}));
+}
+function addRentBuy(){
+  if(!needSave())return;const p={};for(const k of Object.keys(TD.rb))p[k]=tv('rb',k);const r=rentBuy(p);
+  U=load();U.assets.push({type:'property',value:p.price,savingsRateAllocation:0,growthRate:p.appr});if(r.loan>0)U.assets.push({type:'debt',value:-r.loan,savingsRateAllocation:0,growthRate:p.rate});
+  save();toast(tl('Zu deinen Vermögenswerten hinzugefügt','Added to your assets'));
+}
 /* ---------- Jahres-Check-up ---------- */
 function renderCheckup(){
   const el=document.getElementById('ckCard');
@@ -1618,12 +1692,13 @@ function route(){
   else if(page==='report'){show('report');document.title=tr('Plan')+' · Fin-Boy';renderReport()}
   else if(page==='checkup'){show('checkup');document.title=tr('Jahres-Check-up')+' · Fin-Boy';renderCheckup()}
   else{
-    const map={overview:'Übersicht',assets:'Vermögen',salary:'Gehalt',profile:'Profil',recommendations:'Smart-Check'};
+    const map={overview:'Übersicht',assets:'Vermögen',salary:'Gehalt',profile:'Profil',recommendations:'Smart-Check',tools:'Werkzeuge'};
     const p=map[page]?page:'overview';const el=document.getElementById('v-'+p);
     show(p);document.title=tr(map[p])+' · Fin-Boy';
     renderStatus(el);renderFields(el);
     if(p==='overview'){renderOverview();setChartView(false)}
     if(p==='assets'){renderLog();renderEvents()}
+    if(p==='tools')renderTools();
     if(p==='salary'){EXR=null;renderTax();renderExpenses()}
     if(p==='profile'){renderPension();renderPartner()}
     if(p==='profile')document.getElementById('bkInfo').textContent=UI.backup?'Letzte Sicherung: '+new Date(UI.backup).toLocaleDateString(LOC):'Noch keine Sicherung erstellt.';
