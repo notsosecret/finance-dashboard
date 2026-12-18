@@ -422,8 +422,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <div class="stats" data-fields="config"></div>
     <details class="adv"><summary><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Erweiterte Einstellungen</summary><div class="stats" data-fields="calculation"></div></details>
     <div class="sec" style="margin-top:26px"><h2>Einstellungen</h2></div>
-    <details class="setrow" id="sr_pn"><summary><span class="ai">🧓</span><span class="an"><b>Gesetzliche Rente</b><small id="sm_pn"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody" id="pnCard"></div></details>
-    <details class="setrow" id="sr_av"><summary><span class="ai">🌱</span><span class="an"><b>Altersvorsorgedepot</b><small id="sm_av"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody tcl" id="avCard"></div></details>
+    <details class="setrow" id="sr_pn"><summary><span class="ai">🧓</span><span class="an"><b>Rente und Altersvorsorge</b><small id="sm_pn"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody tcl"><div id="penTot"></div><h3 class="mh">Gesetzliche Rente</h3><div id="pnCard"></div><h3 class="mh" style="margin-top:22px">Altersvorsorgedepot</h3><div class="tcl" id="avCard"></div></div></details>
     <details class="setrow" id="sr_wt"><summary><span class="ai">🧾</span><span class="an"><b>Steuern bei der Entnahme</b><small id="sm_wt"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody" id="wtCard"></div></details>
     <details class="setrow" id="sr_pt"><summary><span class="ai">👫</span><span class="an"><b>Paarmodus</b><small id="sm_pt"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody" id="ptCard"></div></details>
     <a class="setrow link" href="#report"><span class="ai">📄</span><span class="an"><b>Plan teilen</b><small>Zusammenfassung ansehen, drucken oder teilen</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
@@ -479,7 +478,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 6.8 · Stand 18.12.2026 20:06</p>
+  <p id="ver">Version 6.10 · Stand 18.12.2026 20:19</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -634,7 +633,7 @@ Object.assign(D,{'Gehälter importieren':'Import pay','Als Bild teilen':'Share a
 'Eine Seite mit deinem Ziel, den wichtigsten Zahlen und den Annahmen. Zum Drucken, als PDF speichern oder teilen.':'One page with your goal, the key numbers and the assumptions. Print it, save it as a PDF or share it.','Ereignisse':'Events','Paarmodus':'Couples mode','Rente und Steuern':'Pension and taxes','Immobilie':'Property','Kredit / Schulden':'Loan / debt','Monatliche Ausgaben':'Monthly expenses','Jahres-Check-up':'Yearly check-up','Check-up starten':'Start check-up','Deine erfassten Ausgaben':'Your tracked expenses',
 'Einmal im Jahr alle Werte auf den aktuellen Stand bringen. Das dauert eine Minute und hält den Plan ehrlich.':'Once a year, bring all values up to date. It takes a minute and keeps the plan honest.',
 'Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.':'Enter the outstanding amount as a positive number. The return here is the interest rate, and a share of your savings acts as repayment.'});
-Object.assign(D,{'Finanzielle Freiheit':'Financial freedom','Gesetzliche Rente':'State pension','Altersvorsorgedepot':'Altersvorsorgedepot (retirement depot)','Steuern bei der Entnahme':'Tax on withdrawals','So stehst du im Vergleich zu deiner Altersgruppe':'How you compare with your age group','Gespeicherte Was-wäre-wenn-Pläne':'Saved what-if plans','Wie früh oder spät du dein Ziel erreichen kannst':'How early or late you may reach your goal','Reicht dein Geld im Ruhestand?':'Will your money last in retirement?','Eingaben, die dein Plan verwendet':'Inputs your plan uses','Ergebnisse aus deinen Eingaben':'Results from your inputs','Mehr':'More','Echten Kontostand eintragen und mit dem Plan vergleichen':'Log your real balance and compare it with the plan','Erbschaft, Hauskauf oder Auszeit einplanen':'Plan an inheritance, a house purchase or a break','Einmal im Jahr alle Werte auf den neuesten Stand bringen':'Bring all values up to date once a year','Wie dein Vermögen wächst':'How your wealth grows','Wertsteigerung, Sparrate und Gesamterhöhung':'Asset growth, savings and total increase','Durch Wertsteigerung':'From asset growth','Durch Sparrate':'From savings','Insgesamt':'In total','Details':'Details','Vom Brutto zum Netto im Detail':'Gross to net in detail','Brutto und Netto pro Monat, Erhöhungen, Krankengeld':'Gross and net per month, raises, sick pay','Was du vom Finanzamt zurückbekommen könntest':'What you might get back from the tax office','Wohin dein Geld jeden Monat geht':'Where your money goes each month','Einstellungen':'Settings','Daten und Sicherung':'Data and backup','Zusammenfassung ansehen, drucken oder teilen':'View, print or share your summary'});
+Object.assign(D,{'Finanzielle Freiheit':'Financial freedom','Rente und Altersvorsorge':'Pension and retirement savings','Erwartete Rente':'Expected pension','Gesetzliche Rente':'State pension','Altersvorsorgedepot':'Altersvorsorgedepot (retirement depot)','Steuern bei der Entnahme':'Tax on withdrawals','So stehst du im Vergleich zu deiner Altersgruppe':'How you compare with your age group','Gespeicherte Was-wäre-wenn-Pläne':'Saved what-if plans','Wie früh oder spät du dein Ziel erreichen kannst':'How early or late you may reach your goal','Reicht dein Geld im Ruhestand?':'Will your money last in retirement?','Eingaben, die dein Plan verwendet':'Inputs your plan uses','Ergebnisse aus deinen Eingaben':'Results from your inputs','Mehr':'More','Echten Kontostand eintragen und mit dem Plan vergleichen':'Log your real balance and compare it with the plan','Erbschaft, Hauskauf oder Auszeit einplanen':'Plan an inheritance, a house purchase or a break','Einmal im Jahr alle Werte auf den neuesten Stand bringen':'Bring all values up to date once a year','Wie dein Vermögen wächst':'How your wealth grows','Wertsteigerung, Sparrate und Gesamterhöhung':'Asset growth, savings and total increase','Durch Wertsteigerung':'From asset growth','Durch Sparrate':'From savings','Insgesamt':'In total','Details':'Details','Vom Brutto zum Netto im Detail':'Gross to net in detail','Brutto und Netto pro Monat, Erhöhungen, Krankengeld':'Gross and net per month, raises, sick pay','Was du vom Finanzamt zurückbekommen könntest':'What you might get back from the tax office','Wohin dein Geld jeden Monat geht':'Where your money goes each month','Einstellungen':'Settings','Daten und Sicherung':'Data and backup','Zusammenfassung ansehen, drucken oder teilen':'View, print or share your summary'});
 const P=[
  [/^In (\d+) Jahr(?:en)?$/,m=>'In '+yp(m[1])],
  [/^(.+) · (\S+) € Einkommen pro Monat$/,m=>m[1]+' · '+m[2]+' € income per month'],
@@ -769,6 +768,7 @@ function avdCalc(a,age){
   return{E,grund,kind,bonus,n,fv,gross,net,paid:E*n};
 }
 function avdNet(){const a=U.avd;if(!a||!a.on||!(+U.age>0)||cty()!=='DE')return 0;return avdCalc(a,U.age).net}
+function penParts(){const p=U.pension,a=avdNet(),age=+U.age||0,y=new Date().getFullYear();return{st:p?+p.amount:0,stAge:p?p.age:0,dep:a,depAge:a>0?((U.avd&&U.avd.age)||67):0,y,age,tot:(p?+p.amount:0)+a}}
 function penEff(){const p=U.pension,a=avdNet();if(!p&&!(a>0))return null;return{amount:(p?+p.amount:0)+a,age:p?p.age:(U.avd&&U.avd.age)||67}}
 function goalAt(desired,k=0){
   if(!(desired>0))return 0;
@@ -1160,10 +1160,12 @@ function renderHome(){
   const q=[['#salary','💼',tl('Gehalt','Salary')],['#assets','🏦',tl('Vermögen','Assets')],['#tools','🧰',tl('Werkzeuge','Tools')],['#checkup','✅',tl('Check-up','Check-up')],['#report','📄',tl('Plan','Plan')]];
   const rs=recommendations().filter(r=>r.result),rc=rs[0];
   const rows=Object.entries(g).sort((a,b)=>Math.abs(b[1].v)-Math.abs(a[1].v)).map(([k,x])=>`<a href="#assets"><span class="ai">${IC[k]||'💶'}</span><span class="an">${tl(TYPES[k].label,tr(TYPES[k].label))}<small>${x.n} ${x.n===1?tl('Position','position'):tl('Positionen','positions')}</small></span><span class="av${x.v<0?' neg':''}">${nf(x.v,0)} €</span>${go}</a>`).join('');
+  const pp=penParts(),penRow=`<a class="card alist penrow" href="#profile" style="display:flex;align-items:center;gap:14px;padding:14px 16px;text-decoration:none;color:var(--text);margin-bottom:12px"><span class="ai" style="font-size:1.5rem">🧓</span><span class="an" style="flex:1;min-width:0;display:flex;flex-direction:column"><b>${tl('Erwartete Rente','Expected pension')}</b><small style="color:var(--text2)">${pp.tot>0?[pp.st>0?tl(`Gesetzlich ${nf(pp.st,0)} € ab ${pp.stAge}`,`State €${nf(pp.st,0)} from ${pp.stAge}`):'',pp.dep>0?tl(`Depot ${nf(pp.dep,0)} € ab ${pp.depAge}`,`Depot €${nf(pp.dep,0)} from ${pp.depAge}`):''].filter(Boolean).join(' · '):tl('Noch nicht eingetragen, tippen zum Ergänzen','Not entered yet, tap to add')}</small></span>${pp.tot>0?`<b>${nf(pp.tot,0)} €</b>`:''}</a>`;
   el.innerHTML=`<nav class="quick" aria-label="${tl('Schnellzugriff','Shortcuts')}">${q.map(x=>`<a href="${x[0]}"><span class="qi" aria-hidden="true">${x[1]}</span>${x[2]}</a>`).join('')}</nav>
   <h2 class="hsec">${tl('Tipps','Tips')}</h2>
   <a class="tipcard" href="#report"><span class="big">${String(new Date().getFullYear()).slice(2)}</span><span><b>${tl('Dein Plan in Zahlen','Your plan in numbers')}</b><span class="sm">${tl('Zusammenfassung ansehen und teilen','View and share your summary')}</span></span></a>
   ${rc?`<a class="tipcard" href="${recHref(rc)}"><span class="big">!</span><span><b>${esc(tl(rc.yes,tr(rc.yes)))}</b><span class="sm">${tl('Jetzt beheben','Fix it now')}</span></span></a>`:''}
+  ${penRow}
   <div class="card alist">${rows||`<a href="#assets"><span class="ai">➕</span><span class="an">${tl('Vermögenswerte anlegen','Add assets')}</span>${go}</a>`}<div class="tot"><span>${tl('Gesamtsumme','Total')}</span><span class="av${tot<0?' neg':''}">${nf(tot,0)} €</span></div></div>`;
 }
 function safeRun(name,f){try{f()}catch(e){showErr(name,e)}}
@@ -1261,6 +1263,11 @@ function renderChartRaw(){
   svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${totW} ${H}`);
   const ih=H-T-B;
   const evm=(U.events||[]).map(e=>({i:e.year-d.labels[0],name:e.name||(e.kind==='sav'?tl('Sparrate','Savings'):tl('Ereignis','Event'))})).filter(e=>e.i>0&&e.i<n);
+  if(+U.age>0){const yy=new Date().getFullYear(),pp=penParts(),mk=[];
+    if(pp.st>0)mk.push({y:yy+pp.stAge-U.age,t:tl(`Rente ab ${pp.stAge}`,`Pension from ${pp.stAge}`),k:'st'});
+    if(pp.dep>0)mk.push({y:yy+pp.depAge-U.age,t:tl(`Depot ab ${pp.depAge}`,`Depot from ${pp.depAge}`),k:'dep'});
+    if(mk.length===2&&mk[0].y===mk[1].y)mk.splice(0,2,{y:mk[0].y,t:tl(`Rente + Depot ab ${pp.stAge}`,`Pension + depot from ${pp.stAge}`),k:'st'});
+    for(const m of mk){const i=m.y-d.labels[0];if(i>0&&i<n)evm.push({i,name:m.t,pen:true,dy:m.k==='dep'})}}
   C={evm,d,n,gi,ms,act,ex,W,H,L,R,T,B,iwV,ppy,totW,ih,goalRaw:goal0,x:i=>L+ppy*i,VS:vis(),y:null};
   svg.setAttribute('aria-label',`Vermögen von ${nf(d.total[0],0)} € im Jahr ${d.labels[0]} auf ${nf(d.total[n-1],0)} € im Jahr ${d.labels[n-1]}`);
   const lg=(k,key,name)=>`<button type="button" class="lg${hid.has(k)?' off':''}" data-k="${k}" aria-pressed="${!hid.has(k)}">${key}${name}</button>`;
@@ -1289,7 +1296,7 @@ function drawChart(){
   for(const s of VS)g+=`<path d="${path(d[s.k])}L${x(n-1).toFixed(1)} ${y(0)}L${x(0).toFixed(1)} ${y(0)}Z" fill="${s.c}" fill-opacity=".10"/>`;
   if(goal){const gy=y(goal);g+=`<line class="ref" x1="${L}" x2="${totW-R}" y1="${gy}" y2="${gy}"/><text x="${sl+L+4}" y="${gy-6}" style="fill:var(--text);font-weight:600">Ziel ${shortNum(goal)} €</text>`}
   if(gi>0&&gi<n-1){const gx=x(gi);g+=`<line class="ref" x1="${gx}" x2="${gx}" y1="${T}" y2="${T+ih}"/><text x="${gx-5}" y="${T+12}" text-anchor="end" style="fill:var(--text);font-weight:600">Ziel erreicht ${d.labels[gi]}</text>`}
-  for(const e of c.evm){const ex=x(e.i);g+=`<line x1="${ex}" x2="${ex}" y1="${T}" y2="${T+ih}" stroke="var(--text2)" stroke-opacity=".5" stroke-dasharray="2 4"/><text x="${ex+4}" y="${T+ih-6}" style="fill:var(--text2);font-size:10px">${esc(e.name)}</text>`}
+  for(const e of c.evm){const ex=x(e.i),col=e.pen?'var(--accent)':'var(--text2)';g+=`<line x1="${ex}" x2="${ex}" y1="${T}" y2="${T+ih}" stroke="${col}" stroke-opacity="${e.pen?.8:.5}" stroke-dasharray="${e.pen?'5 3':'2 4'}"/><text x="${ex+4}" y="${T+ih-6-(e.dy?14:0)}" style="fill:${e.pen?'var(--accent-ink,var(--accent))':'var(--text2)'};font-size:10px;font-weight:${e.pen?600:400}">${esc(e.name)}</text>`}
   for(const s of VS)g+=`<path class="ln" d="${path(d[s.k])}" stroke="${s.c}"/>`;
   for(const e of EX)g+=`<path class="ln" style="stroke-width:1.6" stroke="var(--text2)" stroke-dasharray="${e.dash}" d="${path(e.vals)}"/>`;
   if(!hid.has('actual')&&c.act.length){g+=`<path class="ln" style="stroke-width:1.2" stroke="var(--text)" stroke-opacity=".55" d="${c.act.map((a,k)=>(k?'L':'M')+x(a.i).toFixed(1)+' '+y(a.v).toFixed(1)).join('')}"/>`;for(const a of c.act)g+=`<circle cx="${x(a.i)}" cy="${y(a.v)}" r="10" fill="var(--text)" fill-opacity=".14"/><circle cx="${x(a.i)}" cy="${y(a.v)}" r="5.5" fill="var(--text)" stroke="var(--surface)" stroke-width="2.5"><title>${a.date}: ${nf(a.v,0)} €</title></circle>`;const la=c.act[c.act.length-1],lx=x(la.i),lt=tl('Ist','Actual')+' '+shortNum(la.v)+' €';g+=`<text x="${lx<L+60?lx-4:lx}" y="${Math.max(T+12,y(la.v)-18)}" text-anchor="${lx<L+60?'start':'middle'}" style="fill:var(--text);font-weight:600;font-size:11px;paint-order:stroke;stroke:var(--surface);stroke-width:3px">${lt}</text>`}
@@ -1483,9 +1490,11 @@ function penEst(gross,earned,age,from){
 }
 function profSummaries(){
   const set=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t},p=U.pension;
-  set('sm_pn',p?tl(`Rente ${nf(p.amount,0)} € ab ${p.age}`,`Pension €${nf(p.amount,0)} from age ${p.age}`):tl('Keine Rente eingetragen','No pension entered'));
+  const pp=penParts();
+  set('sm_pn',pp.tot>0?tl(`Zusammen ca. ${nf(pp.tot,0)} € netto pro Monat`,`Together about €${nf(pp.tot,0)} net per month`):tl('Keine Rente eingetragen','No pension entered'));
+  const pt=document.getElementById('penTot');if(pt)pt.innerHTML=pp.tot>0?`<div class="kv"><span>${tl('Gesetzliche Rente','State pension')}</span><b>${nf(pp.st,0)} €</b></div><div class="kv"><span>${tl('Altersvorsorgedepot','Altersvorsorgedepot')}</span><b>${nf(pp.dep,0)} €</b></div><div class="kv"><span>${tl('Zusammen pro Monat (netto)','Together per month (net)')}</span><b>${nf(pp.tot,0)} €</b></div>`:'';
   set('sm_wt',U.wtax&&U.wtax.on?tl('An','On'):tl('Aus','Off'));
-  const a=U.avd;set('sm_av',a&&a.on&&a.monthly>0?tl(`${nf(a.monthly,0)} € pro Monat · Rente ca. ${nf(avdNet(),0)} €`,`€${nf(a.monthly,0)} per month · pension about €${nf(avdNet(),0)}`):tl('Aus','Off'));
+  const a=U.avd;
   set('sm_pt',U.partner&&U.partner.on?tl('An'+(U.partner.name?': '+U.partner.name:''),'On'+(U.partner.name?': '+U.partner.name:'')):tl('Aus','Off'));
 }
 function renderPension(){
@@ -1519,7 +1528,7 @@ function renderPension(){
     U=load();U.age=age;U.pension=(amt>0&&age)?{amount:amt,age:from}:null;
     const pg=document.getElementById('pcGross');if(pg){const g=num(pg.value),e=num(document.getElementById('pcEarned').value);U.penCalc={gross:isNaN(g)?0:g,earned:isNaN(e)?0:e}}
     U.wtax={on:document.getElementById('wtOn').checked,gs:Math.min(100,Math.max(0,num(document.getElementById('wtGs').value)||0)),tf:+document.getElementById('wtTf').value,pb:+document.getElementById('wtPb').value};
-    save();sumPension();
+    save();sumPension();profSummaries();
   };
   const pcOut=()=>{
     const o=document.getElementById('pcOut');if(!o)return;
