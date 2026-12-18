@@ -479,7 +479,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 5.8 · Stand 18.12.2026 19:29</p>
+  <p id="ver">Version 5.9 · Stand 18.12.2026 19:32</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -829,8 +829,6 @@ const RECS={
   concentration:{type:1,form:'assets',skip:()=>posAssets()<20000,test:()=>U.assets.some(a=>a.type!=='stocks'&&a.type!=='debt'&&a.value/posAssets()>0.8),
     yes:()=>{const a=U.assets.filter(x=>x.type!=='stocks'&&x.type!=='debt').sort((p,q)=>q.value-p.value)[0];return tl(`${Math.round(a.value/posAssets()*100)} % deines Vermögens stecken in einer Anlageart (${TYPES[a.type].label}). Streue breiter, um das Risiko zu senken.`,`${Math.round(a.value/posAssets()*100)}% of your assets sit in one asset class (${tr(TYPES[a.type].label)}). Spread them wider to lower the risk.`)},
     no:()=>tl('Dein Vermögen ist nicht auf eine einzige Anlageart konzentriert.','Your assets are not concentrated in a single asset class.')},
-  taxAllowance:{type:1,form:'tools',skip:()=>cty()!=='DE'||U.assets.filter(a=>a.type==='stocks').reduce((x,a)=>x+Math.max(0,a.value),0)*growthRate()<500,test:()=>true,
-    yes:()=>{const v=U.assets.filter(a=>a.type==='stocks').reduce((x,a)=>x+Math.max(0,a.value),0);return tl(`Dein Depot wirft etwa ${eurS(v*growthRate())} Ertrag pro Jahr ab. Der Sparerpauschbetrag von 1.000 € (2.000 € für Paare) bleibt nur steuerfrei, wenn du bei deiner Bank einen Freistellungsauftrag eingerichtet hast.`,`Your depot yields roughly ${eurS(v*growthRate())} per year. The €1,000 saver allowance (€2,000 for couples) only stays tax-free if you set up an exemption order with your bank.`)},no:()=>''},
   goalAboveIncome:{type:1,form:'desiredIncome',skip:()=>!HSAL()||!U.desiredIncome,test:()=>U.desiredIncome>HSAL()*1.3,
     yes:()=>tl(`Dein Wunscheinkommen (${eurS(U.desiredIncome)}) liegt deutlich über deinem heutigen Netto (${eurS(HSAL())}). Das ist ehrgeizig und braucht entsprechend viel Vermögen.`,`Your desired income (${eurS(U.desiredIncome)}) is well above your current net pay (${eurS(HSAL())}). That is ambitious and takes a lot of capital.`),
     no:()=>tl('Dein Wunscheinkommen liegt im Rahmen deines heutigen Nettos.','Your desired income is in line with your current net pay.')},
