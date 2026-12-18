@@ -225,6 +225,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
 .sh .shin{display:flex;align-items:baseline;gap:4px;border-bottom:2px dashed var(--border);padding-bottom:2px}.sh .shin:focus-within{border-bottom-color:var(--accent-ink)}.sh .shin input{font:inherit;font-size:1.7rem;font-weight:700;letter-spacing:-.02em;border:0!important;background:transparent!important;padding:0!important;min-height:0!important;width:100%;min-width:0;box-shadow:none!important;border-radius:0!important;outline:none;flex:none;min-width:3ch}.sh .shin em{flex:none;font-style:normal;font-size:1.2rem;color:var(--text2)}
 .sh .bar2{display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:16px;background:var(--surface2)}.sh .bar2 i{display:block;height:100%}.sh .bl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:.78rem;color:var(--text2)}.sh .bl b{color:var(--text);font-weight:600}.sh .bl s{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;text-decoration:none}.sh .vlrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px;font-size:.85rem;color:var(--text2)}.sh .shin.sm{display:inline-flex}.sh .shin.sm input{font-size:1rem;width:5ch!important;min-width:0;font-weight:600}.sh .shin.sm em{font-size:.9rem}.sh .lk{display:inline-block;margin-top:12px;font-size:.85rem;color:var(--accent-ink);font-weight:600;text-decoration:none}
 #shareCv{display:block;width:100%;max-width:520px;margin:0 auto 16px;border-radius:22px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.shh{font-size:.95rem;margin:20px 0 6px}.shh:first-of-type{margin-top:6px}
 .tx[hidden]{display:none!important}.chk.tx{display:flex;align-items:center;gap:10px;font-weight:500;margin:0}.chk input{display:inline-block;width:22px;min-height:22px;flex:none}
 .taxnet{display:grid;gap:2px;padding:14px;border-radius:14px;background:var(--accent-wash);margin-top:4px}.taxnet span{font-size:.85rem;color:var(--text2)}.taxnet b{font-size:2rem;letter-spacing:-.02em}.taxnet small{color:var(--text2)}
 .taxtbl td:not(:first-child),.taxtbl th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.taxtbl .sum td{font-weight:700;border-top:2px solid var(--axis)}
@@ -411,7 +412,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 4.1 · Stand 18.12.2026 17:43</p>
+  <p id="ver">Version 4.2 · Stand 18.12.2026 17:53</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -433,7 +434,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
    RecommendationService.php und FieldService.php der alten App.
    ========================================================================= */
 const KEY='finboy';
-const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null,pension:null,wtax:null,events:[],partner:null,salaryLog:[]};
+const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null,pension:null,wtax:null,events:[],partner:null,salaryLog:[],jobStart:null,sickLog:[]};
 const TYPES={stocks:{label:'Aktien',rate:8},commodities:{label:'Rohstoffe',rate:3},bonds:{label:'Anleihen',rate:2},cash:{label:'Geld',rate:0},property:{label:'Immobilie',rate:2},debt:{label:'Kredit / Schulden',rate:3.5}};
 const OPP_RATE=8; // Rendite, mit der Bargeld als Opportunität verglichen wird
 
@@ -447,6 +448,8 @@ function load(){
   u.events=(Array.isArray(u.events)?u.events:[]).filter(x=>x&&isFinite(+x.amount)&&+x.year>=2000&&+x.year<=2300).slice(0,12).map(x=>({id:String(x.id||Math.random().toString(36).slice(2,8)),name:String(x.name||'').slice(0,30),kind:x.kind==='sav'?'sav':'once',year:Math.round(+x.year),amount:+x.amount,years:Math.max(1,Math.min(60,Math.round(+x.years)||1))}));
   u.partner=(u.partner&&typeof u.partner==='object'&&u.partner.on)?{on:true,name:String(u.partner.name||'').slice(0,30),salary:Math.max(0,+u.partner.salary||0),savings:Math.max(0,+u.partner.savings||0)}:null;
   u.salaryLog=(Array.isArray(u.salaryLog)?u.salaryLog:[]).filter(x=>x&&/^\d{4}-\d\d$/.test(x.date)&&isFinite(+x.net)&&+x.net>0).slice(0,240).map(x=>({date:x.date,gross:Math.max(0,+x.gross||0),net:+x.net})).sort((a,b)=>a.date<b.date?-1:1);
+  u.jobStart=/^\d{4}-\d\d$/.test(u.jobStart)?u.jobStart:null;
+  u.sickLog=(Array.isArray(u.sickLog)?u.sickLog:[]).filter(x=>x&&/^\d{4}-\d\d$/.test(x.from)&&/^\d{4}-\d\d$/.test(x.to)&&x.from<=x.to&&isFinite(+x.net)&&+x.net>0).slice(0,24).map(x=>({from:x.from,to:x.to,net:+x.net})).sort((a,b)=>a.from<b.from?-1:1);
   u.checkup=/^\d{4}-\d\d-\d\d$/.test(u.checkup)?u.checkup:null;
   u.age=(+u.age>=16&&+u.age<=110)?Math.round(+u.age):null;
   u.assets=Array.isArray(u.assets)?u.assets.map(normAsset).filter(Boolean):[];
@@ -1618,46 +1621,88 @@ function renderSalHero(){
   const vl=document.getElementById('shVl'),vg=document.getElementById('shVlag');
   if(vl){vl.addEventListener('change',()=>{const v=num(vl.value||'0');apply(tt=>{if(isNaN(v)||v<0)return false;tt.vl=v})});vg.addEventListener('change',()=>apply(tt=>{tt.vlag=vg.checked}))}
 }
-/* ---------- Gehaltsverlauf ---------- */
+/* ---------- Gehaltsverlauf (Berufsstart, Gehalt ab Monat, Krankengeld-Phasen) ---------- */
+const mIdx=d=>+d.slice(0,4)*12+ +d.slice(5,7)-1,mLbl=d=>new Date(d.slice(0,7)+'-01T12:00:00').toLocaleDateString(LOC,{month:'short',year:'numeric'});
 function renderSalHist(){
   const el=document.getElementById('shCard'),ym=today().slice(0,7);
-  el.innerHTML=`<p class="intro">${tl('Trage ab und zu dein Gehalt ein, zum Beispiel nach jeder Erhöhung oder einmal im Jahr. Das Diagramm zeigt, ob dein Netto schneller gewachsen ist als die Inflation, also ob du real mehr verdienst.','Log your pay now and then, for example after each raise or once a year. The chart shows whether your net pay grew faster than inflation, meaning whether you really earn more.')}</p>
-  <div class="wi-row"><label for="shDate">${tl('Monat','Month')}</label><input type="month" id="shDate" max="${ym}" value="${ym}"></div>
+  el.innerHTML=`<p class="intro">${tl('Halte fest, wie sich dein Gehalt entwickelt hat: wann du angefangen hast, ab welchem Monat es welches Gehalt gab und wann du nur Krankengeld bekommen hast. Das Diagramm zeigt es als Stufen und vergleicht mit der Inflation, also ob du real mehr verdienst.','Record how your pay developed: when you started, which pay applied from which month, and when you only received sick pay. The chart shows it as steps and compares with inflation, so you see whether you really earn more.')}</p>
+  <h3 class="shh">${tl('Berufsstart','Start of work')}</h3>
+  <div class="wi-row"><label for="shStart">${tl('Seit wann arbeitest du? (Monat)','Since when do you work? (month)')}</label><input type="month" id="shStart" max="${ym}" value="${U.jobStart||''}"></div>
+  <h3 class="shh">${tl('Gehalt ab einem Monat (Einstieg oder Erhöhung)','Pay from a month (start or raise)')}</h3>
+  <div class="wi-row"><label for="shDate">${tl('Gilt ab Monat','Applies from month')}</label><input type="month" id="shDate" max="${ym}" value="${ym}"></div>
   <div class="wi-row" style="margin-top:10px"><label for="shGross">${tl('Brutto pro Monat (€)','Gross per month (€)')}</label><input id="shGross" inputmode="decimal" placeholder="0"></div>
   <div class="wi-row" style="margin-top:10px"><label for="shNet">${tl('Netto pro Monat (€)','Net per month (€)')}</label><input id="shNet" inputmode="decimal" placeholder="0"></div>
-  <div class="actions"><button class="btn" type="button" id="shAdd">${tl('Eintragen','Add entry')}</button><button class="btn alt" type="button" id="shFill">${tl('Aus Rechner übernehmen','Fill from calculator')}</button></div><div class="err" id="shErr" role="alert"></div><div id="shOut"></div>`;
+  <div class="actions"><button class="btn" type="button" id="shAdd">${tl('Eintragen','Add entry')}</button><button class="btn alt" type="button" id="shFill">${tl('Aus Rechner übernehmen','Fill from calculator')}</button></div><div class="err" id="shErr" role="alert"></div>
+  <h3 class="shh">${tl('Krankengeld-Phase','Sick-pay period')}</h3>
+  <p class="help" style="margin:0 0 8px">${tl('Wenn die Krankenkasse statt des Gehalts gezahlt hat, meist weniger.','When the health insurer paid instead of your employer, usually less.')}</p>
+  <div class="two"><div class="wi-row"><label for="kgFrom">${tl('Von (Monat)','From (month)')}</label><input type="month" id="kgFrom" max="${ym}"></div><div class="wi-row"><label for="kgTo">${tl('Bis (Monat)','To (month)')}</label><input type="month" id="kgTo" max="${ym}"></div></div>
+  <div class="wi-row" style="margin-top:10px"><label for="kgNet">${tl('Krankengeld pro Monat (netto, €)','Sick pay per month (net, €)')}</label><input id="kgNet" inputmode="decimal" placeholder="0"></div>
+  <div class="actions"><button class="btn alt" type="button" id="kgAdd">${tl('Phase eintragen','Add period')}</button></div><div class="err" id="kgErr" role="alert"></div><div id="shOut"></div>`;
   const fill=()=>{const t={...TAXDEF,...(U.tax||{})};if(!(+t.gross>0))return;const R=calcTax(t);document.getElementById('shGross').value=plain(Math.round(R.gross/12));document.getElementById('shNet').value=plain(Math.round(R.net/12))};
   document.getElementById('shFill').addEventListener('click',fill);
+  document.getElementById('shStart').addEventListener('change',e=>{if(!needSave()){e.target.value='';return}U=load();U.jobStart=/^\d{4}-\d\d$/.test(e.target.value)&&e.target.value<=ym?e.target.value:null;save();showSalHist()});
   document.getElementById('shAdd').addEventListener('click',()=>{
     const err=document.getElementById('shErr');err.textContent='';if(!needSave())return;
     const d=document.getElementById('shDate').value,g=num(document.getElementById('shGross').value||'0'),n=num(document.getElementById('shNet').value);
     if(!/^\d{4}-\d\d$/.test(d)||d>ym){err.textContent=tl('Bitte wähle einen Monat bis heute.','Please choose a month up to today.');return}
     if(!(n>0)||isNaN(g)||g<0){err.textContent=tl('Bitte gib mindestens das Netto ein.','Please enter at least the net pay.');return}
-    U=load();U.salaryLog=U.salaryLog.filter(x=>x.date!==d);U.salaryLog.push({date:d,gross:g,net:n});U.salaryLog.sort((a,b)=>a.date<b.date?-1:1);save();toast(tl('Eingetragen','Added'));renderSalHist();
+    U=load();U.salaryLog=U.salaryLog.filter(x=>x.date!==d);U.salaryLog.push({date:d,gross:g,net:n});U.salaryLog.sort((a,b)=>a.date<b.date?-1:1);save();toast(tl('Eingetragen','Added'));showSalHist();
+  });
+  document.getElementById('kgAdd').addEventListener('click',()=>{
+    const err=document.getElementById('kgErr');err.textContent='';if(!needSave())return;
+    const f=document.getElementById('kgFrom').value,t=document.getElementById('kgTo').value,n=num(document.getElementById('kgNet').value);
+    if(!/^\d{4}-\d\d$/.test(f)||!/^\d{4}-\d\d$/.test(t)||t>ym||f>t){err.textContent=tl('Bitte wähle Von und Bis (Von vor Bis, bis heute).','Please choose From and To (From before To, up to today).');return}
+    if(!(n>0)){err.textContent=tl('Bitte gib das Krankengeld ein.','Please enter the sick pay.');return}
+    U=load();if(U.sickLog.length>=24){err.textContent=tl('Maximal 24 Phasen.','At most 24 periods.');return}
+    U.sickLog.push({from:f,to:t,net:n});U.sickLog.sort((a,b)=>a.from<b.from?-1:1);save();toast(tl('Eingetragen','Added'));showSalHist();
   });
   showSalHist();
 }
 function showSalHist(){
-  const o=document.getElementById('shOut'),L=U.salaryLog;if(!L.length){o.innerHTML='';return}
-  const mi=d=>+d.slice(0,4)*12+ +d.slice(5)-1,m0=mi(L[0].date),m1=mi(L[L.length-1].date),span=Math.max(1,m1-m0),infl=(+U.inflationAdjustmentRate||0)/100;
-  const ref=m=>L[0].net*Math.pow(1+infl,(m-m0)/12);
-  let html='';
-  if(L.length>1&&m1>m0){
-    const Wd=340,Hd=190,pl=44,pr=10,pt=10,pb=26,hasG=L.some(x=>x.gross>0),mx=Math.max(...L.map(x=>Math.max(x.net,x.gross||0)),ref(m1))*1.08,top=niceMax(mx),bot=Math.max(0,Math.floor(Math.min(...L.map(x=>x.net),ref(m0))*.8/500)*500),X=m=>pl+(m-m0)/span*(Wd-pl-pr),Y=v=>pt+(Hd-pt-pb)*(1-(v-bot)/(top-bot));
-    const line=(f,c,dash,w)=>`<path d="${f.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="${w||2.2}" ${dash?`stroke-dasharray="${dash}"`:''} stroke-linejoin="round" stroke-linecap="round"/>`;
-    const net=L.map(x=>[mi(x.date),x.net]),gr=L.filter(x=>x.gross>0).map(x=>[mi(x.date),x.gross]),rf=[[m0,ref(m0)],[m1,ref(m1)]];
+  const o=document.getElementById('shOut'),L=U.salaryLog,K=U.sickLog,ym=today().slice(0,7),cur=mIdx(ym);
+  if(!L.length&&!K.length&&!U.jobStart){o.innerHTML='';return}
+  const infl=(+U.inflationAdjustmentRate||0)/100;let html='';
+  const base=m=>{let r=L[0];for(const x of L){if(mIdx(x.date)<=m)r=x;else break}return r},sick=m=>K.find(k=>mIdx(k.from)<=m&&m<=mIdx(k.to));
+  if(L.length){
+    const m0=Math.min(mIdx(L[0].date),U.jobStart?mIdx(U.jobStart):1e9,...K.map(k=>mIdx(k.from))),m1=Math.max(cur,m0+1),span=m1+1-m0;
+    const ref=m=>L[0].net*Math.pow(1+infl,(m-mIdx(L[0].date))/12),refM0=Math.max(m0,mIdx(L[0].date));
+    const Wd=340,Hd=200,pl=44,pr=10,pt=14,pb=26,hasG=L.some(x=>x.gross>0);
+    const all=[...L.map(x=>x.net),...L.map(x=>x.gross||0),...K.map(k=>k.net),ref(m1)],mx=Math.max(...all)*1.08,top=niceMax(mx),bot=Math.max(0,Math.floor(Math.min(...L.map(x=>x.net),...K.map(k=>k.net),ref(refM0))*.8/500)*500),X=m=>pl+(m-m0)/span*(Wd-pl-pr),Y=v=>pt+(Hd-pt-pb)*(1-(v-bot)/(top-bot));
+    const step=f=>{const pts=[];let last=null;for(let m=m0;m<=m1;m++){const v=f(m);if(v!==last){pts.push([m,v]);last=v}}return'M'+X(pts[0][0]).toFixed(1)+' '+Y(pts[0][1]).toFixed(1)+pts.slice(1).map(p=>'H'+X(p[0]).toFixed(1)+'V'+Y(p[1]).toFixed(1)).join('')+'H'+X(m1+1).toFixed(1)};
     let g='';for(let k=0;k<=4;k++){const v=bot+(top-bot)*k/4;g+=`<line x1="${pl}" x2="${Wd-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--border)" stroke-width="1"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="var(--text2)">${v>=1000?nf(v/1000,v%1000?1:0)+'k':nf(v,0)}</text>`}
-    const y0=Math.floor(m0/12),y1=Math.floor(m1/12);for(let y=y0;y<=y1;y++){const mm=y*12;if(mm<m0&&y!==y0)continue;const xx=Math.max(pl,Math.min(Wd-pr,X(Math.max(mm,m0))));g+=`<text x="${xx}" y="${Hd-8}" font-size="10" fill="var(--text2)" text-anchor="${y===y0?'start':'middle'}">${y}</text>`}
-    const area=`<path d="${net.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}L${X(m1)} ${Y(bot)}L${X(m0)} ${Y(bot)}Z" fill="var(--s1)" fill-opacity=".12"/>`;
-    html+=`<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="${tl('Gehaltsverlauf','Salary history')}" style="width:100%;height:auto;margin-top:16px">${g}${area}${line(rf,'var(--text2)','5 4',1.8)}${hasG?line(gr,'var(--s2)','',1.8):''}${line(net,'var(--s1)')}${net.map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3.6" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>${p[1]} €</title></circle>`).join('')}</svg>
-    <div class="leg"><span class="lg" style="cursor:default"><i style="background:var(--s1)"></i>${tl('Netto','Net')}</span>${hasG?`<span class="lg" style="cursor:default"><i style="background:var(--s2)"></i>${tl('Brutto','Gross')}</span>`:''}<span class="lg" style="cursor:default"><i style="background:none;border-top:2px dashed var(--text2);height:0"></i>${tl('Nur Inflation ausgeglichen','Inflation only')}</span></div>`;
-    const yrs=span/12,tot=L[L.length-1].net/L[0].net-1,cagr=Math.pow(1+tot,1/yrs)-1,infT=Math.pow(1+infl,yrs)-1,real=(1+tot)/(1+infT)-1,pc=v=>(v>=0?'+':'−')+nf(Math.abs(v)*100,1)+(EN_?'%':' %');
-    html+=`<div class="kv" style="margin-top:12px"><span>${tl('Netto seit Beginn','Net pay since the start')}</span><b class="${tot>=0?'up':'dn'}">${pc(tot)}</b></div><div class="kv"><span>${tl('Pro Jahr im Schnitt','Average per year')}</span><b>${pc(cagr)}</b></div><div class="kv"><span>${tl(`Inflation im Zeitraum (${nf(infl*100,1)} % p. a. angenommen)`,`Inflation over the period (${nf(infl*100,1)}% p.a. assumed)`)}</span><b>${pc(infT)}</b></div><div class="kv"><span>${tl('Reale Veränderung (Kaufkraft)','Real change (purchasing power)')}</span><b class="${real>=0?'up':'dn'}">${pc(real)}</b></div><p class="help">${real>=0?tl('Dein Netto ist schneller gewachsen als die Preise. Du kannst dir real mehr leisten.','Your net pay grew faster than prices. You can afford more in real terms.'):tl(`Die Inflation hat deine Erhöhungen aufgefressen. Zum Ausgleich wären etwa ${nf(ref(m1),0)} € netto nötig.`,`Inflation has eaten your raises. To keep up you would need about €${nf(ref(m1),0)} net.`)}</p>`;
-  }else html+=`<p class="help">${tl('Trage einen zweiten Zeitpunkt ein, dann erscheint das Diagramm.','Add a second point in time and the chart appears.')}</p>`;
-  html+=`<div class="loglist">${L.slice().reverse().map((x,i)=>{const k=L.length-1-i;return`<div class="logrow"><span class="d">${new Date(x.date+'-01T12:00:00').toLocaleDateString(LOC,{month:'short',year:'numeric'})}</span><span><b>${nf(x.net,0)} €</b> ${tl('netto','net')}${x.gross?` · ${nf(x.gross,0)} € ${tl('brutto','gross')}`:''}</span><button class="btn alt sm" type="button" data-shdel="${k}" aria-label="${tl('Löschen','Delete')}">×</button></div>`}).join('')}</div><div class="actions"><button class="btn alt sm" type="button" id="shUse">${tl('Letztes Netto als aktuelles Gehalt übernehmen','Use latest net as current salary')}</button></div>`;
+    const yst=Math.max(1,Math.ceil((span/12)/6));for(let y=Math.ceil(m0/12);y<=Math.floor(m1/12);y+=yst){g+=`<text x="${X(y*12)}" y="${Hd-8}" font-size="10" fill="var(--text2)" text-anchor="middle">${y}</text>`}
+    for(const k of K){const a=Math.max(mIdx(k.from),m0),b=Math.min(mIdx(k.to),m1)+1;g+=`<rect x="${X(a)}" y="${pt}" width="${Math.max(2,X(b)-X(a))}" height="${Hd-pt-pb}" fill="var(--bad)" fill-opacity=".13"/><path d="M${X(a)} ${Y(k.net)}H${X(b)}" stroke="var(--bad)" stroke-width="2.6" stroke-dasharray="5 3" fill="none"/><text x="${X(a)+3}" y="${pt+11}" font-size="9.5" font-weight="600" fill="var(--bad)">${tl('Krankengeld','Sick pay')}</text>`}
+    const netD=step(m=>base(m).net);
+    g+=`<path d="${netD}V${Y(bot)}H${X(m0)}Z" fill="var(--s1)" fill-opacity=".10"/>`;
+    g+=`<path d="M${X(refM0)} ${Y(ref(refM0))}L${X(m1+1)} ${Y(ref(m1+1))}" stroke="var(--text2)" stroke-width="1.8" stroke-dasharray="5 4" fill="none"/>`;
+    if(hasG)g+=`<path d="${step(m=>base(m).gross||0)}" stroke="var(--s2)" stroke-width="1.8" fill="none" stroke-linejoin="round"/>`;
+    g+=`<path d="${netD}" stroke="var(--s1)" stroke-width="2.4" fill="none" stroke-linejoin="round"/>`;
+    if(U.jobStart)g+=`<line x1="${X(mIdx(U.jobStart))}" x2="${X(mIdx(U.jobStart))}" y1="${pt}" y2="${Hd-pb}" stroke="var(--text2)" stroke-dasharray="2 3"/><text x="${X(mIdx(U.jobStart))+3}" y="${Hd-pb-4}" font-size="9.5" fill="var(--text2)">${tl('Start','Start')}</text>`;
+    for(const x of L)g+=`<circle cx="${X(mIdx(x.date))}" cy="${Y(x.net)}" r="3.8" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>${mLbl(x.date)}: ${x.net} €</title></circle>`;
+    html+=`<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="${tl('Gehaltsverlauf','Salary history')}" style="width:100%;height:auto;margin-top:16px">${g}</svg>
+    <div class="leg"><span class="lg" style="cursor:default"><i style="background:var(--s1)"></i>${tl('Netto','Net')}</span>${hasG?`<span class="lg" style="cursor:default"><i style="background:var(--s2)"></i>${tl('Brutto','Gross')}</span>`:''}${K.length?`<span class="lg" style="cursor:default"><i style="background:var(--bad)"></i>${tl('Krankengeld','Sick pay')}</span>`:''}<span class="lg" style="cursor:default"><i style="background:none;border-top:2px dashed var(--text2);height:0"></i>${tl('Nur Inflation ausgeglichen','Inflation only')}</span></div>`;
+    const first=mIdx(L[0].date),yrs=(cur-first)/12,pc=v=>(v>=0?'+':'−')+nf(Math.abs(v)*100,1)+(EN_?'%':' %'),rowkv=(a,b,c)=>`<div class="kv"><span>${a}</span><b${c?` class="${c}"`:''}>${b}</b></div>`;
+    const lastB=base(cur);let st='';
+    if(U.jobStart){const mo=cur-mIdx(U.jobStart),yy=Math.floor(mo/12),mm=mo%12;st+=rowkv(tl('Berufstätig seit','Working since'),`${mLbl(U.jobStart)} · ${yy} ${tl('J.','y')} ${mm} ${tl('Mon.','mo')}`)}
+    if(yrs>=1/12){const tot=lastB.net/L[0].net-1,infT=Math.pow(1+infl,yrs)-1,real=(1+tot)/(1+infT)-1,cagr=yrs>=1?Math.pow(1+tot,1/yrs)-1:null;
+      st+=rowkv(tl(`Netto seit ${mLbl(L[0].date)}`,`Net pay since ${mLbl(L[0].date)}`),pc(tot),tot>=0?'up':'dn')+(cagr!==null?rowkv(tl('Pro Jahr im Schnitt','Average per year'),pc(cagr)):'')+rowkv(tl(`Inflation im Zeitraum (${nf(infl*100,1)} % p. a. angenommen)`,`Inflation over the period (${nf(infl*100,1)}% p.a. assumed)`),pc(infT))+rowkv(tl('Reale Veränderung (Kaufkraft)','Real change (purchasing power)'),pc(real),real>=0?'up':'dn');
+      st+=`<p class="help">${real>=0?tl('Dein reguläres Netto ist schneller gewachsen als die Preise.','Your regular net pay grew faster than prices.'):tl(`Die Inflation hat deine Erhöhungen aufgefressen. Zum Ausgleich wären etwa ${nf(ref(cur),0)} € netto nötig.`,`Inflation has eaten your raises. To keep up you would need about €${nf(ref(cur),0)} net.`)}</p>`}
+    if(K.length){let mo=0,lost=0,got=0;for(let m=m0;m<=cur;m++){const k=sick(m);if(k){mo++;lost+=Math.max(0,base(m).net-k.net);got+=k.net}}
+      if(mo)st+=rowkv(tl('Monate mit Krankengeld','Months on sick pay'),String(mo))+rowkv(tl('Ø Krankengeld','Avg. sick pay'),`${nf(got/mo,0)} € (${nf((got/(got+lost))*100,0)}${EN_?'%':' %'} ${tl('des Nettos','of net')})`)+rowkv(tl('Weniger als dein Gehalt','Less than your pay'),`−${nf(lost,0)} €`,'dn')}
+    html+=`<div style="margin-top:12px">${st}</div>`;
+  }else html+=`<p class="help">${tl('Trage ein Gehalt mit Monat ein, dann erscheint das Diagramm.','Add a pay entry with its month and the chart appears.')}</p>`;
+  const items=[];
+  if(U.jobStart)items.push({d:U.jobStart+'-00',h:`<span class="d">${mLbl(U.jobStart)}</span><span><b>${tl('Berufsstart','Start of work')}</b></span><button class="btn alt sm" type="button" data-jdel="1" aria-label="${tl('Löschen','Delete')}">×</button>`});
+  L.forEach((x,i)=>items.push({d:x.date+'-01',h:`<span class="d">${mLbl(x.date)}</span><span><b>${nf(x.net,0)} €</b> ${tl('netto','net')}${x.gross?` · ${nf(x.gross,0)} € ${tl('brutto','gross')}`:''}</span><button class="btn alt sm" type="button" data-shdel="${i}" aria-label="${tl('Löschen','Delete')}">×</button>`}));
+  K.forEach((k,i)=>items.push({d:k.from+'-01',h:`<span class="d">${mLbl(k.from)}${k.to!==k.from?' – '+mLbl(k.to):''}</span><span><b>${nf(k.net,0)} €</b> ${tl('Krankengeld','sick pay')}</span><button class="btn alt sm" type="button" data-kdel="${i}" aria-label="${tl('Löschen','Delete')}">×</button>`}));
+  items.sort((a,b)=>a.d<b.d?1:-1);
+  html+=`<div class="loglist">${items.map(x=>`<div class="logrow">${x.h}</div>`).join('')}</div>`+(L.length?`<div class="actions"><button class="btn alt sm" type="button" id="shUse">${tl('Aktuelles Netto als Gehalt übernehmen','Use current net as salary')}</button></div>`:'');
   o.innerHTML=html;
-  o.onclick=e=>{const b=e.target.closest('[data-shdel]');if(b&&needSave()){U=load();U.salaryLog.splice(+b.dataset.shdel,1);save();showSalHist()}};
-  document.getElementById('shUse').onclick=()=>{if(!needSave())return;U=load();U.salary=Math.round(L[L.length-1].net);save();toast(tl('Gehalt übernommen','Salary updated'));renderFields(document.getElementById('v-salary'))};
+  o.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!needSave())return;
+    if(b.dataset.shdel!==undefined){U=load();U.salaryLog.splice(+b.dataset.shdel,1);save();showSalHist()}
+    else if(b.dataset.kdel!==undefined){U=load();U.sickLog.splice(+b.dataset.kdel,1);save();showSalHist()}
+    else if(b.dataset.jdel!==undefined){U=load();U.jobStart=null;save();document.getElementById('shStart').value='';showSalHist()}};
+  const use=document.getElementById('shUse');if(use)use.onclick=()=>{if(!needSave())return;U=load();U.salary=Math.round(base(cur).net);save();toast(tl('Gehalt übernommen','Salary updated'));renderFields(document.getElementById('v-salary'))};
 }
 /* ---------- Steuererklärung: Erstattung schätzen ---------- */
 function stxCalc(){
