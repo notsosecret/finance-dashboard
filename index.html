@@ -193,6 +193,11 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
 #wdSpark svg{display:block;width:100%;height:64px}
 .bk{display:grid;gap:10px;margin-bottom:14px;border-color:color-mix(in srgb,var(--warn) 50%,var(--border))}.bk p{margin:0}
 #heroMs{margin-top:4px;font-size:.9rem}
+.scrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 0;border-top:1px solid var(--border)}.scrow:first-child{border-top:0;padding-top:0}
+.scrow .nm{flex:1 1 150px;min-width:0}.scrow .nm b{display:block;overflow-wrap:anywhere}.scrow .nm span{font-size:.82rem;color:var(--text2)}
+.scrow .btns{display:flex;gap:6px}
+.loglist{margin-top:14px}.logrow{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--border);font-variant-numeric:tabular-nums}.logrow .d{color:var(--text2);font-size:.85rem}
+.logrow .up{color:var(--good)}.logrow .dn{color:var(--bad)}
 #demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:16px;padding:14px 16px;border-radius:var(--r);border:1px solid var(--s1);background:var(--accent-wash)}
 #demo p{flex:1 1 240px;color:var(--text);font-size:.92rem}
 #ver{color:var(--text2);font-size:.78rem;text-align:center;margin:36px 0 8px;opacity:.8}
@@ -237,9 +242,11 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
         <div class="wi-row"><label for="wiSav">Sparrate pro Monat <b id="wiSavV"></b></label><input type="range" id="wiSav" min="0" max="2000" step="10"></div>
         <div class="wi-row"><label for="wiRet">Rendite verändern <b id="wiRetV"></b></label><input type="range" id="wiRet" min="-3" max="3" step="0.5" value="0"></div>
         <p class="wi-res" id="wiRes"></p>
-        <div class="actions" style="margin:0"><button class="btn alt sm" type="button" id="wiReset">Zurücksetzen</button></div>
+        <div class="wi-row"><label for="scName">Als Szenario speichern</label><input id="scName" maxlength="30" placeholder="z. B. Sparrate +200 €" autocomplete="off"></div>
+        <div class="actions" style="margin:0"><button class="btn sm" type="button" id="scSave">Szenario speichern</button><button class="btn alt sm" type="button" id="wiReset">Zurücksetzen</button></div>
       </div>
     </details>
+    <div class="card" id="sc" hidden style="margin-top:14px"><h2 style="margin-bottom:10px">Szenarien</h2><div id="scList"></div></div>
     <div class="card wdcard" id="wd" hidden>
       <div><h2>Nach dem Ziel: Entnahme</h2></div>
       <p id="wdText"></p>
@@ -263,6 +270,14 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
   <section class="view" id="v-assets">
     <div class="head"><h1>Vermögen</h1></div>
     <div class="stats" data-fields="assetsTop"></div>
+    <div class="sec"><h2>Tatsächlicher Verlauf</h2></div>
+    <div class="card" id="logcard">
+      <p>Trage ab und zu dein echtes Gesamtvermögen ein. Es erscheint als Punkte im Diagramm, so siehst du, ob du über oder unter dem Plan liegst.</p>
+      <div class="wi-row" style="margin-top:12px"><label for="logVal">Gesamtvermögen (€)</label><input id="logVal" inputmode="decimal" placeholder="z. B. 56.000" autocomplete="off"></div>
+      <div class="wi-row" style="margin-top:12px"><label for="logDate">Datum</label><input type="date" id="logDate"></div>
+      <div class="actions"><button class="btn" type="button" id="logAdd">Eintragen</button><button class="btn alt" type="button" id="logFill">Aktuellen Wert übernehmen</button></div>
+      <div class="loglist" id="logList"></div>
+    </div>
     <div class="sec"><h2>Erhöhung durch Wertsteigerung</h2></div>
     <div class="card tcard" data-inc="idle"></div>
     <div class="sec"><h2>Erhöhung durch Sparrate</h2></div>
@@ -308,7 +323,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 2.0 · Stand 18.12.2026 03:28</p>
+  <p id="ver">Version 2.1 · Stand 18.12.2026 03:31</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -329,7 +344,7 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
    RecommendationService.php und FieldService.php der alten App.
    ========================================================================= */
 const KEY='finboy';
-const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[]};
+const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[]};
 const TYPES={stocks:{label:'Aktien',rate:8},commodities:{label:'Rohstoffe',rate:3},bonds:{label:'Anleihen',rate:2},cash:{label:'Geld',rate:0}};
 const OPP_RATE=8; // Rendite, mit der Bargeld als Opportunität verglichen wird
 
@@ -337,6 +352,8 @@ function load(){
   let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
   const u={...DEFAULTS,...d};
   u.assets=Array.isArray(u.assets)?u.assets.map(normAsset).filter(Boolean):[];
+  u.log=(Array.isArray(u.log)?u.log:[]).filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&isFinite(+x.value)).map(x=>({date:x.date,value:+x.value})).sort((a,b)=>a.date<b.date?-1:1);
+  u.scenarios=(Array.isArray(u.scenarios)?u.scenarios:[]).filter(x=>x&&x.id&&isFinite(+x.sav)&&isFinite(+x.ret)).slice(0,5).map(x=>({id:String(x.id),name:String(x.name||'Szenario').slice(0,30),sav:+x.sav,ret:+x.ret}));
   return u;
 }
 function normAsset(a){
@@ -361,8 +378,11 @@ const saveUI=()=>{try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}};
 /* Was-wäre-wenn: verändert U nur während des Rechnens und Zeichnens */
 const WI={sav:null,ret:0};let inWI=false;
 const wiActive=()=>WI.sav!==null||WI.ret!==0;
-function deriveU(u){return{...u,savingsRate:WI.sav===null?u.savingsRate:WI.sav,assets:u.assets.map(a=>a.type==='cash'||!WI.ret?a:{...a,growthRate:growthOf(a)+WI.ret})}}
-function withWI(fn){if(inWI||!wiActive())return fn();const real=U;U=deriveU(real);inWI=true;try{return fn()}finally{U=real;inWI=false}}
+function deriveU(u,sav=WI.sav,ret=WI.ret){return{...u,savingsRate:sav===null?u.savingsRate:sav,assets:u.assets.map(a=>a.type==='cash'||!ret?a:{...a,growthRate:growthOf(a)+ret})}}
+let Ubase=null;const realU=()=>Ubase||U;
+function withWI(fn){if(inWI||!wiActive())return fn();const real=U;Ubase=real;U=deriveU(real);inWI=true;try{return fn()}finally{U=real;inWI=false;Ubase=null}}
+function withU(u,fn){const prev=U;U=u;try{return fn()}finally{U=prev}}
+const scShown=new Set(),DASH=['6 4','2 3','9 3 2 3','1 4','11 4'];
 const MS=[10e3,25e3,50e3,100e3,250e3,500e3,1e6,2.5e6,5e6,1e7];
 function crossing(arr,t,from=0){for(let i=Math.max(1,from);i<arr.length;i++)if(arr[i]>=t){const p=arr[i-1];return i-1+(arr[i]===p?1:(t-p)/(arr[i]-p))}return -1}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(U))}catch(e){toast('Speichern nicht möglich')}}
@@ -635,9 +655,24 @@ function renderBackup(){
   el.hidden=!due;
   if(due)document.getElementById('bkTxt').textContent=(UI.backup?'Deine letzte Sicherung ist '+Math.floor((now-UI.backup)/864e5)+' Tage alt.':'Du hast noch keine Sicherung gemacht.')+' Deine Daten liegen nur in diesem Browser.';
 }
+function renderScenarios(){
+  const el=document.getElementById('sc'),b=realU(),list=b.scenarios||[];
+  el.hidden=!list.length;
+  document.getElementById('scList').innerHTML=list.map(sc=>{
+    const y=withU(deriveU(b,sc.sav,sc.ret),()=>yrsText(yearsToGoal()));
+    return `<div class="scrow"><div class="nm"><b>${esc(sc.name)}</b><span>${nf(sc.sav,0)} € Sparrate · Rendite ${sc.ret>0?'+':''}${nf(sc.ret,1)} Pkt · Ziel ${y}</span></div><div class="btns"><button class="btn alt sm" type="button" data-act="show" data-id="${esc(sc.id)}" aria-pressed="${scShown.has(sc.id)}">${scShown.has(sc.id)?'Ausblenden':'Im Diagramm'}</button><button class="btn alt sm" type="button" data-act="del" data-id="${esc(sc.id)}" aria-label="Szenario löschen">Löschen</button></div></div>`}).join('');
+}
+function renderLog(){
+  const el=document.getElementById('logList'),L=U.log;
+  document.getElementById('logDate').value=document.getElementById('logDate').value||today();
+  if(!L.length){el.innerHTML='';return}
+  const first=L[0],last=L[L.length-1],d=last.value-first.value;
+  el.innerHTML=(L.length>1?`<p class="help" style="margin-bottom:6px">Seit ${new Date(first.date).toLocaleDateString('de-DE')}: <b class="${d>=0?'up':'dn'}">${d>=0?'+':''}${nf(d,0)} €</b>${first.value>0?' ('+(d>=0?'+':'')+nf(d/first.value*100,1)+' %)':''}</p>`:'')+
+    L.map((e,i)=>{const p=i?e.value-L[i-1].value:null;return `<div class="logrow"><span class="d">${new Date(e.date).toLocaleDateString('de-DE')}</span><span><b>${nf(e.value,0)} €</b>${p===null?'':` <span class="${p>=0?'up':'dn'}">${p>=0?'+':''}${nf(p,0)}</span>`}</span><button class="btn alt sm" type="button" data-del="${i}" aria-label="Eintrag löschen">×</button></div>`}).reverse().join('');
+}
 function renderOverview(){
   withWI(()=>{renderHero();renderMs();renderProgress();renderChart();renderWithdrawal()});
-  renderWI();renderBackup();
+  renderWI();renderScenarios();renderBackup();
   document.querySelectorAll('#segReal button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.real==='1')===UI.real)));
 }
 function renderStatus(root){
@@ -675,7 +710,7 @@ function ensureChart(){
     cross.setAttribute('x1',x(i));cross.setAttribute('x2',x(i));cross.setAttribute('visibility','visible');
     svg.querySelectorAll('.hd').forEach(c=>{c.setAttribute('cx',x(i));c.setAttribute('cy',y(d[c.dataset.k][i]));c.setAttribute('visibility','visible')});
     tip.style.display='block';
-    tip.innerHTML=`<b>${d.labels[i]}</b>`+VS.map(s=>`<div><span><i style="background:${s.c}"></i>${s.name}</span><strong>${nf(d[s.k][i],0)} €</strong></div>`).join('');
+    tip.innerHTML=`<b>${d.labels[i]}</b>`+VS.map(s=>`<div><span><i style="background:${s.c}"></i>${s.name}</span><strong>${nf(d[s.k][i],0)} €</strong></div>`).join('')+(C.EX||[]).map(e=>`<div><span><i style="background:none;border-top:2px dashed var(--text2);height:0"></i>${esc(e.name)}</span><strong>${nf(e.vals[i],0)} €</strong></div>`).join('');
     const px=x(i)-sl,tw=tip.offsetWidth,tx=px+14;
     tip.style.left=Math.max(0,Math.min(W-tw,tx+tw>W?px-tw-14:tx))+'px';tip.style.top='6px';
   };
@@ -705,6 +740,14 @@ function renderChartRaw(){
   if(f!==1){const df=l=>Math.pow(f,Math.max(0,l-yr0));d={labels:d.labels,total:d.total.map((v,i)=>v/df(d.labels[i])),savings:d.savings.map((v,i)=>v/df(d.labels[i]))}}
   const nowI=timeSinceStart(),ms=[];
   for(const t of MS){if(t<=d.total[nowI])continue;const i=crossing(d.total,t,nowI);if(i<0)break;ms.push({t,i});if(ms.length>=6)break}
+  const act=[];
+  for(const e of U.log){const i=nowI+(new Date(e.date+'T12:00:00')-Date.now())/(365.25*864e5);if(i<0||i>n-1)continue;act.push({i,v:e.value/Math.pow(f,Math.max(0,i-nowI)),date:e.date})}
+  const ex=[];let di=0;
+  for(const sc of realU().scenarios||[]){
+    const dash=DASH[di++%DASH.length];if(!scShown.has(sc.id))continue;
+    const vals=withU(deriveU(realU(),sc.sav,sc.ret),()=>chartData(undefined,200).total);
+    ex.push({k:'sc:'+sc.id,name:sc.name,c:'var(--text2)',dash,vals:Array.from({length:n},(_,i)=>vals[Math.min(i,vals.length-1)]/Math.pow(f,Math.max(0,d.labels[i]-yr0)))});
+  }
   renderTable(d);
   if(!W||!plot.clientHeight){C=null;return}
   const L=46,R=18,T=16,B=26,iwV=W-L-R;
@@ -713,11 +756,11 @@ function renderChartRaw(){
   const H=scr.clientHeight;
   svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${totW} ${H}`);
   const ih=H-T-B;
-  C={d,n,gi,ms,W,H,L,R,T,B,iwV,ppy,totW,ih,goalRaw:goal0,x:i=>L+ppy*i,VS:vis(),y:null};
+  C={d,n,gi,ms,act,ex,W,H,L,R,T,B,iwV,ppy,totW,ih,goalRaw:goal0,x:i=>L+ppy*i,VS:vis(),y:null};
   svg.setAttribute('aria-label',`Vermögen von ${nf(d.total[0],0)} € im Jahr ${d.labels[0]} auf ${nf(d.total[n-1],0)} € im Jahr ${d.labels[n-1]}`);
   const lg=(k,key,name)=>`<button type="button" class="lg${hid.has(k)?' off':''}" data-k="${k}" aria-pressed="${!hid.has(k)}">${key}${name}</button>`;
   const goalShown=goal0&&goal0<=Math.max(1,...d.total)*3;
-  document.getElementById('leg').innerHTML=SER.map(s=>lg(s.k,`<i style="background:${s.c}"></i>`,s.name)).join('')+(goalShown?lg('goal','<i style="height:0;border-top:1.5px dashed var(--text2);background:none"></i>','Ziel'):'');
+  document.getElementById('leg').innerHTML=SER.map(s=>lg(s.k,`<i style="background:${s.c}"></i>`,s.name)).join('')+(act.length?lg('actual','<i style="width:9px;height:9px;border-radius:50%;background:var(--text)"></i>','Tatsächlich'):'')+ex.map(e=>lg(e.k,`<i style="height:0;border-top:2px dashed var(--text2);background:none"></i>`,esc(e.name))).join('')+(goalShown?lg('goal','<i style="height:0;border-top:1.5px dashed var(--text2);background:none"></i>','Ziel'):'');
   const h=document.getElementById('chint');if(h)h.textContent=(wiActive()?'Was-wäre-wenn aktiv. ':'')+(UI.real?'Heutige Kaufkraft. ':'')+(totW>W+4?`Seitlich wischen: bis ${d.labels[n-1]} (${n-1-timeSinceStart()} Jahre in die Zukunft)`:'');
   drawChart();
 }
@@ -726,7 +769,10 @@ function drawChart(){
   const scr=document.getElementById('scr'),svg=scr.querySelector('svg'),yax=document.querySelector('#yax svg');
   const{d,n,gi,W,H,L,R,T,iwV,ppy,totW,ih,x}=c,sl=scr.scrollLeft,VS=vis();c.VS=VS;
   const i0=Math.max(0,Math.floor(sl/ppy)),i1=Math.min(n-1,Math.ceil((sl+iwV)/ppy));
+  const EX=c.ex.filter(e=>!hid.has(e.k));c.EX=EX;
   let dataMax=1;for(const s of(VS.length?VS:SER))for(let i=i0;i<=i1;i++)dataMax=Math.max(dataMax,d[s.k][i]);
+  for(const e of EX)for(let i=i0;i<=i1;i++)dataMax=Math.max(dataMax,e.vals[i]);
+  if(!hid.has('actual'))for(const a of c.act)if(a.i>=i0&&a.i<=i1)dataMax=Math.max(dataMax,a.v);
   const goalOk=c.goalRaw&&c.goalRaw<=dataMax*3?c.goalRaw:0,goal=hid.has('goal')?0:goalOk;
   const max=niceMax(Math.max(dataMax,goal));
   const y=v=>T+ih-(v/max)*ih;c.y=y;
@@ -739,6 +785,8 @@ function drawChart(){
   if(goal){const gy=y(goal);g+=`<line class="ref" x1="${L}" x2="${totW-R}" y1="${gy}" y2="${gy}"/><text x="${sl+L+4}" y="${gy-6}" style="fill:var(--text);font-weight:600">Ziel ${shortNum(goal)} €</text>`}
   if(gi>0&&gi<n-1){const gx=x(gi);g+=`<line class="ref" x1="${gx}" x2="${gx}" y1="${T}" y2="${T+ih}"/><text x="${gx-5}" y="${T+12}" text-anchor="end" style="fill:var(--text);font-weight:600">Ziel erreicht ${d.labels[gi]}</text>`}
   for(const s of VS)g+=`<path class="ln" d="${path(d[s.k])}" stroke="${s.c}"/>`;
+  for(const e of EX)g+=`<path class="ln" style="stroke-width:1.6" stroke="var(--text2)" stroke-dasharray="${e.dash}" d="${path(e.vals)}"/>`;
+  if(!hid.has('actual')&&c.act.length){g+=`<path class="ln" style="stroke-width:1.2" stroke="var(--text)" stroke-opacity=".55" d="${c.act.map((a,k)=>(k?'L':'M')+x(a.i).toFixed(1)+' '+y(a.v).toFixed(1)).join('')}"/>`;for(const a of c.act)g+=`<circle cx="${x(a.i)}" cy="${y(a.v)}" r="3.5" fill="var(--text)" stroke="var(--surface)" stroke-width="1.5"><title>${a.date}: ${nf(a.v,0)} €</title></circle>`}
   if(!hid.has('total'))for(const m of c.ms){const mx=x(m.i);if(mx<sl+L||mx>sl+W-4||m.t>max)continue;g+=`<circle cx="${mx}" cy="${y(m.t)}" r="3.5" fill="var(--surface)" stroke="var(--text2)" stroke-width="1.5"/><text x="${mx}" y="${y(m.t)-9}" text-anchor="middle" style="font-size:10px">${shortNum(m.t)}</text>`}
   for(const s of VS)g+=`<circle cx="${x(n-1)}" cy="${y(d[s.k][n-1])}" r="4.5" fill="${s.c}" stroke="var(--surface)" stroke-width="2"/>`;
   g+=`<line id="cross" y1="${T}" y2="${T+ih}" stroke="var(--text2)" stroke-opacity=".6" visibility="hidden"/>`;
@@ -771,7 +819,7 @@ const FORMS={
   assets:{title:'Vermögenswerte',label:'Konfiguriere deine aktuellen Vermögenswerte. Ordne deine Sparrate einem oder mehreren zu, zusammen ergibt das 100 %.',assets:true}
 };
 const WIZARD=['savingsRate','assets','desiredIncome','startDate'];
-const num=s=>{s=String(s??'').trim();if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return Number(s)};
+const num=s=>{s=String(s??'').trim();if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s)};
 const deNum=v=>v===null||v===undefined||v===''?'':String(Math.round(v*100)/100).replace('.',',');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const inp=(attrs,unit)=>`<div class="inp"><input ${attrs}><em>${unit}</em></div>`;
@@ -857,6 +905,32 @@ document.getElementById('bkNow').addEventListener('click',doExport);
 document.getElementById('bkLater').addEventListener('click',()=>{UI.snooze=Date.now()+7*864e5;saveUI();document.getElementById('bk').hidden=true});
 document.getElementById('wiSav').addEventListener('input',e=>{const v=+e.target.value;WI.sav=v===U.savingsRate?null:v;renderOverview()});
 document.getElementById('wiRet').addEventListener('input',e=>{WI.ret=+e.target.value;renderOverview()});
+function needSave(){if(demo){toast('Starte zuerst die Ersteinrichtung');return false}return true}
+document.getElementById('scSave').addEventListener('click',()=>{
+  if(!needSave())return;
+  if(!wiActive()){toast('Verschiebe zuerst einen Regler');return}
+  U=load();if(U.scenarios.length>=5){toast('Maximal 5 Szenarien');return}
+  const nm=document.getElementById('scName').value.trim()||('Szenario '+(U.scenarios.length+1));
+  U.scenarios.push({id:Date.now().toString(36),name:nm.slice(0,30),sav:WI.sav===null?U.savingsRate:WI.sav,ret:WI.ret});
+  save();document.getElementById('scName').value='';scShown.add(U.scenarios[U.scenarios.length-1].id);WI.sav=null;WI.ret=0;toast('Szenario gespeichert');renderOverview();
+});
+document.getElementById('scList').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;
+  if(b.dataset.act==='show'){scShown.has(id)?scShown.delete(id):(scShown.add(id),hid.delete('sc:'+id));renderOverview()}
+  if(b.dataset.act==='del'&&needSave()){U=load();U.scenarios=U.scenarios.filter(x=>x.id!==id);scShown.delete(id);save();renderOverview()}
+});
+document.getElementById('logFill').addEventListener('click',()=>{document.getElementById('logVal').value=plain(assetsValue())});
+document.getElementById('logAdd').addEventListener('click',()=>{
+  if(!needSave())return;
+  const v=num(document.getElementById('logVal').value),dt=document.getElementById('logDate').value;
+  if(!(v>=0)){toast('Bitte gib einen gültigen Betrag ein');return}
+  if(!/^\d{4}-\d\d-\d\d$/.test(dt)||dt>today()){toast('Bitte wähle ein Datum bis heute');return}
+  U=load();U.log=U.log.filter(x=>x.date!==dt);U.log.push({date:dt,value:v});U.log.sort((a,b)=>a.date<b.date?-1:1);save();
+  document.getElementById('logVal').value='';toast('Eingetragen');renderLog();
+});
+document.getElementById('logList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-del]');if(!b||!needSave())return;U=load();U.log.splice(+b.dataset.del,1);save();renderLog();
+});
 document.getElementById('wiReset').addEventListener('click',()=>{WI.sav=null;WI.ret=0;renderOverview()});
 document.getElementById('wdRet').addEventListener('input',e=>{WDr=+e.target.value;withWI(renderWithdrawal)});
 document.getElementById('segReal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;UI.real=b.dataset.real==='1';saveUI();renderOverview()});
@@ -897,6 +971,7 @@ function route(){
     show(p);document.title=map[p]+' · Fin-Boy';
     renderStatus(el);renderFields(el);
     if(p==='overview'){renderOverview();setChartView(false)}
+    if(p==='assets')renderLog();
     if(p==='profile')document.getElementById('bkInfo').textContent=UI.backup?'Letzte Sicherung: '+new Date(UI.backup).toLocaleDateString('de-DE'):'Noch keine Sicherung erstellt.';
     if(p==='recommendations')renderRecs();
   }
