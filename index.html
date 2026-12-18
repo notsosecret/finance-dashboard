@@ -536,7 +536,9 @@ function normAsset(a){
 const hasSaved=()=>{try{return localStorage.getItem(KEY)!==null}catch(e){return false}};
 function demoData(){ // Beispieldaten, solange noch nichts gespeichert ist (wird nie gespeichert)
   const y=new Date().getFullYear()-5;
-  return{...DEFAULTS,salary:3200,savingsRate:900,age:32,desiredIncome:2500,startDate:y+'-03-01',wizardCompleted:true,assets:[
+  const tax={...TAXDEF,gross:4500,period:'month'},d={...DEFAULTS,salary:3200,pension:null,penCalc:{gross:54000,earned:420}};
+  try{const R=calcTax(tax);d.salary=Math.round(R.net/12);const pe=penEst(54000,420,32,67);d.pension={amount:Math.round(pe.net),age:67}}catch(e){}
+  return{...d,tax,savingsRate:900,age:32,desiredIncome:2500,startDate:y+'-03-01',wizardCompleted:true,assets:[
     {type:'stocks',value:38000,savingsRateAllocation:70,growthRate:null},
     {type:'bonds',value:9000,savingsRateAllocation:20,growthRate:null},
     {type:'commodities',value:4000,savingsRateAllocation:10,growthRate:null},
