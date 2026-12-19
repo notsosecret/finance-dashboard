@@ -494,7 +494,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 7.1 · Stand 19.12.2026 18:29</p>
+  <p id="ver">Version 7.2 · Stand 19.12.2026 19:21</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -1896,7 +1896,7 @@ function renderCtyBtn(){
   const ok=ctyChosen();
   const tg=document.getElementById('tagl');if(tg)tg.textContent=ok?({DE:'Finanzielle Freiheit\u200b',AT:'Finanzielle Freiheit\u200b',CH:'Finanzielle Freiheit\u200b',BE:'Financiële vrijheid · Liberté financière',NL:'Financiële vrijheid',UK:'Financial freedom',FR:'Liberté financière'})[cty()]:tl('Finanzielle Freiheit','Financial freedom');
   const sm=document.getElementById('sm_cty');if(sm)sm.textContent=ok?FLAG[cty()]+' '+tl(CTY[cty()][0],CTY[cty()][1]):tl('Noch nicht gewählt','Not chosen yet');
-  const lb=document.getElementById('langBtn');if(lb){lb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="lf">'+LFLAG[LANG]+'</span>'+LANG.toUpperCase();lb.setAttribute('aria-label','Sprache / Language: '+LANG.toUpperCase())}
+  const lb=document.getElementById('langBtn');if(lb){lb.innerHTML='<span class="lf">'+LFLAG[LANG]+'</span>'+LANG.toUpperCase();lb.setAttribute('aria-label','Sprache / Language: '+LANG.toUpperCase())}
 }
 function openCty(required){
   const m=document.getElementById('ctyModal'),cur=ctyChosen()?cty():null;
