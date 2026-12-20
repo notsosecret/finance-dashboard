@@ -37,6 +37,12 @@ svg.i{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-
 :focus-visible{outline:2px solid var(--s1);outline-offset:2px;border-radius:8px}
 @media(prefers-reduced-motion:no-preference){.card,.stat,.btn,.preset{transition:border-color .15s,background .15s,transform .15s}}
 
+.wphead{display:flex;gap:12px;align-items:flex-start}.wpic{font-size:1.5rem;line-height:1;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--accent-wash);flex:none}.wphead .intro{margin:4px 0 0}
+.wpseg{margin:16px 0 2px}.wpctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 20px;margin-top:12px}
+.wpsum{display:grid;gap:8px;justify-items:start;margin:18px 0 12px}.wpsum p{color:var(--text)}
+.wpchart{margin-top:14px;padding:10px 8px 2px;border:1px solid var(--border);border-radius:14px}.wptop{display:flex;justify-content:flex-end;margin-bottom:2px}
+.wpplot{position:relative}.wpplot svg{display:block;width:100%;height:auto;touch-action:pan-y;outline-offset:2px}
+.wphints{margin-top:14px}.wphints .kv{align-items:center}.wphints .kv b{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
 /* Seitenrahmen */
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--page) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
 .bar{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
@@ -128,12 +134,12 @@ a.stat:hover .ed{color:var(--accent-ink)}
 .leg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:8px 6px 2px;font-size:.82rem;color:var(--text2)}
 .leg .lg{font:inherit;color:inherit;background:none;border:0;border-radius:8px;padding:8px 8px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center}.leg .lg:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.leg .lg.off{opacity:.55;text-decoration:line-through}.leg .lg.off i{background:var(--axis)!important;border-top-color:var(--axis)!important}
 .leg i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
-#tip{position:absolute;z-index:5;pointer-events:none;display:none;min-width:150px;padding:9px 11px;border-radius:12px;background:var(--surface);border:1px solid var(--border);box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:.8rem}
-#tip b{display:block;margin-bottom:4px;font-size:.8rem;color:var(--text2);font-weight:600}
-#tip div{display:flex;align-items:center;gap:7px;justify-content:space-between}
-#tip div span:first-child{display:flex;align-items:center;gap:6px;color:var(--text2)}
-#tip i{display:inline-block;width:12px;height:3px;border-radius:2px}
-#tip strong{font-weight:650;color:var(--text);font-size:.9rem}
+#tip,.wptip{position:absolute;z-index:5;pointer-events:none;display:none;min-width:150px;padding:9px 11px;border-radius:12px;background:var(--surface);border:1px solid var(--border);box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:.8rem}
+#tip b,.wptip b{display:block;margin-bottom:4px;font-size:.8rem;color:var(--text2);font-weight:600}
+#tip div,.wptip div{display:flex;align-items:center;gap:7px;justify-content:space-between}
+#tip div span:first-child,.wptip div span:first-child{display:flex;align-items:center;gap:6px;color:var(--text2)}
+#tip i,.wptip i{display:inline-block;width:12px;height:3px;border-radius:2px}
+#tip strong,.wptip strong{font-weight:650;color:var(--text);font-size:.9rem}
 .tablewrap{max-height:360px;overflow:auto;border-radius:10px}
 .tbl{width:100%;border-collapse:collapse;font-size:.9rem}
 .tbl th{position:sticky;top:0;background:var(--surface);text-align:right;color:var(--text2);font-weight:600;font-size:.8rem;padding:8px 10px;border-bottom:1px solid var(--border)}
@@ -379,6 +385,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
       <div id="wdSpark" aria-hidden="true"></div>
       <div class="wi-row"><label for="wdRet">Reale Rendite im Ruhestand <b id="wdRetV"></b></label><input type="range" id="wdRet" min="-2" max="8" step="0.5"></div>
       <p class="help" id="wdNote"></p>
+      <a class="btn alt sm" href="#tools" style="justify-self:start">Zum ausführlichen Entnahmeplan</a>
     </div></details>
     <details class="setrow"><summary><span class="ai">🔢</span><span class="an"><b>Deine Zahlen</b><small>Eingaben, die dein Plan verwendet</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody"><div class="stats" data-fields="config"></div></div></details>
     <details class="setrow"><summary><span class="ai">🧮</span><span class="an"><b>Berechnet</b><small>Ergebnisse aus deinen Eingaben</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody"><div class="stats" data-fields="calculated"></div></div></details>
@@ -456,6 +463,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
   <section class="view" id="v-tools">
     <div class="head"><h1>Werkzeuge</h1></div>
     <p class="help" style="margin:0 0 14px">Kleine Rechner rund um dein Ziel. Jeder erklärt sich selbst, die Werte merkt sich der Browser.</p>
+    <div class="card tcl wp" id="wpCard"></div>
     <div id="toolList"></div>
     <div id="csvHost"><div class="card tcl" id="csvCard"></div></div>
   </section>
@@ -494,7 +502,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 7.2 · Stand 19.12.2026 19:21</p>
+  <p id="ver">Version 7.3 · Stand 20.12.2026 04:08</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -597,7 +605,7 @@ const D={
 'Lege zuerst ein Wunscheinkommen fest.':'Set a desired income first.',
 'Vergleich mit Gleichaltrigen':'Compare with your age group','Dein Alter':'Your age','Vergleichen':'Compare',
 'Gib dein Alter ein und sieh, wo dein Vermögen im Vergleich zu anderen Haushalten in Deutschland liegt.':'Enter your age to see how your assets compare with other households in Germany.',
-'Szenarien':'Scenarios','Bis zum Ziel: Bandbreite':'Until the goal: range','Schwankung der Jahresrendite':'Yearly return volatility',
+'Zum ausführlichen Entnahmeplan':'Open the detailed withdrawal plan','Szenarien':'Scenarios','Bis zum Ziel: Bandbreite':'Until the goal: range','Schwankung der Jahresrendite':'Yearly return volatility',
 'Früh (10 %)':'Early (10%)','Typisch (50 %)':'Typical (50%)','Spät (90 %)':'Late (90%)',
 'Zufallsrenditen mit der Schwankung als Standardabweichung, alle Anlagen laufen gleich. "Früh" heißt: In 10 von 100 Fällen geht es schneller, "spät": In 10 von 100 dauert es länger.':'Random returns with the volatility as standard deviation; all holdings move together. "Early" means it is faster in 10 of 100 cases, "late" means it takes longer in 10 of 100.',
 'Nach dem Ziel: Entnahme':'After the goal: withdrawals','Reale Rendite im Ruhestand':'Real return in retirement',
@@ -666,6 +674,56 @@ Object.assign(D,{'Gehälter importieren':'Import pay','Als Bild teilen':'Share a
 'Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.':'Enter the outstanding amount as a positive number. The return here is the interest rate, and a share of your savings acts as repayment.'});
 Object.assign(D,{'Finanzielle Freiheit':'Financial freedom','Niederlande':'Netherlands','Vereinigtes Königreich':'United Kingdom','Frankreich':'France','Bruttogehalt pro Monat':'Gross salary per month','Bruttogehalt':'Gross salary','Wie hoch ist dein Bruttogehalt pro Monat? Das Netto wird automatisch berechnet.':'What is your gross salary per month? The net is calculated automatically.','Wie hoch ist dein Bruttogehalt pro Monat? Das Netto wird nach den Steuerregeln deines Landes berechnet.':'What is your gross salary per month? The net is calculated under the tax rules of your country.','Steuerabdeckung':'Tax coverage','Welche Steuerfälle Fin-Boy je Land abbildet, welche nur teilweise und welche noch fehlen.':'Which tax cases Fin-Boy covers per country, which only partly and which are still missing.','abgebildet':'covered','teilweise oder vereinfacht':'partial or simplified','fehlt':'missing','Als JSON ansehen':'View as JSON','Maschinenlesbare Übersicht':'Machine-readable overview','JSON kopieren':'Copy JSON','Welche Steuerfälle je Land abgebildet sind':'Which tax cases are covered per country','Abbrechen':'Cancel','Gehalt und Steuern':'Salary and taxes','Trage dein Brutto-Gehalt und deine Steuerangaben ein. Fin-Boy rechnet daraus dein Netto aus. Du kannst alles später im Bereich Gehalt ändern.':'Enter your gross salary and tax details. Fin-Boy calculates your net pay from them. You can change everything later under Salary.','Land':'Country','Rente und Altersvorsorge':'Pension and retirement savings','Erwartete Rente':'Expected pension','Gesetzliche Rente':'State pension','Altersvorsorgedepot':'Altersvorsorgedepot (retirement depot)','Steuern bei der Entnahme':'Tax on withdrawals','So stehst du im Vergleich zu deiner Altersgruppe':'How you compare with your age group','Gespeicherte Was-wäre-wenn-Pläne':'Saved what-if plans','Wie früh oder spät du dein Ziel erreichen kannst':'How early or late you may reach your goal','Reicht dein Geld im Ruhestand?':'Will your money last in retirement?','Eingaben, die dein Plan verwendet':'Inputs your plan uses','Ergebnisse aus deinen Eingaben':'Results from your inputs','Mehr':'More','Echten Kontostand eintragen und mit dem Plan vergleichen':'Log your real balance and compare it with the plan','Erbschaft, Hauskauf oder Auszeit einplanen':'Plan an inheritance, a house purchase or a break','Einmal im Jahr alle Werte auf den neuesten Stand bringen':'Bring all values up to date once a year','Wie dein Vermögen wächst':'How your wealth grows','Wertsteigerung, Sparrate und Gesamterhöhung':'Asset growth, savings and total increase','Durch Wertsteigerung':'From asset growth','Durch Sparrate':'From savings','Insgesamt':'In total','Details':'Details','Vom Brutto zum Netto im Detail':'Gross to net in detail','Brutto und Netto pro Monat, Erhöhungen, Krankengeld':'Gross and net per month, raises, sick pay','Was du vom Finanzamt zurückbekommen könntest':'What you might get back from the tax office','Wohin dein Geld jeden Monat geht':'Where your money goes each month','Einstellungen':'Settings','Daten und Sicherung':'Data and backup','Zusammenfassung ansehen, drucken oder teilen':'View, print or share your summary'});
 Object.assign(XD,{
+/* Entnahmeplan */
+"Withdrawal plan":["Opnameplan", "Plan de retrait", "Piano di prelievo"],
+"How long will your money last if you withdraw every month? Adjust the values and see your assets year by year.":["Hoe lang gaat je geld mee als je elke maand opneemt? Pas de waarden aan en zie je vermogen jaar voor jaar.", "Combien de temps votre argent durera-t-il si vous retirez chaque mois ? Ajustez les valeurs et suivez votre patrimoine année par année.", "Quanto dureranno i tuoi soldi se prelevi ogni mese? Modifica i valori e guarda il tuo patrimonio anno per anno."],
+"Withdrawal strategy":["Opnamestrategie", "Stratégie de retrait", "Strategia di prelievo"],
+"Fixed amount":["Vast bedrag", "Montant fixe", "Importo fisso"],
+"Percent of assets":["Percentage van vermogen", "Pourcentage du patrimoine", "Percentuale del patrimonio"],
+"Starting capital":["Startkapitaal", "Capital de départ", "Capitale iniziale"],
+"Start (year)":["Start (jaar)", "Début (année)", "Inizio (anno)"],
+"Withdrawal per month (today's money)":["Opname per maand (geld van nu)", "Retrait par mois (euros d'aujourd'hui)", "Prelievo al mese (euro di oggi)"],
+"Withdrawal rate per year":["Opnamepercentage per jaar", "Taux de retrait par an", "Tasso di prelievo annuo"],
+"Return per year":["Rendement per jaar", "Rendement par an", "Rendimento annuo"],
+"Inflation per year":["Inflatie per jaar", "Inflation par an", "Inflazione annua"],
+"Count pension from age {1} (€{2} per month, today's money)":["Pensioen vanaf {1} meetellen (€{2} per maand, geld van nu)", "Compter la retraite à partir de {1} ans ({2} € par mois, euros d'aujourd'hui)", "Considera la pensione dai {1} anni (€{2} al mese, euro di oggi)"],
+"Use values from my plan":["Waarden uit mijn plan overnemen", "Reprendre les valeurs de mon plan", "Usa i valori del mio piano"],
+"Enter a starting capital.":["Vul een startkapitaal in.", "Saisissez un capital de départ.", "Inserisci un capitale iniziale."],
+"Money lasts until":["Geld reikt tot", "L'argent dure jusqu'en", "I soldi bastano fino al"],
+"more than {1}":["meer dan {1}", "plus de {1}", "più di {1}"],
+"after {1}":["na {1}", "après {1}", "dopo {1}"],
+"age {1}":["leeftijd {1}", "âge {1}", "età {1}"],
+"Total withdrawn":["Totaal opgenomen", "Total retiré", "Totale prelevato"],
+"before tax":["vóór belasting", "avant impôts", "al lordo delle imposte"],
+"Left at the end":["Over aan het eind", "Reste à la fin", "Rimane alla fine"],
+"today's money: €{1}":["geld van nu: €{1}", "en euros d'aujourd'hui : {1} €", "in euro di oggi: €{1}"],
+"With <b>€{1} per month</b> (today's money) your assets last the full {2} years.":["Met <b>€{1} per maand</b> (geld van nu) gaat je vermogen de volle {2} jaar mee.", "Avec <b>{1} € par mois</b> (euros d'aujourd'hui), votre patrimoine tient les {2} années entières.", "Con <b>€{1} al mese</b> (euro di oggi) il tuo patrimonio dura tutti i {2} anni."],
+"With <b>€{1} per month</b> (today's money) your assets run out in <b>{2}</b>.":["Met <b>€{1} per maand</b> (geld van nu) is je vermogen in <b>{2}</b> op.", "Avec <b>{1} € par mois</b> (euros d'aujourd'hui), votre patrimoine est épuisé en <b>{2}</b>.", "Con <b>€{1} al mese</b> (euro di oggi) il tuo patrimonio si esaurisce nel <b>{2}</b>."],
+"First withdrawal":["Eerste opname", "Premier retrait", "Primo prelievo"],
+"Last withdrawal":["Laatste opname", "Dernier retrait", "Ultimo prelievo"],
+"per month, today's money":["per maand, geld van nu", "par mois, euros d'aujourd'hui", "al mese, euro di oggi"],
+"You withdraw <b>{1}%</b> of your assets each year. The amount adapts, so the money never runs out completely, but your income varies.":["Je neemt elk jaar <b>{1}%</b> van je vermogen op. Het bedrag past zich aan, zodat het geld nooit helemaal op raakt, maar je inkomen schommelt.", "Vous retirez chaque année <b>{1} %</b> de votre patrimoine. Le montant s'adapte : l'argent ne s'épuise jamais complètement, mais votre revenu varie.", "Prelevi ogni anno il <b>{1}%</b> del tuo patrimonio. L'importo si adatta, così i soldi non finiscono mai del tutto, ma il tuo reddito varia."],
+"The money lasts":["Het geld reikt", "L'argent suffit", "I soldi bastano"],
+"Lasts long, but not forever":["Reikt lang, maar niet voor altijd", "Dure longtemps, mais pas éternellement", "Dura a lungo, ma non per sempre"],
+"The money runs short":["Het geld raakt op", "L'argent vient à manquer", "I soldi non bastano"],
+"Maximum for {1}":["Maximaal voor {1}", "Maximum sur {1}", "Massimo per {1}"],
+"Keeps your capital (after inflation)":["Vermogen blijft behouden (na inflatie)", "Préserve votre capital (après inflation)", "Mantiene il capitale (al netto dell'inflazione)"],
+"Apply":["Overnemen", "Appliquer", "Applica"],
+"Withdrawn so far":["Tot nu toe opgenomen", "Retiré jusqu'ici", "Prelevato finora"],
+"Year by year":["Jaar voor jaar", "Année par année", "Anno per anno"],
+"Age":["Leeftijd", "Âge", "Età"],
+"Start of year":["Begin van het jaar", "Début d'année", "Inizio anno"],
+"Income / month":["Inkomen / maand", "Revenu / mois", "Reddito / mese"],
+"Return":["Rendement", "Rendement", "Rendimento"],
+"End of year":["Eind van het jaar", "Fin d'année", "Fine anno"],
+"Simplified: constant return, monthly compounding, the withdrawal rises with inflation every year.":["Vereenvoudigd: constant rendement, maandelijkse rente op rente, de opname stijgt elk jaar met de inflatie.", "Simplifié : rendement constant, capitalisation mensuelle, le retrait augmente chaque année avec l'inflation.", "Semplificato: rendimento costante, capitalizzazione mensile, il prelievo cresce ogni anno con l'inflazione."],
+"Taxes on withdrawals are included.":["Belasting op opnames is meegerekend.", "Les impôts sur les retraits sont inclus.", "Le imposte sui prelievi sono incluse."],
+"Without taxes.":["Zonder belastingen.", "Sans impôts.", "Senza imposte."],
+"Not financial advice.":["Geen beleggingsadvies.", "Pas un conseil en investissement.", "Non è una consulenza finanziaria."],
+"Runs out {1}":["Op in {1}", "Épuisé en {1}", "Esaurito nel {1}"],
+"Start {1}":["Start {1}", "Début {1}", "Inizio {1}"],
+"End of {1}":["Eind {1}", "Fin {1}", "Fine {1}"],
+"Open the detailed withdrawal plan":["Naar het uitgebreide opnameplan", "Ouvrir le plan de retrait détaillé", "Apri il piano di prelievo dettagliato"],
 " (age {1})":[" (leeftijd {1})", " (âge {1})", " (età {1})"],
 " from age ":[" vanaf leeftijd ", " à partir de ", " dall'età di "],
 " per month":["per maand", "par mois", "al mese"],
@@ -2803,6 +2861,7 @@ function foldCard(card,id){
   d.appendChild(b);card.replaceWith(d);return d;
 }
 function renderTools(){
+  renderWp();
   const el=document.getElementById('toolList');
   el.innerHTML=TOOLS.map(t=>`<div class="card tcl" id="tl_${t.id}"><div class="card-head"><h2>${t.title()}${t.tax?TM():''}</h2></div><p class="intro">${t.intro()}</p>${t.fields.map(([g,k,lb,u])=>`<div class="wi-row" style="margin-bottom:10px"><label for="tf_${g}_${k}">${lb()}</label>${u?inp(`id="tf_${g}_${k}" data-g="${g}" data-k="${k}" inputmode="decimal" value="${deNum(tv(g,k))}"`,u):`<input id="tf_${g}_${k}" data-g="${g}" data-k="${k}" inputmode="decimal" value="${deNum(tv(g,k))}">`}</div>`).join('')}<div class="out" id="to_${t.id}"></div></div>`).join('');
   TOOLS.forEach(t=>foldCard(document.getElementById('tl_'+t.id),t.id));
@@ -2815,6 +2874,128 @@ function addRentBuy(){
   save();toast(tl('Zu deinen Vermögenswerten hinzugefügt','Added to your assets'));
 }
 
+/* ---------- Entnahmeplan: wie lange reicht das Vermögen bei monatlicher Entnahme ---------- */
+function wpDef(){
+  const yr=new Date().getFullYear(),d=+U.desiredIncome||0,base=chartData(),n=base.labels.length,g=goalAmount(),ok=d>0&&g>0&&n>=2&&base.total[n-1]>=g;
+  const cap=Math.max(0,Math.round((ok?base.total[n-1]:assetsValue())/1000)*1000);
+  return{cap,start:ok?yr+Math.max(0,yearsToGoal()):yr,w:d||Math.round(cap*.035/12/10)*10,ret:Math.max(0,Math.min(10,Math.round(weightedGrowth()*2)/2)),inf:Math.max(0,Math.min(6,+U.inflationAdjustmentRate||2)),H:40,mode:'fix',rate:+U.safeWithdrawalRate||3.5,pen:true,real:false,cum:false};
+}
+function wpP(){const d=wpDef(),o=UI.wp||{},p={};for(const k in d)p[k]=o[k]===undefined||o[k]===null||(typeof d[k]==='number'&&isNaN(o[k]))?d[k]:o[k];p.H=Math.max(5,Math.min(60,Math.round(p.H)));p.start=Math.round(p.start);return p}
+const wpPen=()=>{const pn=penEff();return pn&&+U.age>0&&pn.amount>0?pn:null};
+function wpSim(p,w=p.w){
+  const yr=new Date().getFullYear(),i=p.inf/100,rm=Math.pow(1+p.ret/100,1/12)-1,pn=p.pen?wpPen():null,age0=+U.age>0?+U.age+(p.start-yr):0;
+  let cap=p.cap,cum=0,dep=null;const rows=[];
+  for(let k=0;k<p.H;k++){
+    const Y=p.start+k,F=Math.pow(1+i,Y-yr),age=age0?age0+k:0,pens=pn&&age>=pn.age?pn.amount*F:0;
+    const need=p.mode==='pct'?cap*p.rate/1200:Math.max(0,w*F-pens),gross=need>0?wtGross(need*12/F)*F/12:0,c0=cap;
+    let out=0,gain=0;
+    for(let m=0;m<12;m++){const g=cap*rm;cap+=g;gain+=g;const t=Math.min(cap,gross);cap-=t;out+=t}
+    if(cap<.5)cap=0;cum+=out;
+    const cov=gross>0?out/(gross*12):1;if(dep===null&&cov<.999)dep=k;
+    rows.push({Y,age,F,c0,out,gain,cap,cum,pens,inc:need*cov+pens});
+  }
+  return{rows,dep,end:cap};
+}
+function wpSolve(p,ok){let lo=0,hi=Math.max(100,p.cap/12);for(let j=0;j<40;j++){const m=(lo+hi)/2;if(ok(wpSim(p,m)))lo=m;else hi=m}return lo}
+function renderWp(){
+  const el=document.getElementById('wpCard');if(!el)return;
+  const p=wpP(),pn=wpPen(),pc=EN_?'%':' %';
+  const sl=(id,lb,min,max,step,v,txt)=>`<div class="wi-row"><label for="wp_${id}">${lb} <b id="wpv_${id}">${txt}</b></label><input type="range" id="wp_${id}" data-k="${id}" min="${min}" max="${max}" step="${step}" value="${v}"></div>`;
+  el.innerHTML=`<div class="card-head wphead"><span class="wpic" aria-hidden="true">🏖️</span><div><h2>${tl('Entnahmeplan','Withdrawal plan')}</h2><p class="intro">${tl('Wie lange reicht dein Vermögen, wenn du jeden Monat Geld entnimmst? Verändere die Werte und sieh dein Vermögen Jahr für Jahr.','How long will your money last if you withdraw every month? Adjust the values and see your assets year by year.')}</p></div></div>
+  <div class="seg wpseg" role="group" aria-label="${tl('Entnahmestrategie','Withdrawal strategy')}"><button type="button" data-mode="fix" aria-pressed="${p.mode==='fix'}">${tl('Fester Betrag','Fixed amount')}</button><button type="button" data-mode="pct" aria-pressed="${p.mode==='pct'}">${tl('Prozent vom Vermögen','Percent of assets')}</button></div>
+  <div class="wpctl">
+    <div class="wi-row"><label for="wp_cap">${tl('Startkapital','Starting capital')}</label>${inp(`id="wp_cap" data-k="cap" inputmode="decimal" value="${deNum(p.cap)}"`,'€')}</div>
+    <div class="wi-row"><label for="wp_start">${tl('Beginn (Jahr)','Start (year)')}</label><input id="wp_start" data-k="start" inputmode="numeric" value="${p.start}"></div>
+    <div class="wi-row"${p.mode==='pct'?' hidden':''}><label for="wp_w">${tl('Entnahme pro Monat (heutiges Geld)','Withdrawal per month (today\'s money)')}</label>${inp(`id="wp_w" data-k="w" inputmode="decimal" value="${deNum(Math.round(p.w))}"`,'€')}</div>
+    ${p.mode==='pct'?sl('rate',tl('Entnahmerate pro Jahr','Withdrawal rate per year'),1,10,.25,p.rate,nf(p.rate,2)+pc):''}
+    ${sl('ret',tl('Rendite pro Jahr','Return per year'),0,10,.5,p.ret,nf(p.ret,1)+pc)}
+    ${sl('inf',tl('Inflation pro Jahr','Inflation per year'),0,6,.25,p.inf,nf(p.inf,2)+pc)}
+    ${sl('H',tl('Zeitraum','Period'),5,60,1,p.H,tl(`${p.H} Jahre`,yp(p.H)))}
+  </div>
+  ${pn?`<label class="chk tx" style="margin-top:12px"><input type="checkbox" id="wp_pen"${p.pen?' checked':''}> <span>${tl(`Rente ab ${pn.age} anrechnen (${nf(pn.amount,0)} € pro Monat, heutiges Geld)`,`Count pension from age ${pn.age} (€${nf(pn.amount,0)} per month, today's money)`)}</span></label>`:''}
+  <div id="wpOut"></div>
+  <div class="actions"><button class="btn alt sm" type="button" id="wpReset">${tl('Werte aus meinem Plan übernehmen','Use values from my plan')}</button></div>`;
+  const set=(k,v)=>{UI.wp={...(UI.wp||{}),[k]:v};saveUI()};
+  el.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{set('mode',b.dataset.mode);renderWp()});
+  el.querySelectorAll('input[data-k]').forEach(i=>i.addEventListener('input',()=>{
+    const k=i.dataset.k,v=i.type==='range'?+i.value:num(i.value);if(isNaN(v)||v<0)return;
+    if(k==='start'&&(v<1950||v>2200))return;
+    set(k,v);
+    if(i.type==='range'){const q=wpP(),t=document.getElementById('wpv_'+k);t.textContent=k==='H'?tl(`${q.H} Jahre`,yp(q.H)):nf(v,k==='ret'?1:2)+pc}
+    wpOut();
+  }));
+  const pe=document.getElementById('wp_pen');if(pe)pe.onchange=()=>{set('pen',pe.checked);wpOut()};
+  document.getElementById('wpReset').onclick=()=>{delete UI.wp;saveUI();renderWp()};
+  wpOut();
+}
+function wpOut(){
+  const o=document.getElementById('wpOut');if(!o)return;
+  const p=wpP(),s=wpSim(p),R=s.rows,yr=new Date().getFullYear(),eur=v=>nf(v,0)+' €',pc=EN_?'%':' %',last=R[R.length-1],Fe=Math.pow(1+p.inf/100,p.start+p.H-yr);
+  if(!(p.cap>0)){o.innerHTML=`<p class="help" style="margin-top:14px">${tl('Trage ein Startkapital ein.','Enter a starting capital.')}</p>`;return}
+  const rg=(a,b,c)=>`<div class="rg"><span>${a}</span><b>${b}</b>${c?`<small>${c}</small>`:''}</div>`,fix=p.mode==='fix';
+  let kp,lvl,txt;
+  if(fix){
+    const d=s.dep;lvl=d===null?0:d>=30?1:2;
+    kp=rg(tl('Geld reicht bis','Money lasts until'),d===null?'≥ '+(p.start+p.H):String(p.start+d),d===null?tl(`länger als ${p.H} Jahre`,`more than ${yp(p.H)}`):tl(`nach ${d} Jahren`,`after ${yp(d)}`)+(R[d].age?' · '+tl(`mit ${R[d].age}`,`age ${R[d].age}`):''))
+      +rg(tl('Insgesamt entnommen','Total withdrawn'),shortNum(last.cum)+' €',tl('vor Steuern','before tax'))
+      +rg(tl('Am Ende übrig','Left at the end'),shortNum(s.end)+' €',tl(`heutiges Geld: ${shortNum(s.end/Fe)} €`,`today's money: €${shortNum(s.end/Fe)}`));
+    txt=d===null?tl(`Mit <b>${eur(p.w)} pro Monat</b> (heutiges Geld) reicht dein Vermögen die ganzen ${p.H} Jahre.`,`With <b>€${nf(p.w,0)} per month</b> (today's money) your assets last the full ${p.H} years.`):tl(`Mit <b>${eur(p.w)} pro Monat</b> (heutiges Geld) ist dein Vermögen <b>${p.start+d}</b> aufgebraucht.`,`With <b>€${nf(p.w,0)} per month</b> (today's money) your assets run out in <b>${p.start+d}</b>.`);
+  }else{
+    lvl=0;const f=R[0],lr=last;
+    kp=rg(tl('Erste Entnahme','First withdrawal'),eur(f.inc-f.pens),tl('pro Monat','per month'))
+      +rg(tl('Letzte Entnahme','Last withdrawal'),eur((lr.inc-lr.pens)/lr.F),tl('pro Monat, heutiges Geld','per month, today\'s money'))
+      +rg(tl('Am Ende übrig','Left at the end'),shortNum(s.end)+' €',tl(`heutiges Geld: ${shortNum(s.end/Fe)} €`,`today's money: €${shortNum(s.end/Fe)}`));
+    txt=tl(`Du entnimmst jedes Jahr <b>${nf(p.rate,2)} %</b> deines Vermögens. Die Entnahme passt sich an, das Geld geht nie ganz aus, aber dein Einkommen schwankt.`,`You withdraw <b>${nf(p.rate,2)}%</b> of your assets each year. The amount adapts, so the money never runs out completely, but your income varies.`);
+  }
+  const lab=[tl('Das Geld reicht','The money lasts'),tl('Reicht lange, aber nicht für immer','Lasts long, but not forever'),tl('Das Geld wird knapp','The money runs short')][lvl];
+  let hints='';
+  if(fix){
+    const mx=wpSolve(p,r=>r.dep===null),keep=wpSolve(p,r=>r.end/Fe>=p.cap/Math.pow(1+p.inf/100,p.start-yr));
+    const kv=(a,v)=>`<div class="kv"><span>${a}</span><b>${eur(v)} <button class="btn alt sm wpuse" type="button" data-w="${Math.floor(v/10)*10}">${tl('Übernehmen','Apply')}</button></b></div>`;
+    hints=`<div class="wphints">${kv(tl(`Höchstens möglich für ${p.H} Jahre`,`Maximum for ${yp(p.H)}`),Math.floor(mx/10)*10)}${kv(tl('Vermögen bleibt erhalten (nach Inflation)','Keeps your capital (after inflation)'),Math.floor(keep/10)*10)}</div>`;
+  }
+  o.innerHTML=`<div class="wpsum"><span class="chip l${lvl}">${[I.ok,I.warn,I.bad][lvl]}<span>${lab}</span></span><p>${txt}</p></div>
+  <div class="rgs">${kp}</div>
+  <div class="wpchart"><div class="wptop"><div class="seg" role="group" aria-label="${tl('Ansicht','View')}"><button type="button" data-real="0" aria-pressed="${!p.real}">${tl('Nominal','Nominal')}</button><button type="button" data-real="1" aria-pressed="${!!p.real}">${tl('Heutige €','Today\'s €')}</button></div></div><div class="wpplot" id="wpPlot"></div>
+  <div class="leg"><span class="lg" style="cursor:default"><i style="background:var(--s1)"></i>${tl('Vermögen','Assets')}</span><button type="button" class="lg${p.cum?'':' off'}" id="wpCum" aria-pressed="${!!p.cum}"><i style="background:var(--s2)"></i>${tl('Bisher entnommen','Withdrawn so far')}</button></div></div>
+  ${hints}
+  <details class="adv"><summary><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>${tl('Jahr für Jahr','Year by year')}</summary><div class="tablewrap" style="margin-top:10px"><table class="tbl"><thead><tr><th>${tl('Jahr','Year')}</th>${R[0].age?`<th>${tl('Alter','Age')}</th>`:''}<th>${tl('Vermögen Anfang','Start of year')}</th><th>${tl('Einkommen / Monat','Income / month')}</th><th>${tl('Rendite','Return')}</th><th>${tl('Vermögen Ende','End of year')}</th></tr></thead><tbody>${R.map(r=>{const f=p.real?r.F:1;return`<tr><td>${r.Y}</td>${r.age?`<td>${r.age}</td>`:''}<td>${eur(r.c0/f)}</td><td>${eur(r.inc/f)}</td><td>${eur(r.gain/f)}</td><td>${eur(r.cap/f)}</td></tr>`}).join('')}</tbody></table></div></details>
+  <p class="help" style="margin-top:12px">${tl('Vereinfacht: gleichbleibende Rendite, monatliche Verzinsung, die Entnahme steigt jedes Jahr mit der Inflation.','Simplified: constant return, monthly compounding, the withdrawal rises with inflation every year.')} ${U.wtax&&U.wtax.on?tl('Steuern bei der Entnahme sind eingerechnet.','Taxes on withdrawals are included.'):tl('Ohne Steuern.','Without taxes.')} ${tl('Keine Anlageberatung.','Not financial advice.')}</p>`;
+  document.getElementById('wpCum').onclick=()=>{UI.wp={...(UI.wp||{}),cum:!p.cum};saveUI();wpOut()};
+  o.querySelectorAll('[data-real]').forEach(b=>b.onclick=()=>{UI.wp={...(UI.wp||{}),real:b.dataset.real==='1'};saveUI();wpOut()});
+  o.querySelectorAll('.wpuse').forEach(b=>b.onclick=()=>{UI.wp={...(UI.wp||{}),w:+b.dataset.w};saveUI();const i=document.getElementById('wp_w');if(i)i.value=deNum(+b.dataset.w);wpOut()});
+  wpChart(p,s);
+}
+function wpChart(p,s){
+  const host=document.getElementById('wpPlot'),R=s.rows,n=R.length,yr=new Date().getFullYear(),i=p.inf/100;
+  const F=k=>p.real?Math.pow(1+i,p.start+k-yr):1,V=[p.cap/F(0),...R.map((r,k)=>r.cap/F(k+1))],C=[0,...R.map((r,k)=>r.cum/F(k+1))];
+  const W=Math.max(320,Math.min(720,host.clientWidth||640)),H=Math.round(Math.max(220,Math.min(300,W*.55))),pl=50,pr=14,pt=18,pb=28,top=niceMax(Math.max(1,...V,...(p.cum?C:[]))*1.05),X=k=>pl+k/n*(W-pl-pr),Y=v=>pt+(H-pt-pb)*(1-v/top),f1=v=>v.toFixed(1);
+  let g='';
+  for(let k=0;k<=4;k++){const v=top*k/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="var(--grid)"/><text x="${pl-8}" y="${f1(Y(v)+4)}" text-anchor="end" font-size="11" fill="var(--text2)">${shortNum(v)}</text>`}
+  const st=n<=12?2:n<=30?5:10;for(let k=0;k<=n;k++){const y=p.start+k;if(k===0||y%st===0&&k>=st*.6&&n-k>=st*.6||k===n)g+=`<text x="${f1(X(k))}" y="${H-8}" font-size="11" fill="var(--text2)" text-anchor="${k===0?'start':k===n?'end':'middle'}">${y}</text>`}
+  const pn=p.pen?wpPen():null;
+  if(pn&&R[0].age){const k=R.findIndex(r=>r.age>=pn.age);if(k>0)g+=`<line x1="${f1(X(k))}" x2="${f1(X(k))}" y1="${pt}" y2="${H-pb}" stroke="var(--text2)" stroke-dasharray="3 4"/><text x="${f1(X(k)+4)}" y="${H-pb-6}" font-size="11" fill="var(--text2)">${tl('Rente','Pension')}</text>`}
+  const line=A=>A.map((v,k)=>(k?'L':'M')+f1(X(k))+' '+f1(Y(v))).join('');
+  g+=`<path d="${line(V)}L${f1(X(n))} ${f1(Y(0))}L${f1(X(0))} ${f1(Y(0))}Z" fill="var(--s1)" fill-opacity=".13"/>`;
+  g+=`${p.cum?`<path d="${line(C)}" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round"/>`:''}<path d="${line(V)}" fill="none" stroke="var(--s1)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if(p.mode==='fix'&&s.dep!==null){const k=s.dep+1,x=X(k),right=x>W-120;g+=`<line x1="${f1(x)}" x2="${f1(x)}" y1="${pt}" y2="${H-pb}" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="${f1(x)}" cy="${f1(Y(0))}" r="5" fill="var(--bad)" stroke="var(--surface)" stroke-width="2"/><text x="${f1(right?x-6:x+6)}" y="${f1(Y(top*.92))}" font-size="11.5" font-weight="650" fill="var(--bad)" text-anchor="${right?'end':'start'}">${tl(`Aufgebraucht ${p.start+s.dep}`,`Runs out ${p.start+s.dep}`)}</text>`}
+  g+=`<g id="wpHov" style="display:none"><line id="wpHl" y1="${pt}" y2="${H-pb}" stroke="var(--axis)"/><circle id="wpH1" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/><circle id="wpH2" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g><rect id="wpHit" x="${pl}" y="0" width="${W-pl-pr}" height="${H}" fill="transparent"/>`;
+  host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="${tl(`Vermögen von ${nf(V[0],0)} € im Jahr ${p.start} auf ${nf(V[n],0)} € im Jahr ${p.start+n}`,`Assets from ${nf(V[0],0)} € in ${p.start} to ${nf(V[n],0)} € in ${p.start+n}`)}">${g}</svg><div class="wptip" id="wpTip"></div>`;
+  const svg=host.querySelector('svg'),hov=svg.querySelector('#wpHov'),tip=host.querySelector('#wpTip');let cur=-1;
+  const show=k=>{
+    k=Math.max(0,Math.min(n,k));cur=k;const x=X(k),r=k?R[k-1]:null,fk=F(Math.max(0,k-1));
+    hov.style.display='';svg.querySelector('#wpHl').setAttribute('x1',x);svg.querySelector('#wpHl').setAttribute('x2',x);
+    const h1=svg.querySelector('#wpH1'),h2=svg.querySelector('#wpH2');h1.setAttribute('cx',x);h1.setAttribute('cy',Y(V[k]));h2.setAttribute('cx',x);h2.setAttribute('cy',Y(C[k]));h2.style.display=p.cum?'':'none';
+    const age=R[0].age?R[0].age+k:0,row=(c,a,b)=>`<div><span><i style="background:${c}"></i>${a}</span><strong>${b}</strong></div>`;
+    tip.innerHTML=`<b>${k===0?tl(`Start ${p.start}`,`Start ${p.start}`):tl(`Ende ${p.start+k-1}`,`End of ${p.start+k-1}`)}${age?' · '+tl(`Alter ${age}`,`age ${age}`):''}</b>${row('var(--s1)',tl('Vermögen','Assets'),nf(V[k],0)+' €')}${row('var(--s2)',tl('Bisher entnommen','Withdrawn so far'),nf(C[k],0)+' €')}${r?row('transparent',tl('Einkommen / Monat','Income / month'),nf(r.inc/fk,0)+' €'):''}`;
+    const bw=host.clientWidth,px=x/W*bw;tip.style.display='block';const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(bw-tw,px+12>bw-tw?px-tw-12:px+12))+'px';tip.style.top='8px';
+  };
+  const hide=()=>{hov.style.display='none';tip.style.display='none';cur=-1};
+  const at=e=>{const b=svg.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W;return Math.round((x-pl)/(W-pl-pr)*n)};
+  svg.addEventListener('pointermove',e=>show(at(e)));svg.addEventListener('pointerdown',e=>show(at(e)));svg.addEventListener('pointerleave',hide);svg.addEventListener('blur',hide);
+  svg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show((cur<0?0:cur)+(e.key==='ArrowRight'?1:-1))}else if(e.key==='Escape')hide()});
+}
+addEventListener('resize',()=>{const v=document.getElementById('v-tools');if(v&&v.classList.contains('on')&&document.getElementById('wpPlot'))wpOut()});
 /* ---------- Kurzeinführung zu jedem Feature ---------- */
 const FI=[['.hero','Dein Ziel: Es ist erreicht, wenn dein Vermögen dein Wunscheinkommen über die sichere Entnahmerate tragen kann. Die nötige Summe ist Wunscheinkommen × 12 ÷ Entnahmerate.','Your goal is reached when your assets can carry your desired income through the safe withdrawal rate. The required amount is desired income × 12 ÷ withdrawal rate.'],
 ['.chartcard','Das Diagramm zeigt dein Vermögen Jahr für Jahr: Zinsen + Einzahlungen und nur Einzahlungen. Wische seitlich bis 100 Jahre voraus, tippe auf die Legende, um Linien auszublenden. "Heutige Kaufkraft" rechnet die Inflation heraus.','The chart shows your assets year by year: interest + deposits and deposits only. Swipe sideways up to 100 years ahead and tap the legend to hide lines. "Today\'s €" removes inflation.'],
