@@ -502,7 +502,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 7.4 · Stand 20.12.2026 13:41</p>
+  <p id="ver">Version 7.5 · Stand 20.12.2026 13:47</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -2972,7 +2972,7 @@ function wpChart(p,s){
   const W=Math.max(320,Math.min(720,host.clientWidth||640)),H=Math.round(Math.max(220,Math.min(300,W*.55))),pl=50,pr=14,pt=18,pb=28,top=niceMax(Math.max(1,...V,...(p.cum?C:[]))*1.05),X=k=>pl+k/n*(W-pl-pr),Y=v=>pt+(H-pt-pb)*(1-v/top),f1=v=>v.toFixed(1);
   let g='';
   for(let k=0;k<=4;k++){const v=top*k/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="var(--grid)"/><text x="${pl-8}" y="${f1(Y(v)+4)}" text-anchor="end" font-size="11" fill="var(--text2)">${shortNum(v)}</text>`}
-  const st=n<=12?2:n<=30?5:10;for(let k=0;k<=n;k++){const y=p.start+k;if(k===0||y%st===0&&k>=st*.6&&n-k>=st*.6||k===n)g+=`<text x="${f1(X(k))}" y="${H-8}" font-size="11" fill="var(--text2)" text-anchor="${k===0?'start':k===n?'end':'middle'}">${y}</text>`}
+  const gap=44,pw=(W-pl-pr)/n,st=[1,2,5,10,20].find(v=>v*pw>=gap)||20;let lx=-1e9;for(let k=0;k<=n;k++){const y=p.start+k,x=X(k);if(k===0||k===n||y%st===0&&x-lx>=gap&&X(n)-18-x>=gap){lx=k?x:x+18;g+=`<text x="${f1(X(k))}" y="${H-8}" font-size="11" fill="var(--text2)" text-anchor="${k===0?'start':k===n?'end':'middle'}">${y}</text>`}}
   const pn=p.pen?wpPen():null;
   if(pn&&R[0].age){const k=R.findIndex(r=>r.age>=pn.age);if(k>0)g+=`<line x1="${f1(X(k))}" x2="${f1(X(k))}" y1="${pt}" y2="${H-pb}" stroke="var(--text2)" stroke-dasharray="3 4"/><text x="${f1(X(k)+4)}" y="${H-pb-6}" font-size="11" fill="var(--text2)">${tl('Rente','Pension')}</text>`}
   const line=A=>A.map((v,k)=>(k?'L':'M')+f1(X(k))+' '+f1(Y(v))).join('');
