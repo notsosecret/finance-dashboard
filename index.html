@@ -502,7 +502,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 7.3 · Stand 20.12.2026 04:08</p>
+  <p id="ver">Version 7.4 · Stand 20.12.2026 13:41</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -3615,6 +3615,9 @@ function showTax(t,S=''){
 
 /* ---------- Router ---------- */
 let cur='';
+const NAVPOS={},NAVKEEP=['overview','assets','salary','tools','profile','recommendations'];let posHold=0; // Scrollposition je Hauptseite merken
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+addEventListener('scroll',()=>{if(!posHold&&NAVKEEP.includes(cur))NAVPOS[cur]=scrollY},{passive:true});
 function show(id){document.querySelectorAll('main>.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id))}
 function route(){
   let h=location.hash.replace(/^#\/?/,'')||'overview';
@@ -3650,7 +3653,8 @@ function route(){
     if(p==='profile')document.getElementById('bkInfo').textContent=UI.backup?'Letzte Sicherung: '+new Date(UI.backup).toLocaleDateString(LOC):'Noch keine Sicherung erstellt.';
     if(p==='recommendations')renderRecs();
   }
-  scrollTo(0,0);
+  const sy=NAVKEEP.includes(page)&&NAVPOS[page]||0,hold=++posHold;
+  scrollTo(0,sy);requestAnimationFrame(()=>{scrollTo(0,sy);requestAnimationFrame(()=>{if(hold===posHold){posHold=0;if(NAVKEEP.includes(cur))NAVPOS[cur]=scrollY}})});
 }
 addEventListener('error',e=>{if(e&&e.message&&!/ResizeObserver/.test(e.message))showErr('Skript',{message:e.message+' (Zeile '+e.lineno+')'})});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
