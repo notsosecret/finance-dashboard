@@ -257,6 +257,14 @@ details.setrow[open]>summary svg{transform:rotate(90deg)}
 .sh .alst{margin-top:14px}.sh .ar{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--border)}.sh .ar:first-child{border-top:0}.sh .ar .ai{font-size:1.4rem;width:30px;text-align:center}.sh .ar .an{flex:1;min-width:0;display:flex;flex-direction:column}.sh .ar .an small{color:var(--text2);font-size:.78rem}.sh .ar .av{font-weight:700}.sh .ar .av.neg{color:var(--bad,#c0392b)}
 h3.mh{font-size:.9rem;color:var(--text2);margin:14px 0 6px}
 details.setrow[hidden]{display:none}
+.pfh .pft{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.pfh .pft b{font-size:1.6rem;font-weight:800;letter-spacing:-.02em}.pfh .pft span{color:var(--text2);font-size:.9rem}.pfh .track{margin-top:10px}.pfh .track i{display:block;height:100%;background:var(--accent);border-radius:inherit}.pfh p{margin:10px 0 0;color:var(--text2);font-size:.9rem}.pfh .actions{margin-top:12px}
+.ilist{padding:4px 0;margin-top:0}.ilist .ir{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--border);text-decoration:none;color:var(--text);cursor:pointer}.ilist .ir:first-child{border-top:0}.ilist .ir:hover{background:var(--surface2)}
+.ilist .ai{font-size:1.4rem;width:30px;text-align:center;flex:none}.ilist .an{flex:1;min-width:0;display:flex;flex-direction:column}.ilist .an small{color:var(--text2);font-size:.8rem}
+.ilist .iv{display:flex;flex-direction:column;align-items:flex-end;text-align:right;flex:none;max-width:45%}.ilist .iv b{font-weight:700}.ilist .iv .ib{margin-top:3px}
+.ib{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap;border:1px solid var(--st);background:color-mix(in srgb,var(--st) 12%,var(--surface));color:var(--text)}
+.ib.ok{--st:var(--good)}.ib.miss{--st:var(--bad)}.ib.def{--st:var(--text2)}.ib.opt{--st:var(--border);color:var(--text2)}
+.ilist .ir>svg{flex:none;width:16px;height:16px;color:var(--text2);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pfsec{margin:24px 0 10px}.pfsec h2{margin:0}.pfsec p{margin:2px 0 0;color:var(--text2);font-size:.85rem}
 .cov .cr{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--border)}.cov .cr:first-child{border-top:0}.cov .ci{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.8rem}.cov .s2 .ci{background:#d1fae5;color:#065f46}.cov .s1 .ci{background:#fef3c7;color:#92400e}.cov .s0 .ci{background:#fee2e2;color:#991b1b}.cov .ct{display:flex;flex-direction:column;font-size:.92rem}.cov .ct small{color:var(--text2);font-size:.78rem}
 .qs2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.qsb{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);color:var(--text);text-align:left;cursor:pointer;font:inherit;min-height:64px}.qsb.on{border-color:var(--accent);background:var(--accent-wash)}
 .qsb .qi{font-size:1.4rem;flex:none}.qsb .qt{flex:1;min-width:0;display:flex;flex-direction:column}.qsb small{color:var(--text2);font-size:.74rem}.qsb b{font-size:1.1rem}.qsb svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--text2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -439,11 +447,10 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
 
   <!-- Profil -->
   <section class="view" id="v-profile">
-    <div class="head"><h1>Profil</h1></div>
-    <div class="stats" data-fields="config"></div>
-    <details class="adv"><summary><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>Erweiterte Einstellungen</summary><div class="stats" data-fields="calculation"></div></details>
+    <div class="head"><div><h1>Profil</h1><p>Alle Werte, mit denen Fin-Boy rechnet</p></div></div>
+    <div class="card pfh" id="pfHero"></div>
+    <div id="pfList"></div>
     <div class="sec" style="margin-top:26px"><h2>Einstellungen</h2></div>
-    <a class="setrow link" href="#" id="ctyRow"><span class="ai">📍</span><span class="an"><b>Steuerland</b><small id="sm_cty"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
     <details class="setrow" id="sr_pn"><summary><span class="ai">🧓</span><span class="an"><b>Rente und Altersvorsorge</b><small id="sm_pn"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody tcl"><div id="penTot"></div><h3 class="mh">Gesetzliche Rente</h3><div id="pnCard"></div><h3 class="mh" style="margin-top:22px">Altersvorsorgedepot</h3><div class="tcl" id="avCard"></div></div></details>
     <details class="setrow" id="sr_wt"><summary><span class="ai">🧾</span><span class="an"><b>Steuern bei der Entnahme</b><small id="sm_wt"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody" id="wtCard"></div></details>
     <details class="setrow" id="sr_pt"><summary><span class="ai">👫</span><span class="an"><b>Paarmodus</b><small id="sm_pt"></small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody" id="ptCard"></div></details>
@@ -502,7 +509,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 7.5 · Stand 20.12.2026 13:47</p>
+  <p id="ver">Version 7.6 · Stand 21.12.2026 13:49</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -672,7 +679,7 @@ Object.assign(D,{'Gehälter importieren':'Import pay','Als Bild teilen':'Share a
 'Eine Seite mit deinem Ziel, den wichtigsten Zahlen und den Annahmen. Zum Drucken, als PDF speichern oder teilen.':'One page with your goal, the key numbers and the assumptions. Print it, save it as a PDF or share it.','Ereignisse':'Events','Paarmodus':'Couples mode','Rente und Steuern':'Pension and taxes','Immobilie':'Property','Kredit / Schulden':'Loan / debt','Monatliche Ausgaben':'Monthly expenses','Jahres-Check-up':'Yearly check-up','Check-up starten':'Start check-up','Deine erfassten Ausgaben':'Your tracked expenses',
 'Einmal im Jahr alle Werte auf den aktuellen Stand bringen. Das dauert eine Minute und hält den Plan ehrlich.':'Once a year, bring all values up to date. It takes a minute and keeps the plan honest.',
 'Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.':'Enter the outstanding amount as a positive number. The return here is the interest rate, and a share of your savings acts as repayment.'});
-Object.assign(D,{'Finanzielle Freiheit':'Financial freedom','Niederlande':'Netherlands','Vereinigtes Königreich':'United Kingdom','Frankreich':'France','Bruttogehalt pro Monat':'Gross salary per month','Bruttogehalt':'Gross salary','Wie hoch ist dein Bruttogehalt pro Monat? Das Netto wird automatisch berechnet.':'What is your gross salary per month? The net is calculated automatically.','Wie hoch ist dein Bruttogehalt pro Monat? Das Netto wird nach den Steuerregeln deines Landes berechnet.':'What is your gross salary per month? The net is calculated under the tax rules of your country.','Steuerabdeckung':'Tax coverage','Welche Steuerfälle Fin-Boy je Land abbildet, welche nur teilweise und welche noch fehlen.':'Which tax cases Fin-Boy covers per country, which only partly and which are still missing.','abgebildet':'covered','teilweise oder vereinfacht':'partial or simplified','fehlt':'missing','Als JSON ansehen':'View as JSON','Maschinenlesbare Übersicht':'Machine-readable overview','JSON kopieren':'Copy JSON','Welche Steuerfälle je Land abgebildet sind':'Which tax cases are covered per country','Abbrechen':'Cancel','Gehalt und Steuern':'Salary and taxes','Trage dein Brutto-Gehalt und deine Steuerangaben ein. Fin-Boy rechnet daraus dein Netto aus. Du kannst alles später im Bereich Gehalt ändern.':'Enter your gross salary and tax details. Fin-Boy calculates your net pay from them. You can change everything later under Salary.','Land':'Country','Rente und Altersvorsorge':'Pension and retirement savings','Erwartete Rente':'Expected pension','Gesetzliche Rente':'State pension','Altersvorsorgedepot':'Altersvorsorgedepot (retirement depot)','Steuern bei der Entnahme':'Tax on withdrawals','So stehst du im Vergleich zu deiner Altersgruppe':'How you compare with your age group','Gespeicherte Was-wäre-wenn-Pläne':'Saved what-if plans','Wie früh oder spät du dein Ziel erreichen kannst':'How early or late you may reach your goal','Reicht dein Geld im Ruhestand?':'Will your money last in retirement?','Eingaben, die dein Plan verwendet':'Inputs your plan uses','Ergebnisse aus deinen Eingaben':'Results from your inputs','Mehr':'More','Echten Kontostand eintragen und mit dem Plan vergleichen':'Log your real balance and compare it with the plan','Erbschaft, Hauskauf oder Auszeit einplanen':'Plan an inheritance, a house purchase or a break','Einmal im Jahr alle Werte auf den neuesten Stand bringen':'Bring all values up to date once a year','Wie dein Vermögen wächst':'How your wealth grows','Wertsteigerung, Sparrate und Gesamterhöhung':'Asset growth, savings and total increase','Durch Wertsteigerung':'From asset growth','Durch Sparrate':'From savings','Insgesamt':'In total','Details':'Details','Vom Brutto zum Netto im Detail':'Gross to net in detail','Brutto und Netto pro Monat, Erhöhungen, Krankengeld':'Gross and net per month, raises, sick pay','Was du vom Finanzamt zurückbekommen könntest':'What you might get back from the tax office','Wohin dein Geld jeden Monat geht':'Where your money goes each month','Einstellungen':'Settings','Daten und Sicherung':'Data and backup','Zusammenfassung ansehen, drucken oder teilen':'View, print or share your summary'});
+Object.assign(D,{'Alle Werte, mit denen Fin-Boy rechnet':'All values Fin-Boy calculates with','Finanzielle Freiheit':'Financial freedom','Niederlande':'Netherlands','Vereinigtes Königreich':'United Kingdom','Frankreich':'France','Bruttogehalt pro Monat':'Gross salary per month','Bruttogehalt':'Gross salary','Wie hoch ist dein Bruttogehalt pro Monat? Das Netto wird automatisch berechnet.':'What is your gross salary per month? The net is calculated automatically.','Wie hoch ist dein Bruttogehalt pro Monat? Das Netto wird nach den Steuerregeln deines Landes berechnet.':'What is your gross salary per month? The net is calculated under the tax rules of your country.','Steuerabdeckung':'Tax coverage','Welche Steuerfälle Fin-Boy je Land abbildet, welche nur teilweise und welche noch fehlen.':'Which tax cases Fin-Boy covers per country, which only partly and which are still missing.','abgebildet':'covered','teilweise oder vereinfacht':'partial or simplified','fehlt':'missing','Als JSON ansehen':'View as JSON','Maschinenlesbare Übersicht':'Machine-readable overview','JSON kopieren':'Copy JSON','Welche Steuerfälle je Land abgebildet sind':'Which tax cases are covered per country','Abbrechen':'Cancel','Gehalt und Steuern':'Salary and taxes','Trage dein Brutto-Gehalt und deine Steuerangaben ein. Fin-Boy rechnet daraus dein Netto aus. Du kannst alles später im Bereich Gehalt ändern.':'Enter your gross salary and tax details. Fin-Boy calculates your net pay from them. You can change everything later under Salary.','Land':'Country','Rente und Altersvorsorge':'Pension and retirement savings','Erwartete Rente':'Expected pension','Gesetzliche Rente':'State pension','Altersvorsorgedepot':'Altersvorsorgedepot (retirement depot)','Steuern bei der Entnahme':'Tax on withdrawals','So stehst du im Vergleich zu deiner Altersgruppe':'How you compare with your age group','Gespeicherte Was-wäre-wenn-Pläne':'Saved what-if plans','Wie früh oder spät du dein Ziel erreichen kannst':'How early or late you may reach your goal','Reicht dein Geld im Ruhestand?':'Will your money last in retirement?','Eingaben, die dein Plan verwendet':'Inputs your plan uses','Ergebnisse aus deinen Eingaben':'Results from your inputs','Mehr':'More','Echten Kontostand eintragen und mit dem Plan vergleichen':'Log your real balance and compare it with the plan','Erbschaft, Hauskauf oder Auszeit einplanen':'Plan an inheritance, a house purchase or a break','Einmal im Jahr alle Werte auf den neuesten Stand bringen':'Bring all values up to date once a year','Wie dein Vermögen wächst':'How your wealth grows','Wertsteigerung, Sparrate und Gesamterhöhung':'Asset growth, savings and total increase','Durch Wertsteigerung':'From asset growth','Durch Sparrate':'From savings','Insgesamt':'In total','Details':'Details','Vom Brutto zum Netto im Detail':'Gross to net in detail','Brutto und Netto pro Monat, Erhöhungen, Krankengeld':'Gross and net per month, raises, sick pay','Was du vom Finanzamt zurückbekommen könntest':'What you might get back from the tax office','Wohin dein Geld jeden Monat geht':'Where your money goes each month','Einstellungen':'Settings','Daten und Sicherung':'Data and backup','Zusammenfassung ansehen, drucken oder teilen':'View, print or share your summary'});
 Object.assign(XD,{
 /* Entnahmeplan */
 "Withdrawal plan":["Opnameplan", "Plan de retrait", "Piano di prelievo"],
@@ -1659,6 +1666,45 @@ Object.assign(XD,{
 "The chart shows your assets year by year: interest + deposits and deposits only. Swipe sideways up to 100 years ahead and tap the legend to hide lines. \"Today's €\" removes inflation.":["De grafiek toont je vermogen jaar voor jaar: rente + stortingen en alleen stortingen. Veeg zijwaarts tot 100 jaar vooruit en tik op de legenda om lijnen te verbergen. \"€ van nu\" haalt de inflatie eruit.", "Le graphique montre votre patrimoine année par année : intérêts + versements et versements seuls. Glissez latéralement jusqu'à 100 ans à l'avance et touchez la légende pour masquer des lignes. « € d'aujourd'hui » élimine l'inflation.", "Il grafico mostra il tuo patrimonio anno per anno: interessi + versamenti e solo versamenti. Scorri di lato fino a 100 anni in avanti e tocca la legenda per nascondere le linee. «€ di oggi» elimina l'inflazione."],
 "Fin-Boy calculates net pay, taxes and withdrawal tax under the rules of your country. You can change it later in your profile.":["Fin-Boy berekent nettoloon, belastingen en opnamebelasting volgens de regels van je land. Je kunt het later in je profiel wijzigen.", "Fin-Boy calcule le salaire net, les impôts et l'impôt sur les retraits selon les règles de votre pays. Vous pourrez le modifier plus tard dans votre profil.", "Fin-Boy calcola netto, imposte e imposta sui prelievi secondo le regole del tuo paese. Puoi modificarlo più tardi nel profilo."]
 });
+Object.assign(XD,{
+"Net pay, taxes and withdrawal tax":["Nettoloon, belastingen en opnamebelasting", "Salaire net, impôts et impôt sur les retraits", "Netto, imposte e imposta sui prelievi"],
+"Net pay, part-time and Smart check":["Nettoloon, deeltijd en slimme controle", "Salaire net, temps partiel et contrôle intelligent", "Netto, part-time e controllo intelligente"],
+"How fast your wealth grows":["Hoe snel je vermogen groeit", "À quelle vitesse votre patrimoine croît", "Quanto velocemente cresce il tuo patrimonio"],
+"Starting value, return and split of your savings":["Startwaarde, rendement en verdeling van je spaarbedrag", "Valeur de départ, rendement et répartition de votre épargne", "Valore iniziale, rendimento e ripartizione del risparmio"],
+"Your goal: how much wealth you need":["Je doel: hoeveel vermogen je nodig hebt", "Votre objectif : le patrimoine dont vous avez besoin", "Il tuo obiettivo: quanto patrimonio ti serve"],
+"Progress and chart from the start":["Voortgang en grafiek vanaf de start", "Progression et graphique depuis le début", "Progresso e grafico dall'inizio"],
+"Salary increase per year":["Salarisverhoging per jaar", "Augmentation de salaire par an", "Aumento di stipendio all'anno"],
+"Your savings rate grows with it every year":["Je spaarbedrag groeit elk jaar mee", "Votre épargne augmente avec chaque année", "Il tuo risparmio cresce con esso ogni anno"],
+"Desired income in future euros, \"Today's €\"":["Gewenst inkomen in toekomstige euro's, „€ van nu”", "Revenu souhaité en euros futurs, « € d'aujourd'hui »", "Reddito desiderato in euro futuri, «€ di oggi»"],
+"How much wealth your goal needs":["Hoeveel vermogen je doel nodig heeft", "Le patrimoine nécessaire à votre objectif", "Quanto patrimonio richiede il tuo obiettivo"],
+"Return per asset":["Rendement per bezitting", "Rendement par actif", "Rendimento per attività"],
+"Weighted return of all assets":["Gewogen rendement van al je bezittingen", "Rendement pondéré de tous les actifs", "Rendimento ponderato di tutte le attività"],
+"Pension, withdrawal plan and peer comparison":["Pensioen, opnameplan en vergelijking met leeftijdsgenoten", "Retraite, plan de retrait et comparaison avec votre âge", "Pensione, piano di prelievo e confronto con i coetanei"],
+"Less wealth needed once it starts":["Minder vermogen nodig zodra het ingaat", "Moins de patrimoine nécessaire dès son début", "Serve meno patrimonio quando inizia"],
+"Extra pension from the depot":["Extra pensioen uit het depot", "Retraite supplémentaire issue du dépôt", "Pensione aggiuntiva dal deposito"],
+"Gross withdrawal instead of net in retirement":["Bruto-opname in plaats van netto met pensioen", "Retrait brut au lieu de net à la retraite", "Prelievo lordo invece che netto in pensione"],
+"Your partner's salary and savings":["Salaris en spaarbedrag van je partner", "Salaire et épargne de votre partenaire", "Stipendio e risparmio del tuo partner"],
+"Emergency fund and Smart check":["Noodfonds en slimme controle", "Épargne de précaution et contrôle intelligent", "Fondo di emergenza e controllo intelligente"],
+"Inheritance, house purchase or a break in the plan":["Erfenis, huisaankoop of sabbatical in het plan", "Héritage, achat immobilier ou pause dans le plan", "Eredità, acquisto casa o pausa nel piano"],
+"Default":["Standaard", "Par défaut", "Predefinito"],
+"Custom":["Aangepast", "Personnalisé", "Personalizzato"],
+"Set":["Ingevuld", "Renseigné", "Impostato"],
+"Missing":["Ontbreekt", "Manquant", "Mancante"],
+"Optional":["Optioneel", "Facultatif", "Facoltativo"],
+"basics set":["basisgegevens ingevuld", "informations de base renseignées", "dati di base impostati"],
+"Everything Fin-Boy needs for your goal is there. Assumptions and optional details make the calculation more precise.":["Alles wat Fin-Boy voor je doel nodig heeft is er. Aannames en optionele gegevens maken de berekening nauwkeuriger.", "Tout ce dont Fin-Boy a besoin pour votre objectif est là. Les hypothèses et les informations facultatives rendent le calcul plus précis.", "C'è tutto ciò che serve a Fin-Boy per il tuo obiettivo. Ipotesi e dati facoltativi rendono il calcolo più preciso."],
+"These details are still missing for goal, progress and chart to be right:":["Deze gegevens ontbreken nog om doel, voortgang en grafiek te laten kloppen:", "Ces informations manquent encore pour que l'objectif, la progression et le graphique soient justes :", "Mancano ancora questi dati perché obiettivo, progresso e grafico siano corretti:"],
+"Custom assumptions":["Aangepaste aannames", "Hypothèses personnalisées", "Ipotesi personalizzate"],
+"Optional details":["Optionele gegevens", "Informations facultatives", "Dati facoltativi"],
+"Enter missing value":["Ontbrekende waarde invullen", "Saisir la valeur manquante", "Inserisci il valore mancante"],
+"Basics":["Basisgegevens", "Informations de base", "Dati di base"],
+"Without these values Fin-Boy cannot calculate your goal.":["Zonder deze waarden kan Fin-Boy je doel niet berekenen.", "Sans ces valeurs, Fin-Boy ne peut pas calculer votre objectif.", "Senza questi valori Fin-Boy non può calcolare il tuo obiettivo."],
+"Assumptions":["Aannames", "Hypothèses", "Ipotesi"],
+"These are preset. Adjust them if your expectations differ.":["Deze zijn vooringesteld. Pas ze aan als je andere verwachtingen hebt.", "Elles sont préréglées. Ajustez-les si vos attentes diffèrent.", "Sono preimpostate. Modificale se le tue aspettative sono diverse."],
+"For more precise results":["Voor nauwkeurigere resultaten", "Pour des résultats plus précis", "Per risultati più precisi"],
+"Optional. Each detail makes pension, withdrawal and Smart check more precise.":["Optioneel. Elk gegeven maakt pensioen, opname en slimme controle nauwkeuriger.", "Facultatif. Chaque information rend la retraite, les retraits et le contrôle intelligent plus précis.", "Facoltativo. Ogni dato rende pensione, prelievo e controllo intelligente più precisi."],
+"All values Fin-Boy calculates with":["Alle waarden waarmee Fin-Boy rekent", "Toutes les valeurs utilisées par Fin-Boy", "Tutti i valori con cui calcola Fin-Boy"],
+});
 const P=[
  [/^In (\d+) Jahr(?:en)?$/,m=>'In '+yp(m[1])],
  [/^(.+) · (\S+) € Einkommen pro Monat$/,m=>m[1]+' · '+m[2]+' € income per month'],
@@ -1724,7 +1770,7 @@ function withU(u,fn){const prev=U;U=u;try{return fn()}finally{U=prev}}
 const scShown=new Set(),DASH=['6 4','2 3','9 3 2 3','1 4','11 4'];
 const MS=[10e3,25e3,50e3,100e3,250e3,500e3,1e6,2.5e6,5e6,1e7];
 function crossing(arr,t,from=0){for(let i=Math.max(1,from);i<arr.length;i++)if(arr[i]>=t){const p=arr[i-1];return i-1+(arr[i]===p?1:(t-p)/(arr[i]-p))}return -1}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(U))}catch(e){toast('Speichern nicht möglich')}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(U))}catch(e){toast('Speichern nicht möglich')}if(cur==='profile')queueMicrotask(()=>safeRun('Profil',renderPf))}
 
 /* ---------- Rechenlogik (UserService) ---------- */
 const assetsValue=()=>U.assets.reduce((s,a)=>s+a.value,0);
@@ -2008,11 +2054,6 @@ const FIELDS={
       {label:'Datum bei Ziel',value:monthYear(d),tooltip:TIP.dateAtGoal},
       {label:'Fortschritt',value:p,unit:'%',tooltip:TIP.progress})}
     return c},
-  calculation(){return[
-    {label:'Gehaltserhöhung',href:'#edit/salaryAdjustmentRate',value:plain(U.salaryAdjustmentRate),unit:'%'},
-    {label:'Inflationsrate',href:'#edit/inflationAdjustmentRate',value:plain(U.inflationAdjustmentRate),unit:'%'},
-    {label:'Sichere Entnahmerate',href:'#edit/safeWithdrawalRate',value:plain(U.safeWithdrawalRate),unit:'%'},
-    {label:'Ersteinrichtung',href:'#setup',value:'Starten'}]},
   assetsTop(){const v=assetsValue(),pc=x=>v?Math.round(x/v*100):0;return[
     {label:'Aktuelles Vermögen',href:'#edit/assets',value:plain(v),unit:'€'},
     {label:'Erhöhung durch Wertsteigerung',value:pc(assetIncrease(1,true)),unit:'% p.a.'},
@@ -2558,6 +2599,53 @@ function profSummaries(){
   const a=U.avd;
   set('sm_pt',U.partner&&U.partner.on?tl('An'+(U.partner.name?': '+U.partner.name:''),'On'+(U.partner.name?': '+U.partner.name:'')):tl('Aus','Off'));
 }
+/* ---------- Profil: alle Eingaben, mit denen gerechnet wird ---------- */
+function pfGroups(){
+  const g=grossMonthly(),av=assetsValue(),pp=penParts(),de=cty()==='DE',ex=expTotal(),ev=(U.events||[]).length,pc=v=>nf(+v,1)+(EN_?'%':' %');
+  const own=U.assets.some(a=>a.growthRate!==null);
+  const B=[
+    {ic:'📍',l:tl('Steuerland','Tax country'),u:tl('Netto, Steuern und Entnahmesteuer','Net pay, taxes and withdrawal tax'),ok:ctyChosen(),v:ctyChosen()?FLAG[cty()]+' '+tl(CTY[cty()][0],CTY[cty()][1]):'',act:'cty'},
+    {ic:'💼',l:tl('Bruttogehalt','Gross salary'),u:tl('Nettogehalt, Teilzeit und Smart-Check','Net pay, part-time and Smart check'),ok:g>0||U.salary>0,v:g>0?nf(Math.round(g),0)+' €':U.salary>0?nf(U.salary,0)+' € '+tl('netto','net'):'',href:'#edit/salary'},
+    {ic:'💰',l:tl('Sparrate pro Monat','Savings per month'),u:tl('Wie schnell dein Vermögen wächst','How fast your wealth grows'),ok:+U.savingsRate>0,v:+U.savingsRate>0?nf(U.savingsRate,0)+' €':'',href:'#edit/savingsRate'},
+    {ic:'🏦',l:tl('Vermögenswerte','Assets'),u:tl('Startwert, Rendite und Aufteilung der Sparrate','Starting value, return and split of your savings'),ok:U.assets.length>0,v:U.assets.length?nf(av,0)+' €':'',href:'#edit/assets'},
+    {ic:'🎯',l:tl('Wunscheinkommen','Desired income'),u:tl('Dein Ziel: so viel Vermögen brauchst du','Your goal: how much wealth you need'),ok:+U.desiredIncome>0,v:+U.desiredIncome>0?nf(U.desiredIncome,0)+' €':'',href:'#edit/desiredIncome'},
+    {ic:'📅',l:tl('Investiert seit','Investing since'),u:tl('Fortschritt und Diagramm ab dem Start','Progress and chart from the start'),ok:!!U.startDate,v:U.startDate?monthYear(startDate()):'',href:'#edit/startDate'}];
+  const A=[
+    {ic:'📈',l:tl('Gehaltserhöhung pro Jahr','Salary increase per year'),u:tl('Deine Sparrate steigt jedes Jahr mit','Your savings rate grows with it every year'),def:+U.salaryAdjustmentRate===DEFAULTS.salaryAdjustmentRate,v:pc(U.salaryAdjustmentRate),href:'#edit/salaryAdjustmentRate'},
+    {ic:'🎈',l:tl('Inflation pro Jahr','Inflation per year'),u:tl('Wunscheinkommen in künftigen Euro, „Heutige €“','Desired income in future euros, "Today\'s €"'),def:+U.inflationAdjustmentRate===DEFAULTS.inflationAdjustmentRate,v:pc(U.inflationAdjustmentRate),href:'#edit/inflationAdjustmentRate'},
+    {ic:'🏖️',l:tl('Sichere Entnahmerate','Safe withdrawal rate'),u:tl('Wie viel Vermögen dein Ziel braucht','How much wealth your goal needs'),def:+U.safeWithdrawalRate===DEFAULTS.safeWithdrawalRate,v:pc(U.safeWithdrawalRate),href:'#edit/safeWithdrawalRate'},
+    {ic:'📊',l:tl('Rendite je Anlage','Return per asset'),u:tl('Gewichtete Rendite aller Vermögenswerte','Weighted return of all assets'),def:!own,v:U.assets.length?pc(weightedGrowth()):'–',href:'#edit/assets'}];
+  const O=[
+    {ic:'🎂',l:tl('Dein Alter','Your age'),u:tl('Rente, Entnahmeplan und Vergleich mit Gleichaltrigen','Pension, withdrawal plan and peer comparison'),ok:+U.age>0,v:+U.age>0?String(U.age):'',open:'sr_pn'},
+    {ic:'🧓',l:tl('Gesetzliche Rente','State pension'),u:tl('Weniger Vermögen nötig ab Rentenbeginn','Less wealth needed once it starts'),ok:pp.st>0,v:pp.st>0?nf(pp.st,0)+' €'+tl(' ab ',' from age ')+pp.stAge:'',open:'sr_pn'}];
+  if(de)O.push({ic:'🪺',l:tl('Altersvorsorgedepot','Altersvorsorgedepot (retirement depot)'),u:tl('Zusätzliche Rente aus dem Depot','Extra pension from the depot'),ok:pp.dep>0,v:pp.dep>0?nf(pp.dep,0)+' €':'',open:'sr_pn'});
+  O.push(
+    {ic:'🧾',l:tl('Steuern bei der Entnahme','Tax on withdrawals'),u:tl('Brutto-Entnahme statt Netto im Ruhestand','Gross withdrawal instead of net in retirement'),ok:!!(U.wtax&&U.wtax.on),v:U.wtax&&U.wtax.on?tl('An','On'):tl('Aus','Off'),open:'sr_wt'},
+    {ic:'👫',l:tl('Paarmodus','Couples mode'),u:tl('Gehalt und Sparrate deines Partners','Your partner\'s salary and savings'),ok:!!(U.partner&&U.partner.on),v:U.partner&&U.partner.on?tl('An','On'):tl('Aus','Off'),open:'sr_pt'},
+    {ic:'🛒',l:tl('Monatliche Ausgaben','Monthly expenses'),u:tl('Notgroschen und Smart-Check','Emergency fund and Smart check'),ok:ex>0,v:ex>0?nf(ex,0)+' €':'',href:'#salary'},
+    {ic:'🗓️',l:tl('Ereignisse','Events'),u:tl('Erbschaft, Hauskauf oder Auszeit im Plan','Inheritance, house purchase or a break in the plan'),ok:ev>0,v:ev>0?String(ev):'',href:'#assets'});
+  return{B,A,O};
+}
+function renderPf(){
+  const h=document.getElementById('pfHero'),L=document.getElementById('pfList');if(!h||!L)return;
+  const{B,A,O}=pfGroups(),n=B.filter(x=>x.ok).length,miss=B.find(x=>!x.ok),nd=A.filter(x=>!x.def).length,no=O.filter(x=>x.ok).length;
+  const badge=(c,t)=>`<span class="ib ${c}">${t}</span>`;
+  const row=(x,kind)=>{
+    const st=kind==='a'?(x.def?badge('def',tl('Standard','Default')):badge('ok',tl('Angepasst','Custom'))):x.ok?badge('ok','✓ '+tl('Gesetzt','Set')):kind==='b'?badge('miss',tl('Fehlt','Missing')):badge('opt',tl('Optional','Optional'));
+    const at=x.act?`href="#" data-act="${x.act}"`:x.open?`href="#" data-open="${x.open}"`:`href="${x.href}"`;
+    return`<a class="ir" ${at}><span class="ai" aria-hidden="true">${x.ic}</span><span class="an"><b>${esc(x.l)}</b><small>${esc(x.u)}</small></span><span class="iv">${x.v?`<b>${esc(x.v)}</b>`:''}${st}</span>${I.go}</a>`};
+  const sec=(t,d,c)=>`<div class="pfsec"><h2>${t}</h2><p>${d}</p></div>`;
+  h.innerHTML=`<div class="pft"><b>${n} / ${B.length}</b><span>${tl('Grundangaben gesetzt','basics set')}</span></div><div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="${B.length}" aria-valuenow="${n}"><i style="width:${(n/B.length*100).toFixed(0)}%"></i></div><p>${n===B.length?tl('Alles da, was Fin-Boy für dein Ziel braucht. Annahmen und optionale Angaben machen die Rechnung genauer.','Everything Fin-Boy needs for your goal is there. Assumptions and optional details make the calculation more precise.'):tl('Diese Angaben fehlen noch, damit Ziel, Fortschritt und Diagramm stimmen:','These details are still missing for goal, progress and chart to be right:')+' <b>'+B.filter(x=>!x.ok).map(x=>esc(x.l)).join(', ')+'</b>'}</p><p>${tl('Angepasste Annahmen','Custom assumptions')}: <b>${nd} / ${A.length}</b> · ${tl('Optionale Angaben','Optional details')}: <b>${no} / ${O.length}</b></p>${miss?`<div class="actions"><a class="btn sm" ${miss.act?`href="#" data-act="${miss.act}"`:`href="${miss.href}"`}>${tl('Fehlenden Wert eintragen','Enter missing value')}</a><a class="btn alt sm" href="#setup">${tl('Ersteinrichtung starten','Start setup')}</a></div>`:''}`;
+  L.innerHTML=sec(tl('Grundangaben','Basics'),tl('Ohne diese Werte kann Fin-Boy dein Ziel nicht berechnen.','Without these values Fin-Boy cannot calculate your goal.'))+`<div class="card ilist">${B.map(x=>row(x,'b')).join('')}</div>`
+    +sec(tl('Annahmen','Assumptions'),tl('Sind voreingestellt. Passe sie an, wenn du andere Erwartungen hast.','These are preset. Adjust them if your expectations differ.'))+`<div class="card ilist">${A.map(x=>row(x,'a')).join('')}</div>`
+    +sec(tl('Für genauere Ergebnisse','For more precise results'),tl('Freiwillig. Jede Angabe macht Rente, Entnahme und Smart-Check genauer.','Optional. Each detail makes pension, withdrawal and Smart check more precise.'))+`<div class="card ilist">${O.map(x=>row(x,'o')).join('')}</div>`;
+}
+document.getElementById('v-profile').addEventListener('click',e=>{
+  const a=e.target.closest('[data-act],[data-open]');if(!a||!a.closest('#pfHero,#pfList'))return;
+  e.preventDefault();
+  if(a.dataset.act==='cty'){openCty(false);return}
+  const d=document.getElementById(a.dataset.open);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}
+});
 function renderPension(){
   const el=document.getElementById('pnCard'),p=U.pension||{amount:'',age:67},w={on:false,gs:50,tf:30,pb:1000,...(U.wtax||{})};
   const opt=(arr,c)=>arr.map(([v,l])=>`<option value="${v}"${+v===+c?' selected':''}>${l}</option>`).join('');
@@ -3649,7 +3737,7 @@ function route(){
     if(p==='assets'){renderAssetHero();renderLog();renderEvents();document.getElementById('mrOn').checked=!!UI.mr}
     if(p==='tools'){renderTools();renderCsv()}
     if(p==='salary'){EXR=null;renderTax();renderSalHero();renderSalHist();renderStx();renderExpenses()}
-    if(p==='profile'){renderPension();renderAvd();renderPartner();profSummaries()}
+    if(p==='profile'){renderPension();renderAvd();renderPartner();profSummaries();safeRun('Profil',renderPf)}
     if(p==='profile')document.getElementById('bkInfo').textContent=UI.backup?'Letzte Sicherung: '+new Date(UI.backup).toLocaleDateString(LOC):'Noch keine Sicherung erstellt.';
     if(p==='recommendations')renderRecs();
   }
@@ -3659,7 +3747,6 @@ function route(){
 addEventListener('error',e=>{if(e&&e.message&&!/ResizeObserver/.test(e.message))showErr('Skript',{message:e.message+' (Zeile '+e.lineno+')'})});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 renderCtyBtn();
-document.getElementById('ctyRow').addEventListener('click',e=>{e.preventDefault();openCty(false)});
 document.getElementById('covCopy').addEventListener('click',()=>{const t=document.getElementById('covJson').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(tl('Kopiert','Copied')),()=>toast(tl('Kopieren nicht möglich','Copy not possible')))});
 document.getElementById('ctyModal').addEventListener('click',e=>{const o=e.target.closest('.ctyopt');if(o){if(o.dataset.l){UI.lang=o.dataset.l;saveUI();location.reload();return}const c=o.dataset.c,first=!ctyChosen(),changed=c!==cty()||first;applyCountry(c);renderCtyBtn();closeCty();if(changed)location.reload();return}if(e.target.closest('[data-close]'))closeCty()});
 document.addEventListener('keydown',e=>{const m=document.getElementById('ctyModal');if(!m.hidden&&e.key==='Escape'&&!m.dataset.req)closeCty()});
