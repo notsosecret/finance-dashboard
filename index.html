@@ -509,7 +509,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 7.6 · Stand 21.12.2026 13:49</p>
+  <p id="ver">Version 7.7 · Stand 26.12.2026 20:42</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -529,7 +529,8 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
    unter dem Schlüssel "finboy". Beträge werden in Euro gespeichert (die alte
    Symfony-App speicherte Cent), Prozentwerte als Zahl (8 = 8 %).
    Die Rechenlogik entspricht src/Service/Calculator.php, UserService.php,
-   RecommendationService.php und FieldService.php der alten App.
+   RecommendationService.php und FieldService.php der alten App,
+   seit 7.7 aber durchgehend in heutiger Kaufkraft (Rendite abzüglich Inflation).
    ========================================================================= */
 const KEY='finboy';
 const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null,pension:null,wtax:null,events:[],partner:null,salaryLog:[],jobStart:null,sickLog:[],taxCountry:null,penCalc:null,avd:null};
@@ -687,6 +688,10 @@ Object.assign(XD,{
 "Withdrawal strategy":["Opnamestrategie", "Stratégie de retrait", "Strategia di prelievo"],
 "Fixed amount":["Vast bedrag", "Montant fixe", "Importo fisso"],
 "Percent of assets":["Percentage van vermogen", "Pourcentage du patrimoine", "Percentuale del patrimonio"],
+"Starting capital (today's money)":["Startkapitaal (geld van nu)", "Capital de départ (euros d'aujourd'hui)", "Capitale iniziale (euro di oggi)"],
+"In euros of each year, the goal rises with inflation. ":["In euro's van elk jaar, het doel stijgt mee met de inflatie. ", "En euros de chaque année, l'objectif augmente avec l'inflation. ", "In euro di ciascun anno, l'obiettivo cresce con l'inflazione. "],
+"Count pension and depot (from age {1} and {2}, together €{3} per month, today's money)":["Pensioen en depot meetellen (vanaf {1} en {2}, samen €{3} per maand, geld van nu)", "Compter la retraite et le dépôt (à partir de {1} et {2} ans, ensemble {3} € par mois, euros d'aujourd'hui)", "Considera pensione e deposito (dai {1} e {2} anni, insieme €{3} al mese, euro di oggi)"],
+"In {1} of 100 simulations the money lasts {2} years.{3} For 90% certainty you could spend about <b>€{4}</b> per month, including your pension.":["In {1} van de 100 simulaties gaat het geld {2} jaar mee.{3} Voor 90% zekerheid kun je inclusief pensioen ongeveer <b>€{4}</b> per maand uitgeven.", "Dans {1} simulations sur 100, l'argent dure {2} ans.{3} Pour 90 % de certitude, vous pourriez dépenser environ <b>{4} €</b> par mois, retraite comprise.", "In {1} simulazioni su 100 il denaro dura {2} anni.{3} Per il 90% di certezza potresti spendere circa <b>€{4}</b> al mese, pensione inclusa."],
 "Starting capital":["Startkapitaal", "Capital de départ", "Capitale iniziale"],
 "Start (year)":["Start (jaar)", "Début (année)", "Inizio (anno)"],
 "Withdrawal per month (today's money)":["Opname per maand (geld van nu)", "Retrait par mois (euros d'aujourd'hui)", "Prelievo al mese (euro di oggi)"],
@@ -935,7 +940,7 @@ Object.assign(XD,{
 "Entries for the same month are replaced, everything else stays.":["Invoer voor dezelfde maand wordt vervangen, al het andere blijft.", "Les entrées du même mois sont remplacées, tout le reste est conservé.", "Le voci dello stesso mese vengono sostituite, tutto il resto resta."],
 "Entry added":["Invoer toegevoegd", "Entrée ajoutée", "Voce aggiunta"],
 "Equity (€)":["Eigen vermogen (€)", "Apport personnel (€)", "Capitale proprio (€)"],
-"Estimate based on 2026 rules: tax tariff, solidarity surcharge, contribution ceilings. Special cases such as several jobs, the factor method, loss offsetting, short-time work or retirement are not covered. Tax classes V and VI are simplified and the pension allowance is approximated. Have important decisions checked by a tax advisor.":["Schatting op basis van de regels van 2026: belastingtarief, solidariteitstoeslag, premieplafonds. Bijzondere gevallen zoals meerdere banen, de factormethode, verliesverrekening, werktijdverkorting of pensionering zijn niet gedekt. Belastingklassen V en VI zijn vereenvoudigd en de pensioenvrijstelling is benaderd. Laat belangrijke beslissingen controleren door een belastingadviseur.", "Estimation selon les règles de 2026 : barème de l'impôt, contribution de solidarité, plafonds de cotisation. Les cas particuliers comme plusieurs emplois, la méthode du facteur, l'imputation des pertes, le chômage partiel ou la retraite ne sont pas couverts. Les classes d'impôt V et VI sont simplifiées et l'abattement retraite est approximé. Faites vérifier les décisions importantes par un conseiller fiscal.", "Stima basata sulle regole del 2026: scaglioni fiscali, contributo di solidarietà, massimali contributivi. Casi particolari come più lavori, il metodo del fattore, la compensazione delle perdite, la cassa integrazione o il pensionamento non sono coperti. Le classi fiscali V e VI sono semplificate e la franchigia pensionistica è approssimata. Fai verificare le decisioni importanti da un consulente fiscale."],
+"Estimate based on 2026 rules: tax tariff, solidarity surcharge, contribution ceilings. Special cases such as several jobs, the factor method, loss offsetting, short-time work or retirement are not covered. Have important decisions checked by a tax advisor.":["Schatting op basis van de regels van 2026: belastingtarief, solidariteitstoeslag, premieplafonds. Bijzondere gevallen zoals meerdere banen, de factormethode, verliesverrekening, werktijdverkorting of pensionering zijn niet gedekt. Laat belangrijke beslissingen controleren door een belastingadviseur.", "Estimation selon les règles de 2026 : barème de l'impôt, contribution de solidarité, plafonds de cotisation. Les cas particuliers comme plusieurs emplois, la méthode du facteur, l'imputation des pertes, le chômage partiel ou la retraite ne sont pas couverts. Faites vérifier les décisions importantes par un conseiller fiscal.", "Stima basata sulle regole del 2026: scaglioni fiscali, contributo di solidarietà, massimali contributivi. Casi particolari come più lavori, il metodo del fattore, la compensazione delle perdite, la cassa integrazione o il pensionamento non sono coperti. Fai verificare le decisioni importanti da un consulente fiscale."],
 "Estimate: access factor 1, no deduction for early retirement, statutory health insurance plus care, tax without other income. Reductions or supplements are not included.":["Schatting: toegangsfactor 1, geen aftrek voor vervroegd pensioen, wettelijke ziektekostenverzekering plus zorg, belasting zonder ander inkomen. Kortingen of toeslagen zijn niet inbegrepen.", "Estimation : facteur d'accès 1, aucune décote pour retraite anticipée, assurance maladie légale plus dépendance, impôt sans autres revenus. Les décotes ou majorations ne sont pas incluses.", "Stima: fattore di accesso 1, nessuna riduzione per pensionamento anticipato, assicurazione sanitaria obbligatoria più cura, imposta senza altri redditi. Riduzioni o maggiorazioni non sono incluse."],
 "Estimated additional payment per year":["Geschatte bijbetaling per jaar", "Supplément estimé par an", "Pagamento aggiuntivo stimato all'anno"],
 "Estimated refund per year":["Geschatte teruggave per jaar", "Remboursement estimé par an", "Rimborso stimato all'anno"],
@@ -1096,7 +1101,7 @@ Object.assign(XD,{
 "Maximum 5 scenarios":["Maximaal 5 scenario's", "5 scénarios au maximum", "Massimo 5 scenari"],
 "Median":["Mediaan", "Médiane", "Mediana"],
 "Median net income":["Mediaan netto-inkomen", "Revenu net médian", "Reddito netto mediano"],
-"Milestones":["Mijlpalen", "Étapes", "Traguardi"],
+"Milestones (today's money)":["Mijlpalen (geld van nu)", "Étapes (euros d'aujourd'hui)", "Traguardi (euro di oggi)"],
 "Minijob: exempt from pension insurance":["Minijob: vrijgesteld van pensioenverzekering", "Minijob : exonéré de l'assurance retraite", "Minijob: esente dall'assicurazione pensionistica"],
 "Minijob: no income tax for you, the employer pays flat contributions.":["Minijob: geen inkomstenbelasting voor jou, de werkgever betaalt forfaitaire bijdragen.", "Minijob : pas d'impôt sur le revenu pour vous, l'employeur verse des cotisations forfaitaires.", "Minijob: nessuna imposta sul reddito per te, il datore di lavoro versa contributi forfettari."],
 "Monthly expenses":["Maandelijkse uitgaven", "Dépenses mensuelles", "Spese mensili"],
@@ -1439,7 +1444,6 @@ Object.assign(XD,{
 "Use with 10% buffer":["Gebruiken met 10% buffer", "Utiliser avec 10 % de marge", "Usa con margine del 10%"],
 "Used":["Gebruikt", "Utilisé", "Utilizzato"],
 "V (married, partner III)":["V (gehuwd, partner III)", "V (marié, partenaire III)", "V (sposato, partner III)"],
-"V and VI simplified":["V en VI vereenvoudigd", "V et VI simplifiés", "V e VI semplificate"],
 "VI (second job)":["VI (tweede baan)", "VI (deuxième emploi)", "VI (secondo lavoro)"],
 "VL (into your depot)":["VL (naar je depot)", "VL (vers votre dépôt)", "VL (nel tuo deposito)"],
 "VL go into your depot before payout and are not lost. Count them in your savings rate so they are not missing twice.":["VL gaan naar je depot vóór uitbetaling en gaan niet verloren. Tel ze mee in je spaarpercentage zodat ze niet dubbel ontbreken.", "La VL va dans votre dépôt avant le versement et n'est pas perdue. Comptez-la dans votre taux d'épargne pour qu'elle ne manque pas deux fois.", "La VL va nel tuo deposito prima del pagamento e non va persa. Contala nel tuo tasso di risparmio così non manca due volte."],
@@ -1529,7 +1533,7 @@ Object.assign(XD,{
 "after more than 60 years or never":["na meer dan 60 jaar of nooit", "après plus de 60 ans ou jamais", "dopo più di 60 anni o mai"],
 "allowances yes, tax benefit not included":["toeslagen ja, belastingvoordeel niet inbegrepen", "allocations oui, avantage fiscal non inclus", "contributi sì, vantaggio fiscale non incluso"],
 "approximated for singles":["benaderd voor alleenstaanden", "approximé pour les personnes seules", "approssimato per persone sole"],
-"brackets approximated, singles only":["schijven benaderd, alleen alleenstaanden", "tranches approximées, personnes seules uniquement", "scaglioni approssimati, solo persone sole"],
+"singles only":["alleen alleenstaanden", "personnes seules uniquement", "solo persone sole"],
 "calculated from gross":["berekend uit bruto", "calculé à partir du brut", "calcolato dal lordo"],
 "cents":["centen", "centimes", "centesimi"],
 "closing costs":["aankoopkosten", "frais d'acquisition", "costi di acquisto"],
@@ -1568,7 +1572,7 @@ Object.assign(XD,{
 "reached":["bereikt", "atteint", "raggiunto"],
 "reached already":["al bereikt", "déjà atteint", "già raggiunto"],
 "sick pay":["ziekengeld", "indemnité maladie", "indennità di malattia"],
-"singles with children, couples not covered":["alleenstaanden met kinderen, stellen niet gedekt", "personnes seules avec enfants, couples non couverts", "single con figli, coppie non coperte"],
+"people living alone, also with children, couples not covered":["alleenwonenden, ook met kinderen, stellen niet gedekt", "personnes vivant seules, aussi avec enfants, couples non couverts", "persone che vivono sole, anche con figli, coppie non coperte"],
 "taxable share and health insurance simplified":["belastbaar aandeel en zorgverzekering vereenvoudigd", "part imposable et assurance maladie simplifiées", "quota imponibile e assicurazione sanitaria semplificate"],
 "today":["vandaag", "aujourd'hui", "oggi"],
 "treated like normal pay":["behandeld als gewoon loon", "traité comme une rémunération normale", "trattato come retribuzione normale"],
@@ -1763,7 +1767,7 @@ if(LANG!=='de'){
 /* Was-wäre-wenn: verändert U nur während des Rechnens und Zeichnens */
 const WI={sav:null,ret:0};let inWI=false;
 const wiActive=()=>WI.sav!==null||WI.ret!==0;
-function deriveU(u,sav=WI.sav,ret=WI.ret){return{...u,savingsRate:sav===null?u.savingsRate:sav,assets:u.assets.map(a=>a.type==='cash'||!ret?a:{...a,growthRate:growthOf(a)+ret})}}
+function deriveU(u,sav=WI.sav,ret=WI.ret){return{...u,savingsRate:sav===null?u.savingsRate:sav,assets:u.assets.map(a=>a.type==='cash'||a.type==='debt'||!ret?a:{...a,growthRate:growthOf(a)+ret})}}
 let Ubase=null;const realU=()=>Ubase||U;
 function withWI(fn){if(inWI||!wiActive())return fn();const real=U;Ubase=real;U=deriveU(real);inWI=true;try{return fn()}finally{U=real;inWI=false;Ubase=null}}
 function withU(u,fn){const prev=U;U=u;try{return fn()}finally{U=prev}}
@@ -1807,10 +1811,13 @@ const assetsForCalc=(overrideCash=false)=>U.assets.map(a=>({value:a.value,rate:g
 
 /* ---------- Rechenlogik (Calculator) ---------- */
 const growthRate=()=>weightedGrowth()/100;
-const modifier=()=>(+U.salaryAdjustmentRate)-(+U.inflationAdjustmentRate);
-function updateAssetsForYear(list,j=0){
-  const m=modifier(),ev=j?evAt(j):{ds:0,once:0},S=Math.max(0,SAV()*12+ev.ds);
-  for(const a of list){a.value=a.value*(1+(m+a.rate)/100);a.value+=(S+ev.once)*a.alloc/100}
+/* Alles rechnet in heutiger Kaufkraft: Renditen abzüglich Inflation, die Sparrate wächst nur mit der Gehaltserhöhung über der Inflation */
+const inflF=()=>1+(+U.inflationAdjustmentRate||0)/100;
+const savF=()=>(1+(+U.salaryAdjustmentRate||0)/100)/inflF();
+const contribAt=j=>{const ev=evAt(j);return Math.max(0,SAV()*12*Math.pow(savF(),j)+ev.ds)+ev.once};
+function updateAssetsForYear(list,j){
+  const f=inflF(),S=contribAt(j);
+  for(const a of list)a.value=a.value*(1+a.rate/100)/f+S*a.alloc/100;
 }
 const total=list=>list.reduce((s,a)=>s+a.value,0);
 const dataCache=new Map();
@@ -1843,44 +1850,37 @@ function avdCalc(a,age){
 }
 function avdNet(){const a=U.avd;if(!a||!a.on||!(+U.age>0)||cty()!=='DE')return 0;return avdCalc(a,U.age).net}
 function penParts(){const p=U.pension,a=avdNet(),age=+U.age||0,y=new Date().getFullYear();return{st:p?+p.amount:0,stAge:p?p.age:0,dep:a,depAge:a>0?((U.avd&&U.avd.age)||67):0,y,age,tot:(p?+p.amount:0)+a}}
-function penEff(){const p=U.pension,a=avdNet();if(!p&&!(a>0))return null;return{amount:(p?+p.amount:0)+a,age:p?p.age:(U.avd&&U.avd.age)||67}}
+function penEff(){const q=penParts(),L=[];if(q.st>0)L.push({amount:q.st,age:q.stAge});if(q.dep>0)L.push({amount:q.dep,age:q.depAge});return L.length?{amount:q.st+q.dep,age:Math.min(...L.map(x=>x.age)),last:Math.max(...L.map(x=>x.age)),at:age=>L.reduce((t,x)=>t+(age>=x.age?x.amount:0),0)}:null}
 function goalAt(desired,k=0){
   if(!(desired>0))return 0;
   const swr=+U.safeWithdrawalRate||3.5,p=penEff(),age=+U.age,need=n=>wtGross(n*12)*100/swr;
   if(!p||!age)return need(desired);
-  const B=p.age-(age+k),after=need(Math.max(0,desired-p.amount));
-  if(B<=0)return after;
-  const r=realR(),W=wtGross(desired*12);
-  return W*(r>1e-9?(1-Math.pow(1+r,-B))/r:B)+after/Math.pow(1+r,B);
+  const A=age+k,B=Math.max(0,p.last-A),q=1+realR();let g=need(Math.max(0,desired-p.amount))/Math.pow(q,B);
+  for(let t=0;t<B;t++)g+=wtGross(12*Math.max(0,desired-p.at(A+t)))/Math.pow(q,t+1);
+  return g;
 }
 const goalAmt=(desired=U.desiredIncome)=>goalAt(desired,Math.max(0,chartData(desired).labels.length-timeSinceStart()-1));
-function computeChartData(desired,extra=0){
-  const monthly=totalMonthlySavings();
-  const des=desired??U.desiredIncome;
-  const start=assetsValue(),since=timeSinceStart(),year=new Date().getFullYear();
-  const d={savings:[],total:[],labels:[]};
-  for(let i=since;i>0;i--){const v=start-start/since*i;d.savings.push(v);d.total.push(v);d.labels.push(year-i)}
-  d.savings.push(start);d.total.push(start);d.labels.push(year);
-  if(!monthly&&(1+growthRate())<=(1+U.inflationAdjustmentRate/100))return d;
-  const list=assetsForCalc();let years=0,cur=0;const m=modifier();
-  while(cur<goalAt(des,years)){
-    updateAssetsForYear(list,years+1);cur=total(list);years++;
-    d.total.push(cur);
-    d.savings.push(start+monthly*Math.pow(1+m/100,years)*12*years);
-    d.labels.push(year+years);
-    if(years>999)break;
+function computeChartData(desired,extra=0){ // total/savings in heutiger Kaufkraft, savNom = Einzahlungen in Euro des jeweiligen Jahres
+  const des=desired??U.desiredIncome,start=assetsValue(),since=timeSinceStart(),year=new Date().getFullYear(),al=U.assets.reduce((s,a)=>s+a.savingsRateAllocation,0)/100,f=inflF();
+  const d={savings:[],savNom:[],total:[],labels:[]};
+  for(let i=since;i>=0;i--){const v=since?start-start/since*i:start;d.savings.push(v);d.savNom.push(v);d.total.push(v);d.labels.push(year-i)}
+  let list=assetsForCalc(),years=0,cur=start,sr=start,sn=start;
+  const step=()=>{years++;updateAssetsForYear(list,years);cur=total(list);const c=contribAt(years)*al;sr+=c;sn+=c*Math.pow(f,years);d.total.push(cur);d.savings.push(sr);d.savNom.push(sn);d.labels.push(year+years)};
+  while(cur<goalAt(des,years)&&years<=999)step();
+  if(cur<goalAt(des,years)){ // nicht erreichbar: Verlauf endet heute, extra zeigt trotzdem die Entwicklung
+    for(const k of['savings','savNom','total','labels'])d[k].length=since+1;
+    list=assetsForCalc();years=0;sr=sn=start;
   }
-  if(years<=999)for(let e=0;e<extra;e++){
-    updateAssetsForYear(list,years+1);years++;
-    d.total.push(total(list));
-    d.savings.push(start+monthly*Math.pow(1+m/100,years)*12*years);
-    d.labels.push(year+years);
-  }
+  for(let e=0;e<extra;e++)step();
   return d;
 }
+/* Anzeige: heutige Kaufkraft oder Euro des jeweiligen Jahres */
+function dispData(d){const now=timeSinceStart(),f=inflF();return UI.real?d:{labels:d.labels,total:d.total.map((v,i)=>v*Math.pow(f,Math.max(0,i-now))),savings:d.savNom}}
+const goalReached=(desired=U.desiredIncome)=>desired>0&&assetsValue()>=goalAt(desired,0);
 function progress(desired){
-  const tot=chartData(desired).labels.length-1;
-  return tot===0?0:Math.round(timeSinceStart()/tot*100);
+  if(goalReached(desired))return 100;
+  const since=timeSinceStart(),tot=chartData(desired).labels.length-1;
+  return tot<=since?0:Math.round(since/tot*100);
 }
 const yearsToGoal=()=>chartData().labels.length-timeSinceStart()-1;
 function endAmountForYears(years,overrideCash=false){
@@ -1889,7 +1889,7 @@ function endAmountForYears(years,overrideCash=false){
   return cur;
 }
 const opportunityCostsForYears=(y=1)=>endAmountForYears(y,true)-endAmountForYears(y);
-function assetIncrease(div=1,idle=false){return assetsValue()*growthRate()/div+(idle?0:SAV()*12/div)}
+function assetIncrease(div=1,idle=false){return U.assets.reduce((s,a)=>s+a.value*growthOf(a),0)/100/div+(idle?0:SAV()*12/div)}
 const deltaAssetIncrease=(div=1,idle=false)=>assetIncrease(div,idle)*growthRate()/div;
 const incomeNotInflationAdjusted=(income,years)=>income*Math.pow(1+U.inflationAdjustmentRate/100,years);
 
@@ -1919,8 +1919,8 @@ const RECS={
   concentration:{type:1,form:'assets',skip:()=>posAssets()<20000,test:()=>U.assets.some(a=>a.type!=='stocks'&&a.type!=='debt'&&a.value/posAssets()>0.8),
     yes:()=>{const a=U.assets.filter(x=>x.type!=='stocks'&&x.type!=='debt').sort((p,q)=>q.value-p.value)[0];return tl(`${Math.round(a.value/posAssets()*100)} % deines Vermögens stecken in einer Anlageart (${TYPES[a.type].label}). Streue breiter, um das Risiko zu senken.`,`${Math.round(a.value/posAssets()*100)}% of your assets sit in one asset class (${tr(TYPES[a.type].label)}). Spread them wider to lower the risk.`)},
     no:()=>tl('Dein Vermögen ist nicht auf eine einzige Anlageart konzentriert.','Your assets are not concentrated in a single asset class.')},
-  yearsToGoalTooHigh:{type:1,form:'savingsRate',skip:()=>!U.desiredIncome,test:()=>yearsToGoal()>=40,
-    yes:()=>tl(`Bis zum Ziel dauert es ${yearsToGoal()} Jahre. Eine höhere Sparrate, mehr Rendite oder ein niedrigeres Wunscheinkommen verkürzt das deutlich.`,`It takes ${yearsToGoal()} years to reach your goal. A higher savings rate, more return or a lower desired income shortens that a lot.`),
+  yearsToGoalTooHigh:{type:1,form:'savingsRate',skip:()=>!U.desiredIncome,test:()=>yearsToGoal()>=40||(yearsToGoal()<=0&&!goalReached()),
+    yes:()=>yearsToGoal()<=0?tl('Mit Sparrate und Rendite wächst dein Vermögen nicht bis zum Ziel.','With your savings rate and return, your assets will not grow to the goal.'):tl(`Bis zum Ziel dauert es ${yearsToGoal()} Jahre. Eine höhere Sparrate, mehr Rendite oder ein niedrigeres Wunscheinkommen verkürzt das deutlich.`,`It takes ${yearsToGoal()} years to reach your goal. A higher savings rate, more return or a lower desired income shortens that a lot.`),
     no:()=>yearsToGoal()>0?tl(`Dein Ziel ist in ${yearsToGoal()} Jahren erreichbar.`,`Your goal is within reach in ${yearsToGoal()} years.`):tl('Dein Ziel ist bereits erreicht.','You have already reached your goal.')},
   pensionMissing:{type:1,form:'profile',skip:()=>!(+U.age>0)||!(U.desiredIncome>0),test:()=>!U.pension||!(+U.pension.amount>0),
     yes:()=>tl('Du hast keine gesetzliche Rente eingetragen. Mit ihr brauchst du später deutlich weniger Vermögen. Trage sie im Profil unter „Gesetzliche Rente“ ein.','You have not entered a state pension. With it you need much less capital later. Add it in your profile under "State pension".'),
@@ -2090,8 +2090,8 @@ function renderHero(){
   s.textContent=monthYear(d)+' · '+nf(U.desiredIncome,0)+' € Einkommen pro Monat';
 }
 function renderMs(){
-  const el=document.getElementById('heroMs'),base=chartData(),since=timeSinceStart(),cur0=assetsValue();
-  const goal=goalAmt();
+  const el=document.getElementById('heroMs'),base=dispData(chartData()),since=timeSinceStart(),cur0=assetsValue();
+  const goal=goalAmt()*(UI.real?1:Math.pow(inflF(),Math.max(0,yearsToGoal())));
   const t=MS.find(v=>v>cur0&&(!goal||v<goal));
   const i=t?crossing(base.total,t,since):-1;
   if(i<0){el.textContent='';return}
@@ -2140,14 +2140,14 @@ function mcRun(v0,W,rr,sig,bands){
   const out=cols?cols.map(c=>{c.sort();const q=f=>c[Math.min(MCN-1,Math.floor(f*MCN))];return[q(.1),q(.25),q(.5),q(.75),q(.9)]}):null;
   return{succ:ok/MCN,bands:out};
 }
-function mcSafeW(v0,rr,sig,target=.9){let lo=0,hi=v0*.3;for(let i=0;i<14;i++){const mid=(lo+hi)/2;if(mcRun(v0,mid,rr,sig,false).succ>=target)lo=mid;else hi=mid}return lo}
+function mcSafeW(v0,rr,sig,wOf,target=.9){let lo=0,hi=v0*.3+12*((penEff()||{}).amount||0);for(let i=0;i<14;i++){const mid=(lo+hi)/2;if(mcRun(v0,wOf(mid),rr,sig,false).succ>=target)lo=mid;else hi=mid}return lo}
 function mcAccum(sig,goal){
-  const Z=mcZ(),m=modifier(),A=U.assets.map(a=>({v:a.value,r:growthOf(a),al:a.savingsRateAllocation/100})),res=new Float64Array(MCN),EVS=Array.from({length:60},(_,k)=>{const e=evAt(k+1);return{s:Math.max(0,SAV()*12+e.ds),once:e.once}});
+  const Z=mcZ(),f=inflF(),A=U.assets.map(a=>({v:a.value,r:growthOf(a),al:a.savingsRateAllocation/100})),res=new Float64Array(MCN),EVS=Array.from({length:60},(_,k)=>contribAt(k+1));
   for(let p=0;p<MCN;p++){
     const v=A.map(a=>a.v);res[p]=Infinity;
     for(let t=1;t<=60;t++){
       const z=Z[p*100+t-1],S=EVS[t-1];let tot=0;
-      for(let i=0;i<A.length;i++){v[i]=v[i]*Math.max(0,1+(m+A[i].r+sig*z)/100)+(S.s+S.once)*A[i].al;tot+=v[i]}
+      for(let i=0;i<A.length;i++){v[i]=v[i]*Math.max(0,1+(A[i].r+sig*z)/100)/f+S*A[i].al;tot+=v[i]}
       if(tot>=goal){res[p]=t;break}
     }
   }
@@ -2171,18 +2171,18 @@ function renderMC(){
 let WDr=null;const WDH=70;
 function renderWithdrawal(){
   const el=document.getElementById('wd'),base=chartData(),n0=base.labels.length,goal=goalAmount();
-  if(!goal||base.total[n0-1]<goal||n0<2){el.hidden=true;return}
+  if(!goal||base.total[n0-1]<goal){el.hidden=true;return}
   el.hidden=false;
   const infl=(+U.inflationAdjustmentRate||0)/100,rr0=Math.round(((1+growthRate())/(1+infl)-1)*200)/2;
   const rr=WDr===null?Math.max(-2,Math.min(8,rr0)):WDr,sig=mcSigma(),yr0=new Date().getFullYear()+yearsToGoal();
-  const ra=(+U.age||0)+yearsToGoal(),pn=penEff(),W=Array.from({length:WDH},(_,k)=>wtGross(12*(pn&&U.age&&ra+k>=pn.age?Math.max(0,U.desiredIncome-pn.amount):U.desiredIncome)));
+  const ra=(+U.age||0)+yearsToGoal(),pn=penEff(),wOf=n=>Array.from({length:WDH},(_,k)=>wtGross(Math.max(0,n-12*(pn&&U.age?pn.at(ra+k):0)))),W=wOf(12*U.desiredIncome);
   document.getElementById('wdRet').value=rr;document.getElementById('wdRetV').textContent=nf(rr,1)+' %';
   const v0=base.total[n0-1],yr=new Date().getFullYear()+yearsToGoal();
   let v=v0,dep=-1;for(let k=1;k<=WDH;k++){v=v*(1+rr/100)-W[k-1];if(v<=0){v=0;dep=k;break}}
   const mc=mcRun(v0,W,rr,sig,true),pct=Math.round(mc.succ*100),lvl=pct>=90?0:pct>=75?1:2,icon=[I.ok,I.warn,I.bad][lvl];
   document.getElementById('wdText').innerHTML=tl('Ab '+yr+' entnimmst du <b>'+nf(U.desiredIncome,0)+' € pro Monat</b>. '+(dep>0?'Ohne Schwankungen reicht das Vermögen ca. <b>'+dep+' Jahre</b> (bis '+(yr+dep)+').':'Ohne Schwankungen reicht das Vermögen mindestens <b>'+WDH+' Jahre</b>.'),'From '+yr+' you withdraw <b>€'+nf(U.desiredIncome,0)+' per month</b>. '+(dep>0?'Without volatility your assets last about <b>'+yp(dep)+'</b> (until '+(yr+dep)+').':'Without volatility your assets last at least <b>'+WDH+' years</b>.'));
-  const b=mc.bands,worst=b.findIndex((x,k)=>k>0&&x[0]<=0),safe=wtNet(mcSafeW(v0,rr,sig))/12;
-  document.getElementById('wdRisk').innerHTML=`<span class="chip l${lvl}">${icon}<span>${pct} % Erfolgsquote</span></span><span class="wdr">${tl(`In ${nf(pct,0)} von 100 Simulationen reicht das Geld ${WDH} Jahre.${worst>0?' Im schlechtesten Zehntel ist es nach ca. <b>'+worst+' Jahren</b> weg.':''} Für 90 % Sicherheit wären etwa <b>${nf(safe,0)} €</b> pro Monat drin.`,`In ${nf(pct,0)} of 100 simulations the money lasts ${WDH} years.${worst>0?' In the worst tenth it runs out after about <b>'+worst+' years</b>.':''} For 90% certainty you could withdraw about <b>€${nf(safe,0)}</b> per month.`)}</span>`;
+  const b=mc.bands,worst=b.findIndex((x,k)=>k>0&&x[0]<=0),safe=mcSafeW(v0,rr,sig,wOf)/12,wp_=pn&&U.age;
+  document.getElementById('wdRisk').innerHTML=`<span class="chip l${lvl}">${icon}<span>${pct} % Erfolgsquote</span></span><span class="wdr">${tl(`In ${nf(pct,0)} von 100 Simulationen reicht das Geld ${WDH} Jahre.${worst>0?' Im schlechtesten Zehntel ist es nach ca. <b>'+worst+' Jahren</b> weg.':''} ${wp_?`Für 90 % Sicherheit wären mit Rente etwa <b>${nf(safe,0)} €</b> pro Monat drin.`:`Für 90 % Sicherheit wären etwa <b>${nf(safe,0)} €</b> pro Monat drin.`}`,`In ${nf(pct,0)} of 100 simulations the money lasts ${WDH} years.${worst>0?' In the worst tenth it runs out after about <b>'+worst+' years</b>.':''} ${wp_?`For 90% certainty you could spend about <b>€${nf(safe,0)}</b> per month, including your pension.`:`For 90% certainty you could withdraw about <b>€${nf(safe,0)}</b> per month.`}`)}</span>`;
   const cap=Math.max(v0*4,1),Y=x=>(66-Math.min(x,cap)/cap*60).toFixed(1),X=k=>(k/WDH*300).toFixed(1);
   const ks=[...Array(WDH+1).keys()],poly=(lo,hi)=>'M'+ks.map(k=>X(k)+' '+Y(b[k][hi])).join('L')+'L'+ks.slice().reverse().map(k=>X(k)+' '+Y(b[k][lo])).join('L')+'Z';
   document.getElementById('wdSpark').innerHTML=`<svg viewBox="0 0 300 70" preserveAspectRatio="none"><path d="${poly(0,4)}" fill="var(--s1)" fill-opacity=".12"/><path d="${poly(1,3)}" fill="var(--s1)" fill-opacity=".2"/><line x1="0" x2="300" y1="${Y(v0)}" y2="${Y(v0)}" stroke="var(--text2)" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/><path d="M${ks.map(k=>X(k)+' '+Y(b[k][2])).join('L')}" fill="none" stroke="var(--s1)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="axl"><span>${yr}</span><span>${yr+35}</span><span>${yr+WDH}</span></div><div class="fanleg"><span><i style="background:var(--s1)"></i>Median</span><span><i style="background:var(--s1);opacity:.35"></i>50 % der Fälle</span><span><i style="background:var(--s1);opacity:.15"></i>80 % der Fälle</span><span><i style="border-top:1.5px dashed var(--text2);height:0;background:none"></i>Startvermögen</span></div>`;
@@ -2330,14 +2330,13 @@ function renderChartRaw(){
   const W=plot.clientWidth;chartW=W;
   const base=chartData(),span=base.labels.length-1;
   const goal0=goalAmt();
-  const reached=goal0>0&&base.total[base.total.length-1]>=goal0&&base.labels.length>1;
+  const reached=goal0>0&&base.total[base.total.length-1]>=goal0;
   const extra=reached?Math.min(10,Math.max(3,Math.ceil(span*.25))):0;
-  const defN=base.labels.length+extra;
+  const defN=base.labels.length+(reached?extra:goal0?50:20);
   const yearsAhead=base.labels.length-1-timeSinceStart();
-  const ext100=reached?Math.max(extra,100-yearsAhead):0;
-  let d=ext100?chartData(undefined,ext100):base;const n=d.labels.length,gi=reached?base.labels.length-1:-1;
-  const f=UI.real?1+(+U.inflationAdjustmentRate||0)/100:1,yr0=new Date().getFullYear();
-  if(f!==1){const df=l=>Math.pow(f,Math.max(0,l-yr0));d={labels:d.labels,total:d.total.map((v,i)=>v/df(d.labels[i])),savings:d.savings.map((v,i)=>v/df(d.labels[i]))}}
+  const ext100=reached?Math.max(extra,100-yearsAhead):50;
+  const d=dispData(chartData(undefined,ext100)),n=d.labels.length,gi=reached?base.labels.length-1:-1;
+  const f=UI.real?inflF():1,fN=UI.real?1:inflF(),yr0=new Date().getFullYear();
   const nowI=timeSinceStart(),ms=[];
   for(const t of MS){if(t<=d.total[nowI])continue;const i=crossing(d.total,t,nowI);if(i<0)break;ms.push({t,i});if(ms.length>=6)break}
   const act=[];
@@ -2346,7 +2345,7 @@ function renderChartRaw(){
   for(const sc of realU().scenarios||[]){
     const dash=DASH[di++%DASH.length];if(!scShown.has(sc.id))continue;
     const vals=withU(deriveU(realU(),sc.sav,sc.ret),()=>chartData(undefined,200).total);
-    ex.push({k:'sc:'+sc.id,name:sc.name,c:'var(--text2)',dash,vals:Array.from({length:n},(_,i)=>vals[Math.min(i,vals.length-1)]/Math.pow(f,Math.max(0,d.labels[i]-yr0)))});
+    ex.push({k:'sc:'+sc.id,name:sc.name,c:'var(--text2)',dash,vals:Array.from({length:n},(_,i)=>vals[Math.min(i,vals.length-1)]*Math.pow(fN,Math.max(0,d.labels[i]-yr0)))});
   }
   renderTable(d);
   if(!W||!plot.clientHeight){C=null;return}
@@ -2362,12 +2361,12 @@ function renderChartRaw(){
     if(pp.dep>0)mk.push({y:yy+pp.depAge-U.age,t:tl(`Depot ab ${pp.depAge}`,`Depot from ${pp.depAge}`),k:'dep'});
     if(mk.length===2&&mk[0].y===mk[1].y)mk.splice(0,2,{y:mk[0].y,t:tl(`Rente + Depot ab ${pp.stAge}`,`Pension + depot from ${pp.stAge}`),k:'st'});
     for(const m of mk){const i=m.y-d.labels[0];if(i>0&&i<n)evm.push({i,name:m.t,pen:true,dy:m.k==='dep'})}}
-  C={evm,d,n,gi,ms,act,ex,W,H,L,R,T,B,iwV,ppy,totW,ih,goalRaw:goal0,x:i=>L+ppy*i,VS:vis(),y:null};
+  C={evm,d,n,gi,ms,act,ex,W,H,L,R,T,B,iwV,ppy,totW,ih,goalRaw:goal0,goalV:i=>goal0*Math.pow(fN,Math.max(0,i-nowI)),x:i=>L+ppy*i,VS:vis(),y:null};
   svg.setAttribute('aria-label',`Vermögen von ${nf(d.total[0],0)} € im Jahr ${d.labels[0]} auf ${nf(d.total[n-1],0)} € im Jahr ${d.labels[n-1]}`);
   const lg=(k,key,name)=>`<button type="button" class="lg${hid.has(k)?' off':''}" data-k="${k}" aria-pressed="${!hid.has(k)}">${key}${name}</button>`;
   const goalShown=goal0&&goal0<=Math.max(1,...d.total)*3;
   document.getElementById('leg').innerHTML=SER.map(s=>lg(s.k,`<i style="background:${s.c}"></i>`,s.name)).join('')+(act.length?lg('actual','<i style="width:9px;height:9px;border-radius:50%;background:var(--text)"></i>','Tatsächlich'):'')+ex.map(e=>lg(e.k,`<i style="height:0;border-top:2px dashed var(--text2);background:none"></i>`,esc(e.name))).join('')+(goalShown?lg('goal','<i style="height:0;border-top:1.5px dashed var(--text2);background:none"></i>','Ziel'):'');
-  const h=document.getElementById('chint');if(h)h.textContent=(wiActive()?tl('Was-wäre-wenn aktiv. ','What-if active. '):'')+(UI.real?tl('Heutige Kaufkraft. ',"Today's purchasing power. "):'')+(totW>W+4?tl(`Seitlich wischen: bis ${d.labels[n-1]} (${n-1-timeSinceStart()} Jahre in die Zukunft)`,`Swipe sideways: up to ${d.labels[n-1]} (${n-1-timeSinceStart()} years ahead)`):'');
+  const h=document.getElementById('chint');if(h)h.textContent=(wiActive()?tl('Was-wäre-wenn aktiv. ','What-if active. '):'')+(UI.real?tl('Heutige Kaufkraft. ',"Today's purchasing power. "):tl('In Euro des jeweiligen Jahres, das Ziel steigt mit der Inflation. ','In euros of each year, the goal rises with inflation. '))+(totW>W+4?tl(`Seitlich wischen: bis ${d.labels[n-1]} (${n-1-timeSinceStart()} Jahre in die Zukunft)`,`Swipe sideways: up to ${d.labels[n-1]} (${n-1-timeSinceStart()} years ahead)`):'');
   drawChart();
 }
 function drawChart(){
@@ -2379,8 +2378,8 @@ function drawChart(){
   let dataMax=1;for(const s of(VS.length?VS:SER))for(let i=i0;i<=i1;i++)dataMax=Math.max(dataMax,d[s.k][i]);
   for(const e of EX)for(let i=i0;i<=i1;i++)dataMax=Math.max(dataMax,e.vals[i]);
   if(!hid.has('actual'))for(const a of c.act)if(a.i>=i0&&a.i<=i1)dataMax=Math.max(dataMax,a.v);
-  const goalOk=c.goalRaw&&c.goalRaw<=dataMax*3?c.goalRaw:0,goal=hid.has('goal')?0:goalOk;
-  const max=niceMax(Math.max(dataMax,goal));
+  const gMax=c.goalV(i1),goalOk=c.goalRaw&&c.goalRaw<=dataMax*3?gMax:0,goal=hid.has('goal')?0:goalOk;
+  const max=niceMax(Math.max(dataMax,goal&&goal<=dataMax*3?goal:0,goal?c.goalV(i0):0));
   const y=v=>T+ih-(v/max)*ih;c.y=y;
   let g='',ya='';
   for(let k=0;k<=4;k++){const v=max*k/4,yy=y(v);g+=`<line class="${k?'gl':'ax'}" x1="${L}" x2="${totW-R}" y1="${yy}" y2="${yy}"/>`;ya+=`<text x="${L-8}" y="${yy+4}" text-anchor="end">${shortNum(v)}</text>`}
@@ -2388,7 +2387,7 @@ function drawChart(){
   for(let i=0;i<n;i+=step)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i===0?'start':'middle'}">${d.labels[i]}</text>`;
   const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
   for(const s of VS)g+=`<path d="${path(d[s.k])}L${x(n-1).toFixed(1)} ${y(0)}L${x(0).toFixed(1)} ${y(0)}Z" fill="${s.c}" fill-opacity=".10"/>`;
-  if(goal){const gy=y(goal);g+=`<line class="ref" x1="${L}" x2="${totW-R}" y1="${gy}" y2="${gy}"/><text x="${sl+L+4}" y="${gy-6}" style="fill:var(--text);font-weight:600">Ziel ${shortNum(goal)} €</text>`}
+  if(goal){const g0=c.goalV(i0),ge=c.goalV(n-1),gp=ge===g0?`M${L} ${y(g0)}H${totW-R}`:d.labels.map((_,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(c.goalV(i)).toFixed(1)).join('');g+=`<path class="ref" fill="none" d="${gp}"/><text x="${sl+L+4}" y="${y(g0)-6}" style="fill:var(--text);font-weight:600">Ziel ${shortNum(g0)} €</text>`}
   if(gi>0&&gi<n-1){const gx=x(gi);g+=`<line class="ref" x1="${gx}" x2="${gx}" y1="${T}" y2="${T+ih}"/><text x="${gx-5}" y="${T+12}" text-anchor="end" style="fill:var(--text);font-weight:600">Ziel erreicht ${d.labels[gi]}</text>`}
   for(const e of c.evm){const ex=x(e.i),col=e.pen?'var(--accent)':'var(--text2)';g+=`<line x1="${ex}" x2="${ex}" y1="${T}" y2="${T+ih}" stroke="${col}" stroke-opacity="${e.pen?.8:.5}" stroke-dasharray="${e.pen?'5 3':'2 4'}"/><text x="${ex+4}" y="${T+ih-6-(e.dy?14:0)}" style="fill:${e.pen?'var(--accent-ink,var(--accent))':'var(--text2)'};font-size:10px;font-weight:${e.pen?600:400}">${esc(e.name)}</text>`}
   for(const s of VS)g+=`<path class="ln" d="${path(d[s.k])}" stroke="${s.c}"/>`;
@@ -2493,9 +2492,10 @@ function renderForm(name,wizardStep){
   const first=form.querySelector('#fin');if(first&&!wiz)setTimeout(()=>first.focus({preventScroll:true}),0);
 }
 function renderPresets(){
-  const s=HSAL(),sr=SAV();
+  const s=HSAL(),sr=SAV(),own=+U.salary||0;
   let p=[['Medianeinkommen',2400],['Durchschnittseinkommen',2700],['Barista FIRE',1500],['Lean FIRE',2000],['Fat FIRE',7500]];
-  if(s)p=p.concat([['Teilzeit Kompensierung (80%)',Math.round(s-partNet(.8))],['Teilzeit Kompensierung (60%)',Math.round(s-partNet(.6))],['Dein aktuelles Gehalt',Math.round(s)],['Deine aktuellen Ausgaben',Math.round(s-sr)]]);
+  if(own)p.push(['Teilzeit Kompensierung (80%)',Math.round(own-partNet(.8))],['Teilzeit Kompensierung (60%)',Math.round(own-partNet(.6))]);
+  if(s)p.push(['Dein aktuelles Gehalt',Math.round(s)],['Deine aktuellen Ausgaben',Math.round(s-sr)]);
   const ex=expTotal();if(ex>0)p.push(['Deine erfassten Ausgaben',Math.round(ex)]);
   p.sort((a,b)=>a[1]-b[1]);
   const box=document.getElementById('presets');
@@ -2855,8 +2855,8 @@ function renderReport(){
   el.innerHTML=`<p class="fine">Fin-Boy · ${new Date().toLocaleDateString(LOC)}${demo?' · '+tl('Beispieldaten','Sample data'):''}</p><h1>${head}</h1>
   ${hasGoal?`<p>${tl(`${eur(U.desiredIncome)} pro Monat${U.partner?' (Haushalt)':''}, dafür sind etwa <b>${eur(goal)}</b>${U.wtax&&U.wtax.on?TM():''} Vermögen nötig.`,`€${nf(U.desiredIncome,0)} per month${U.partner?' (household)':''}, which takes roughly <b>€${nf(goal,0)}</b>${U.wtax&&U.wtax.on?TM():''} in assets.`)}</p>`:''}
   ${svg}
-  <table>${row(tl('Vermögen heute','Assets today'),eur(assetsValue()))}${row(tl('Sparrate pro Monat','Savings per month'),eur(SAV()))}${HSAL()?row(tl('Nettogehalt pro Monat','Net salary per month'),eur(HSAL())):''}${row(tl('Sichere Entnahmerate','Safe withdrawal rate'),nf(+U.safeWithdrawalRate||3.5,1)+(EN_?'%':' %'))}${row(tl('Erwartete Rendite (gewichtet)','Expected return (weighted)'),nf(weightedGrowth(),1)+(EN_?'%':' %'))}${row(tl('Inflation / Gehaltserhöhung','Inflation / salary increase'),nf(+U.inflationAdjustmentRate,1)+' / '+nf(+U.salaryAdjustmentRate,1)+(EN_?'%':' %'))}${U.pension&&U.age?row(tl('Rente','Pension'),eur(U.pension.amount)+tl(' ab ',' from age ')+U.pension.age):''}${U.wtax&&U.wtax.on?row(tl('Steuern bei Entnahme','Tax on withdrawals'),'26,375 %'.replace(',',EN_?'.':',')):''}${mc}</table>
-  ${ms.length?`<h2>${tl('Meilensteine','Milestones')}</h2><p>${ms.join('<br>')}</p>`:''}
+  <table>${row(tl('Vermögen heute','Assets today'),eur(assetsValue()))}${row(tl('Sparrate pro Monat','Savings per month'),eur(SAV()))}${HSAL()?row(tl('Nettogehalt pro Monat','Net salary per month'),eur(HSAL())):''}${row(tl('Sichere Entnahmerate','Safe withdrawal rate'),nf(+U.safeWithdrawalRate||3.5,1)+(EN_?'%':' %'))}${row(tl('Erwartete Rendite (gewichtet)','Expected return (weighted)'),nf(weightedGrowth(),1)+(EN_?'%':' %'))}${row(tl('Inflation / Gehaltserhöhung','Inflation / salary increase'),nf(+U.inflationAdjustmentRate,1)+' / '+nf(+U.salaryAdjustmentRate,1)+(EN_?'%':' %'))}${U.pension&&U.age?row(tl('Rente','Pension'),eur(U.pension.amount)+tl(' ab ',' from age ')+U.pension.age):''}${U.wtax&&U.wtax.on?row(tl('Steuern bei Entnahme','Tax on withdrawals'),(WTR[cty()]*100).toLocaleString(LOC,{maximumFractionDigits:3})+(EN_?'%':' %')):''}${mc}</table>
+  ${ms.length?`<h2>${tl('Meilensteine (heutiges Geld)','Milestones (today\'s money)')}</h2><p>${ms.join('<br>')}</p>`:''}
   ${ev.length?`<h2>${tl('Ereignisse','Events')}</h2><p>${ev.join('<br>')}</p>`:''}
   <p class="fine">${tl('Alle Werte sind Schätzungen auf Basis deiner Annahmen und keine Anlageberatung. Vergangene Renditen sind keine Garantie für die Zukunft.','All values are estimates based on your assumptions and not financial advice. Past returns are no guarantee of future results.')}</p>`;
 }
@@ -2903,11 +2903,11 @@ const TOOLS=[
   fields:[['coast','age',()=>tl('Wunschalter für Coast FIRE','Target age for Coast FIRE'),'']  ,['bar','inc',()=>tl('Nebeneinkommen pro Monat (netto, €)','Side income per month (net, €)'),'€']],
   out:()=>{const d=+U.desiredIncome;if(!d)return`<p class="help">${tl('Lege zuerst ein Wunscheinkommen fest.','Set a desired income first.')}</p>`;
    const y=yearsToGoal(),age=+U.age,out=[];
-   out.push(`<div class="kv"><span>${tl('Normales FIRE','Regular FIRE')}</span><b>${y>0?tl(`in ${y} Jahren`,`in ${yp(y)}`)+(age?tl(` (mit ${age+y})`,` (age ${age+y})`):''):tl('erreicht','reached')}</b></div>`);
+   out.push(`<div class="kv"><span>${tl('Normales FIRE','Regular FIRE')}</span><b>${y>0?tl(`in ${y} Jahren`,`in ${yp(y)}`)+(age?tl(` (mit ${age+y})`,` (age ${age+y})`):''):goalReached()?tl('erreicht','reached'):tl('nicht erreichbar','not reachable')}</b></div>`);
    const ca=tv('coast','age');
    if(age&&ca>age){const n=ca-age,need=goalAt(d,n)/Math.pow(1+realR(),n),have=assetsValue();out.push(`<div class="kv"><span>${tl(`Coast-Zahl heute (Rente mit ${ca})`,`Coast number today (retire at ${ca})`)}</span><b>${nf(need,0)} €</b></div><div class="kv"><span>${tl('Dein Vermögen','Your assets')}</span><b class="${have>=need?'up':''}">${nf(have,0)} €</b></div><p class="help">${have>=need?tl('Du bist bereits "coasting": Ab jetzt reicht das Wachstum, du könntest mit dem Sparen aufhören.','You are already coasting: growth alone gets you there, you could stop saving.'):tl(`Es fehlen noch ${nf(need-have,0)} €, danach könntest du aufhören zu sparen.`,`€${nf(need-have,0)} to go, after which you could stop saving.`)}</p>`)}
    else out.push(`<p class="help">${tl('Für Coast FIRE trage Alter und ein höheres Wunschalter ein (Profil: Alter).','For Coast FIRE enter your age and a higher target age (Profile: age).')}</p>`);
-   const bi=tv('bar','inc');if(bi>0){const dd=Math.max(0,d-bi),yy=chartData(dd).labels.length-timeSinceStart()-1;out.push(`<div class="kv"><span>${tl('Barista-Ziel','Barista goal')}</span><b>${nf(goalAt(dd,Math.max(0,yy)),0)} €</b></div><div class="kv"><span>${tl('Erreicht','Reached')}</span><b>${yy>0?tl(`in ${yy} Jahren`,`in ${yp(yy)}`):tl('jetzt','now')}</b></div>`)}
+   const bi=tv('bar','inc');if(bi>0){const dd=Math.max(0,d-bi),yy=chartData(dd).labels.length-timeSinceStart()-1;out.push(`<div class="kv"><span>${tl('Barista-Ziel','Barista goal')}</span><b>${nf(goalAt(dd,Math.max(0,yy)),0)} €</b></div><div class="kv"><span>${tl('Erreicht','Reached')}</span><b>${yy>0?tl(`in ${yy} Jahren`,`in ${yp(yy)}`):dd<=0||goalReached(dd)?tl('jetzt','now'):tl('nicht erreichbar','not reachable')}</b></div>`)}
    return out.join('')}},
  {id:'debt',title:()=>tl('Schuldentilgung','Debt payoff'),intro:()=>tl('Vergleicht zwei Strategien: zuerst die Schuld mit dem höchsten Zins tilgen (Lawine) oder zuerst die kleinste (Schneeball). Nutzt deine Kredite aus dem Vermögen, die Sparraten-Anteile gelten als Mindestrate.','Compares two strategies: repay the highest-interest debt first (avalanche) or the smallest first (snowball). Uses the loans from your assets; their savings-rate shares count as minimum payments.'),
   fields:[['debt','extra',()=>tl('Zusätzliche Tilgung pro Monat (€)','Extra repayment per month (€)'),'€']],
@@ -2934,7 +2934,7 @@ const TOOLS=[
  {id:'tax',tax:true,title:()=>tl('Sparerpauschbetrag und Vorabpauschale','Tax allowance and advance lump sum'),intro:()=>tl('Der Sparerpauschbetrag (1.000 € pro Person) ist der jährliche Freibetrag für Kapitalerträge. Auf thesaurierende ETFs fällt zusätzlich die Vorabpauschale an, eine Mindestbesteuerung, die im Januar abgebucht wird, auch ohne Verkauf. Hier siehst du, wie viel vom Freibetrag frei bleibt.','The saver\'s allowance (€1,000 per person) is the yearly tax-free amount for investment income. Accumulating ETFs also trigger the Vorabpauschale, a minimum tax that is debited in January even if you sell nothing. Here you see how much of the allowance remains.'),
   fields:[['tax','used',()=>tl('Dieses Jahr schon genutzt (Zinsen, Dividenden, realisierte Gewinne, €)','Already used this year (interest, dividends, realised gains, €)'),'€'],['tax','vol',()=>tl('Fondsvermögen am 1.1. (€, 0 = deine Aktien automatisch)','Fund value on 1 Jan (€, 0 = your stocks automatically)'),'€']],
   out:()=>{if(cty()!=='DE')return`<p class="help">${tl('Sparerpauschbetrag und Vorabpauschale gibt es nur in Deutschland. Wechsle unter Gehalt das Steuerland, um sie zu sehen.','The saver allowance and advance lump sum exist in Germany only. Change the tax country under Salary to see them.')}</p>`;const w=U.wtax||{},pb=w.pb||1000,tf=(w.tf===undefined?30:w.tf)/100,used=tv('tax','used'),left=Math.max(0,pb-used),auto=U.assets.filter(a=>a.type==='stocks').reduce((s,a)=>s+Math.max(0,a.value),0),vol=tv('tax','vol')||auto;
-   const BZ=3.2,basis=vol*BZ/100*.7,gain=vol*(growthRate()),vp=Math.min(basis,Math.max(0,gain)),taxable=vp*(1-tf),afterUsed=Math.max(0,taxable-left),tax=afterUsed*WTR.DE;
+   const BZ=3.2,basis=vol*BZ/100*.7,sr=U.assets.filter(a=>a.type==='stocks'&&a.value>0),gain=vol*(auto>0?sr.reduce((s,a)=>s+a.value*growthOf(a),0)/auto:TYPES.stocks.rate)/100,vp=Math.min(basis,Math.max(0,gain)),taxable=vp*(1-tf),afterUsed=Math.max(0,taxable-left),tax=afterUsed*WTR.DE;
    return`<div class="meter"><i style="width:${Math.min(100,used/pb*100)}%"></i></div><div class="kv"><span>${tl('Pauschbetrag','Allowance')}</span><b>${nf(pb,0)} €</b></div><div class="kv"><span>${tl('Genutzt','Used')}</span><b>${nf(used,0)} €</b></div><div class="kv"><span>${tl('Noch frei','Still free')}</span><b>${nf(left,0)} €</b></div><div class="kv"><span>${tl(`Vorabpauschale (Basiszins ${nf(BZ,2)} %)`,`Vorabpauschale (base rate ${nf(BZ,2)}%)`)}</span><b>${nf(vp,0)} €</b></div><div class="kv"><span>${tl('Davon steuerpflichtig (nach Teilfreistellung)','Taxable (after partial exemption)')}</span><b>${nf(taxable,0)} €</b></div><div class="kv"><span>${tl('Geschätzte Steuer im Januar','Estimated tax in January')}</span><b>${nf(tax,0)} €</b></div><p class="help">${tax<=0?tl('Die Vorabpauschale bleibt voraussichtlich durch den Freibetrag gedeckt, wenn du ihn nicht anderweitig aufbrauchst. Erteile der Bank einen Freistellungsauftrag.','The Vorabpauschale is probably covered by your allowance, as long as you do not use it up elsewhere. Give your broker an exemption order.'):tl('Halte auf dem Verrechnungskonto genug Geld bereit, die Bank bucht die Steuer im Januar ab.','Keep enough cash in your settlement account, the broker debits the tax in January.')} ${tl('Der Basiszins 2026 beträgt 3,20 % (BMF-Schreiben vom 13.01.2026). Teilfreistellung und Pauschbetrag übernimmst du aus Profil → Rente und Steuern. Schätzung, kein Steuerbescheid.','The 2026 base rate is 3.20% (BMF letter of 13 Jan 2026). Partial exemption and allowance come from Profile → Pension and taxes. An estimate, not a tax assessment.')}</p>`}}
 ];
 const TICON={ef:'🛟',fire:'🔥',debt:'💳',rb:'🏠',alloc:'🧮',tax:'🧾',csv:'🏦'};
@@ -2964,7 +2964,7 @@ function addRentBuy(){
 
 /* ---------- Entnahmeplan: wie lange reicht das Vermögen bei monatlicher Entnahme ---------- */
 function wpDef(){
-  const yr=new Date().getFullYear(),d=+U.desiredIncome||0,base=chartData(),n=base.labels.length,g=goalAmount(),ok=d>0&&g>0&&n>=2&&base.total[n-1]>=g;
+  const yr=new Date().getFullYear(),d=+U.desiredIncome||0,base=chartData(),n=base.labels.length,g=goalAmount(),ok=d>0&&g>0&&base.total[n-1]>=g;
   const cap=Math.max(0,Math.round((ok?base.total[n-1]:assetsValue())/1000)*1000);
   return{cap,start:ok?yr+Math.max(0,yearsToGoal()):yr,w:d||Math.round(cap*.035/12/10)*10,ret:Math.max(0,Math.min(10,Math.round(weightedGrowth()*2)/2)),inf:Math.max(0,Math.min(6,+U.inflationAdjustmentRate||2)),H:40,mode:'fix',rate:+U.safeWithdrawalRate||3.5,pen:true,real:false,cum:false};
 }
@@ -2972,10 +2972,10 @@ function wpP(){const d=wpDef(),o=UI.wp||{},p={};for(const k in d)p[k]=o[k]===und
 const wpPen=()=>{const pn=penEff();return pn&&+U.age>0&&pn.amount>0?pn:null};
 function wpSim(p,w=p.w){
   const yr=new Date().getFullYear(),i=p.inf/100,rm=Math.pow(1+p.ret/100,1/12)-1,pn=p.pen?wpPen():null,age0=+U.age>0?+U.age+(p.start-yr):0;
-  let cap=p.cap,cum=0,dep=null;const rows=[];
+  let cap=p.cap*Math.pow(1+i,p.start-yr),cum=0,dep=null;const rows=[];
   for(let k=0;k<p.H;k++){
-    const Y=p.start+k,F=Math.pow(1+i,Y-yr),age=age0?age0+k:0,pens=pn&&age>=pn.age?pn.amount*F:0;
-    const need=p.mode==='pct'?cap*p.rate/1200:Math.max(0,w*F-pens),gross=need>0?wtGross(need*12/F)*F/12:0,c0=cap;
+    const Y=p.start+k,F=Math.pow(1+i,Y-yr),age=age0?age0+k:0,pens=pn?pn.at(age)*F:0;
+    const pct=p.mode==='pct',need=pct?wtNet(cap*p.rate/100/F)*F/12:Math.max(0,w*F-pens),gross=pct?cap*p.rate/1200:need>0?wtGross(need*12/F)*F/12:0,c0=cap;
     let out=0,gain=0;
     for(let m=0;m<12;m++){const g=cap*rm;cap+=g;gain+=g;const t=Math.min(cap,gross);cap-=t;out+=t}
     if(cap<.5)cap=0;cum+=out;
@@ -2992,7 +2992,7 @@ function renderWp(){
   el.innerHTML=`<div class="card-head wphead"><span class="wpic" aria-hidden="true">🏖️</span><div><h2>${tl('Entnahmeplan','Withdrawal plan')}</h2><p class="intro">${tl('Wie lange reicht dein Vermögen, wenn du jeden Monat Geld entnimmst? Verändere die Werte und sieh dein Vermögen Jahr für Jahr.','How long will your money last if you withdraw every month? Adjust the values and see your assets year by year.')}</p></div></div>
   <div class="seg wpseg" role="group" aria-label="${tl('Entnahmestrategie','Withdrawal strategy')}"><button type="button" data-mode="fix" aria-pressed="${p.mode==='fix'}">${tl('Fester Betrag','Fixed amount')}</button><button type="button" data-mode="pct" aria-pressed="${p.mode==='pct'}">${tl('Prozent vom Vermögen','Percent of assets')}</button></div>
   <div class="wpctl">
-    <div class="wi-row"><label for="wp_cap">${tl('Startkapital','Starting capital')}</label>${inp(`id="wp_cap" data-k="cap" inputmode="decimal" value="${deNum(p.cap)}"`,'€')}</div>
+    <div class="wi-row"><label for="wp_cap">${tl('Startkapital (heutiges Geld)','Starting capital (today\'s money)')}</label>${inp(`id="wp_cap" data-k="cap" inputmode="decimal" value="${deNum(p.cap)}"`,'€')}</div>
     <div class="wi-row"><label for="wp_start">${tl('Beginn (Jahr)','Start (year)')}</label><input id="wp_start" data-k="start" inputmode="numeric" value="${p.start}"></div>
     <div class="wi-row"${p.mode==='pct'?' hidden':''}><label for="wp_w">${tl('Entnahme pro Monat (heutiges Geld)','Withdrawal per month (today\'s money)')}</label>${inp(`id="wp_w" data-k="w" inputmode="decimal" value="${deNum(Math.round(p.w))}"`,'€')}</div>
     ${p.mode==='pct'?sl('rate',tl('Entnahmerate pro Jahr','Withdrawal rate per year'),1,10,.25,p.rate,nf(p.rate,2)+pc):''}
@@ -3000,7 +3000,7 @@ function renderWp(){
     ${sl('inf',tl('Inflation pro Jahr','Inflation per year'),0,6,.25,p.inf,nf(p.inf,2)+pc)}
     ${sl('H',tl('Zeitraum','Period'),5,60,1,p.H,tl(`${p.H} Jahre`,yp(p.H)))}
   </div>
-  ${pn?`<label class="chk tx" style="margin-top:12px"><input type="checkbox" id="wp_pen"${p.pen?' checked':''}> <span>${tl(`Rente ab ${pn.age} anrechnen (${nf(pn.amount,0)} € pro Monat, heutiges Geld)`,`Count pension from age ${pn.age} (€${nf(pn.amount,0)} per month, today's money)`)}</span></label>`:''}
+  ${pn?`<label class="chk tx" style="margin-top:12px"><input type="checkbox" id="wp_pen"${p.pen?' checked':''}> <span>${pn.last>pn.age?tl(`Rente und Depot anrechnen (ab ${pn.age} und ${pn.last}, zusammen ${nf(pn.amount,0)} € pro Monat, heutiges Geld)`,`Count pension and depot (from age ${pn.age} and ${pn.last}, together €${nf(pn.amount,0)} per month, today's money)`):tl(`Rente ab ${pn.age} anrechnen (${nf(pn.amount,0)} € pro Monat, heutiges Geld)`,`Count pension from age ${pn.age} (€${nf(pn.amount,0)} per month, today's money)`)}</span></label>`:''}
   <div id="wpOut"></div>
   <div class="actions"><button class="btn alt sm" type="button" id="wpReset">${tl('Werte aus meinem Plan übernehmen','Use values from my plan')}</button></div>`;
   const set=(k,v)=>{UI.wp={...(UI.wp||{}),[k]:v};saveUI()};
@@ -3038,7 +3038,7 @@ function wpOut(){
   const lab=[tl('Das Geld reicht','The money lasts'),tl('Reicht lange, aber nicht für immer','Lasts long, but not forever'),tl('Das Geld wird knapp','The money runs short')][lvl];
   let hints='';
   if(fix){
-    const mx=wpSolve(p,r=>r.dep===null),keep=wpSolve(p,r=>r.end/Fe>=p.cap/Math.pow(1+p.inf/100,p.start-yr));
+    const mx=wpSolve(p,r=>r.dep===null),keep=wpSolve(p,r=>r.end/Fe>=p.cap);
     const kv=(a,v)=>`<div class="kv"><span>${a}</span><b>${eur(v)} <button class="btn alt sm wpuse" type="button" data-w="${Math.floor(v/10)*10}">${tl('Übernehmen','Apply')}</button></b></div>`;
     hints=`<div class="wphints">${kv(tl(`Höchstens möglich für ${p.H} Jahre`,`Maximum for ${yp(p.H)}`),Math.floor(mx/10)*10)}${kv(tl('Vermögen bleibt erhalten (nach Inflation)','Keeps your capital (after inflation)'),Math.floor(keep/10)*10)}</div>`;
   }
@@ -3056,7 +3056,7 @@ function wpOut(){
 }
 function wpChart(p,s){
   const host=document.getElementById('wpPlot'),R=s.rows,n=R.length,yr=new Date().getFullYear(),i=p.inf/100;
-  const F=k=>p.real?Math.pow(1+i,p.start+k-yr):1,V=[p.cap/F(0),...R.map((r,k)=>r.cap/F(k+1))],C=[0,...R.map((r,k)=>r.cum/F(k+1))];
+  const F=k=>p.real?Math.pow(1+i,p.start+k-yr):1,V=[p.cap*Math.pow(1+i,p.start-yr)/F(0),...R.map((r,k)=>r.cap/F(k+1))],C=[0,...R.map((r,k)=>r.cum/F(k+1))];
   const W=Math.max(320,Math.min(720,host.clientWidth||640)),H=Math.round(Math.max(220,Math.min(300,W*.55))),pl=50,pr=14,pt=18,pb=28,top=niceMax(Math.max(1,...V,...(p.cum?C:[]))*1.05),X=k=>pl+k/n*(W-pl-pr),Y=v=>pt+(H-pt-pb)*(1-v/top),f1=v=>v.toFixed(1);
   let g='';
   for(let k=0;k<=4;k++){const v=top*k/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="var(--grid)"/><text x="${pl-8}" y="${f1(Y(v)+4)}" text-anchor="end" font-size="11" fill="var(--text2)">${shortNum(v)}</text>`}
@@ -3381,17 +3381,17 @@ function ESt(z){z=Math.floor(z);if(z<=TAXC.grund)return 0;if(z<=17799){const y=(
 function taxV(zve,k){ // Jahres-Lohn-/Einkommensteuer für die Steuerklasse
   zve=Math.max(0,zve);
   if(k===3)return 2*ESt(zve/2);
-  if(k===5||k===6){ // vereinfachter Programmablaufplan für V/VI
-    const W1=14071,W3=222260,base=x=>Math.max(2*(ESt(1.25*x)-ESt(.75*x)),Math.floor(x*.14));
-    if(zve<=W1)return base(zve);
-    return base(W1)+Math.floor((Math.min(zve,W3)-W1)*.42)+(zve>W3?Math.floor((zve-W3)*.45):0);
+  if(k===5||k===6){ // Programmablaufplan, Steuerklassen V und VI
+    const W1=14071,W2=34939,W3=222260,base=x=>Math.max(2*(ESt(1.25*x)-ESt(.75*x)),Math.floor(x*.14));
+    if(zve>W2)return Math.floor(base(W2)+(Math.min(zve,W3)-W2)*.42+Math.max(0,zve-W3)*.45);
+    return zve>W1?Math.min(base(zve),Math.floor(base(W1)+(zve-W1)*.42)):base(zve);
   }
   return ESt(zve);
 }
 function calcTaxDE(t,bump=0){
   const st=STATES.find(s=>s[0]===t.state)||STATES[2],sn=t.state==='SN',kids=+t.kids||0,kids25=Math.min(kids,+t.kids25||0),age=U.age||30;
   const childless=kids===0&&age>=23,zus=(+t.zusatz||0)/100,k=+t.klass||1;
-  const kfbN=(k===2||k===3)?kids:(k===1||k===4)?kids*.5:0;
+  const kfbN=k===3?kids:k<=4?kids*.5:0; // Kinderfreibeträge je Elternteil, Klasse III beide
   let A,mode=t.mode,mini=false;
   const g=+t.gross||0;
   if(mode==='selbst'||t.period==='year')A=g+(+t.bonus||0);else A=g*(+t.salaries||12)+(+t.bonus||0);
@@ -3400,7 +3400,7 @@ function calcTaxDE(t,bump=0){
   if(mode==='minijob'){if(g<=TAXC.mini)mini=true;else mode='angestellt'}
   const R={mode,A,mini,rows:[]};
   const pvANrate=(sn?TAXC.pvANsn:TAXC.pvAN)+(childless?.006:0)-.0025*Math.min(Math.max(kids25-1,0),4),pvAGrate=sn?TAXC.pvAGsn:TAXC.pvAG;
-  const kfbAmt=kfbN*TAXC.kfb/2*(1); // pro Zähler 0,5 = halber Betrag
+  const kfbAmt=kfbN*TAXC.kfb;
   let tax=0,soli=0,church=0,rv=0,av=0,kvA=0,pvA=0,pkvNet=0,zuschuss=0,bav=0,agTotal=0;
   if(mini){
     rv=t.rvfrei?0:g*12*.036;R.net=g*12-rv;R.rv=rv;R.agTotal=g*12*1.3;R.tax=0;R.soli=0;R.church=0;R.kv=0;R.pv=0;R.av=0;R.bav=0;R.zuschuss=0;R.gross=g*12;return R;
@@ -3413,7 +3413,7 @@ function calcTaxDE(t,bump=0){
     const vor=Math.min((+t.vorsorge||0)*12,30000);
     const zve=G-36-kvA-pvA-vor-(+t.freibetrag||0);
     tax=k===3?2*ESt(zve/2):ESt(zve);
-    const basis=k===3?2*ESt(Math.max(0,zve-kfbN*TAXC.kfb/2)/2):ESt(Math.max(0,zve-kfbN*TAXC.kfb/2)),fr=k===3?TAXC.soliFrei*2:TAXC.soliFrei;
+    const basis=k===3?2*ESt(Math.max(0,zve-kfbAmt)/2):ESt(Math.max(0,zve-kfbAmt)),fr=k===3?TAXC.soliFrei*2:TAXC.soliFrei;
     soli=basis<=fr?0:Math.min(.055*basis,.119*(basis-fr));church=t.church?basis*st[2]/100:0;
     R.gross=G;R.tax=tax;R.soli=soli;R.church=church;R.rv=0;R.av=0;R.kv=kvA;R.pv=pvA;R.bav=0;R.zuschuss=0;R.agTotal=G;
     R.net=G-tax-soli-church-kvA-pvA;R.zve=zve;return R;
@@ -3423,12 +3423,12 @@ function calcTaxDE(t,bump=0){
   const beamter=mode==='beamter';
   const AE=Asv/12,midi=!beamter&&AE>TAXC.mini&&AE<=TAXC.midi;
   const redBE=ae=>TAXC.F*TAXC.mini+(TAXC.midi/(TAXC.midi-TAXC.mini)-TAXC.mini/(TAXC.midi-TAXC.mini)*TAXC.F)*(ae-TAXC.mini);
-  const agRV=.093,agAV=.013,agKV=.073+zus/2;
+  const agRV=.093,agAV=.013,agKV=.073+zus/2;let agMidi=0;
   if(!beamter){
     if(midi){
-      const be=redBE(AE);
-      rv=Math.max(0,.186*be-agRV*AE)*12;av=Math.max(0,.026*be-agAV*AE)*12;
-      if(t.kv==='gkv'){kvA=Math.max(0,(.146+zus)*be-agKV*AE)*12;pvA=Math.max(0,(pvAGrate+pvANrate)*be-pvAGrate*AE)*12}
+      const be=redBE(AE)*12,ba=TAXC.midi/(TAXC.midi-TAXC.mini)*(AE-TAXC.mini)*12,g_=t.kv==='gkv'; // Gesamtbeitrag und Arbeitnehmeranteil haben je eine eigene Bemessungsgrundlage
+      rv=agRV*ba;av=agAV*ba;if(g_){kvA=agKV*ba;pvA=pvANrate*ba}
+      agMidi=2*(agRV+agAV)*(be)-rv-av+(g_?2*agKV*be-kvA+(TAXC.pvAN+TAXC.pvAG)*be-(sn?TAXC.pvANsn:TAXC.pvAN)*ba:0);
     }else{
       rv=Math.min(Asv,TAXC.bbgRV)*TAXC.rvAN;av=Math.min(Asv,TAXC.bbgRV)*TAXC.avAN;
       if(t.kv==='gkv'){kvA=Math.min(Asv,TAXC.bbgKV)*(.073+zus/2);pvA=Math.min(Asv,TAXC.bbgKV)*pvANrate}
@@ -3438,15 +3438,16 @@ function calcTaxDE(t,bump=0){
     const sub=beamter?0:Math.min(pkvM/2,(agKV*TAXC.bbgKV+pvAGrate*TAXC.bbgKV)/12);
     zuschuss=sub*12;pkvNet=Math.max(0,pkvM-sub)*12;
   }
-  // Vorsorgepauschale ab 2026 (an einer Gehaltsabrechnung geprüft): RV voll, Kranken-/Pflege-Anteil voll, ohne Arbeitslosenversicherung, Mindestpauschale 12 % bis 1.900 € (3.000 € Klasse III)
-  const kvpv=(t.kv==='gkv'&&!beamter)?kvA*(.07+zus/2)/(.073+zus/2||1)+pvA:pkvNet;
-  const vp=rv+Math.max(kvpv,Math.min(.12*Atax,k===3?3000:1900));
+  // Vorsorgepauschale ab 2026: Renten-, Kranken- (ermäßigter Satz) und Pflegeanteil voll, Arbeitslosenversicherung nur bis zusammen 1.900 €, keine Mindestpauschale. Im Übergangsbereich zählt das volle Entgelt.
+  const kvB=Math.min(Asv,TAXC.bbgKV),rvP=beamter?0:Math.min(Asv,TAXC.bbgRV)*TAXC.rvAN,avP=beamter||k===6?0:Math.min(Asv,TAXC.bbgRV)*TAXC.avAN;
+  const kvpv=(t.kv==='gkv'&&!beamter)?kvB*(.07+zus/2+pvANrate):pkvNet;
+  const vp=Math.ceil(rvP+kvpv+Math.max(0,Math.min(avP,1900-kvpv))-1e-6);
   const ent=k===2?4260+240*Math.max(0,kids-1):0;
-  const zve=Math.max(0,Atax-Math.max(1230,+t.werbung||0)-(k===3?72:36)-vp-(+t.freibetrag||0)-ent);
+  const zve=Math.max(0,Atax-(k===6?Math.max(0,(+t.werbung||0)-1230):Math.max(1230,+t.werbung||0)+36)-vp-(+t.freibetrag||0)-ent);
   tax=taxV(zve,k);
   const kz=(k===5||k===6)?0:kfbAmt,bz=Math.max(0,zve-kz),basis=taxV(bz,k),fr=k===3?TAXC.soliFrei*2:TAXC.soliFrei;
   soli=basis<=fr?0:Math.min(.055*basis,.119*(basis-fr));church=t.church?basis*st[2]/100:0;
-  agTotal=A+(beamter?0:(Math.min(Asv,TAXC.bbgRV)*(agRV+agAV)+(t.kv==='gkv'?Math.min(Asv,TAXC.bbgKV)*(agKV+pvAGrate):zuschuss)));
+  agTotal=A+(beamter?0:midi?agMidi+(t.kv==='gkv'?0:zuschuss):(Math.min(Asv,TAXC.bbgRV)*(agRV+agAV)+(t.kv==='gkv'?Math.min(Asv,TAXC.bbgKV)*(agKV+pvAGrate):zuschuss)));
   R.gross=A;R.tax=tax;R.soli=soli;R.church=church;R.rv=rv;R.av=av;R.kv=kvA+(t.kv==='pkv'||beamter?pkvNet:0);R.pv=pvA;R.bav=bavY;R.zuschuss=zuschuss;R.agTotal=agTotal;R.zve=zve;R.midi=midi;
   if(t.asm){ // Veranlagung (Steuererklärung): tatsächliche Werbungskosten, Sonderausgaben, volle Vorsorgeaufwendungen
     const a=t.asm,wkA=Math.max(1230,+a.wk||0),vor=rv+((t.kv==='gkv'&&!beamter)?.96*kvA+pvA:pkvNet),kA=(k===5||k===6)?1:k,sa=Math.max(k===3?72:36,(+a.spenden||0)+church);
@@ -3469,8 +3470,8 @@ function calcTaxAT(t,bump=0){
   const bm=Math.min(M,HBG),rate=a=>bm*0+a;
   const kv=.0387,pv=.1025,oth=.01,av=avR(M);
   const bs=Math.min(sp,HBGs);
-  const KVm=12*bm*kv+bs*kv,PVm=12*bm*pv+bs*pv,AVm=12*bm*av+bs*av,OTm=12*bm*oth+bs*oth;
-  const svLaufend=12*bm*(kv+pv+av+oth),svSonder=bs*(kv+pv+av+oth);
+  const KVm=12*bm*kv+bs*kv,PVm=12*bm*pv+bs*pv,AVm=12*bm*av+bs*av,OTm=12*bm*oth; // keine Kammerumlage und Wohnbauförderung auf Sonderzahlungen
+  const svLaufend=12*bm*(kv+pv+av+oth),svSonder=bs*(kv+pv+av);
   const L=12*M-svLaufend,secNet=Math.max(0,sp-svSonder);
   const sechstel=L/6,sTax=Math.max(0,secNet-620),part6=Math.min(sTax,sechstel),extra=sTax-part6;
   const zve=Math.max(0,L+extra-132);
@@ -3483,8 +3484,8 @@ function calcTaxAT(t,bump=0){
   R.net=A-tax-PVm-KVm-AVm-OTm;
   return R;
 }
-const CH_FED=[[15200,.0077],[33200,.0088],[43500,.0264],[58000,.0297],[76200,.0594],[82100,.066],[110300,.088],[142100,.11],[185300,.13]];
-function ChFed(T){T=Math.floor(T/100)*100;if(T<=15200)return 0;if(T>=793000)return T*.115;let tx=0,lo=15200,r=.0077;for(let i=0;i<CH_FED.length;i++){const hi=i+1<CH_FED.length?CH_FED[i+1][0]:793000;r=CH_FED[i][1];if(T>hi){tx+=(hi-CH_FED[i][0])*r;lo=hi}else{tx+=(T-CH_FED[i][0])*r;break}}return tx}
+const CH_FED=[[15200,.0077],[33200,.0088],[43500,.0264],[58000,.0297],[76200,.0594],[82100,.066],[108900,.088],[141500,.11],[185100,.132]];
+function ChFed(T){T=Math.floor(T/100)*100;if(T<=15200)return 0;if(T>=793900)return T*.115;let tx=0,lo=15200,r=.0077;for(let i=0;i<CH_FED.length;i++){const hi=i+1<CH_FED.length?CH_FED[i+1][0]:793900;r=CH_FED[i][1];if(T>hi){tx+=(hi-CH_FED[i][0])*r;lo=hi}else{tx+=(T-CH_FED[i][0])*r;break}}return tx}
 function calcTaxCH(t,bump=0){
   const g=+t.gross||0,n=Math.max(12,+t.salaries||13),kids=+t.kids||0,age=+U.age||35;
   const A=(t.period==='year'?g:g*n)+(+t.bonus||0)+bump;
@@ -3545,8 +3546,8 @@ function calcTaxFR(t,bump=0){
   const cb=A*.9825,csgD=.068*cb,csg=.029*cb;
   const taxable=A-cot-csgD,abat=Math.min(taxable,Math.min(14555,Math.max(509,.10*taxable))),zve=Math.max(0,taxable-abat);
   const BAR=[[11600,0],[29579,.11],[84577,.30],[181917,.41],[1/0,.45]];
-  const parts=1+.5*Math.min(kids,2)+Math.max(0,kids-2);
-  const tP=parts*bandTax(zve/parts,BAR),t1=bandTax(zve,BAR),capRed=1807*Math.max(0,(parts-1)*2);
+  const parts=1+.5*Math.min(kids,2)+Math.max(0,kids-2)+(kids?.5:0),hp=(parts-1)*2; // allein lebend mit Kindern (case T)
+  const tP=parts*bandTax(zve/parts,BAR),t1=bandTax(zve,BAR),capRed=hp?4262+1807*(hp-2):0;
   let ir=Math.max(tP,t1-capRed);
   if(ir<1982)ir=Math.max(0,ir-Math.max(0,897-.4525*ir));
   const R={mode:'angestellt',A,mini:false,rows:[],gross:A,tax:ir,soli:0,church:0,rv:cot,av:0,kv:csgD+csg-csgD,pv:0,bav:0,zuschuss:0,agTotal:A*1.42,zve,midi:false,vl:0,cty:'FR'};
@@ -3570,7 +3571,7 @@ DE:[
 [2,tl('Einkommensteuer-Tarif 2026','Income tax tariff 2026')],[2,tl('Solidaritätszuschlag','Solidarity surcharge')],[2,tl('Kirchensteuer (nach Bundesland)','Church tax (by state)')],
 [2,tl('Sozialversicherung mit Beitragsbemessungsgrenzen','Social security with contribution ceilings')],[2,tl('Zusatzbeitrag Krankenkasse','Health fund extra contribution')],
 [1,tl('Private Krankenversicherung','Private health insurance'),tl('Beitrag wird eingegeben, nicht berechnet','premium is entered, not calculated')],
-[1,tl('Steuerklassen I bis VI','Tax classes I to VI'),tl('V und VI vereinfacht','V and VI simplified')],[2,tl('Beamte, Minijob, Midijob','Civil servants, minijob, midijob')],
+[2,tl('Steuerklassen I bis VI','Tax classes I to VI')],[2,tl('Beamte, Minijob, Midijob','Civil servants, minijob, midijob')],
 [1,tl('Selbstständige','Self-employed'),tl('Einkommensteuer plus Kranken- und Pflegeversicherung auf den Gewinn, ohne Rentenversicherung','income tax plus health and care insurance on profit, without pension insurance')],[2,tl('Betriebliche Altersvorsorge und VL','Company pension and VL')],
 [1,tl('Kinder (Pflegeversicherung, Kinderfreibeträge)','Children (care insurance, child allowances)'),tl('ohne Kindergeld-Günstigerprüfung','without the child benefit comparison')],
 [0,tl('Faktorverfahren, Mehrfachbeschäftigung','Factor method, several jobs')],[0,tl('Kurzarbeit, Lohnersatzleistungen','Short-time work, wage replacement')],
@@ -3583,7 +3584,7 @@ AT:[
 [2,tl('Verkehrsabsetzbetrag','Transport tax credit')],[2,tl('Familienbonus Plus','Family bonus plus')],[0,tl('Pendlerpauschale und Pendlereuro','Commuter allowance')],[0,tl('Alleinverdiener- und Alleinerzieherabsetzbetrag','Single-earner and single-parent credit')],
 [0,tl('Beamte, Selbstständige','Civil servants, self-employed')],[0,tl('Arbeitnehmerveranlagung (Erstattung)','Annual tax assessment (refund)')],[2,tl('KESt 27,5 % auf Kapitalerträge','27.5 % tax on investment income')],[0,tl('Pension aus dem Einkommen berechnen','Pension from income'),tl('Rente wird von Hand eingetragen','pension is entered by hand')],[0,tl('Altersvorsorgedepot und Vorsorgeprodukte','Retirement depot and pension products')]],
 CH:[
-[1,tl('Bundessteuer (Grundtarif)','Federal tax (basic scale)'),tl('Stufen angenähert, nur Alleinstehende','brackets approximated, singles only')],[1,tl('Kantons- und Gemeindesteuer','Cantonal and communal tax'),tl('über deinen eigenen Durchschnittssatz','via your own average rate')],
+[1,tl('Bundessteuer (Grundtarif)','Federal tax (basic scale)'),tl('nur Alleinstehende','singles only')],[1,tl('Kantons- und Gemeindesteuer','Cantonal and communal tax'),tl('über deinen eigenen Durchschnittssatz','via your own average rate')],
 [2,tl('AHV, IV, EO','AHV, IV, EO')],[2,tl('Arbeitslosenversicherung','Unemployment insurance')],[1,tl('Nichtberufsunfallversicherung','Non-occupational accident insurance'),tl('geschätzt','estimated')],[1,tl('Pensionskasse (BVG)','Pension fund (BVG)'),tl('geschätzt nach Alter','estimated by age')],
 [0,tl('Verheiratetentarif, Splitting','Married tariff')],[0,tl('Krankenkassenprämien und Prämienverbilligung','Health premiums and subsidies')],[0,tl('Säule 3a und Abzüge','Pillar 3a and deductions')],[0,tl('Vermögenssteuer','Wealth tax')],[2,tl('Kursgewinne steuerfrei','Capital gains tax-free')],[0,tl('Selbstständige','Self-employed')],[0,tl('AHV-Rente berechnen','Calculate the AHV pension')]],
 BE:[
@@ -3600,7 +3601,7 @@ UK:[
 [0,tl('Schottische Steuersätze','Scottish income tax rates')],[0,tl('Studienkredit-Rückzahlung','Student loan repayments')],[0,tl('Rentenbeiträge (Net Pay, Relief at Source)','Pension contributions')],[0,tl('Kindergeld-Abgabe (High Income Child Benefit Charge)','High Income Child Benefit Charge')],[0,tl('Steuercodes, Sachbezüge','Tax codes, benefits in kind')],
 [1,tl('Kapitalertragsteuer','Capital gains tax'),tl('18 % mit 3.000 £ Freibetrag, höherer Satz und ISA fehlen','18 % with £3,000 allowance, higher rate and ISA are missing')],[0,tl('Dividenden- und Sparzinsen-Freibeträge','Dividend and savings allowances')],[0,tl('Selbstständige','Self-employed')],[0,tl('State Pension berechnen','Calculate the state pension')]],
 FR:[
-[2,tl('Barème 2026 mit Décote','2026 barème with décote')],[1,tl('Familienquotient','Family quotient'),tl('Alleinstehende mit Kindern, Paare nicht','singles with children, couples not covered')],[2,tl('10-%-Pauschale für Werbungskosten','10 % flat professional expenses')],
+[2,tl('Barème 2026 mit Décote','2026 barème with décote')],[1,tl('Familienquotient','Family quotient'),tl('allein lebend, auch mit Kindern, Paare nicht','people living alone, also with children, couples not covered')],[2,tl('10-%-Pauschale für Werbungskosten','10 % flat professional expenses')],
 [1,tl('Sozialabgaben Angestellte (Privatsektor)','Employee social contributions (private sector)'),tl('ohne Führungskraft-Regeln, ohne Mutuelle','no executive rules, no mutuelle')],[2,tl('CSG und CRDS','CSG and CRDS')],[0,tl('Paare und gemeinsame Veranlagung','Couples and joint filing')],[0,tl('Steuerermäßigungen und -gutschriften','Tax reductions and credits')],[0,tl('Quellensteuer-Satz (Prélèvement à la source)','Withholding rate')],
 [1,tl('Flat Tax (PFU) 31,4 %','Flat tax (PFU) 31.4 %'),tl('PEA und Lebensversicherung fehlen','PEA and life insurance are missing')],[0,tl('Selbstständige (Micro-Entrepreneur)','Self-employed')],[0,tl('Gesetzliche Rente berechnen','Calculate the state pension')]]
 });
@@ -3694,7 +3695,7 @@ function showTax(t,S=''){
   ${R.midi?`<p class="help">${tl('Übergangsbereich (Midijob): reduzierte Sozialabgaben.','Transition zone (midijob): reduced social contributions.')}</p>`:''}
   ${R.cty==='NL'?`<p class="help">${tl('Niederlande: Box-1-Tarif 2026 (35,75 / 37,56 / 49,50 %, die Volksversicherungen sind im ersten Satz enthalten) mit allgemeiner Steuergutschrift und Arbeitsgutschrift. Das Urlaubsgeld (meist 8 %) trägst du im Feld Bonus ein. Ohne Rentenbeitrag, Hypothekenzinsabzug und Zusatzgutschriften.','Netherlands: 2026 box 1 rates (35.75 / 37.56 / 49.50 %, with national insurance included in the first rate) with the general tax credit and the labour tax credit. Enter holiday allowance (usually 8 %) in the bonus field. Excludes pension contributions, mortgage interest relief and extra credits.')}</p>`:R.cty==='UK'?`<p class="help">${tl('Vereinigtes Königreich: Steuerjahr 2026/27 für England, Wales und Nordirland (Schottland hat andere Sätze), Personal Allowance 12.570 £ mit Abschmelzung ab 100.000 £, National Insurance 8 % / 2 %. Beträge hier in der Landeswährung ohne Umrechnung. Ohne Studienkredit, Rentenbeiträge und Kindergeld-Abgabe.','United Kingdom: tax year 2026/27 for England, Wales and Northern Ireland (Scotland has different rates), personal allowance £12,570 tapering above £100,000, National Insurance 8 % / 2 %. Amounts are entered in the local currency without conversion. Excludes student loan, pension contributions and the child benefit charge.')}</p>`:R.cty==='FR'?`<p class="help">${tl('Frankreich: Barème 2026 auf die Einkünfte 2025 mit Familienquotient (Alleinstehende, Kinder), Décote, 10 % Pauschale für Werbungskosten, Sozialabgaben eines Angestellten im Privatsektor (ohne Führungskraft-Sonderregeln, ohne Mutuelle), CSG und CRDS. Quellensteuer und Steuerermäßigungen sind nicht abgebildet.','France: 2026 barème on 2025 income with the family quotient (single, children), décote, 10 % flat professional expenses, employee social contributions for a private-sector non-executive (no executive rules, no mutuelle), CSG and CRDS. Withholding and tax reductions are not covered.')}</p>`:R.cty==='BE'?`<p class="help">${tl('Belgien: föderale Tarifstufen 25 bis 50 %, steuerfreies Einkommen als Steuerermäßigung (mit Kinderzuschlägen), pauschale Werbungskosten 30 % (höchstens 6.070 €), RSZ-Beitrag 13,07 %, besonderer Sozialbeitrag (für Alleinstehende, angenähert) und Gemeindezuschlag geschätzt. Doppeltes Urlaubsgeld und 13. Monat werden vereinfacht wie normaler Lohn behandelt. 13. Monat über das Feld Gehälter pro Jahr. Ohne Arbeitsbonus, Steuerermäßigungen für Pensionssparen und Dienstleistungsschecks.','Belgium: federal brackets of 25 to 50 %, the tax-free allowance as a tax reduction (with child supplements), flat professional expenses of 30 % (maximum €6,070), RSZ/ONSS contribution of 13.07 %, special social contribution (single person, approximated) and municipal surcharge estimated. Double holiday pay and the 13th month are treated like normal pay for simplicity. Use the salaries per year field for a 13th month. Excludes the employment bonus and tax reductions for pension saving or service vouchers.')}</p>`:R.cty==='AT'?`<p class="help">${tl('Österreich: 14 Gehälter, Sozialversicherung bis zur Höchstbeitragsgrundlage, Sonderzahlungen mit 6 % (bis zum Jahressechstel), Verkehrsabsetzbetrag und Familienbonus Plus (2.000 € pro Kind). Ohne Pendlerpauschale und weitere Absetzbeträge.','Austria: 14 salaries, social insurance up to the maximum contribution base, special payments at 6 % (up to the annual sixth), transport tax credit and Familienbonus Plus (€2,000 per child). Commuter allowance and other credits are not included.')}</p>`:R.cty==='CH'?`<p class="help">${tl('Schweiz: Bundessteuer nach Grundtarif (vereinfacht, für Alleinstehende), Kanton und Gemeinde über deinen Ø-Satz, Pensionskasse und Nichtberufsunfall geschätzt. Krankenkassenprämien sind nicht enthalten, sie zahlst du separat.','Switzerland: federal tax under the basic scale (simplified, single persons), cantonal and communal tax via your average rate, pension fund and non-occupational accident estimated. Health insurance premiums are not included, you pay them separately.')}</p>`:''}
   <div class="actions"><button class="btn" type="button" id="taxUse${S}">${tl('Als aktuelles Gehalt übernehmen','Use as current salary')}</button></div>
-  <p class="help">${tl('Schätzung nach Rechtsstand 2026: Steuertarif, Soli, Beitragsbemessungsgrenzen. Sonderfälle wie Mehrfachbeschäftigung, Faktorverfahren, Verlustverrechnung, Kurzarbeit oder Renteneintritt sind nicht abgebildet. Steuerklasse V und VI sind vereinfacht, die Vorsorgepauschale ist angenähert. Lass wichtige Entscheidungen von einer Steuerberatung prüfen.','Estimate based on 2026 rules: tax tariff, solidarity surcharge, contribution ceilings. Special cases such as several jobs, the factor method, loss offsetting, short-time work or retirement are not covered. Tax classes V and VI are simplified and the pension allowance is approximated. Have important decisions checked by a tax advisor.')}</p>`;
+  <p class="help">${tl('Schätzung nach Rechtsstand 2026: Steuertarif, Soli, Beitragsbemessungsgrenzen. Sonderfälle wie Mehrfachbeschäftigung, Faktorverfahren, Verlustverrechnung, Kurzarbeit oder Renteneintritt sind nicht abgebildet. Lass wichtige Entscheidungen von einer Steuerberatung prüfen.','Estimate based on 2026 rules: tax tariff, solidarity surcharge, contribution ceilings. Special cases such as several jobs, the factor method, loss offsetting, short-time work or retirement are not covered. Have important decisions checked by a tax advisor.')}</p>`;
   document.getElementById('taxUse'+S).onclick=()=>{
     if(demo){toast(tl('Starte zuerst die Ersteinrichtung','Start the setup first'));return}
     U=load();U.salary=Math.round(R.net/12);U.tax=t;save();toast(tl('Gehalt übernommen','Salary updated'));renderFields(document.getElementById('v-salary'));
