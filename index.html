@@ -292,7 +292,13 @@ details.wi{margin-top:14px}.wi>summary{cursor:pointer;font-weight:650;list-style
 .wdrisk{display:grid;gap:8px;justify-items:start}.wdr{font-size:.92rem}
 .rgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rg{background:var(--surface2);border-radius:12px;padding:10px;display:grid;gap:2px}.rg span{font-size:.75rem;color:var(--text2)}.rg b{font-size:1.15rem}.rg small{color:var(--text2);font-size:.78rem}
 .bk{display:grid;gap:10px;margin-bottom:14px;border-color:color-mix(in srgb,var(--warn) 50%,var(--border))}.bk p{margin:0}
-#heroMs{margin-top:4px;font-size:.9rem}
+#heroMs{margin-top:4px;font-size:.9rem}#heroMs button{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;min-height:28px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--axis);text-underline-offset:3px}
+.mscard{margin-top:14px;scroll-margin-top:84px}.msnext{margin:12px 0 6px;padding:14px;border-radius:14px;background:var(--surface2)}.msnext .t{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}.msnext .t b{font-size:1.45rem;font-weight:750;letter-spacing:-.02em;overflow-wrap:anywhere}.msnext .t span,.msnext p{font-size:.88rem;color:var(--text2)}.msnext .track{margin:10px 0 8px;background:var(--grid)}
+.msdone{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.msdone span{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:600;padding:4px 10px 4px 7px;border-radius:999px;border:1px solid var(--border)}.msdone svg{color:var(--good-ink);width:1em;height:1em}
+.msl{list-style:none;margin:0;padding:0}.msl li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--border)}.msl li:first-child{border-top:0}
+.msl .d{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.95rem;border:2px solid var(--axis)}.msl .d.x{border-color:transparent;background:var(--accent-wash)}.msl .d.ok{border-color:transparent;background:color-mix(in srgb,var(--good) 18%,var(--surface));color:var(--good-ink)}
+.msl .m{flex:1;min-width:0;overflow-wrap:anywhere}.msl .y{flex:none;max-width:34%;text-align:right}.msl .btn{flex:none;border:0;background:none;color:var(--text2);width:36px;padding:0;margin:0 -8px 0 -8px;font-size:1.1rem}.msl b{white-space:nowrap;display:block;font-weight:650;font-variant-numeric:tabular-nums}.msl small{display:block;color:var(--text2);font-size:.8rem;line-height:1.35}
+.msadd summary{display:inline-flex;align-items:center;min-height:40px;font-weight:600;font-size:.9rem;color:var(--accent-ink);cursor:pointer;list-style:none}.msadd summary::-webkit-details-marker{display:none}.msadd .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:6px}.msadd .actions{margin-top:12px}
 .cmpcard{margin-top:14px;display:grid;gap:12px}.cmpcard h2,.cmpcard p{margin:0}
 .cmpage{display:flex;gap:10px;align-items:flex-end}.cmpage .wi-row{flex:1;min-width:0}.cmpage .btn{flex:none}
 .cbars{display:grid;gap:10px}.cb .l{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;margin-bottom:4px}.cb .l b{font-variant-numeric:tabular-nums}
@@ -367,6 +373,13 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
       </div>
       <div id="chart"><div id="plot"><div id="tip"></div></div><div class="leg" id="leg"></div><p class="hint" id="chint"></p></div>
       <div class="tablewrap" id="ctable" hidden></div>
+    </div>
+    <div class="card mscard" id="ms"><h2>Meilensteine</h2><div id="msBody"></div>
+      <button class="btn alt sm" type="button" id="msMore" hidden></button>
+      <details class="msadd" id="msAddBox"><summary>+ Eigener Meilenstein</summary>
+        <div class="two"><div><label for="msName">Name (optional)</label><input id="msName" maxlength="30" placeholder="z. B. Eigenkapital Wohnung" autocomplete="off"></div><div><label for="msAmt">Betrag (€)</label><input id="msAmt" inputmode="decimal" placeholder="z. B. 60.000" autocomplete="off"></div></div>
+        <div class="err" id="msErr" role="alert"></div><div class="actions"><button class="btn sm" type="button" id="msAdd">Meilenstein hinzufügen</button></div>
+      </details>
     </div>
     <details class="card wi" id="wi"><summary>Was wäre wenn?</summary>
       <div class="wi-body">
@@ -510,7 +523,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 8.0 · Stand 26.12.2026 21:37</p>
+  <p id="ver">Version 8.1 · Stand 26.12.2026 21:55</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -534,7 +547,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
    seit 7.7 aber durchgehend in heutiger Kaufkraft (Rendite abzüglich Inflation).
    ========================================================================= */
 const KEY='finboy';
-const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null,pension:null,wtax:null,events:[],partner:null,salaryLog:[],jobStart:null,sickLog:[],taxCountry:null,penCalc:null,avd:null};
+const DEFAULTS={salary:0,savingsRate:0,desiredIncome:0,salaryAdjustmentRate:2,inflationAdjustmentRate:2,safeWithdrawalRate:3.5,startDate:null,wizardCompleted:false,assets:[],log:[],scenarios:[],age:null,tax:null,expenses:[],checkup:null,pension:null,wtax:null,events:[],partner:null,salaryLog:[],jobStart:null,sickLog:[],taxCountry:null,penCalc:null,avd:null,milestones:[]};
 const TYPES={stocks:{label:'Aktien',rate:8},commodities:{label:'Rohstoffe',rate:3},bonds:{label:'Anleihen',rate:2},cash:{label:'Geld',rate:0},property:{label:'Immobilie',rate:2},debt:{label:'Kredit / Schulden',rate:3.5}};
 const OPP_RATE=8; // Rendite, mit der Bargeld als Opportunität verglichen wird
 
@@ -548,6 +561,7 @@ function load(){
   u.pension=(u.pension&&+u.pension.amount>0&&+u.pension.age>=40&&+u.pension.age<=80)?{amount:+u.pension.amount,age:Math.round(+u.pension.age)}:null;
   u.wtax=(u.wtax&&typeof u.wtax==='object')?{on:!!u.wtax.on,gs:Math.min(100,Math.max(0,+u.wtax.gs||0)),tf:+u.wtax.tf===30?30:0,pb:+u.wtax.pb===2000?2000:1000}:null;
   u.events=(Array.isArray(u.events)?u.events:[]).filter(x=>x&&isFinite(+x.amount)&&+x.year>=2000&&+x.year<=2300).slice(0,12).map(x=>({id:String(x.id||Math.random().toString(36).slice(2,8)),name:String(x.name||'').slice(0,30),kind:x.kind==='sav'?'sav':'once',year:Math.round(+x.year),amount:+x.amount,years:Math.max(1,Math.min(60,Math.round(+x.years)||1))}));
+  u.milestones=(Array.isArray(u.milestones)?u.milestones:[]).filter(x=>x&&isFinite(+x.amount)&&+x.amount>0).slice(0,10).map(x=>({id:String(x.id||Math.random().toString(36).slice(2,8)),name:String(x.name||'').slice(0,30),amount:+x.amount}));
   u.partner=(u.partner&&typeof u.partner==='object'&&u.partner.on)?{on:true,name:String(u.partner.name||'').slice(0,30),salary:Math.max(0,+u.partner.salary||0),savings:Math.max(0,+u.partner.savings||0)}:null;
   u.taxCountry=['DE','AT','CH','BE','NL','UK','FR'].includes(u.taxCountry)?u.taxCountry:null;
   u.salaryLog=(Array.isArray(u.salaryLog)?u.salaryLog:[]).filter(x=>x&&/^\d{4}-\d\d$/.test(x.date)&&isFinite(+x.net)&&+x.net>0).slice(0,240).map(x=>({date:x.date,gross:Math.max(0,+x.gross||0),net:+x.net})).sort((a,b)=>a.date<b.date?-1:1);
@@ -626,6 +640,8 @@ const D={
 'Tatsächlich':'Actual','Ziel':'Goal','Du':'You',
 'Zinsen + Einzahlungen':'Interest + deposits','Einzahlungen':'Deposits','Jahr':'Year',
 'Vergleichswerte sind das Nettovermögen privater Haushalte in Deutschland 2021 inklusive Immobilien und Betriebsvermögen (Bundesbank, Panel on Household Finances). Fin-Boy erfasst nur deine hier eingetragenen Vermögenswerte, außerdem sind Haushalte nicht dasselbe wie einzelne Personen. Nimm den Vergleich als grobe Orientierung. Der Durchschnitt liegt weit über dem Median, weil wenige sehr Vermögende ihn nach oben ziehen.':'Reference values are the net worth of private households in Germany in 2021, including property and business assets (Bundesbank, Panel on Household Finances). Fin-Boy only counts the assets you enter here, and households are not the same as individuals. Treat the comparison as a rough guide. The average is far above the median because a few very wealthy households pull it up.',
+/* Meilensteine */
+'Meilensteine':'Milestones','+ Eigener Meilenstein':'+ Add your own','z. B. Eigenkapital Wohnung':'e.g. Flat deposit','z. B. 60.000':'e.g. 60,000','Meilenstein hinzufügen':'Add milestone','Name (optional)':'Name (optional)','Betrag (€)':'Amount (€)',
 /* Smart-Check */
 'Smart-Check':'Smart check','Was bei deinen Zahlen auffällt':'What stands out in your numbers','Alles gut':'All good','Es gibt Vorschläge':'There are suggestions','Es gibt Probleme':'There are problems','Beheben':'Fix',
 'Gehalt ist nicht gesetzt':'Salary is not set','Gehalt ist gesetzt':'Salary is set','Sparrate ist nicht gesetzt':'Savings rate is not set','Sparrate ist gesetzt':'Savings rate is set',
@@ -1724,6 +1740,26 @@ Object.assign(XD,{
 "For more precise results":["Voor nauwkeurigere resultaten", "Pour des résultats plus précis", "Per risultati più precisi"],
 "Optional. Each detail makes pension, withdrawal and Smart check more precise.":["Optioneel. Elk gegeven maakt pensioen, opname en slimme controle nauwkeuriger.", "Facultatif. Chaque information rend la retraite, les retraits et le contrôle intelligent plus précis.", "Facoltativo. Ogni dato rende pensione, prelievo e controllo intelligente più precisi."],
 "All values Fin-Boy calculates with":["Alle waarden waarmee Fin-Boy rekent", "Toutes les valeurs utilisées par Fin-Boy", "Tutti i valori con cui calcola Fin-Boy"],
+"Milestones":["Mijlpalen", "Étapes", "Traguardi"],
+"+ Add your own":["+ Eigen mijlpaal", "+ Ajouter une étape", "+ Aggiungi un traguardo"],
+"e.g. Flat deposit":["bijv. Eigen geld woning", "p. ex. Apport logement", "ad es. Anticipo casa"],
+"e.g. 60,000":["bijv. 60.000", "p. ex. 60 000", "ad es. 60.000"],
+"Add milestone":["Mijlpaal toevoegen", "Ajouter l'étape", "Aggiungi traguardo"],
+"Milestone added":["Mijlpaal toegevoegd", "Étape ajoutée", "Traguardo aggiunto"],
+"Up next":["Als volgende", "Prochaine étape", "Prossimo"],
+"Progress to the next milestone":["Voortgang tot de volgende mijlpaal", "Progression vers la prochaine étape", "Progresso verso il prossimo traguardo"],
+"{1}% done, €{2} to go.":["{1}% bereikt, nog €{2} te gaan.", "{1} % atteints, encore {2} €.", "{1}% raggiunto, mancano €{2}."],
+"in less than 1 year":["over minder dan 1 jaar", "dans moins d'un an", "in meno di 1 anno"],
+"€{1} in today's money":["€{1} in geld van nu", "{1} € en euros d'aujourd'hui", "€{1} in euro di oggi"],
+"€{1} in {2}":["€{1} in {2}", "{1} € en {2}", "€{1} nel {2}"],
+"at age {1}":["op je {1}e", "à {1} ans", "a {1} anni"],
+"not reachable with this plan":["niet haalbaar met dit plan", "inatteignable avec ce plan", "non raggiungibile con questo piano"],
+"Show less":["Minder tonen", "Afficher moins", "Mostra meno"],
+"Show {1} more":["Nog {1} tonen", "Afficher {1} de plus", "Mostra altri {1}"],
+"Add assets and a savings rate to see your next steps here.":["Vul vermogen en spaarbedrag in om hier je volgende stappen te zien.", "Ajoutez vos actifs et votre épargne pour voir ici vos prochaines étapes.", "Inserisci attivi e risparmio per vedere qui i prossimi passi."],
+"Please enter an amount above 0.":["Voer een bedrag boven 0 in.", "Saisissez un montant supérieur à 0.", "Inserisci un importo superiore a 0."],
+"At most 10 milestones of your own.":["Maximaal 10 eigen mijlpalen.", "10 étapes personnelles au maximum.", "Al massimo 10 traguardi personali."],
+"You already have this amount.":["Dit bedrag heb je al.", "Ce montant existe déjà.", "Questo importo esiste già."],
 });
 const P=[
  [/^In (\d+) Jahr(?:en)?$/,m=>'In '+yp(m[1])],
@@ -1788,7 +1824,9 @@ let Ubase=null;const realU=()=>Ubase||U;
 function withWI(fn){if(inWI||!wiActive())return fn();const real=U;Ubase=real;U=deriveU(real);inWI=true;try{return fn()}finally{U=real;inWI=false;Ubase=null}}
 function withU(u,fn){const prev=U;U=u;try{return fn()}finally{U=prev}}
 const scShown=new Set(),DASH=['6 4','2 3','9 3 2 3','1 4','11 4'];
-const MS=[10e3,25e3,50e3,100e3,250e3,500e3,1e6,2.5e6,5e6,1e7];
+const MS=[10e3,25e3,50e3,75e3,100e3,150e3,200e3,250e3,300e3,400e3,500e3,750e3,1e6,1.5e6,2e6,3e6,5e6,1e7];
+/* Feste Stufen und eigene Meilensteine, aufsteigend; ein eigener ersetzt die feste Stufe mit gleichem Betrag */
+function msList(){const own=(U.milestones||[]).map(m=>({t:m.amount,name:m.name,id:m.id,own:true}));return MS.filter(t=>!own.some(o=>o.t===t)).map(t=>({t})).concat(own).sort((a,b)=>a.t-b.t)}
 function crossing(arr,t,from=0){for(let i=Math.max(1,from);i<arr.length;i++)if(arr[i]>=t){const p=arr[i-1];return i-1+(arr[i]===p?1:(t-p)/(arr[i]-p))}return -1}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(U))}catch(e){toast('Speichern nicht möglich')}if(cur==='profile')queueMicrotask(()=>safeRun('Profil',renderPf))}
 
@@ -2115,15 +2153,58 @@ function renderHero(){
   s.textContent=monthYear(d)+' · '+nf(U.desiredIncome,0)+' € Einkommen pro Monat';
   if(futOn(y)){const x=document.createElement('span');x.style.display='block';x.textContent=futTxt(U.desiredIncome,y);s.appendChild(x)}
 }
-function renderMs(){
-  const el=document.getElementById('heroMs'),base=dispData(chartData()),since=timeSinceStart(),cur0=assetsValue();
-  const goal=goalAmt()*(UI.real?1:Math.pow(inflF(),Math.max(0,yearsToGoal())));
-  const t=MS.find(v=>v>cur0&&(!goal||v<goal));
-  const i=t?crossing(base.total,t,since):-1;
-  if(i<0){el.textContent='';return}
-  const y=Math.max(0,i-since),yy=Math.ceil(y);
-  el.textContent='Nächster Meilenstein: '+nf(t,0)+' € '+(y<1?'in weniger als einem Jahr':'in ca. '+yy+(yy===1?' Jahr':' Jahren')+' ('+(new Date().getFullYear()+yy)+')');
+let msAll=false;
+function msCalc(){ // Beträge wie im Diagramm: je nach Schalter in Euro des Jahres oder in heutigem Geld
+  const since=timeSinceStart(),cur=assetsValue(),tot=dispData(chartData(undefined,50)).total,yg=yearsToGoal(),goal=goalAmt(),done=[],next=[];
+  const goalV=goal>0&&yg>0?goal*(UI.real?1:Math.pow(inflF(),yg)):0;
+  for(const m of msList()){
+    if(m.t<=cur){done.push(m);continue}
+    if(!m.own&&goalV&&m.t>=goalV)continue;
+    const i=crossing(tot,m.t,since+1);
+    if(i>=0)next.push({...m,y:Math.max(0,i-since)});else if(m.own)next.push({...m,y:Infinity});
+  }
+  if(goalV)next.push({t:goalV,goal:true,y:yg});
+  next.sort((a,b)=>a.y===b.y?a.t-b.t:a.y-b.y);
+  return{cur,done,next};
 }
+/* Datum aus dem tatsächlichen Verlauf, nur wenn der Eintrag davor noch darunter lag */
+function msWhen(t){const L=U.log;for(let i=1;i<L.length;i++)if(L[i].value>=t&&L[i-1].value<t)return new Date(L[i].date+'T12:00:00').toLocaleDateString(LOC,{month:'short',year:'numeric'});return''}
+function renderMs(){
+  const el=document.getElementById('heroMs'),body=document.getElementById('msBody'),more=document.getElementById('msMore'),{cur,done,next}=msCalc(),yr=new Date().getFullYear(),eur=v=>nf(v,0)+' €';
+  const n=next.find(m=>!m.goal&&isFinite(m.y));el.textContent='';
+  if(n){const yy=Math.ceil(n.y),b=document.createElement('button');b.type='button';
+    b.textContent='Nächster Meilenstein: '+eur(n.t)+' '+(n.y<1?'in weniger als einem Jahr':'in ca. '+yy+(yy===1?' Jahr':' Jahren')+' ('+(yr+yy)+')');
+    b.addEventListener('click',()=>document.getElementById('ms').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));el.appendChild(b)}
+  const inY=y=>y<1?tl('in weniger als 1 Jahr','in less than 1 year'):tl('in '+Math.ceil(y)+(Math.ceil(y)===1?' Jahr':' Jahren'),'in '+yp(Math.ceil(y)));
+  const other=m=>{const k=Math.ceil(m.y);if(!isFinite(k)||!futOn(k))return'';
+    return UI.real?tl(`${eur(futV(m.t,k))} im Jahr ${yr+k}`,`€${nf(futV(m.t,k),0)} in ${yr+k}`):tl(`${eur(m.t/Math.pow(inflF(),k))} in heutigem Geld`,`€${nf(m.t/Math.pow(inflF(),k),0)} in today's money`)};
+  const first=next.find(m=>isFinite(m.y));
+  let h='';
+  if(first){const p=Math.max(0,Math.min(99,Math.floor(cur/first.t*100)));
+    h+=`<div class="msnext"><div class="t"><b>${eur(first.t)}</b><span>${first.goal?tl('Dein Ziel','Your goal'):first.name?esc(first.name):tl('Als Nächstes','Up next')} · ${inY(first.y)}</span></div><div class="track" role="progressbar" aria-label="${tl('Fortschritt bis zum nächsten Meilenstein','Progress to the next milestone')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i></div><p>${tl(`${p} % geschafft, es fehlen noch ${eur(first.t-cur)}.`,`${p}% done, €${nf(first.t-cur,0)} to go.`)}</p></div>`}
+  else h+=`<p class="help" style="margin-top:8px">${tl('Trage Vermögenswerte und Sparrate ein, dann erscheinen hier deine nächsten Schritte.','Add assets and a savings rate to see your next steps here.')}</p>`;
+  const std=done.filter(m=>!m.own).slice(-3),rowsD=done.filter(m=>m.own);
+  if(std.length)h+=`<div class="msdone" role="group" aria-label="${tl('Erreicht','Reached')}">${std.map(m=>{const w=msWhen(m.t);return`<span>${I.ok}<span style="all:unset">${shortNum(m.t)} €</span>${w?`<span style="all:unset;font-weight:400;color:var(--text2)">${w}</span>`:''}</span>`}).join('')}</div>`;
+  let k=0;const hide=next.filter(m=>!m.own&&!m.goal).length-4,show=next.filter(m=>msAll||m.own||m.goal||k++<4);
+  const row=(m,ok)=>{const o=ok?'':other(m),y=Math.ceil(m.y),nm=m.goal?tl('Dein Ziel','Your goal'):m.name?esc(m.name):'';
+    return`<li><span class="d${ok?' ok':m.goal||m.own?' x':''}" aria-hidden="true">${ok?I.ok:m.goal?'🎯':m.own?'⭐':''}</span><span class="m">${nm?`<small>${nm}</small>`:''}<b>${eur(m.t)}</b>${o?`<small>${o}</small>`:''}</span><span class="y">${ok?`<b>${tl('Erreicht','Reached')}</b>${msWhen(m.t)?`<small>${msWhen(m.t)}</small>`:''}`:isFinite(m.y)?`<b>${yr+y}</b><small>${inY(m.y)}</small>${+U.age>0?`<small>${tl(`mit ${+U.age+y}`,`at age ${+U.age+y}`)}</small>`:''}`:`<small>${tl('mit diesem Plan nicht erreichbar','not reachable with this plan')}</small>`}</span>${m.own?`<button class="btn alt sm" type="button" data-msdel="${esc(m.id)}" aria-label="${tl('Löschen','Delete')}">×</button>`:''}</li>`};
+  if(rowsD.length||show.length)h+=`<ul class="msl" style="margin-top:8px">${rowsD.map(m=>row(m,true)).join('')}${show.map(m=>row(m,false)).join('')}</ul>`;
+  body.innerHTML=h;
+  more.hidden=hide<=0;more.setAttribute('aria-expanded',String(msAll));more.textContent=msAll?tl('Weniger anzeigen','Show less'):tl(`${hide} weitere anzeigen`,`Show ${hide} more`);
+}
+document.getElementById('msMore').addEventListener('click',()=>{msAll=!msAll;withWI(renderMs)});
+document.getElementById('msBody').addEventListener('click',e=>{const b=e.target.closest('[data-msdel]');if(!b||!needSave())return;U=load();U.milestones=U.milestones.filter(x=>x.id!==b.dataset.msdel);save();renderOverview()});
+document.getElementById('msAdd').addEventListener('click',()=>{
+  const er=document.getElementById('msErr'),nm=document.getElementById('msName'),am=document.getElementById('msAmt');er.textContent='';
+  if(!needSave())return;
+  const v=num(am.value);
+  if(!isFinite(v)||v<=0){er.textContent=tl('Bitte gib einen Betrag über 0 ein.','Please enter an amount above 0.');return}
+  U=load();
+  if(U.milestones.length>=10){er.textContent=tl('Maximal 10 eigene Meilensteine.','At most 10 milestones of your own.');return}
+  if(U.milestones.some(x=>x.amount===v)){er.textContent=tl('Diesen Betrag gibt es schon.','You already have this amount.');return}
+  U.milestones.push({id:Date.now().toString(36),name:nm.value.trim().slice(0,30),amount:v});
+  save();nm.value=am.value='';document.getElementById('msAddBox').open=false;toast(tl('Meilenstein hinzugefügt','Milestone added'));renderOverview();
+});
 const yrsText=y=>y>0?tl('in '+y+(y===1?' Jahr':' Jahren'),'in '+yp(y)):(assetsValue()>=goalAt(U.desiredIncome,0)?tl('sofort erreicht','reached already'):tl('nicht erreichbar','not reachable'));
 function renderWI(){
   const sav=document.getElementById('wiSav'),ret=document.getElementById('wiRet');
@@ -2364,7 +2445,8 @@ function renderChartRaw(){
   const d=dispData(chartData(undefined,ext100)),n=d.labels.length,gi=reached?base.labels.length-1:-1;
   const f=UI.real?inflF():1,fN=UI.real?1:inflF(),yr0=new Date().getFullYear();
   const nowI=timeSinceStart(),ms=[];
-  for(const t of MS){if(t<=d.total[nowI])continue;const i=crossing(d.total,t,nowI);if(i<0)break;ms.push({t,i});if(ms.length>=6)break}
+  for(const m of msList()){if(m.t<=d.total[nowI])continue;const i=crossing(d.total,m.t,nowI+1);if(i>=0)ms.push({...m,i})}
+  ms.sort((a,b)=>(b.own?1:0)-(a.own?1:0)); // eigene zuerst, damit sie beim Platzmangel stehen bleiben
   const act=[];
   for(const e of U.log){const i=nowI+(new Date(e.date+'T12:00:00')-Date.now())/(365.25*864e5);if(i<0||i>n-1)continue;act.push({i,v:e.value/Math.pow(f,Math.max(0,i-nowI)),date:e.date})}
   const ex=[];let di=0;
@@ -2419,7 +2501,7 @@ function drawChart(){
   for(const s of VS)g+=`<path class="ln" d="${path(d[s.k])}" stroke="${s.c}"/>`;
   for(const e of EX)g+=`<path class="ln" style="stroke-width:1.6" stroke="var(--text2)" stroke-dasharray="${e.dash}" d="${path(e.vals)}"/>`;
   if(!hid.has('actual')&&c.act.length){g+=`<path class="ln" style="stroke-width:1.2" stroke="var(--text)" stroke-opacity=".55" d="${c.act.map((a,k)=>(k?'L':'M')+x(a.i).toFixed(1)+' '+y(a.v).toFixed(1)).join('')}"/>`;for(const a of c.act)g+=`<circle cx="${x(a.i)}" cy="${y(a.v)}" r="10" fill="var(--text)" fill-opacity=".14"/><circle cx="${x(a.i)}" cy="${y(a.v)}" r="5.5" fill="var(--text)" stroke="var(--surface)" stroke-width="2.5"><title>${a.date}: ${nf(a.v,0)} €</title></circle>`;const la=c.act[c.act.length-1],lx=x(la.i),lt=tl('Ist','Actual')+' '+shortNum(la.v)+' €';g+=`<text x="${lx<L+60?lx-4:lx}" y="${Math.max(T+12,y(la.v)-18)}" text-anchor="${lx<L+60?'start':'middle'}" style="fill:var(--text);font-weight:600;font-size:11px;paint-order:stroke;stroke:var(--surface);stroke-width:3px">${lt}</text>`}
-  if(!hid.has('total'))for(const m of c.ms){const mx=x(m.i);if(mx<sl+L||mx>sl+W-4||m.t>max)continue;g+=`<circle cx="${mx}" cy="${y(m.t)}" r="3.5" fill="var(--surface)" stroke="var(--text2)" stroke-width="1.5"/><text x="${mx}" y="${y(m.t)-9}" text-anchor="middle" style="font-size:10px">${shortNum(m.t)}</text>`}
+  const mp=[];if(!hid.has('total'))for(const m of c.ms){const mx=x(m.i);if(mx<sl+L||mx>sl+W-4||m.t>max||mp.some(q=>Math.abs(q-mx)<46))continue;mp.push(mx);g+=`<circle cx="${mx}" cy="${y(m.t)}" r="${m.own?4.5:3.5}" fill="${m.own?'var(--s2)':'var(--surface)'}" stroke="${m.own?'var(--surface)':'var(--text2)'}" stroke-width="1.5"/><text x="${mx}" y="${y(m.t)-9}" text-anchor="middle" style="font-size:10px">${shortNum(m.t)}</text>`}
   for(const s of VS)g+=`<circle cx="${x(n-1)}" cy="${y(d[s.k][n-1])}" r="4.5" fill="${s.c}" stroke="var(--surface)" stroke-width="2"/>`;
   g+=`<line id="cross" y1="${T}" y2="${T+ih}" stroke="var(--text2)" stroke-opacity=".6" visibility="hidden"/>`;
   for(const s of VS)g+=`<circle class="hd" data-k="${s.k}" r="4.5" fill="${s.c}" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>`;
@@ -2877,7 +2959,7 @@ function renderReport(){
   const svg=`<svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="300" y1="110" y2="110" stroke="currentColor" stroke-opacity=".3"/>${goal?`<line x1="0" x2="300" y1="${Y(goal)}" y2="${Y(goal)}" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`:''}<path d="${d.total.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join('')}" fill="none" stroke="var(--s1)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div style="display:flex;justify-content:space-between" class="fine"><span>${d.labels[0]}</span><span>${d.labels[n-1]}</span></div>`;
   let mc='';
   if(hasGoal&&y>0){const res=mcAccum(mcSigma(),goal),q=f=>res[Math.min(MCN-1,Math.floor(f*MCN))],f=v=>isFinite(v)?(yr+v):'–';mc=row(tl('Früh / typisch / spät (Simulation)','Early / typical / late (simulation)'),`${f(q(.1))} / ${f(q(.5))} / ${f(q(.9))}`)}
-  const msOf=tot=>{const L=[],nowI=timeSinceStart();for(const t of MS){if(t<=tot[nowI])continue;const i=crossing(tot,t,nowI);if(i<0)break;L.push(`${shortNum(t)} € · ${d.labels[0]+Math.ceil(i)}`);if(L.length>=5)break}return L},ms=msOf(d.total),msN=msOf(d.total.map((v,i)=>futV(v,i-timeSinceStart())));
+  const msOf=tot=>{const L=[],nowI=timeSinceStart();for(const m of msList()){if(m.t<=tot[nowI])continue;const i=crossing(tot,m.t,nowI+1);if(i<0)continue;L.push(`${m.name?esc(m.name)+': ':''}${m.own?nf(m.t,0):shortNum(m.t)} € · ${d.labels[0]+Math.ceil(i)}`)}return L},ms=msOf(d.total),msN=msOf(d.total.map((v,i)=>futV(v,i-timeSinceStart())));
   const ev=(U.events||[]).map(e=>`${esc(e.name)} (${e.year}): ${e.kind==='sav'?(e.amount>0?'+':'−')+eur(Math.abs(e.amount))+tl(' pro Monat',' per month'):(e.amount>0?'+':'−')+eur(Math.abs(e.amount))}`);
   el.className='card rp';
   el.innerHTML=`<p class="fine">Fin-Boy · ${new Date().toLocaleDateString(LOC)}${demo?' · '+tl('Beispieldaten','Sample data'):''}</p><h1>${head}</h1>
