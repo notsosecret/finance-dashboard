@@ -509,7 +509,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 7.7 · Stand 26.12.2026 20:42</p>
+  <p id="ver">Version 7.8 · Stand 26.12.2026 21:26</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -542,7 +542,7 @@ function load(){
   const u={...DEFAULTS,...d};
   u.tax=(u.tax&&typeof u.tax==='object')?u.tax:null;
   u.expenses=(Array.isArray(u.expenses)?u.expenses:[]).filter(x=>x&&isFinite(+x.amount)).slice(0,30).map(x=>({name:String(x.name||'').slice(0,40),amount:Math.max(0,+x.amount)}));
-  u.avd=(u.avd&&typeof u.avd==='object')?{on:!!u.avd.on,monthly:Math.max(0,+u.avd.monthly||0),rate:Math.min(15,Math.max(-5,isFinite(+u.avd.rate)?+u.avd.rate:6)),kids:Math.min(10,Math.max(0,Math.round(+u.avd.kids||0))),u25:!!u.avd.u25,tax:Math.min(50,Math.max(0,isFinite(+u.avd.tax)?+u.avd.tax:15)),age:Math.min(80,Math.max(60,Math.round(+u.avd.age||67)))}:null;
+  u.avd=(u.avd&&typeof u.avd==='object')?{on:!!u.avd.on,monthly:Math.max(0,+u.avd.monthly||0),rate:Math.min(15,Math.max(-5,isFinite(+u.avd.rate)?+u.avd.rate:6)),kids:Math.min(10,Math.max(0,Math.round(+u.avd.kids||0))),u25:!!u.avd.u25,tax:Math.min(50,Math.max(0,isFinite(+u.avd.tax)?+u.avd.tax:15)),age:Math.min(80,Math.max(65,Math.round(+u.avd.age||67)))}:null;
   u.penCalc=(u.penCalc&&typeof u.penCalc==='object')?{gross:Math.max(0,+u.penCalc.gross||0),earned:Math.max(0,+u.penCalc.earned||0)}:null;
   u.pension=(u.pension&&+u.pension.amount>0&&+u.pension.age>=40&&+u.pension.age<=80)?{amount:+u.pension.amount,age:Math.round(+u.pension.age)}:null;
   u.wtax=(u.wtax&&typeof u.wtax==='object')?{on:!!u.wtax.on,gs:Math.min(100,Math.max(0,+u.wtax.gs||0)),tf:+u.wtax.tf===30?30:0,pb:+u.wtax.pb===2000?2000:1000}:null;
@@ -1173,6 +1173,7 @@ Object.assign(XD,{
 "Partner savings per month (€)":["Sparen partner per maand (€)", "Épargne du partenaire par mois (€)", "Risparmio del partner al mese (€)"],
 "Pay from a month (start or raise)":["Loon vanaf een maand (start of verhoging)", "Salaire à partir d'un mois (début ou augmentation)", "Stipendio da un mese (inizio o aumento)"],
 "Pay imported":["Loon geïmporteerd", "Paie importée", "Stipendi importati"],
+"Payouts can start at 65 at the earliest.":["Uitkering is op zijn vroegst vanaf 65 jaar mogelijk.", "Le versement est possible au plus tôt à partir de 65 ans.", "Il pagamento è possibile al più presto a partire dai 65 anni."],
 "Payout from age":["Uitkering vanaf leeftijd", "Versement à partir de l'âge", "Pagamento dall'età di"],
 "Pension":["Pensioen", "Retraite", "Pensione"],
 "Pension + depot from {1}":["Pensioen + depot vanaf {1}", "Retraite + dépôt à partir de {1} ans", "Pensione + deposito dai {1} anni"],
@@ -2703,10 +2704,11 @@ function renderAvd(){
   <div class="wi-row" style="margin-top:12px"><label for="avKids">${tl('Kinder mit Kindergeld','Children receiving child benefit')}</label><input id="avKids" type="number" inputmode="numeric" min="0" max="10" value="${a.kids}"></div>
   <label class="chk tx" style="margin-top:12px"><input type="checkbox" id="avU25"${a.u25?' checked':''}> <span>${tl('Ich bin unter 25 (einmalig 200 € Berufseinsteigerbonus)','I am under 25 (one-off €200 starter bonus)')}</span></label>
   <div class="wi-row" style="margin-top:12px"><label for="avTax">${tl('Geschätzter Steuersatz auf die Auszahlung (%)','Estimated tax rate on the payout (%)')}${TM()}</label><input id="avTax" inputmode="decimal" value="${deNum(a.tax)}"></div>
-  <div class="wi-row" style="margin-top:12px"><label for="avAge">${tl('Auszahlung ab Alter','Payout from age')}</label><input id="avAge" type="number" inputmode="numeric" min="60" max="80" value="${a.age}"></div>
+  <div class="wi-row" style="margin-top:12px"><label for="avAge">${tl('Auszahlung ab Alter','Payout from age')}</label><input id="avAge" type="number" inputmode="numeric" min="65" max="80" value="${a.age}"></div>
+  <p class="help">${tl('Die Auszahlung ist frühestens ab 65 möglich.','Payouts can start at 65 at the earliest.')}</p>
   <div id="avOut" style="margin-top:12px"></div>
   <p class="help">${tl('Förderung nach dem Altersvorsorgereformgesetz: Grundzulage 50 % auf die ersten 360 € Eigenbeitrag und 25 % bis 1.800 € (höchstens 540 € pro Jahr), Kinderzulage bis 300 € pro Kind, mindestens 120 € Eigenbeitrag pro Jahr. Den Steuervorteil durch den Sonderausgabenabzug (Günstigerprüfung) rechnet Fin-Boy nicht ein. Auszahlung per Auszahlungsplan oder Leibrente. Schätzung ohne Gewähr, Details können sich noch ändern.','Funding under the Altersvorsorgereformgesetz: basic allowance of 50% on the first €360 of own contributions and 25% up to €1,800 (max. €540 per year), child allowance up to €300 per child, minimum own contribution €120 per year. Fin-Boy does not include the tax benefit of the special-expense deduction. Payout as a withdrawal plan or life annuity. An estimate without guarantee; details may still change.')}</p>`;
-  const read=()=>({on:document.getElementById('avOn').checked,monthly:Math.max(0,num(document.getElementById('avMo').value)||0),rate:num(document.getElementById('avRate').value),kids:Math.round(+document.getElementById('avKids').value)||0,u25:document.getElementById('avU25').checked,tax:num(document.getElementById('avTax').value),age:Math.round(+document.getElementById('avAge').value)||67});
+  const read=()=>({on:document.getElementById('avOn').checked,monthly:Math.max(0,num(document.getElementById('avMo').value)||0),rate:num(document.getElementById('avRate').value),kids:Math.round(+document.getElementById('avKids').value)||0,u25:document.getElementById('avU25').checked,tax:num(document.getElementById('avTax').value),age:Math.min(80,Math.max(65,Math.round(+document.getElementById('avAge').value)||67))});
   const out=()=>{
     const v=read(),o=document.getElementById('avOut'),age=+U.age;
     if(!(age>0)){o.innerHTML=`<p class="help">${tl('Trage unter „Gesetzliche Rente“ dein Alter ein, dann siehst du die Schätzung.','Enter your age under "State pension" to see the estimate.')}</p>`;return}
@@ -2718,7 +2720,7 @@ function renderAvd(){
   const persist=()=>{
     out();
     if(!needSave()){return}
-    const v=read();U=load();U.avd={on:v.on,monthly:v.monthly,rate:isNaN(v.rate)?6:v.rate,kids:v.kids,u25:v.u25,tax:isNaN(v.tax)?15:v.tax,age:v.age};save();profSummaries();
+    const v=read();document.getElementById('avAge').value=v.age;U=load();U.avd={on:v.on,monthly:v.monthly,rate:isNaN(v.rate)?6:v.rate,kids:v.kids,u25:v.u25,tax:isNaN(v.tax)?15:v.tax,age:v.age};save();profSummaries();
   };
   el.querySelectorAll('input').forEach(i=>{i.addEventListener('input',out);i.addEventListener('change',persist)});
   out();
