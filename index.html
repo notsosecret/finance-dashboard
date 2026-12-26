@@ -510,7 +510,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 7.9 · Stand 26.12.2026 21:30</p>
+  <p id="ver">Version 8.0 · Stand 26.12.2026 21:37</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -985,7 +985,7 @@ Object.assign(XD,{
 "France":["Frankrijk", "France", "Francia"],
 "France: 2026 barème on 2025 income with the family quotient (single, children), décote, 10 % flat professional expenses, employee social contributions for a private-sector non-executive (no executive rules, no mutuelle), CSG and CRDS. Withholding and tax reductions are not covered.":["Frankrijk: barème 2026 op inkomen 2025 met het gezinsquotiënt (alleenstaande, kinderen), décote, 10 % forfaitaire beroepskosten, sociale bijdragen werknemer voor een niet-leidinggevende in de privésector (geen regels voor leidinggevenden, geen mutuelle), CSG en CRDS. Voorheffing en belastingverminderingen zijn niet inbegrepen.", "France : barème 2026 sur les revenus 2025 avec le quotient familial (célibataire, enfants), décote, 10 % de frais professionnels forfaitaires, cotisations sociales salariales d'un non-cadre du secteur privé (sans règles cadres, sans mutuelle), CSG et CRDS. Le prélèvement à la source et les réductions d'impôt ne sont pas couverts.", "Francia: barème 2026 sui redditi 2025 con il quoziente familiare (single, figli), décote, 10 % di spese professionali forfettarie, contributi sociali del dipendente per un non dirigente del settore privato (senza regole per dirigenti, senza mutuelle), CSG e CRDS. Ritenuta alla fonte e riduzioni d'imposta non sono coperte."],
 "From (month)":["Vanaf (maand)", "À partir de (mois)", "Dal (mese)"],
-"From 1 January 2027 the Altersvorsorgedepot replaces Riester for new contracts: you save into funds and ETFs and the state pays allowances. Payouts are taxed later. All amounts in today's money.":["Vanaf 1 januari 2027 vervangt het Altersvorsorgedepot Riester voor nieuwe contracten: je spaart in fondsen en ETF's en de staat betaalt toeslagen. Uitkeringen worden later belast. Alle bedragen in het geld van nu.", "À partir du 1er janvier 2027, l'Altersvorsorgedepot remplace le Riester pour les nouveaux contrats : vous épargnez en fonds et ETF et l'État verse des allocations. Les versements sont imposés plus tard. Tous les montants en euros d'aujourd'hui.", "Dal 1° gennaio 2027 l'Altersvorsorgedepot sostituisce il Riester per i nuovi contratti: risparmi in fondi ed ETF e lo Stato versa contributi. I pagamenti sono tassati più tardi. Tutti gli importi in euro di oggi."],
+"From 1 January 2027 the Altersvorsorgedepot replaces Riester for new contracts: you save into funds and ETFs and the state pays allowances. Payouts are taxed later.":["Vanaf 1 januari 2027 vervangt het Altersvorsorgedepot Riester voor nieuwe contracten: je spaart in fondsen en ETF's en de staat betaalt toeslagen. Uitkeringen worden later belast.", "À partir du 1er janvier 2027, l'Altersvorsorgedepot remplace le Riester pour les nouveaux contrats : vous épargnez en fonds et ETF et l'État verse des allocations. Les versements sont imposés plus tard.", "Dal 1° gennaio 2027 l'Altersvorsorgedepot sostituisce il Riester per i nuovi contratti: risparmi in fondi ed ETF e lo Stato versa contributi. I pagamenti sono tassati più tardi."],
 "From asset growth":["Door waardegroei", "Par la croissance de la valeur", "Dalla crescita degli attivi"],
 "From savings":["Door sparen", "Par l'épargne", "Dal risparmio"],
 "Fund value on 1 Jan (€, 0 = your stocks automatically)":["Fondswaarde op 1 jan (€, 0 = automatisch je aandelen)", "Valeur du fonds au 1er janv. (€, 0 = vos actions automatiquement)", "Valore del fondo al 1° gen (€, 0 = automaticamente le tue azioni)"],
@@ -1180,7 +1180,7 @@ Object.assign(XD,{
 "inflation subtracted":["inflatie afgetrokken", "inflation déduite", "inflazione sottratta"],
 "inflation not subtracted":["inflatie niet afgetrokken", "inflation non déduite", "inflazione non sottratta"],
 "In {1}":["In {1}", "En {1}", "Nel {1}"],
-"Assumption: your contribution and the allowances rise with inflation every year.":["Aanname: je inleg en de toeslagen stijgen elk jaar met de inflatie.", "Hypothèse : votre versement et les aides augmentent chaque année avec l'inflation.", "Ipotesi: il tuo versamento e i contributi statali aumentano ogni anno con l'inflazione."],
+"Assumption: your contribution and the allowances stay the same every year and do not rise with inflation.":["Aanname: je inleg en de toeslagen blijven elk jaar gelijk en stijgen niet mee met de inflatie.", "Hypothèse : votre versement et les aides restent identiques chaque année et n'augmentent pas avec l'inflation.", "Ipotesi: il tuo versamento e i contributi statali restano uguali ogni anno e non aumentano con l'inflazione."],
 "Together about €{1} net per month (today's money)":["Samen ongeveer €{1} netto per maand (geld van nu)", "Ensemble environ {1} € nets par mois (euros d'aujourd'hui)", "Insieme circa €{1} netti al mese (euro di oggi)"],
 "Amounts in today's money.":["Bedragen in geld van nu.", "Montants en euros d'aujourd'hui.", "Importi in euro di oggi."],
 "assets €{1}":["vermogen €{1}", "patrimoine {1} €", "patrimonio €{1}"],
@@ -1861,15 +1861,15 @@ function wtGross(net){
 function wtNet(g){const w0=U.wtax;if(!w0||!w0.on)return g;const w=wtEff(w0);return g-Math.max(0,g*(w.gs/100)*(1-w.tf/100)-w.pb)*WTR[cty()]}
 const realR=()=>Math.max(0,(1+growthRate())/(1+(+U.inflationAdjustmentRate||0)/100)-1);
 /* Nötiges Vermögen, wenn der Ruhestand in k Jahren beginnt (Rentenbrücke, Steuern) */
-/* Altersvorsorgedepot (ab 1.1.2027): Zulagen nach dem Altersvorsorgereformgesetz, alles in heutiger Kaufkraft */
+/* Altersvorsorgedepot (ab 1.1.2027): Zulagen nach dem Altersvorsorgereformgesetz, Ergebnis in heutiger Kaufkraft */
 function avdCalc(a,age){
   a=a||{};const E=12*(+a.monthly||0),n=Math.max(0,Math.round((+a.age||67)-(+age||0)));
   const ok=E>=120,grund=ok?.5*Math.min(E,360)+.25*Math.max(0,Math.min(E,1800)-360):0,kind=ok?Math.min(300*(+a.kids||0),E):0,bonus=ok&&a.u25?200:0;
-  const infl=(+U.inflationAdjustmentRate||0)/100,rr=(1+(+a.rate||0)/100)/(1+infl)-1;
+  const rr=(+a.rate||0)/100,f=inflF(); // Eigenbeitrag und Zulagen sind feste Eurobeträge, daher nominal rechnen und das Ergebnis in heutiges Geld umrechnen
   const ann=n<=0?0:(Math.abs(rr)>1e-9?(Math.pow(1+rr,n)-1)/rr:n);
-  const fv=(E+grund+kind)*ann+(n>0?bonus*Math.pow(1+rr,n-1):0);
+  const fv=((E+grund+kind)*ann+(n>0?bonus*Math.pow(1+rr,n-1):0))/Math.pow(f,n);
   const swr=+U.safeWithdrawalRate||3.5,gross=fv*swr/100/12,net=gross*(1-(+a.tax||0)/100);
-  return{E,grund,kind,bonus,n,fv,gross,net,paid:E*n};
+  return{E,grund,kind,bonus,n,fv,gross,net,paid:E*n,paidR:Array.from({length:n},(_,k)=>E/Math.pow(f,k+1)).reduce((x,y)=>x+y,0)};
 }
 function avdNet(){const a=U.avd;if(!a||!a.on||!(+U.age>0)||cty()!=='DE')return 0;return avdCalc(a,U.age).net}
 function penParts(){const p=U.pension,a=avdNet(),age=+U.age||0,y=new Date().getFullYear();return{st:p?+p.amount:0,stAge:p?p.age:0,dep:a,depAge:a>0?((U.avd&&U.avd.age)||67):0,y,age,tot:(p?+p.amount:0)+a}}
@@ -2722,7 +2722,7 @@ function renderAvd(){
   const el=document.getElementById('avCard');if(!el)return;
   if(cty()!=='DE'){el.innerHTML=`<p class="help">${tl('Das Altersvorsorgedepot ist ein deutsches Produkt und steht nur mit dem Steuerland Deutschland zur Verfügung.','The Altersvorsorgedepot is a German product and is only available with Germany as tax country.')}</p>`;return}
   const a={on:false,monthly:'',rate:6,kids:0,u25:false,tax:15,age:67,...(U.avd||{})};
-  el.innerHTML=`<p>${tl('Das Altersvorsorgedepot ersetzt ab 1.1.2027 die Riester-Rente für neue Verträge: Du sparst in Fonds und ETFs, der Staat zahlt Zulagen. Die Auszahlung wird später versteuert. Alle Beträge in heutiger Kaufkraft.','From 1 January 2027 the Altersvorsorgedepot replaces Riester for new contracts: you save into funds and ETFs and the state pays allowances. Payouts are taxed later. All amounts in today\'s money.')}</p>
+  el.innerHTML=`<p>${tl('Das Altersvorsorgedepot ersetzt ab 1.1.2027 die Riester-Rente für neue Verträge: Du sparst in Fonds und ETFs, der Staat zahlt Zulagen. Die Auszahlung wird später versteuert.','From 1 January 2027 the Altersvorsorgedepot replaces Riester for new contracts: you save into funds and ETFs and the state pays allowances. Payouts are taxed later.')}</p>
   <label class="chk tx" style="margin-top:12px"><input type="checkbox" id="avOn"${a.on?' checked':''}> <span>${tl('Im Plan berücksichtigen','Include in my plan')}</span></label>
   <div class="wi-row" style="margin-top:12px"><label for="avMo">${tl('Eigenbeitrag pro Monat (€)','Own contribution per month (€)')}</label><input id="avMo" inputmode="decimal" value="${deNum(a.monthly)}" placeholder="150"></div>
   <div class="wi-row" style="margin-top:12px"><label for="avRate">${tl('Rendite pro Jahr nach Kosten (%)','Return per year after costs (%)')}</label><input id="avRate" inputmode="decimal" value="${deNum(a.rate)}"></div>
@@ -2740,7 +2740,7 @@ function renderAvd(){
     if(!(v.monthly>0)){o.innerHTML='';return}
     const c=avdCalc({...v,rate:isNaN(v.rate)?0:v.rate,tax:isNaN(v.tax)?0:v.tax},age),m=x=>nf(x,0)+' €';
     if(c.n<=0){o.innerHTML=`<p class="help">${tl('Das Auszahlungsalter muss nach deinem heutigen Alter liegen.','The payout age must be after your current age.')}</p>`;return}
-    o.innerHTML=(c.E<120?`<p class="help">${tl('Unter 120 € Eigenbeitrag pro Jahr gibt es keine Zulage.','Below €120 own contribution per year there is no allowance.')}</p>`:'')+`<div class="kv"><span>${tl('Eigenbeitrag pro Jahr','Own contribution per year')}</span><b>${m(c.E)}</b></div><div class="kv"><span>${tl('Zulage pro Jahr','Allowance per year')}</span><b>${m(c.grund+c.kind)}</b></div>${dualTbl([[tl(`Depot mit ${v.age} (nach ${c.n} Jahren)`,`Depot at ${v.age} (after ${c.n} years)`),c.fv,futV(c.fv,c.n)],[tl('Davon selbst eingezahlt','Of which paid in by you'),c.paid,Array.from({length:c.n},(_,k)=>futV(c.E,k+1)).reduce((x,y)=>x+y,0)],[tl('Zusatzrente brutto pro Monat','Extra pension per month, gross'),c.gross,futV(c.gross,c.n)],[tl('Zusatzrente netto pro Monat','Extra pension per month, net')+' '+TM(),c.net,futV(c.net,c.n)]],c.n)}<p class="help">${tl('Annahme: Eigenbeitrag und Zulagen steigen jedes Jahr mit der Inflation.','Assumption: your contribution and the allowances rise with inflation every year.')}</p>`;
+    o.innerHTML=(c.E<120?`<p class="help">${tl('Unter 120 € Eigenbeitrag pro Jahr gibt es keine Zulage.','Below €120 own contribution per year there is no allowance.')}</p>`:'')+`<div class="kv"><span>${tl('Eigenbeitrag pro Jahr','Own contribution per year')}</span><b>${m(c.E)}</b></div><div class="kv"><span>${tl('Zulage pro Jahr','Allowance per year')}</span><b>${m(c.grund+c.kind)}</b></div>${dualTbl([[tl(`Depot mit ${v.age} (nach ${c.n} Jahren)`,`Depot at ${v.age} (after ${c.n} years)`),c.fv,futV(c.fv,c.n)],[tl('Davon selbst eingezahlt','Of which paid in by you'),c.paidR,c.paid],[tl('Zusatzrente brutto pro Monat','Extra pension per month, gross'),c.gross,futV(c.gross,c.n)],[tl('Zusatzrente netto pro Monat','Extra pension per month, net')+' '+TM(),c.net,futV(c.net,c.n)]],c.n)}<p class="help">${tl('Annahme: Eigenbeitrag und Zulagen bleiben jedes Jahr gleich hoch und steigen nicht mit der Inflation.','Assumption: your contribution and the allowances stay the same every year and do not rise with inflation.')}</p>`;
   };
   const persist=()=>{
     out();
