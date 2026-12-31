@@ -523,7 +523,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 8.1 · Stand 26.12.2026 21:55</p>
+  <p id="ver">Version 8.2 · Stand 31.12.2026 21:05</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -577,7 +577,7 @@ function load(){
 function normAsset(a){
   if(!a||!TYPES[a.type])return null;
   const g=a.growthRate;
-  return{type:a.type,value:+a.value||0,savingsRateAllocation:+a.savingsRateAllocation||0,growthRate:(g===null||g===''||g===undefined||isNaN(+g))?null:+g};
+  return{type:a.type,value:+a.value||0,savingsRateAllocation:+a.savingsRateAllocation||0,fixed:Math.max(0,+a.fixed||0),name:String(a.name||'').trim().slice(0,30),growthRate:(g===null||g===''||g===undefined||isNaN(+g))?null:+g};
 }
 const hasSaved=()=>{try{return localStorage.getItem(KEY)!==null}catch(e){return false}};
 function demoData(){ // Beispieldaten, solange noch nichts gespeichert ist (wird nie gespeichert)
@@ -1478,7 +1478,6 @@ Object.assign(XD,{
 "V (married, partner III)":["V (gehuwd, partner III)", "V (marié, partenaire III)", "V (sposato, partner III)"],
 "VI (second job)":["VI (tweede baan)", "VI (deuxième emploi)", "VI (secondo lavoro)"],
 "VL (into your depot)":["VL (naar je depot)", "VL (vers votre dépôt)", "VL (nel tuo deposito)"],
-"VL go into your depot before payout and are not lost. Count them in your savings rate so they are not missing twice.":["VL gaan naar je depot vóór uitbetaling en gaan niet verloren. Tel ze mee in je spaarpercentage zodat ze niet dubbel ontbreken.", "La VL va dans votre dépôt avant le versement et n'est pas perdue. Comptez-la dans votre taux d'épargne pour qu'elle ne manque pas deux fois.", "La VL va nel tuo deposito prima del pagamento e non va persa. Contala nel tuo tasso di risparmio così non manca due volte."],
 "VL per month":["VL per maand", "VL par mois", "VL al mese"],
 "VL, company pension":["VL, bedrijfspensioen", "VL, retraite d'entreprise", "VL, pensione aziendale"],
 "Value":["Waarde", "Valeur", "Valore"],
@@ -1703,6 +1702,21 @@ Object.assign(XD,{
 "Fin-Boy calculates net pay, taxes and withdrawal tax under the rules of your country. You can change it later in your profile.":["Fin-Boy berekent nettoloon, belastingen en opnamebelasting volgens de regels van je land. Je kunt het later in je profiel wijzigen.", "Fin-Boy calcule le salaire net, les impôts et l'impôt sur les retraits selon les règles de votre pays. Vous pourrez le modifier plus tard dans votre profil.", "Fin-Boy calcola netto, imposte e imposta sui prelievi secondo le regole del tuo paese. Puoi modificarlo più tardi nel profilo."]
 });
 Object.assign(XD,{
+"plus €{1} fixed (e.g. VL)":["plus €{1} vast (bijv. VL)", "plus {1} € fixes (p. ex. VL)", "più €{1} fissi (es. VL)"],
+"Increase through deposits":["Stijging door stortingen", "Hausse par les versements", "Aumento tramite versamenti"],
+"Fixed deposits (e.g. VL): €{1} per month":["Vaste stortingen (bijv. VL): €{1} per maand", "Versements fixes (p. ex. VL) : {1} € par mois", "Versamenti fissi (es. VL): €{1} al mese"],
+"Fixed deposits per month (e.g. VL)":["Vaste stortingen per maand (bijv. VL)", "Versements fixes par mois (p. ex. VL)", "Versamenti fissi al mese (es. VL)"],
+"fixed deposit per month":["vaste storting per maand", "versement fixe par mois", "versamento fisso al mese"],
+"Your VL of €{1} per month are in the salary calculator but missing from your assets. Add a VL depot for them.":["Je VL van €{1} per maand staat in de salariscalculator, maar ontbreekt bij je vermogen. Voeg er een VL-depot voor toe.", "Vos VL de {1} € par mois figurent dans le calculateur de salaire mais manquent dans votre patrimoine. Ajoutez un dépôt VL.", "Le tue VL di €{1} al mese sono nel calcolatore dello stipendio ma mancano nel patrimonio. Aggiungi un deposito VL."],
+"Your VL are counted in your assets.":["Je VL telt mee in je vermogen.", "Vos VL sont prises en compte dans votre patrimoine.", "Le tue VL sono considerate nel patrimonio."],
+"Name (optional)":["Naam (optioneel)", "Nom (facultatif)", "Nome (facoltativo)"],
+"e.g. VL depot":["bijv. VL-depot", "p. ex. dépôt VL", "es. deposito VL"],
+"VL depot":["VL-depot", "Dépôt VL", "Deposito VL"],
+"+ Add VL depot":["+ VL-depot toevoegen", "+ Ajouter un dépôt VL", "+ Aggiungi deposito VL"],
+"Fixed deposit per month":["Vaste storting per maand", "Versement fixe par mois", "Versamento fisso al mese"],
+"€{1} fixed":["€{1} vast", "{1} € fixes", "€{1} fissi"],
+"Comes on top of your savings rate, e.g. VL from your employer. If you already counted this amount in your savings rate, subtract it there. It stays the same in euros and does not rise with your salary.":["Komt boven op je spaarbedrag, bijv. VL van je werkgever. Heb je dit bedrag al in je spaarbedrag meegeteld, trek het daar dan af. Het blijft in euro's gelijk en stijgt niet mee met je salaris.", "S'ajoute à votre épargne, p. ex. les VL de l'employeur. Si vous avez déjà compté ce montant dans votre épargne, déduisez-le. Il reste identique en euros et n'augmente pas avec le salaire.", "Si aggiunge al tuo risparmio, es. le VL del datore di lavoro. Se hai già contato questo importo nel risparmio, sottrailo lì. Resta uguale in euro e non cresce con lo stipendio."],
+"VL go into your depot before payout and are not lost. Enter them as a fixed deposit on the matching asset, not in your savings rate.":["VL gaat vóór uitbetaling naar je depot en gaat niet verloren. Voer het in als vaste storting bij het juiste vermogensbestanddeel, niet in je spaarbedrag.", "Les VL vont dans votre dépôt avant le versement et ne sont pas perdues. Saisissez-les comme versement fixe sur l'actif concerné, pas dans votre épargne.", "Le VL vanno nel tuo deposito prima del pagamento e non vanno perse. Inseriscile come versamento fisso nell'attivo corrispondente, non nel risparmio."],
 "Net pay, taxes and withdrawal tax":["Nettoloon, belastingen en opnamebelasting", "Salaire net, impôts et impôt sur les retraits", "Netto, imposte e imposta sui prelievi"],
 "Net pay, part-time and Smart check":["Nettoloon, deeltijd en slimme controle", "Salaire net, temps partiel et contrôle intelligent", "Netto, part-time e controllo intelligente"],
 "How fast your wealth grows":["Hoe snel je vermogen groeit", "À quelle vitesse votre patrimoine croît", "Quanto velocemente cresce il tuo patrimonio"],
@@ -1852,6 +1866,10 @@ function weightedGrowthFor(key,excludeCash=false,overrideCash=false){
 }
 const weightedGrowth=()=>weightedGrowthFor('value');
 const SAV=()=>(+U.savingsRate||0)+(U.partner&&U.partner.on?+U.partner.savings||0:0);
+/* Feste Einzahlungen (z. B. VL): laufen neben der Sparrate direkt in einen Vermögenswert. Fester Eurobetrag, steigt nicht mit dem Gehalt und verliert in heutigem Geld die Inflation */
+const FIX=()=>U.assets.reduce((s,a)=>s+(+a.fixed||0),0),fixR=(m,j)=>m*12/Math.pow(inflF(),j);
+/* VL laut Gehaltsrechner, pro Monat */
+const vlTax=()=>{const t=U.tax;return t&&cty()==='DE'&&(t.mode==='angestellt'||t.mode==='beamter')?Math.max(0,+t.vl||0):0};
 const HSAL=()=>(+U.salary||0)+(U.partner&&U.partner.on?+U.partner.salary||0:0);
 /* Ereignisse: Schritt j = j Jahre ab jetzt */
 function evAt(j){
@@ -1861,7 +1879,7 @@ function evAt(j){
 }
 const totalMonthlySavings=()=>U.assets.reduce((s,a)=>s+a.savingsRateAllocation/100*SAV(),0);
 const opportunityCosts=(div=1)=>cashValue()*(OPP_RATE/100/div);
-const assetsForCalc=(overrideCash=false)=>U.assets.map(a=>({value:a.value,rate:growthOf(a,overrideCash),alloc:a.savingsRateAllocation}));
+const assetsForCalc=(overrideCash=false)=>U.assets.map(a=>({value:a.value,rate:growthOf(a,overrideCash),alloc:a.savingsRateAllocation,fixed:+a.fixed||0}));
 
 /* ---------- Rechenlogik (Calculator) ---------- */
 const growthRate=()=>weightedGrowth()/100;
@@ -1878,7 +1896,7 @@ const savF=()=>(1+(+U.salaryAdjustmentRate||0)/100)/inflF();
 const contribAt=j=>{const ev=evAt(j);return Math.max(0,SAV()*12*Math.pow(savF(),j)+ev.ds)+ev.once};
 function updateAssetsForYear(list,j){
   const f=inflF(),S=contribAt(j);
-  for(const a of list)a.value=a.value*(1+a.rate/100)/f+S*a.alloc/100;
+  for(const a of list)a.value=a.value*(1+a.rate/100)/f+S*a.alloc/100+fixR(a.fixed,j);
 }
 const total=list=>list.reduce((s,a)=>s+a.value,0);
 const dataCache=new Map();
@@ -1928,7 +1946,7 @@ function computeChartData(desired,extra=0){ // total/savings in heutiger Kaufkra
   const d={savings:[],savNom:[],total:[],labels:[]};
   for(let i=since;i>=0;i--){const v=since?start-start/since*i:start;d.savings.push(v);d.savNom.push(v);d.total.push(v);d.labels.push(year-i)}
   let list=assetsForCalc(),years=0,cur=start,sr=start,sn=start;
-  const step=()=>{years++;updateAssetsForYear(list,years);cur=total(list);const c=contribAt(years)*al;sr+=c;sn+=c*Math.pow(f,years);d.total.push(cur);d.savings.push(sr);d.savNom.push(sn);d.labels.push(year+years)};
+  const step=()=>{years++;updateAssetsForYear(list,years);cur=total(list);const c=contribAt(years)*al+fixR(FIX(),years);sr+=c;sn+=c*Math.pow(f,years);d.total.push(cur);d.savings.push(sr);d.savNom.push(sn);d.labels.push(year+years)};
   while(cur<goalAt(des,years)&&years<=999)step();
   if(cur<goalAt(des,years)){ // nicht erreichbar: Verlauf endet heute, extra zeigt trotzdem die Entwicklung
     for(const k of['savings','savNom','total','labels'])d[k].length=since+1;
@@ -1952,7 +1970,7 @@ function endAmountForYears(years,overrideCash=false){
   return cur;
 }
 const opportunityCostsForYears=(y=1)=>endAmountForYears(y,true)-endAmountForYears(y);
-function assetIncrease(div=1,idle=false){return U.assets.reduce((s,a)=>s+a.value*growthOf(a),0)/100/div+(idle?0:SAV()*12/div)}
+function assetIncrease(div=1,idle=false){return U.assets.reduce((s,a)=>s+a.value*growthOf(a),0)/100/div+(idle?0:(SAV()+FIX())*12/div)}
 const deltaAssetIncrease=(div=1,idle=false)=>assetIncrease(div,idle)*growthRate()/div;
 const incomeNotInflationAdjusted=(income,years)=>income*Math.pow(1+U.inflationAdjustmentRate/100,years);
 
@@ -1982,6 +2000,9 @@ const RECS={
   concentration:{type:1,form:'assets',skip:()=>posAssets()<20000,test:()=>U.assets.some(a=>a.type!=='stocks'&&a.type!=='debt'&&a.value/posAssets()>0.8),
     yes:()=>{const a=U.assets.filter(x=>x.type!=='stocks'&&x.type!=='debt').sort((p,q)=>q.value-p.value)[0];return tl(`${Math.round(a.value/posAssets()*100)} % deines Vermögens stecken in einer Anlageart (${TYPES[a.type].label}). Streue breiter, um das Risiko zu senken.`,`${Math.round(a.value/posAssets()*100)}% of your assets sit in one asset class (${tr(TYPES[a.type].label)}). Spread them wider to lower the risk.`)},
     no:()=>tl('Dein Vermögen ist nicht auf eine einzige Anlageart konzentriert.','Your assets are not concentrated in a single asset class.')},
+  vlMissing:{type:1,form:'assets',skip:()=>demo||!(vlTax()>0),test:()=>!(FIX()>0),
+    yes:()=>tl(`Deine VL von ${nf(vlTax(),0)} € pro Monat stehen im Gehaltsrechner, fehlen aber bei deinem Vermögen. Lege dafür ein VL-Depot an.`,`Your VL of €${nf(vlTax(),0)} per month are in the salary calculator but missing from your assets. Add a VL depot for them.`),
+    no:()=>tl('Deine VL sind beim Vermögen berücksichtigt.','Your VL are counted in your assets.')},
   yearsToGoalTooHigh:{type:1,form:'savingsRate',skip:()=>!U.desiredIncome,test:()=>yearsToGoal()>=40||(yearsToGoal()<=0&&!goalReached()),
     yes:()=>yearsToGoal()<=0?tl('Mit Sparrate und Rendite wächst dein Vermögen nicht bis zum Ziel.','With your savings rate and return, your assets will not grow to the goal.'):tl(`Bis zum Ziel dauert es ${yearsToGoal()} Jahre. Eine höhere Sparrate, mehr Rendite oder ein niedrigeres Wunscheinkommen verkürzt das deutlich.`,`It takes ${yearsToGoal()} years to reach your goal. A higher savings rate, more return or a lower desired income shortens that a lot.`),
     no:()=>yearsToGoal()>0?tl(`Dein Ziel ist in ${yearsToGoal()} Jahren erreichbar.`,`Your goal is within reach in ${yearsToGoal()} years.`):tl('Dein Ziel ist bereits erreicht.','You have already reached your goal.')},
@@ -2099,7 +2120,7 @@ const FIELDS={
       {label:'Gesamtes Vermögen',href:'#edit/assets',value:plain(assetsValue()),unit:'€',tooltip:TIP.assets},
       {label:'Investiert seit',href:'#edit/startDate',value:monthYear(startDate()),tooltip:TIP.startDate},
       {label:'Bruttogehalt pro Monat',href:'#edit/salary',value:grossMonthly()>0?plain(Math.round(grossMonthly())):'–',unit:grossMonthly()>0?'€':'',tooltip:TIP.salary,sub:tl('Netto','Net')+' '+TM()+' <b>'+(U.salary>0?nf(U.salary,0)+' €':'–')+'</b>'},
-      {label:'Aktuelle Sparrate',href:'#edit/savingsRate',value:plain(U.savingsRate),unit:'€',tooltip:TIP.savingsRate},
+      {label:'Aktuelle Sparrate',href:'#edit/savingsRate',value:plain(U.savingsRate),unit:'€',tooltip:TIP.savingsRate,sub:FIX()>0?tl(`plus ${nf(FIX(),0)} € fest (z. B. VL)`,`plus €${nf(FIX(),0)} fixed (e.g. VL)`):''},
       {label:'Gewünschtes Einkommen',href:'#edit/desiredIncome',value:plain(U.desiredIncome),unit:'€',tooltip:TIP.desiredIncome}];
     const y=yearsToGoal();
     if(U.desiredIncome&&y)c.push({label:'Einkommen nicht inflationsbereinigt',value:Math.round(incomeNotInflationAdjusted(U.desiredIncome,y)),unit:'€',tooltip:TIP.desiredIncomeNotInflationAdjusted,off:true});
@@ -2120,7 +2141,7 @@ const FIELDS={
   assetsTop(){const v=assetsValue(),pc=x=>v?Math.round(x/v*100):0;return[
     {label:'Aktuelles Vermögen',href:'#edit/assets',value:plain(v),unit:'€'},
     {label:'Erhöhung durch Wertsteigerung',value:pc(assetIncrease(1,true)),unit:'% p.a.'},
-    {label:'Erhöhung durch Sparrate',value:pc(assetIncrease(1)-assetIncrease(1,true)),unit:'% p.a.'},
+    {label:FIX()>0?tl('Erhöhung durch Einzahlungen','Increase through deposits'):'Erhöhung durch Sparrate',value:pc(assetIncrease(1)-assetIncrease(1,true)),unit:'% p.a.'},
     {label:'Gesamte Erhöhung',value:pc(assetIncrease(1)),unit:'% p.a.'}]}
 };
 const INC={
@@ -2249,12 +2270,12 @@ function mcRun(v0,W,rr,sig,bands){
 }
 function mcSafeW(v0,rr,sig,wOf,target=.9){let lo=0,hi=v0*.3+12*((penEff()||{}).amount||0);for(let i=0;i<14;i++){const mid=(lo+hi)/2;if(mcRun(v0,wOf(mid),rr,sig,false).succ>=target)lo=mid;else hi=mid}return lo}
 function mcAccum(sig,goal){
-  const Z=mcZ(),f=inflF(),A=U.assets.map(a=>({v:a.value,r:growthOf(a),al:a.savingsRateAllocation/100})),res=new Float64Array(MCN),EVS=Array.from({length:60},(_,k)=>contribAt(k+1));
+  const Z=mcZ(),f=inflF(),IF=Array.from({length:60},(_,k)=>fixR(1,k+1)),A=U.assets.map(a=>({v:a.value,r:growthOf(a),al:a.savingsRateAllocation/100,fx:+a.fixed||0})),res=new Float64Array(MCN),EVS=Array.from({length:60},(_,k)=>contribAt(k+1));
   for(let p=0;p<MCN;p++){
     const v=A.map(a=>a.v);res[p]=Infinity;
     for(let t=1;t<=60;t++){
       const z=Z[p*100+t-1],S=EVS[t-1];let tot=0;
-      for(let i=0;i<A.length;i++){v[i]=v[i]*Math.max(0,1+(A[i].r+sig*z)/100)/f+S*A[i].al;tot+=v[i]}
+      for(let i=0;i<A.length;i++){v[i]=v[i]*Math.max(0,1+(A[i].r+sig*z)/100)/f+S*A[i].al+A[i].fx*IF[t-1];tot+=v[i]}
       if(tot>=goal){res[p]=t;break}
     }
   }
@@ -2335,7 +2356,7 @@ function renderAssetHero(){
   const tot=Object.values(g).reduce((x,y)=>x+y.v,0),pos=Object.entries(g).filter(([k,x])=>x.v>0).sort((a,b)=>b[1].v-a[1].v),ps=pos.reduce((x,y)=>x+y[1].v,0);
   const bar=ps>0?`<div class="bar2" role="img" aria-label="${tl('Aufteilung deines Vermögens','Split of your assets')}">${pos.map(([k,x])=>`<i style="width:${(x.v/ps*100).toFixed(1)}%;background:${COL[k]}"></i>`).join('')}</div>`:'';
   const rows=Object.entries(g).sort((a,b)=>Math.abs(b[1].v)-Math.abs(a[1].v)).map(([k,x])=>`<div class="ar"><span class="ai">${IC[k]}</span><span class="an"><b>${tl(TYPES[k].label,tr(TYPES[k].label))}</b><small>${x.v>0&&ps>0?nf(x.v/ps*100,0)+' % · ':''}${x.n} ${x.n===1?tl('Position','position'):tl('Positionen','positions')}</small></span><span class="av${x.v<0?' neg':''}">${nf(x.v,0)} €</span></div>`).join('');
-  el.innerHTML=`<div class="at"><span>${tl('Gesamtvermögen','Total assets')}</span><b class="${tot<0?'neg':''}">${nf(tot,0)} €</b></div>${bar}<div class="alst">${rows||`<p class="help">${tl('Noch keine Vermögenswerte angelegt.','No assets added yet.')}</p>`}</div><div class="actions"><a class="btn alt sm" href="#edit/assets">${tl('Vermögenswerte bearbeiten','Edit assets')}</a></div>`;
+  el.innerHTML=`<div class="at"><span>${tl('Gesamtvermögen','Total assets')}</span><b class="${tot<0?'neg':''}">${nf(tot,0)} €</b></div>${bar}<div class="alst">${rows||`<p class="help">${tl('Noch keine Vermögenswerte angelegt.','No assets added yet.')}</p>`}</div>${U.assets.filter(a=>a.fixed>0).map(a=>`<div style="display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:.9rem"><span>${esc(a.name||tr(TYPES[a.type].label))} · ${tl('feste Einzahlung pro Monat','fixed deposit per month')}</span><b style="white-space:nowrap">${plain(a.fixed)} €</b></div>`).join('')}<div class="actions"><a class="btn alt sm" href="#edit/assets">${tl('Vermögenswerte bearbeiten','Edit assets')}</a></div>`;
 }
 function renderHome(){
   const el=document.getElementById('home');if(!el)return;
@@ -2562,24 +2583,28 @@ function renderForm(name,wizardStep){
     };
     const row=(a,open)=>{const el=document.createElement('details');el.className='asset';if(open)el.open=true;
       el.innerHTML=`<summary><span class="ai"></span><span class="an"><b></b><small></small></span><span class="av"></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary>
-      <div class="ab"><div><label>Typ</label><select name="type" required><option value="">Typ auswählen</option>${Object.entries(TYPES).map(([k,t])=>`<option value="${k}"${a.type===k?' selected':''}>${t.label} (${t.rate}%)</option>`).join('')}</select></div>
+      <div class="ab"><div><label>${tl('Name (optional)','Name (optional)')}</label><input name="aname" maxlength="30" value="${esc(a.name||'')}" placeholder="${tl('z. B. VL-Depot','e.g. VL depot')}"></div><div><label>Typ</label><select name="type" required><option value="">Typ auswählen</option>${Object.entries(TYPES).map(([k,t])=>`<option value="${k}"${a.type===k?' selected':''}>${t.label} (${t.rate}%)</option>`).join('')}</select></div>
         <p class="help dh" hidden>Trage den offenen Betrag positiv ein. Die Rendite ist hier der Zinssatz, ein Anteil der Sparrate wirkt als Tilgung.</p>
         <div class="two"><div><label>Wert</label>${inp(`name="value" inputmode="decimal" placeholder="0" value="${deNum(a.type==='debt'?-a.value:a.value)}"`,'€')}</div>
         <div><label>Anteil Sparrate</label>${inp(`name="alloc" inputmode="decimal" placeholder="0" value="${deNum(a.savingsRateAllocation)}"`,'%')}</div></div>
+        <div><label>${tl('Feste Einzahlung pro Monat','Fixed deposit per month')}</label>${inp(`name="fixed" inputmode="decimal" placeholder="0" value="${a.fixed>0?deNum(a.fixed):''}"`,'€')}</div>
+        <p class="help fh" hidden>${tl('Kommt zur Sparrate dazu, z. B. VL vom Arbeitgeber. Falls du den Betrag schon in deiner Sparrate mitgezählt hast, zieh ihn dort ab. Er bleibt in Euro gleich und steigt nicht mit dem Gehalt.','Comes on top of your savings rate, e.g. VL from your employer. If you already counted this amount in your savings rate, subtract it there. It stays the same in euros and does not rise with your salary.')}</p>
         <div><label>Erwartete Rendite p. a.</label>${inp(`name="growth" inputmode="decimal" placeholder="Standard des Typs" value="${deNum(a.growthRate)}"`,'%')}</div>
         <button type="button" class="btn danger sm del">Löschen</button></div>`;
       const q=x=>el.querySelector(x);
-      const upd=()=>{const t=q('[name=type]').value,tt=TYPES[t];let v=num(q('[name=value]').value);if(isNaN(v))v=0;const al=num(q('[name=alloc]').value);
-        q('.ai').textContent=AIC[t]||'➕';q('.an b').textContent=tt?tr(tt.label):tl('Neuer Vermögenswert','New asset');
-        q('.an small').textContent=`${isNaN(al)?0:nf(al,2)} % ${tl('der Sparrate','of savings rate')}`;
+      const upd=()=>{const t=q('[name=type]').value,tt=TYPES[t];let v=num(q('[name=value]').value);if(isNaN(v))v=0;const al=num(q('[name=alloc]').value),fx=num(q('[name=fixed]').value);
+        q('.ai').textContent=AIC[t]||'➕';q('.an b').textContent=q('[name=aname]').value.trim()||(tt?tr(tt.label):tl('Neuer Vermögenswert','New asset'));
+        q('.an small').textContent=`${isNaN(al)?0:nf(al,2)} % ${tl('der Sparrate','of savings rate')}${fx>0?' + '+tl(`${plain(fx)} € fest`,`€${plain(fx)} fixed`):''}`;q('.fh').hidden=!(fx>0);
         q('.av').textContent=nf(t==='debt'?-Math.abs(v):v,0)+' €';q('.dh').hidden=t!=='debt'};
       el._upd=upd;upd();
       q('select').addEventListener('change',e=>{const t=TYPES[e.target.value];if(t)q('[name=growth]').value=t.rate;upd();sumUp()});
       el.addEventListener('input',()=>{upd();sumUp()});
       q('.del').addEventListener('click',()=>{el.remove();sumUp()});
       list.insertBefore(el,list.querySelector('.addcard'));};
-    list.innerHTML='<button type="button" class="addcard">+ Vermögenswert hinzufügen</button>';
+    list.innerHTML='<button type="button" class="addcard">+ Vermögenswert hinzufügen</button>'+(cty()==='DE'&&!(FIX()>0)?`<button type="button" class="addcard" id="addVl">${tl('+ VL-Depot hinzufügen','+ Add VL depot')}</button>`:'');
     list.querySelector('.addcard').addEventListener('click',()=>{row({type:'',value:'',savingsRateAllocation:'',growthRate:null},true);sumUp();const l=list.querySelectorAll('.asset');const sel=l[l.length-1].querySelector('select');sel.scrollIntoView({block:'center'});sel.focus({preventScroll:true})});
+    const av=document.getElementById('addVl');
+    if(av)av.addEventListener('click',()=>{row({type:'stocks',name:tl('VL-Depot','VL depot'),value:'',savingsRateAllocation:list.querySelector('.asset')?0:100,fixed:vlTax(),growthRate:null},true);av.remove();sumUp();const l=list.querySelectorAll('.asset'),v=l[l.length-1].querySelector(vlTax()>0?'[name=value]':'[name=fixed]');l[l.length-1].scrollIntoView({block:'center'});v.focus({preventScroll:true})});
     U.assets.forEach(a=>row(a,U.assets.length<=1));
     sumUp();
   }else if(F.tax){
@@ -2616,12 +2641,12 @@ function saveForm(name){
     const rows=[...document.querySelectorAll('#alist .asset')],out=[];let sum=0;
     for(const r of rows){
       const type=r.querySelector('[name=type]').value;let value=num(r.querySelector('[name=value]').value);
-      const allocRaw=r.querySelector('[name=alloc]').value,alloc=allocRaw.trim()?num(allocRaw):0,gRaw=r.querySelector('[name=growth]').value,g=gRaw.trim()?num(gRaw):null;
+      const allocRaw=r.querySelector('[name=alloc]').value,alloc=allocRaw.trim()?num(allocRaw):0,gRaw=r.querySelector('[name=growth]').value,g=gRaw.trim()?num(gRaw):null,fRaw=r.querySelector('[name=fixed]').value,fixed=fRaw.trim()?num(fRaw):0,name=r.querySelector('[name=aname]').value.trim().slice(0,30);
       if(!type){err.textContent='Bitte wähle für jeden Vermögenswert einen Typ.';return false}
       if(isNaN(value)){err.textContent='Bitte trage für jeden Vermögenswert einen Wert ein.';return false}
-      if(isNaN(alloc)||(g!==null&&isNaN(g))){err.textContent='Bitte gib gültige Zahlen ein.';return false}
+      if(isNaN(alloc)||isNaN(fixed)||fixed<0||(g!==null&&isNaN(g))){err.textContent='Bitte gib gültige Zahlen ein.';return false}
       if(type==='debt')value=-Math.abs(value);
-      sum+=alloc;out.push({type,value,savingsRateAllocation:alloc,growthRate:g});
+      sum+=alloc;out.push({type,value,savingsRateAllocation:alloc,fixed,name,growthRate:g});
     }
     if(out.length&&Math.abs(sum-100)>1e-9){err.textContent=`Die Anteile der Sparrate müssen zusammen 100 % ergeben (aktuell ${nf(sum,2)} %).`;return false}
     U.assets=out;save();return true;
@@ -2926,7 +2951,7 @@ function drawShare(){
     txt(tl('heute','today'),Math.min(Math.max(nx,cx+40),cx+cw-60),cy+ch+44,`700 28px ${F}`,'#fff','center');
   }
   // Kacheln
-  const tiles=[[tl('VERMÖGEN HEUTE','ASSETS TODAY'),amt(assetsValue())],[tl('SPARRATE / MONAT','SAVINGS / MONTH'),amt(SAV())],[tl('NÖTIGES VERMÖGEN','NEEDED'),hasGoal?amt(goal):'–',hasGoal&&!hide&&futOn(y)?`${yr+y}: ${EN_?'€'+shortNum(futV(goal,y)):shortNum(futV(goal,y))+' €'}`:''],[tl('FORTSCHRITT','PROGRESS'),hasGoal?progress()+(EN_?'%':' %'):'–']];
+  const tiles=[[tl('VERMÖGEN HEUTE','ASSETS TODAY'),amt(assetsValue())],[tl('SPARRATE / MONAT','SAVINGS / MONTH'),amt(SAV()+FIX())],[tl('NÖTIGES VERMÖGEN','NEEDED'),hasGoal?amt(goal):'–',hasGoal&&!hide&&futOn(y)?`${yr+y}: ${EN_?'€'+shortNum(futV(goal,y)):shortNum(futV(goal,y))+' €'}`:''],[tl('FORTSCHRITT','PROGRESS'),hasGoal?progress()+(EN_?'%':' %'):'–']];
   const tw=(W-128-24)/2,th=120;
   tiles.forEach((t,i)=>{const x=64+(i%2)*(tw+24),yy=1018+Math.floor(i/2)*(th+22);rr(x,yy,tw,th,26);c.fillStyle='rgba(255,255,255,.08)';c.fill();c.strokeStyle='rgba(255,255,255,.14)';c.lineWidth=2;c.stroke();
     txt(t[0],x+28,yy+44,`700 24px ${F}`,'rgba(255,255,255,.6)','left',2);txt(t[1],x+28,yy+94,`800 46px ${F}`,'#fff');if(t[2])txt(t[2],x+tw-24,yy+44,`600 24px ${F}`,'rgba(255,255,255,.75)','right')});
@@ -2948,6 +2973,7 @@ function planText(){
     if(futOn(y))L.push(tl(`Nötiges Vermögen ohne Abzug der Inflation: ${nf(futV(goal,y),0)} € im Jahr ${yr+y}`,`Assets needed without subtracting inflation: €${nf(futV(goal,y),0)} in ${yr+y}`));
     L.push(y>0?tl(`Erreicht in ${y} Jahren (${yr+y})`,`Reached in ${y} years (${yr+y})`):assetsValue()>=goal?tl('Ziel bereits erreicht','Goal already reached'):tl('Ziel nicht erreichbar','Goal not reachable'))}
   L.push(tl(`Vermögen heute: ${nf(assetsValue(),0)} €, Sparrate: ${nf(SAV(),0)} € pro Monat`,`Assets today: €${nf(assetsValue(),0)}, savings: €${nf(SAV(),0)} per month`));
+  if(FIX()>0)L.push(tl(`Feste Einzahlungen (z. B. VL): ${nf(FIX(),0)} € pro Monat`,`Fixed deposits (e.g. VL): €${nf(FIX(),0)} per month`));
   return L.join('\n');
 }
 function renderReport(){
@@ -2965,7 +2991,7 @@ function renderReport(){
   el.innerHTML=`<p class="fine">Fin-Boy · ${new Date().toLocaleDateString(LOC)}${demo?' · '+tl('Beispieldaten','Sample data'):''}</p><h1>${head}</h1>
   ${hasGoal?`<p>${tl(`${eur(U.desiredIncome)} pro Monat${U.partner?' (Haushalt)':''}, dafür sind etwa <b>${eur(goal)}</b>${U.wtax&&U.wtax.on?TM():''} Vermögen nötig.`,`€${nf(U.desiredIncome,0)} per month${U.partner?' (household)':''}, which takes roughly <b>€${nf(goal,0)}</b>${U.wtax&&U.wtax.on?TM():''} in assets.`)}${futOn(y)?`<br><span class="fine">${tl('Beträge in heutigem Geld.','Amounts in today\'s money.')} ${futTxt(U.desiredIncome,y)} ${tl('pro Monat','per month')}, ${tl(`Vermögen ${eur(futV(goal,y))}`,`assets €${nf(futV(goal,y),0)}`)}.</span>`:''}</p>`:''}
   ${svg}
-  <table>${row(tl('Vermögen heute','Assets today'),eur(assetsValue()))}${row(tl('Sparrate pro Monat','Savings per month'),eur(SAV()))}${HSAL()?row(tl('Nettogehalt pro Monat','Net salary per month'),eur(HSAL())):''}${row(tl('Sichere Entnahmerate','Safe withdrawal rate'),nf(+U.safeWithdrawalRate||3.5,1)+(EN_?'%':' %'))}${row(tl('Erwartete Rendite (gewichtet)','Expected return (weighted)'),nf(weightedGrowth(),1)+(EN_?'%':' %'))}${row(tl('Inflation / Gehaltserhöhung','Inflation / salary increase'),nf(+U.inflationAdjustmentRate,1)+' / '+nf(+U.salaryAdjustmentRate,1)+(EN_?'%':' %'))}${U.pension&&U.age?row(tl('Rente','Pension'),eur(U.pension.amount)+tl(' ab ',' from age ')+U.pension.age+(futOn(U.pension.age-U.age)?`<br><small>${futTxt(+U.pension.amount,U.pension.age-U.age)}</small>`:'')):''}${U.wtax&&U.wtax.on?row(tl('Steuern bei Entnahme','Tax on withdrawals'),(WTR[cty()]*100).toLocaleString(LOC,{maximumFractionDigits:3})+(EN_?'%':' %')):''}${mc}</table>
+  <table>${row(tl('Vermögen heute','Assets today'),eur(assetsValue()))}${row(tl('Sparrate pro Monat','Savings per month'),eur(SAV()))}${FIX()>0?row(tl('Feste Einzahlungen pro Monat (z. B. VL)','Fixed deposits per month (e.g. VL)'),eur(FIX())):''}${HSAL()?row(tl('Nettogehalt pro Monat','Net salary per month'),eur(HSAL())):''}${row(tl('Sichere Entnahmerate','Safe withdrawal rate'),nf(+U.safeWithdrawalRate||3.5,1)+(EN_?'%':' %'))}${row(tl('Erwartete Rendite (gewichtet)','Expected return (weighted)'),nf(weightedGrowth(),1)+(EN_?'%':' %'))}${row(tl('Inflation / Gehaltserhöhung','Inflation / salary increase'),nf(+U.inflationAdjustmentRate,1)+' / '+nf(+U.salaryAdjustmentRate,1)+(EN_?'%':' %'))}${U.pension&&U.age?row(tl('Rente','Pension'),eur(U.pension.amount)+tl(' ab ',' from age ')+U.pension.age+(futOn(U.pension.age-U.age)?`<br><small>${futTxt(+U.pension.amount,U.pension.age-U.age)}</small>`:'')):''}${U.wtax&&U.wtax.on?row(tl('Steuern bei Entnahme','Tax on withdrawals'),(WTR[cty()]*100).toLocaleString(LOC,{maximumFractionDigits:3})+(EN_?'%':' %')):''}${mc}</table>
   ${ms.length?`<h2>${tl('Meilensteine (heutiges Geld)','Milestones (today\'s money)')}</h2><p>${ms.join('<br>')}</p>${futOn(1)&&msN.length?`<p class="fine">${tl('Ohne Abzug der Inflation','Without subtracting inflation')}: ${msN.join(' · ').replace(/ · (\d{4})/g,' ($1)')}</p>`:''}`:''}
   ${ev.length?`<h2>${tl('Ereignisse','Events')}</h2><p>${ev.join('<br>')}</p>`:''}
   <p class="fine">${tl('Alle Werte sind Schätzungen auf Basis deiner Annahmen und keine Anlageberatung. Vergangene Renditen sind keine Garantie für die Zukunft.','All values are estimates based on your assumptions and not financial advice. Past returns are no guarantee of future results.')}</p>`;
@@ -2982,7 +3008,7 @@ const TD={st:{km:0,dc:200,ho:0,gear:0,other:0,don:0,rue:0},coast:{age:60},bar:{i
 const tv=(t,k)=>{const v=(UI.tv&&UI.tv[t]&&UI.tv[t][k]);return v===undefined||v===null||isNaN(v)?TD[t][k]:+v};
 function monthsText(m){if(!isFinite(m))return tl('nie','never');const y=Math.floor(m/12),r=m%12;return y?tl(`${y} J. ${r} Mon.`,`${y} y ${r} mo`):tl(`${r} Monate`,`${r} months`)}
 function debtPlan(strategy,extra){
-  const D=U.assets.filter(a=>a.type==='debt'&&a.value<0).map(a=>({b:-a.value,r:growthOf(a)/1200,m:SAV()*a.savingsRateAllocation/100}));
+  const D=U.assets.filter(a=>a.type==='debt'&&a.value<0).map(a=>({b:-a.value,r:growthOf(a)/1200,m:SAV()*a.savingsRateAllocation/100+(+a.fixed||0)}));
   const pool0=D.reduce((s,d)=>s+d.m,0)+extra;let months=0,int=0;
   while(D.some(d=>d.b>0.005)&&months<1200){
     months++;for(const d of D)if(d.b>0){const i=d.b*d.r;d.b+=i;int+=i}
@@ -3422,7 +3448,7 @@ function renderCheckup(){
   el.innerHTML=`<p>${tl('Trage den aktuellen Stand jedes Vermögenswerts ein. Beim Speichern landet die Summe auch im tatsächlichen Verlauf.','Enter the current value of each asset. When you save, the total is also added to your actual history.')} ${last}</p><div id="ckRows"></div><div class="exsum" id="ckSum"></div><div class="err" id="ckErr" role="alert"></div><div class="actions"><button class="btn" type="button" id="ckSave">${tl('Speichern','Save')}</button><a class="btn alt" href="#overview">${tl('Abbrechen','Cancel')}</a></div>`;
   const rows=document.getElementById('ckRows'),sum=()=>{let t=0;rows.querySelectorAll('input').forEach((i,k)=>{const v=num(i.value);if(!isNaN(v))t+=U.assets[k].type==='debt'?-Math.abs(v):v});document.getElementById('ckSum').innerHTML=tl('Gesamtvermögen','Total assets')+': <b>'+nf(t,0)+' €</b>'};
   U.assets.forEach((a,k)=>{const d=document.createElement('div');d.className='wi-row';d.style.marginTop='12px';
-    d.innerHTML=`<label for="ck${k}">${esc(TYPES[a.type].label)}${U.assets.filter(b=>b.type===a.type).length>1?' '+(U.assets.slice(0,k+1).filter(b=>b.type===a.type).length):''} (€)</label>${inp(`id="ck${k}" inputmode="decimal" value="${deNum(a.type==='debt'?-a.value:a.value)}"`,'€')}`;
+    d.innerHTML=`<label for="ck${k}">${a.name?esc(a.name):esc(TYPES[a.type].label)}${a.name?'':U.assets.filter(b=>b.type===a.type).length>1?' '+(U.assets.slice(0,k+1).filter(b=>b.type===a.type).length):''} (€)</label>${inp(`id="ck${k}" inputmode="decimal" value="${deNum(a.type==='debt'?-a.value:a.value)}"`,'€')}`;
     d.querySelector('input').addEventListener('input',sum);rows.appendChild(d)});
   sum();
   document.getElementById('ckSave').addEventListener('click',()=>{
@@ -3800,7 +3826,7 @@ function showTax(t,S=''){
   ${L_.map(r=>`<tr><td>${r[0]}</td><td>${m(r[1])}</td><td>${y(r[1])}</td></tr>`).join('')}
   <tr class="sum"><td>${tl('Netto','Net')}${TM()}</td><td>${m(R.net)}</td><td>${y(R.net)}</td></tr></tbody></table></div>
   <div class="stats taxstats"><div class="stat"><div class="lb">${tl('Abgabenquote','Total deductions')}</div><div class="v">${pct(burden)}</div></div><div class="stat"><div class="lb">${tl('Steuersatz Ø','Average tax rate')}</div><div class="v">${pct(avgTax)}</div></div>${R.mini?'':`<div class="stat"><div class="lb">${tl('Vom nächsten Euro bleiben','Of your next euro you keep')}</div><div class="v">${nf((1-marg)*100,0)} ${tl('Cent','cents')}</div></div>`}${R.agTotal>R.gross?`<div class="stat"><div class="lb">${tl('Arbeitgeber-Gesamtkosten','Total employer cost')}</div><div class="v">${m(R.agTotal)}</div></div>`:''}</div>
-  ${R.vl?`<p class="help">${tl('VL gehen vor der Auszahlung in dein Depot und sind kein Verlust. Rechne sie in deine Sparrate ein, damit sie nicht doppelt fehlen.','VL go into your depot before payout and are not lost. Count them in your savings rate so they are not missing twice.')}</p>`:''}
+  ${R.vl?`<p class="help">${tl('VL gehen vor der Auszahlung in dein Depot und sind kein Verlust. Trage sie beim passenden Vermögenswert als feste Einzahlung ein, nicht in der Sparrate.','VL go into your depot before payout and are not lost. Enter them as a fixed deposit on the matching asset, not in your savings rate.')} <a href="#edit/assets">${tl('Vermögenswerte bearbeiten','Edit assets')}</a></p>`:''}
   ${R.zuschuss?`<p class="help">${tl('Der Arbeitgeberzuschuss zur Privatversicherung ('+y(R.zuschuss)+' pro Jahr) ist schon abgezogen.','The employer subsidy for private insurance ('+y(R.zuschuss)+' per year) is already deducted.')}</p>`:''}
   ${R.mini?`<p class="help">${tl('Minijob: keine Lohnsteuer für dich, der Arbeitgeber zahlt Pauschalen.','Minijob: no income tax for you, the employer pays flat contributions.')}</p>`:''}
   ${R.midi?`<p class="help">${tl('Übergangsbereich (Midijob): reduzierte Sozialabgaben.','Transition zone (midijob): reduced social contributions.')}</p>`:''}
