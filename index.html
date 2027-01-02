@@ -523,7 +523,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 8.2 · Stand 31.12.2026 21:05</p>
+  <p id="ver">Version 8.3 · Stand 02.01.2027 06:16</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -560,7 +560,7 @@ function load(){
   u.penCalc=(u.penCalc&&typeof u.penCalc==='object')?{gross:Math.max(0,+u.penCalc.gross||0),earned:Math.max(0,+u.penCalc.earned||0)}:null;
   u.pension=(u.pension&&+u.pension.amount>0&&+u.pension.age>=40&&+u.pension.age<=80)?{amount:+u.pension.amount,age:Math.round(+u.pension.age)}:null;
   u.wtax=(u.wtax&&typeof u.wtax==='object')?{on:!!u.wtax.on,gs:Math.min(100,Math.max(0,+u.wtax.gs||0)),tf:+u.wtax.tf===30?30:0,pb:+u.wtax.pb===2000?2000:1000}:null;
-  u.events=(Array.isArray(u.events)?u.events:[]).filter(x=>x&&isFinite(+x.amount)&&+x.year>=2000&&+x.year<=2300).slice(0,12).map(x=>({id:String(x.id||Math.random().toString(36).slice(2,8)),name:String(x.name||'').slice(0,30),kind:x.kind==='sav'?'sav':'once',year:Math.round(+x.year),amount:+x.amount,years:Math.max(1,Math.min(60,Math.round(+x.years)||1))}));
+  u.events=(Array.isArray(u.events)?u.events:[]).filter(x=>x&&isFinite(+x.amount)&&+x.year>=2000&&+x.year<=2300).slice(0,12).map(x=>({id:String(x.id||Math.random().toString(36).slice(2,8)),name:String(x.name||'').slice(0,30),kind:x.kind==='sav'?'sav':'once',year:Math.round(+x.year),amount:+x.amount,years:Math.max(1,Math.min(60,Math.round(+x.years)||1)),...(x.keep===true&&x.kind!=='sav'&&+x.amount>0?{keep:true}:{})}));
   u.milestones=(Array.isArray(u.milestones)?u.milestones:[]).filter(x=>x&&isFinite(+x.amount)&&+x.amount>0).slice(0,10).map(x=>({id:String(x.id||Math.random().toString(36).slice(2,8)),name:String(x.name||'').slice(0,30),amount:+x.amount}));
   u.partner=(u.partner&&typeof u.partner==='object'&&u.partner.on)?{on:true,name:String(u.partner.name||'').slice(0,30),salary:Math.max(0,+u.partner.salary||0),savings:Math.max(0,+u.partner.savings||0)}:null;
   u.taxCountry=['DE','AT','CH','BE','NL','UK','FR'].includes(u.taxCountry)?u.taxCountry:null;
@@ -964,6 +964,14 @@ Object.assign(XD,{
 "Estimated tax in January":["Geschatte belasting in januari", "Impôt estimé en janvier", "Imposta stimata a gennaio"],
 "Estimated tax rate on the payout (%)":["Geschat belastingtarief op de uitkering (%)", "Taux d'imposition estimé sur le versement (%)", "Aliquota fiscale stimata sul pagamento (%)"],
 "Event":["Gebeurtenis", "Événement", "Evento"],
+"House or similar that I will not sell":["Huis of iets dergelijks dat ik niet verkoop", "Maison ou autre bien que je ne vends pas", "Casa o simile che non vendo"],
+"Inherited house that I keep":["Geërfd huis dat ik houd", "Maison héritée que je garde", "Casa ereditata che tengo"],
+"The value does not count toward the goal, because you cannot invest or spend it. The chart only shows the dotted line.":["De waarde telt niet mee voor het doel, omdat je die niet kunt beleggen of uitgeven. De grafiek toont alleen de stippellijn.", "La valeur ne compte pas pour l'objectif, car vous ne pouvez ni l'investir ni la dépenser. Le graphique n'affiche que la ligne pointillée.", "Il valore non conta per l'obiettivo, perché non puoi investirlo né spenderlo. Il grafico mostra solo la linea tratteggiata."],
+"House":["Huis", "Maison", "Casa"],
+"does not count toward the goal":["telt niet mee voor het doel", "ne compte pas pour l'objectif", "non conta per l'obiettivo"],
+"No longer counts toward the goal":["Telt niet meer mee voor het doel", "Ne compte plus pour l'objectif", "Non conta più per l'obiettivo"],
+"Counts toward the goal again":["Telt weer mee voor het doel", "Compte à nouveau pour l'objectif", "Conta di nuovo per l'obiettivo"],
+"Worth €{1} from {2}, does not count toward the goal":["Waarde € {1} vanaf {2}, telt niet mee voor het doel", "Valeur {1} € à partir de {2}, ne compte pas pour l'objectif", "Valore {1} € dal {2}, non conta per l'obiettivo"],
 "Event added":["Gebeurtenis toegevoegd", "Événement ajouté", "Evento aggiunto"],
 "Events":["Gebeurtenissen", "Événements", "Eventi"],
 "Expected pension":["Verwacht pensioen", "Retraite attendue", "Pensione prevista"],
@@ -1871,10 +1879,10 @@ const FIX=()=>U.assets.reduce((s,a)=>s+(+a.fixed||0),0),fixR=(m,j)=>m*12/Math.po
 /* VL laut Gehaltsrechner, pro Monat */
 const vlTax=()=>{const t=U.tax;return t&&cty()==='DE'&&(t.mode==='angestellt'||t.mode==='beamter')?Math.max(0,+t.vl||0):0};
 const HSAL=()=>(+U.salary||0)+(U.partner&&U.partner.on?+U.partner.salary||0:0);
-/* Ereignisse: Schritt j = j Jahre ab jetzt */
+/* Ereignisse: Schritt j = j Jahre ab jetzt. keep = Sachwert, der nicht verkauft wird (z. B. geerbtes Haus): kein Geld zum Anlegen, zählt nirgends mit */
 function evAt(j){
   const Y=new Date().getFullYear()+j;let ds=0,once=0;
-  for(const e of U.events||[]){if(e.kind==='once'){if(e.year===Y)once+=e.amount}else if(Y>=e.year&&Y<e.year+e.years)ds+=e.amount*12}
+  for(const e of U.events||[]){if(e.keep)continue;if(e.kind==='once'){if(e.year===Y)once+=e.amount}else if(Y>=e.year&&Y<e.year+e.years)ds+=e.amount*12}
   return{ds,once};
 }
 const totalMonthlySavings=()=>U.assets.reduce((s,a)=>s+a.savingsRateAllocation/100*SAV(),0);
@@ -2871,17 +2879,18 @@ function sumPension(){
 /* ---------- Ereignisse ---------- */
 function renderEvents(){
   const el=document.getElementById('evCard'),yr=new Date().getFullYear();
-  const desc=e=>e.kind==='sav'?tl(`Sparrate ${e.amount>0?'+':''}${nf(e.amount,0)} € pro Monat, ${e.years} ${e.years===1?'Jahr':'Jahre'} ab ${e.year}`,`Savings ${e.amount>0?'+':'−'}€${nf(Math.abs(e.amount),0)} per month for ${e.years} ${e.years===1?'year':'years'} from ${e.year}`):tl(`${e.amount>0?'+':''}${nf(e.amount,0)} € einmalig in ${e.year}`,`${e.amount>0?'+':'−'}€${nf(Math.abs(e.amount),0)} one-off in ${e.year}`);
+  const desc=e=>e.keep?tl(`${nf(e.amount,0)} € Wert ab ${e.year}, zählt nicht zum Ziel`,`Worth €${nf(e.amount,0)} from ${e.year}, does not count toward the goal`):e.kind==='sav'?tl(`Sparrate ${e.amount>0?'+':''}${nf(e.amount,0)} € pro Monat, ${e.years} ${e.years===1?'Jahr':'Jahre'} ab ${e.year}`,`Savings ${e.amount>0?'+':'−'}€${nf(Math.abs(e.amount),0)} per month for ${e.years} ${e.years===1?'year':'years'} from ${e.year}`):tl(`${e.amount>0?'+':''}${nf(e.amount,0)} € einmalig in ${e.year}`,`${e.amount>0?'+':'−'}€${nf(Math.abs(e.amount),0)} one-off in ${e.year}`);
   el.innerHTML=`<p>${tl('Plane Einschnitte ein: Erbe, Hauskauf, Auszeit oder eine Phase mit anderer Sparrate. Sie erscheinen als gepunktete Linien im Diagramm.','Plan for big changes: an inheritance, buying a house, a career break or a phase with a different savings rate. They show up as dotted lines in the chart.')}</p>
-  <div class="evlist">${(U.events||[]).map(e=>`<div class="logrow"><span class="d">${esc(e.name||'–')}</span><span>${desc(e)}</span><button class="btn alt sm" type="button" data-evdel="${esc(e.id)}" aria-label="${tl('Löschen','Delete')}">×</button></div>`).join('')}</div>
+  <div class="evlist">${(U.events||[]).map(e=>`<div class="logrow"><span class="d">${esc(e.name||'–')}</span><span>${desc(e)}</span><button class="btn alt sm" type="button" data-evdel="${esc(e.id)}" aria-label="${tl('Löschen','Delete')}">×</button>${e.kind==='once'&&e.amount>0?`<label class="chk tx" style="grid-column:1/-1;min-height:44px"><input type="checkbox" data-evkeep="${esc(e.id)}"${e.keep?' checked':''}> <span>${tl('Haus o. Ä., das ich nicht verkaufe','House or similar that I will not sell')}</span></label>`:''}</div>`).join('')}</div>
   <div class="wi-row" style="margin-top:14px"><label for="evName">${tl('Name','Name')}</label><input id="evName" maxlength="30" placeholder="${tl('z. B. Sabbatical','e.g. Sabbatical')}"></div>
-  <div class="wi-row" style="margin-top:12px"><label for="evKind">${tl('Art','Type')}</label><select id="evKind"><option value="in">${tl('Einmalige Einnahme (z. B. Erbe)','One-off income (e.g. inheritance)')}</option><option value="out">${tl('Einmalige Ausgabe (z. B. Hauskauf)','One-off expense (e.g. house)')}</option><option value="sav">${tl('Sparrate ändern (pro Monat)','Change savings (per month)')}</option></select></div>
+  <div class="wi-row" style="margin-top:12px"><label for="evKind">${tl('Art','Type')}</label><select id="evKind"><option value="in">${tl('Einmalige Einnahme (z. B. Erbe)','One-off income (e.g. inheritance)')}</option><option value="keep">${tl('Geerbtes Haus, das ich behalte','Inherited house that I keep')}</option><option value="out">${tl('Einmalige Ausgabe (z. B. Hauskauf)','One-off expense (e.g. house)')}</option><option value="sav">${tl('Sparrate ändern (pro Monat)','Change savings (per month)')}</option></select></div>
   <div class="wi-row" style="margin-top:12px"><label for="evYear">${tl('Jahr','Year')}</label><input id="evYear" type="number" inputmode="numeric" min="${yr+1}" max="${yr+80}" placeholder="${yr+5}"></div>
   <div class="wi-row" style="margin-top:12px"><label for="evAmt" id="evAmtL">${tl('Betrag (€)','Amount (€)')}</label><input id="evAmt" inputmode="decimal" placeholder="0"></div>
   <div class="wi-row" style="margin-top:12px" id="evYrsW" hidden><label for="evYrs">${tl('Dauer (Jahre)','Duration (years)')}</label><input id="evYrs" type="number" inputmode="numeric" min="1" max="60" value="1"></div>
   <p class="help" id="evHint" hidden>${tl('Negativ eingeben, wenn du weniger sparst, z. B. −900 für eine Pause.','Enter a negative number if you save less, e.g. −900 for a break.')}</p>
+  <p class="help" id="evKeepHint" hidden>${tl('Der Wert zählt nicht zum Ziel, weil du davon nichts anlegen oder ausgeben kannst. Im Diagramm siehst du nur die gepunktete Linie.','The value does not count toward the goal, because you cannot invest or spend it. The chart only shows the dotted line.')}</p>
   <div class="err" id="evErr" role="alert"></div><div class="actions"><button class="btn" type="button" id="evAdd">${tl('Ereignis hinzufügen','Add event')}</button></div>`;
-  const kind=document.getElementById('evKind'),sync=()=>{const sv=kind.value==='sav';document.getElementById('evYrsW').hidden=!sv;document.getElementById('evHint').hidden=!sv};kind.addEventListener('change',sync);
+  const kind=document.getElementById('evKind'),sync=()=>{const sv=kind.value==='sav';document.getElementById('evYrsW').hidden=!sv;document.getElementById('evHint').hidden=!sv;document.getElementById('evKeepHint').hidden=kind.value!=='keep'};kind.addEventListener('change',sync);
   document.getElementById('evAdd').addEventListener('click',()=>{
     const err=document.getElementById('evErr');err.textContent='';
     if(!needSave())return;
@@ -2889,10 +2898,11 @@ function renderEvents(){
     if(!(year>yr&&year<=yr+80)){err.textContent=tl(`Bitte wähle ein Jahr zwischen ${yr+1} und ${yr+80}.`,`Please choose a year between ${yr+1} and ${yr+80}.`);return}
     if(isNaN(a)||a===0){err.textContent=tl('Bitte gib einen Betrag ein.','Please enter an amount.');return}
     U=load();if(U.events.length>=12){err.textContent=tl('Maximal 12 Ereignisse.','At most 12 events.');return}
-    U.events.push({id:Date.now().toString(36),name:document.getElementById('evName').value.trim().slice(0,30)||(k==='sav'?tl('Sparrate','Savings'):k==='in'?tl('Einnahme','Income'):tl('Ausgabe','Expense')),kind:k==='sav'?'sav':'once',year,amount:k==='out'?-Math.abs(a):k==='in'?Math.abs(a):a,years:k==='sav'?yrs:1});
+    U.events.push({id:Date.now().toString(36),name:document.getElementById('evName').value.trim().slice(0,30)||(k==='sav'?tl('Sparrate','Savings'):k==='keep'?tl('Haus','House'):k==='in'?tl('Einnahme','Income'):tl('Ausgabe','Expense')),kind:k==='sav'?'sav':'once',year,amount:k==='out'?-Math.abs(a):k==='in'||k==='keep'?Math.abs(a):a,years:k==='sav'?yrs:1,...(k==='keep'?{keep:true}:{})});
     save();toast(tl('Ereignis hinzugefügt','Event added'));renderEvents();
   });
   el.querySelector('.evlist').addEventListener('click',e=>{const b=e.target.closest('[data-evdel]');if(!b||!needSave())return;U=load();U.events=U.events.filter(x=>x.id!==b.dataset.evdel);save();renderEvents()});
+  el.querySelector('.evlist').addEventListener('change',e=>{const b=e.target.closest('[data-evkeep]');if(!b)return;if(!needSave()){b.checked=!b.checked;return}U=load();const x=U.events.find(x=>x.id===b.dataset.evkeep);if(!x)return;if(b.checked)x.keep=true;else delete x.keep;save();toast(b.checked?tl('Zählt nicht mehr zum Ziel','No longer counts toward the goal'):tl('Zählt wieder zum Ziel','Counts toward the goal again'));renderEvents()});
 }
 /* ---------- Paarmodus ---------- */
 function renderPartner(){
@@ -2986,7 +2996,7 @@ function renderReport(){
   let mc='';
   if(hasGoal&&y>0){const res=mcAccum(mcSigma(),goal),q=f=>res[Math.min(MCN-1,Math.floor(f*MCN))],f=v=>isFinite(v)?(yr+v):'–';mc=row(tl('Früh / typisch / spät (Simulation)','Early / typical / late (simulation)'),`${f(q(.1))} / ${f(q(.5))} / ${f(q(.9))}`)}
   const msOf=tot=>{const L=[],nowI=timeSinceStart();for(const m of msList()){if(m.t<=tot[nowI])continue;const i=crossing(tot,m.t,nowI+1);if(i<0)continue;L.push(`${m.name?esc(m.name)+': ':''}${m.own?nf(m.t,0):shortNum(m.t)} € · ${d.labels[0]+Math.ceil(i)}`)}return L},ms=msOf(d.total),msN=msOf(d.total.map((v,i)=>futV(v,i-timeSinceStart())));
-  const ev=(U.events||[]).map(e=>`${esc(e.name)} (${e.year}): ${e.kind==='sav'?(e.amount>0?'+':'−')+eur(Math.abs(e.amount))+tl(' pro Monat',' per month'):(e.amount>0?'+':'−')+eur(Math.abs(e.amount))}`);
+  const ev=(U.events||[]).map(e=>e.keep?`${esc(e.name)} (${e.year}): ${eur(e.amount)}, ${tl('zählt nicht zum Ziel','does not count toward the goal')}`:`${esc(e.name)} (${e.year}): ${e.kind==='sav'?(e.amount>0?'+':'−')+eur(Math.abs(e.amount))+tl(' pro Monat',' per month'):(e.amount>0?'+':'−')+eur(Math.abs(e.amount))}`);
   el.className='card rp';
   el.innerHTML=`<p class="fine">Fin-Boy · ${new Date().toLocaleDateString(LOC)}${demo?' · '+tl('Beispieldaten','Sample data'):''}</p><h1>${head}</h1>
   ${hasGoal?`<p>${tl(`${eur(U.desiredIncome)} pro Monat${U.partner?' (Haushalt)':''}, dafür sind etwa <b>${eur(goal)}</b>${U.wtax&&U.wtax.on?TM():''} Vermögen nötig.`,`€${nf(U.desiredIncome,0)} per month${U.partner?' (household)':''}, which takes roughly <b>€${nf(goal,0)}</b>${U.wtax&&U.wtax.on?TM():''} in assets.`)}${futOn(y)?`<br><span class="fine">${tl('Beträge in heutigem Geld.','Amounts in today\'s money.')} ${futTxt(U.desiredIncome,y)} ${tl('pro Monat','per month')}, ${tl(`Vermögen ${eur(futV(goal,y))}`,`assets €${nf(futV(goal,y),0)}`)}.</span>`:''}</p>`:''}
