@@ -134,6 +134,7 @@ a.stat:hover .ed{color:var(--accent-ink)}
 .leg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:8px 6px 2px;font-size:.82rem;color:var(--text2)}
 .leg .lg{font:inherit;color:inherit;background:none;border:0;border-radius:8px;padding:8px 8px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center}.leg .lg:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.leg .lg.off{opacity:.55;text-decoration:line-through}.leg .lg.off i{background:var(--axis)!important;border-top-color:var(--axis)!important}
 .leg i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+#ciBody{padding:0 6px}#ciBody>p{margin:0 0 10px}#ciBody .cih{font-size:1.02rem}#ciBody .leg i{height:10px;width:10px;border-radius:3px}#ciBody .adv{margin-top:10px}#ci .fi{margin:12px 6px 0}
 #tip,.wptip{position:absolute;z-index:5;pointer-events:none;display:none;min-width:150px;padding:9px 11px;border-radius:12px;background:var(--surface);border:1px solid var(--border);box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:.8rem}
 #tip b,.wptip b{display:block;margin-bottom:4px;font-size:.8rem;color:var(--text2);font-weight:600}
 #tip div,.wptip div{display:flex;align-items:center;gap:7px;justify-content:space-between}
@@ -376,6 +377,12 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
       <div id="chart"><div id="plot"><div id="tip"></div></div><div class="leg" id="leg"></div><p class="hint" id="chint"></p></div>
       <div class="tablewrap" id="ctable" hidden></div>
     </div>
+    <div class="card chartcard" id="ci" hidden>
+      <div class="card-head"><h2>Wann der Zinseszins überwiegt</h2>
+        <div class="seg" id="ciReal" role="group" aria-label="Werte"><button type="button" data-real="0">Nominal</button><button type="button" data-real="1" title="Auf heutige Kaufkraft umgerechnet">Heutige €</button></div>
+      </div>
+      <div id="ciBody"></div>
+    </div>
     <div class="card mscard" id="ms"><h2>Meilensteine</h2><div id="msBody"></div>
       <button class="btn alt sm" type="button" id="msMore" hidden></button>
       <details class="msadd" id="msAddBox"><summary>+ Eigener Meilenstein</summary>
@@ -526,7 +533,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 8.5 · Stand 02.01.2027 06:47</p>
+  <p id="ver">Version 8.6 · Stand 02.01.2027 17:17</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -624,7 +631,7 @@ const D={
 'Beispieldaten.':'Sample data.','Das sind erfundene Zahlen zum Ausprobieren. Starte die Ersteinrichtung, um deine eigenen einzutragen.':'These are made-up numbers to try things out. Start the setup to enter your own.',
 'Ersteinrichtung starten':'Start setup','Ersteinrichtung':'Setup','Jetzt sichern':'Back up now','Später erinnern':'Remind me later',
 /* Übersicht */
-'Dein Ziel':'Your goal','Vermögensentwicklung':'Wealth over time','Nominal':'Nominal','Heutige €':"Today's €",'Auf heutige Kaufkraft umgerechnet':"Converted to today's purchasing power",'Diagramm':'Chart','Tabelle':'Table',
+'Wann der Zinseszins überwiegt':'When compound interest takes the lead','Dein Ziel':'Your goal','Vermögensentwicklung':'Wealth over time','Nominal':'Nominal','Heutige €':"Today's €",'Auf heutige Kaufkraft umgerechnet':"Converted to today's purchasing power",'Diagramm':'Chart','Tabelle':'Table',
 'Was wäre wenn?':'What if?','Sparrate pro Monat':'Savings per month','Rendite verändern':'Change return','Als Szenario speichern':'Save as scenario','Szenario speichern':'Save scenario','Zurücksetzen':'Reset',
 'z. B. Sparrate +200 €':'e.g. savings +€200','z. B. 32':'e.g. 32','z. B. 56.000':'e.g. 56,000',
 'Verschiebe die Regler: Ziel, Fortschritt und Diagramm rechnen live mit. Nichts davon wird gespeichert.':'Move the sliders: goal, progress and chart update live. None of this is saved.',
@@ -709,7 +716,7 @@ Object.assign(XD,{
 "Fixed amount":["Vast bedrag", "Montant fixe", "Importo fisso"],
 "Percent of assets":["Percentage van vermogen", "Pourcentage du patrimoine", "Percentuale del patrimonio"],
 "Starting capital (today's money)":["Startkapitaal (geld van nu)", "Capital de départ (euros d'aujourd'hui)", "Capitale iniziale (euro di oggi)"],
-"In euros of each year, the goal rises with inflation. ":["In euro's van elk jaar, het doel stijgt mee met de inflatie. ", "En euros de chaque année, l'objectif augmente avec l'inflation. ", "In euro di ciascun anno, l'obiettivo cresce con l'inflazione. "],
+"In euros of each year, the goal rises with inflation. ":["In euro's van elk jaar, het doel stijgt mee met de inflatie. ", "En euros de chaque année, l'objectif augmente avec l'inflation. ", "Valori in euro di ciascun anno, l'obiettivo cresce con l'inflazione. "],
 "Count pension and depot (from age {1} and {2}, together €{3} per month, today's money)":["Pensioen en depot meetellen (vanaf {1} en {2}, samen €{3} per maand, geld van nu)", "Compter la retraite et le dépôt (à partir de {1} et {2} ans, ensemble {3} € par mois, euros d'aujourd'hui)", "Considera pensione e deposito (dai {1} e {2} anni, insieme €{3} al mese, euro di oggi)"],
 "In {1} of 100 simulations the money lasts {2} years.{3} For 90% certainty you could spend about <b>€{4}</b> per month, including your pension.":["In {1} van de 100 simulaties gaat het geld {2} jaar mee.{3} Voor 90% zekerheid kun je inclusief pensioen ongeveer <b>€{4}</b> per maand uitgeven.", "Dans {1} simulations sur 100, l'argent dure {2} ans.{3} Pour 90 % de certitude, vous pourriez dépenser environ <b>{4} €</b> par mois, retraite comprise.", "In {1} simulazioni su 100 il denaro dura {2} anni.{3} Per il 90% di certezza potresti spendere circa <b>€{4}</b> al mese, pensione inclusa."],
 "Starting capital":["Startkapitaal", "Capital de départ", "Capitale iniziale"],
@@ -744,6 +751,22 @@ Object.assign(XD,{
 "Withdrawn so far":["Tot nu toe opgenomen", "Retiré jusqu'ici", "Prelevato finora"],
 "Year by year":["Jaar voor jaar", "Année par année", "Anno per anno"],
 "Age":["Leeftijd", "Âge", "Età"],
+"When compound interest takes the lead":["Wanneer rente-op-rente de overhand krijgt", "Quand les intérêts composés prennent le dessus", "Quando l'interesse composto prende il sopravvento"],
+"Each bar stands for one year of growth: blue comes from interest and compound interest, orange from your deposits. Once blue is above the 50% line, your money earns more than you add yourself. This is about the growth per year. It usually takes longer until half of your total assets come from interest.":["Elke balk staat voor de groei van één jaar: blauw komt uit rente en rente-op-rente, oranje uit je inleg. Zodra blauw boven de 50%-lijn ligt, levert je geld meer op dan je zelf toevoegt. Het gaat om de groei per jaar. Tot de helft van je totale vermogen uit rente komt, duurt het meestal langer.", "Chaque barre représente la croissance d'une année : le bleu vient des intérêts et des intérêts composés, l'orange de tes versements. Dès que le bleu dépasse la ligne des 50 %, ton argent rapporte plus que ce que tu ajoutes. Il s'agit de la croissance par an. Il faut en général plus de temps pour que la moitié de ton patrimoine total vienne des intérêts.", "Ogni barra rappresenta la crescita di un anno: il blu viene dagli interessi e dagli interessi composti, l'arancione dai tuoi versamenti. Quando il blu supera la linea del 50%, il tuo denaro rende più di quanto aggiungi tu. Si parla della crescita annua. Di solito serve più tempo perché metà del patrimonio totale venga dagli interessi."],
+" (at age {1})":[" (op {1}-jarige leeftijd)", " (à {1} ans)", " (a {1} anni)"],
+"In the next {1} years, interest does not lastingly bring in more than your deposits.":["In de komende {1} jaar levert rente niet blijvend meer op dan je inleg.", "Au cours des {1} prochaines années, les intérêts ne rapportent pas durablement plus que tes versements.", "Nei prossimi {1} anni gli interessi non rendono stabilmente più dei tuoi versamenti."],
+"Your return is not above inflation. In today's money, interest therefore adds no growth.":["Je rendement ligt niet boven de inflatie. In geld van nu zorgt rente daarom niet voor groei.", "Ton rendement ne dépasse pas l'inflation. En euros d'aujourd'hui, les intérêts n'apportent donc aucune croissance.", "Il tuo rendimento non supera l'inflazione. In euro di oggi gli interessi non portano quindi crescita."],
+"<b>From {1}{2}</b>, regular growth comes entirely from interest because you no longer add deposits.":["<b>Vanaf {1}{2}</b> komt de gewone groei volledig uit rente, omdat je dan niets meer inlegt.", "<b>À partir de {1}{2}</b>, la croissance régulière vient entièrement des intérêts, car tu ne verses plus rien.", "<b>Dal {1}{2}</b> la crescita regolare viene interamente dagli interessi, perché non versi più nulla."],
+"<b>From {1}{2}</b>, your assets grow more through interest than through your deposits: {3} versus {4} in that year.":["<b>Vanaf {1}{2}</b> groeit je vermogen meer door rente dan door je inleg: {3} tegenover {4} in dat jaar.", "<b>À partir de {1}{2}</b>, ton patrimoine augmente plus grâce aux intérêts que grâce à tes versements : {3} contre {4} cette année-là.", "<b>Dal {1}{2}</b> il tuo patrimonio cresce più grazie agli interessi che ai tuoi versamenti: {3} contro {4} in quell'anno."],
+"In today's purchasing power. Without subtracting inflation, it happens from {1}.":["In koopkracht van nu. Zonder aftrek van inflatie is het vanaf {1} zover.", "En pouvoir d'achat d'aujourd'hui. Sans déduire l'inflation, c'est le cas à partir de {1}.", "Con il potere d'acquisto di oggi. Senza sottrarre l'inflazione, succede dal {1}."],
+"In today's purchasing power.":["In koopkracht van nu.", "En pouvoir d'achat d'aujourd'hui.", "Con il potere d'acquisto di oggi."],
+"In euros of each year. After subtracting inflation, it happens from {1}.":["In euro's van elk jaar. Na aftrek van inflatie is het vanaf {1} zover.", "En euros de chaque année. Après déduction de l'inflation, c'est le cas à partir de {1}.", "Valori in euro di ciascun anno. Sottraendo l'inflazione, succede dal {1}."],
+"In euros of each year. After subtracting inflation, it does not lastingly happen in the next {1} years.":["In euro's van elk jaar. Na aftrek van inflatie is het de komende {1} jaar niet blijvend zover.", "En euros de chaque année. Après déduction de l'inflation, ce n'est pas durablement le cas au cours des {1} prochaines années.", "Valori in euro di ciascun anno. Sottraendo l'inflazione, non succede stabilmente nei prossimi {1} anni."],
+"One-off events count neither as interest nor as deposits here.":["Eenmalige gebeurtenissen tellen hier niet als rente en ook niet als inleg.", "Les événements ponctuels ne comptent ici ni comme intérêts ni comme versements.", "Gli eventi una tantum qui non contano né come interessi né come versamenti."],
+"Interest and compound interest":["Rente en rente-op-rente", "Intérêts et intérêts composés", "Interessi e interessi composti"],
+"Interest share":["Aandeel rente", "Part des intérêts", "Quota interessi"],
+"Interest leads from {1}":["Rente overheerst vanaf {1}", "Intérêts en tête dès {1}", "Interessi in testa dal {1}"],
+"Interest share of yearly growth: {1}% in {2}, {3}% in {4}":["Aandeel rente in de jaarlijkse groei: {1}% in {2}, {3}% in {4}", "Part des intérêts dans la croissance annuelle : {1} % en {2}, {3} % en {4}", "Quota degli interessi nella crescita annua: {1}% nel {2}, {3}% nel {4}"],
 "Start of year":["Begin van het jaar", "Début d'année", "Inizio anno"],
 "Income / month":["Inkomen / maand", "Revenu / mois", "Reddito / mese"],
 "Return":["Rendement", "Rendement", "Rendimento"],
@@ -2488,9 +2511,9 @@ function wireQuickSet(){
 }
 function renderOverview(){
   safeRun('Startseite',renderHome);safeRun('Schnelleinstellung',wireQuickSet);
-  withWI(()=>{safeRun('Ziel',renderHero);safeRun('Meilensteine',renderMs);safeRun('Fortschritt',renderProgress);safeRun('Diagramm',renderChart);safeRun('Bandbreite',renderMC);safeRun('Entnahme',renderWithdrawal);safeRun('Warten',renderWait)});
+  withWI(()=>{safeRun('Ziel',renderHero);safeRun('Meilensteine',renderMs);safeRun('Fortschritt',renderProgress);safeRun('Diagramm',renderChart);safeRun('Zinseszins',renderCI);safeRun('Bandbreite',renderMC);safeRun('Entnahme',renderWithdrawal);safeRun('Warten',renderWait)});
   safeRun('Was wäre wenn',renderWI);safeRun('Szenarien',renderScenarios);safeRun('Vergleich',renderCompare);safeRun('Check-up',renderCheckupBanner);safeRun('Erinnerung',renderMonthly);safeRun('Sicherung',renderBackup);
-  document.querySelectorAll('#segReal button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.real==='1')===UI.real)));
+  document.querySelectorAll('#segReal button,#ciReal button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.real==='1')===UI.real)));
 }
 function renderStatus(root){
   const t=highestRecType(),txt=['Alles gut','Es gibt Vorschläge','Es gibt Probleme'][t],icon=[I.ok,I.warn,I.bad][t];
@@ -2630,6 +2653,60 @@ function setChartView(table){
 document.getElementById('vChart').addEventListener('click',()=>setChartView(false));
 document.getElementById('vTable').addEventListener('click',()=>setChartView(true));
 if(window.ResizeObserver)new ResizeObserver(()=>{const w=document.getElementById('plot').clientWidth;if(cur==='overview'&&w&&w!==chartW)renderChart()}).observe(document.getElementById('plot'));
+
+/* ---------- Zinseszins: Anteil am Zuwachs pro Jahr ----------
+   Je Jahr k ab heute: z = Zinsen, c = laufende Einzahlungen (ohne einmalige Ereignisse), p = Anteil der Zinsen von 0 bis 1.
+   Rückgabe x = erstes Jahr, ab dem die Zinsen dauerhaft mehr als die Hälfte ausmachen (0 = nie im Zeitraum) */
+const CI_MAX=60;
+function ciRows(real){
+  const d=chartData(0,CI_MAX),s=timeSinceStart(),f=real?1:inflF(),al=U.assets.reduce((t,a)=>t+a.savingsRateAllocation,0)/100,S=real?d.savings:d.savNom,T=k=>d.total[s+k]*Math.pow(f,k),R=[];
+  for(let k=1;k<=CI_MAX;k++){const all=S[s+k]-S[s+k-1],z=T(k)-T(k-1)-all,c=all-evAt(k).once*al*Math.pow(f,k),a=Math.max(0,z),b=Math.max(0,c);R.push({k,y:d.labels[s+k],z,c,p:a+b>1e-6?a/(a+b):0})}
+  let x=CI_MAX;while(x>0&&R[x-1].p>.5)x--;
+  return{R,x:x<CI_MAX?x+1:0};
+}
+let ciW=0;
+function renderCI(){return withWI(renderCIRaw)}
+function renderCIRaw(){
+  const card=document.getElementById('ci'),real=!!UI.real,{R,x}=ciRows(real);
+  card.hidden=!R.some(r=>r.z>.5||r.c>.5);if(card.hidden)return;
+  const body=document.getElementById('ciBody'),open=!!body.querySelector('details[open]'),n=x?Math.min(CI_MAX,Math.max(15,x+Math.max(8,Math.ceil(x*.5)))):40,V=R.slice(0,n),age=k=>+U.age>0?+U.age+k:0,e=v=>nf(v,0)+' €',pc=p=>nf(Math.round(p*100),0);
+  const r=x?R[x-1]:null,ag=r&&age(x)?tl(` (mit ${age(x)})`,` (at age ${age(x)})`):'';
+  const head=!r?(R.some(q=>q.z>.5)?tl(`In den nächsten ${CI_MAX} Jahren kommt nicht dauerhaft mehr aus Zinsen als aus deinen Einzahlungen.`,`In the next ${CI_MAX} years, interest does not lastingly bring in more than your deposits.`):tl('Deine Rendite liegt nicht über der Inflation. In heutigem Geld bringen Zinsen deshalb keinen Zuwachs.','Your return is not above inflation. In today\'s money, interest therefore adds no growth.'))
+    :r.c<=.5?tl(`<b>Ab ${r.y}${ag}</b> kommt der laufende Zuwachs ganz aus Zinsen, weil du dann nichts mehr einzahlst.`,`<b>From ${r.y}${ag}</b>, regular growth comes entirely from interest because you no longer add deposits.`)
+    :tl(`<b>Ab ${r.y}${ag}</b> wächst dein Vermögen stärker durch Zinsen als durch deine Einzahlungen. ${r.y} sind es ${e(r.z)} gegenüber ${e(r.c)}.`,`<b>From ${r.y}${ag}</b>, your assets grow more through interest than through your deposits: ${e(r.z)} versus ${e(r.c)} in that year.`);
+  const o=futOn(1)?ciRows(!real).x:x,oy=o?R[o-1].y:0;
+  const other=!futOn(1)?'':real?(oy?tl(`In heutiger Kaufkraft. Ohne Abzug der Inflation ist es ab ${oy} so weit.`,`In today's purchasing power. Without subtracting inflation, it happens from ${oy}.`):tl('In heutiger Kaufkraft.',"In today's purchasing power."))
+    :(oy?tl(`In Euro des jeweiligen Jahres. Zieht man die Inflation ab, ist es ab ${oy} so weit.`,`In euros of each year. After subtracting inflation, it happens from ${oy}.`):tl(`In Euro des jeweiligen Jahres. Zieht man die Inflation ab, ist es in den nächsten ${CI_MAX} Jahren nicht dauerhaft so weit.`,`In euros of each year. After subtracting inflation, it does not lastingly happen in the next ${CI_MAX} years.`));
+  const once=(U.events||[]).some(q=>q.kind==='once'&&!q.keep);
+  body.innerHTML=`<p class="cih">${head}</p><div class="wpplot" id="ciPlot"></div>
+  <div class="leg"><span class="lg" style="cursor:default"><i style="background:var(--s1)"></i>${tl('Zinsen und Zinseszins','Interest and compound interest')}</span><span class="lg" style="cursor:default"><i style="background:var(--s2)"></i>${tl('Einzahlungen','Deposits')}</span></div>
+  <p class="help">${wiActive()?tl('Was-wäre-wenn aktiv. ','What-if active. '):''}${other}${once?' '+tl('Einmalige Ereignisse zählen hier weder als Zinsen noch als Einzahlung.','One-off events count neither as interest nor as deposits here.'):''}</p>
+  <details class="adv"${open?' open':''}><summary><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>${tl('Jahr für Jahr','Year by year')}</summary><div class="tablewrap" style="margin-top:10px"><table class="tbl"><thead><tr><th>${tl('Jahr','Year')}</th><th>${tl('Zinsen','Interest')}</th><th>${tl('Einzahlungen','Deposits')}</th><th>${tl('Anteil Zinsen','Interest share')}</th></tr></thead><tbody>${V.map(q=>`<tr><td>${q.y}</td><td>${e(q.z)}</td><td>${e(q.c)}</td><td>${pc(q.p)} %</td></tr>`).join('')}</tbody></table></div></details>`;
+  const host=document.getElementById('ciPlot');ciW=host.clientWidth;
+  const W=Math.max(280,Math.min(900,ciW||640)),H=Math.round(Math.max(210,Math.min(280,W*.5))),pl=44,pr=6,pt=24,pb=26,bw=(W-pl-pr)/n,gap=Math.min(2,bw*.22),X=k=>pl+(k-1)*bw,Y=p=>pt+(H-pt-pb)*(1-p),f1=v=>v.toFixed(1);
+  let g='';
+  for(const p of[0,.25,.5,.75,1])g+=`<line x1="${pl}" x2="${W-pr}" y1="${f1(Y(p))}" y2="${f1(Y(p))}" stroke="var(--grid)"/><text x="${pl-7}" y="${f1(Y(p)+4)}" text-anchor="end" font-size="11" fill="var(--${p===.5?'text':'text2'})"${p===.5?' font-weight="650"':''}>${p*100} %</text>`;
+  const rect=(q,a,b,c)=>a-b>.0005?`<rect x="${f1(X(q.k)+gap/2)}" width="${f1(bw-gap)}" y="${f1(Y(a))}" height="${f1(Math.max(.5,Y(b)-Y(a)-(c==='--s2'&&b>0?1.5:0)))}" fill="var(${c})"/>`:'';
+  for(const q of V){const any=q.z>0||q.c>0;g+=`<g class="cib" data-k="${q.k}">${rect(q,q.p,0,'--s1')}${any&&q.c>0?rect(q,1,q.p,'--s2'):''}</g>`}
+  const st=[1,2,5,10,20].find(v=>v*bw>=44)||20;let last=-1e9;
+  for(const q of V){const c=X(q.k)+bw/2;if((q.k===1||q.y%st===0)&&c-last>=44&&c<W-pr-12){last=c;g+=`<text x="${f1(c)}" y="${H-8}" font-size="11" fill="var(--text2)" text-anchor="middle">${q.y}</text>`}}
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${f1(Y(.5))}" y2="${f1(Y(.5))}" stroke="var(--surface)" stroke-width="4"/><line x1="${pl}" x2="${W-pr}" y1="${f1(Y(.5))}" y2="${f1(Y(.5))}" stroke="var(--text)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  if(x){const mx=X(x),t=tl(`Zinsen überwiegen ab ${r.y}`,`Interest leads from ${r.y}`),hw=t.length*3.5,tx=Math.max(hw+2,Math.min(W-hw-2,mx));g+=`<line x1="${f1(mx)}" x2="${f1(mx)}" y1="${pt-4}" y2="${H-pb}" stroke="var(--surface)" stroke-width="4"/><line x1="${f1(mx)}" x2="${f1(mx)}" y1="${pt-4}" y2="${H-pb}" stroke="var(--text)" stroke-width="1.5"/><text x="${f1(tx)}" y="14" font-size="12" font-weight="650" fill="var(--text)" text-anchor="middle">${t}</text>`}
+  host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="${tl(`Anteil der Zinsen am Zuwachs pro Jahr: ${pc(V[0].p)} % im Jahr ${V[0].y}, ${pc(V[n-1].p)} % im Jahr ${V[n-1].y}`,`Interest share of yearly growth: ${pc(V[0].p)}% in ${V[0].y}, ${pc(V[n-1].p)}% in ${V[n-1].y}`)}">${g}<rect x="${pl}" y="0" width="${W-pl-pr}" height="${H}" fill="transparent"/></svg><div class="wptip"></div>`;
+  const svg=host.querySelector('svg'),tip=host.querySelector('.wptip'),bars=svg.querySelectorAll('.cib');let cur=0;
+  const show=k=>{
+    cur=k=Math.max(1,Math.min(n,k));const q=V[k-1],row=(c,a,b)=>`<div><span><i style="background:${c}"></i>${a}</span><strong>${b}</strong></div>`;
+    bars.forEach(b=>b.style.opacity=+b.dataset.k===k?1:.5);
+    tip.innerHTML=`<b>${q.y}${age(k)?' · '+tl(`Alter ${age(k)}`,`age ${age(k)}`):''}</b>${row('var(--s1)',tl('Zinsen','Interest'),e(q.z))}${row('var(--s2)',tl('Einzahlungen','Deposits'),e(q.c))}${row('transparent',tl('Anteil Zinsen','Interest share'),pc(q.p)+' %')}`;
+    tip.style.display='block';const B=host.clientWidth,px=(X(k)+bw/2)/W*B,tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(B-tw,px+12>B-tw?px-tw-12:px+12))+'px';tip.style.top='26px';
+  };
+  const hide=()=>{tip.style.display='none';bars.forEach(b=>b.style.opacity='')};
+  const at=ev=>{const b=svg.getBoundingClientRect();show(Math.floor(((ev.clientX-b.left)/b.width*W-pl)/bw)+1)};
+  svg.addEventListener('pointermove',at);svg.addEventListener('pointerdown',at);svg.addEventListener('pointerleave',hide);svg.addEventListener('pointercancel',hide);svg.addEventListener('blur',hide);
+  svg.addEventListener('focus',()=>{if(svg.matches(':focus-visible'))show(cur||x||1)});
+  svg.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();show(cur+(ev.key==='ArrowRight'?1:-1))}else if(ev.key==='Escape')hide()});
+}
+if(window.ResizeObserver)new ResizeObserver(()=>{const p=document.getElementById('ciPlot');if(cur==='overview'&&p&&p.clientWidth&&p.clientWidth!==ciW)renderCI()}).observe(document.getElementById('ci'));
 
 /* ---------- Formulare ---------- */
 const FORMS={
@@ -3315,6 +3392,7 @@ addEventListener('resize',()=>{const v=document.getElementById('v-tools');if(v&&
 /* ---------- Kurzeinführung zu jedem Feature ---------- */
 const FI=[['.hero','Dein Ziel: Es ist erreicht, wenn dein Vermögen dein Wunscheinkommen über die sichere Entnahmerate tragen kann. Die nötige Summe ist Wunscheinkommen × 12 ÷ Entnahmerate.','Your goal is reached when your assets can carry your desired income through the safe withdrawal rate. The required amount is desired income × 12 ÷ withdrawal rate.'],
 ['.chartcard','Das Diagramm zeigt dein Vermögen Jahr für Jahr: Zinsen + Einzahlungen und nur Einzahlungen. Wische seitlich bis 100 Jahre voraus, tippe auf die Legende, um Linien auszublenden. "Heutige Kaufkraft" rechnet die Inflation heraus.','The chart shows your assets year by year: interest + deposits and deposits only. Swipe sideways up to 100 years ahead and tap the legend to hide lines. "Today\'s €" removes inflation.'],
+['#ci','Jeder Balken steht für den Zuwachs eines Jahres: Blau kommt aus Zinsen und Zinseszins, Orange aus deinen Einzahlungen. Sobald Blau über der 50-%-Linie liegt, bringt dir dein Geld mehr ein, als du selbst dazulegst. Gemeint ist der Zuwachs pro Jahr. Bis auch die Hälfte deines gesamten Vermögens aus Zinsen stammt, dauert es meist länger.','Each bar stands for one year of growth: blue comes from interest and compound interest, orange from your deposits. Once blue is above the 50% line, your money earns more than you add yourself. This is about the growth per year. It usually takes longer until half of your total assets come from interest.'],
 ['#wi','Schiebe Sparrate und Rendite und sieh sofort, wie sich dein Ziel verschiebt, ohne deine Daten zu ändern. Gute Varianten speicherst du als Szenario.','Move savings and return and see right away how your goal shifts, without changing your data. Save good variants as scenarios.'],
 ['#cmp','Vergleicht dein Vermögen mit dem mittleren Haushalt deiner Altersgruppe (Bundesbank-Studie 2021). Eine grobe Orientierung, kein Urteil.','Compares your assets with the typical household in your age group (Bundesbank study 2021). A rough guide, not a verdict.'],
 ['#sc','Gespeicherte Was-wäre-wenn-Pläne, bis zu fünf. Blende sie als gestrichelte Linien ins Diagramm ein, um sie mit deinem Plan zu vergleichen.','Saved what-if plans, up to five. Show them as dashed lines in the chart to compare them with your plan.'],
@@ -3588,7 +3666,7 @@ document.getElementById('logList').addEventListener('click',e=>{
 document.getElementById('wiReset').addEventListener('click',()=>{WI.sav=null;WI.ret=0;renderOverview()});
 document.getElementById('wdRet').addEventListener('input',e=>{WDr=+e.target.value;withWI(renderWithdrawal)});
 document.getElementById('mcSig').addEventListener('input',e=>{MCs=+e.target.value;withWI(()=>{renderMC();renderWithdrawal()})});
-document.getElementById('segReal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;UI.real=b.dataset.real==='1';saveUI();renderOverview()});
+for(const id of['segReal','ciReal'])document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;UI.real=b.dataset.real==='1';saveUI();renderOverview()});
 document.getElementById('importFile').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const j=JSON.parse(await f.text()),d=j&&j.data?j.data:j;if(typeof d!=='object')throw 0;
