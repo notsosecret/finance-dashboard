@@ -196,6 +196,8 @@ input:focus,select:focus{outline:2px solid var(--s1);outline-offset:0;border-col
 .asum .btn{margin-left:auto}
 .actions.stk{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:5;margin:16px -6px 0;padding:10px 6px;background:var(--surface);border-top:1px solid var(--border)}
 .asset .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#waitBody .tablewrap{max-height:none}.wtt th,.sug .tbl th{position:static;background:none}#waitBody{display:grid;gap:10px;margin-top:10px}#waitBody p{margin:0}.wtt td small{display:block;font-weight:400;font-size:.76rem;color:var(--text2)}.wtt tr.on td{background:var(--surface2)}.wtt td:first-child{color:var(--text)}.wtb{display:block;height:4px;border-radius:2px;background:var(--s1);margin:5px 0 0 auto}
+.sug{display:grid;gap:8px;margin-top:16px;padding:14px;border-radius:14px;background:var(--surface2)}.sug p{margin:0;font-size:.88rem;color:var(--text2)}.sgr{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}.sgr strong{font-size:1.45rem}.sgr small{font-size:.85rem;font-weight:400;color:var(--text2)}.sgb{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden}.sug details p{margin-top:10px}
 .addcard{display:flex;align-items:center;justify-content:center;min-height:80px;border:1.5px dashed var(--axis);border-radius:14px;background:none;color:var(--text2);font:600 .95rem system-ui,sans-serif;cursor:pointer}
 .addcard:hover{border-color:var(--s1);color:var(--accent-ink)}
 .intro{max-width:600px;margin:8px auto 0}
@@ -381,6 +383,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
         <div class="err" id="msErr" role="alert"></div><div class="actions"><button class="btn sm" type="button" id="msAdd">Meilenstein hinzufügen</button></div>
       </details>
     </div>
+    <div class="card" id="wait" hidden><h2>Früher entnehmen oder warten?</h2><div id="waitBody"></div></div>
     <details class="card wi" id="wi"><summary>Was wäre wenn?</summary>
       <div class="wi-body">
         <div class="wi-row"><label for="wiSav">Sparrate pro Monat <b id="wiSavV"></b></label><input type="range" id="wiSav" min="0" max="2000" step="10"></div>
@@ -523,7 +526,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 8.3 · Stand 02.01.2027 06:16</p>
+  <p id="ver">Version 8.4 · Stand 02.01.2027 06:27</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -673,7 +676,7 @@ const D={
 'Die Opportunitätskosten, die deine Cashbestände erzeugen.':'The opportunity costs caused by your cash holdings.','Netto bei reduziertem Brutto. Niedrigere Steuern und Abgaben sind berücksichtigt (Schätzung).':'Net pay at reduced gross pay. Lower taxes and contributions are taken into account (estimate).','Die gewichtete Wachstumsrate deines aktuellen Vermögens.':'The weighted growth rate of your current assets.',
 'Das Einkommen deines Vermögens durch die sichere Entnahmerate.':'The income your assets provide at the safe withdrawal rate.','Dein Einkommen bei Zielerreichung nicht inflationsbereinigt':'Your income at the time you reach the goal, not adjusted for inflation',
 /* Wizard und Formulare */
-'Willkommen bei Fin-Boy':'Welcome to Fin-Boy','Fünf kurze Schritte, dann siehst du, wann du dein Ziel erreichst.':'Five short steps, then you will see when you reach your goal.','Sparrate':'Savings rate','Vermögenswerte':'Assets','Wunscheinkommen':'Desired income','Los gehts':"Let's go",
+'Früher entnehmen oder warten?':'Withdraw earlier or wait?','Willkommen bei Fin-Boy':'Welcome to Fin-Boy','Fünf kurze Schritte, dann siehst du, wann du dein Ziel erreichst.':'Five short steps, then you will see when you reach your goal.','Sparrate':'Savings rate','Vermögenswerte':'Assets','Wunscheinkommen':'Desired income','Los gehts':"Let's go",
 'Wie viel sparst du pro Monat?':'How much do you save per month?','Wie hoch ist dein aktuelles Nettogehalt pro Monat?':'What is your current net salary per month?',
 'Wie viel Einkommen möchtest du pro Monat haben? Wähle eine Vorlage oder trage einen eigenen Wert ein.':'How much income do you want per month? Pick a preset or enter your own value.',
 'Wie viel Prozent Gehaltserhöhung pro Jahr erwartest du? (Wird automatisch auf die Sparrate angewendet)':'What yearly salary increase in percent do you expect? (Applied to your savings rate automatically)',
@@ -1770,6 +1773,29 @@ Object.assign(XD,{
 "Milestone added":["Mijlpaal toegevoegd", "Étape ajoutée", "Traguardo aggiunto"],
 "Up next":["Als volgende", "Prochaine étape", "Prossimo"],
 "Progress to the next milestone":["Voortgang tot de volgende mijlpaal", "Progression vers la prochaine étape", "Progresso verso il prossimo traguardo"],
+"Withdraw earlier or wait?":["Eerder opnemen of wachten?", "Retirer plus tôt ou attendre ?", "Prelevare prima o aspettare?"],
+"If you wait 5 more years after {1}, you can take <b>€{2} more</b> every month.":["Wacht je na {1} nog 5 jaar, dan kun je elke maand <b>€{2} meer</b> opnemen.", "Si vous attendez encore 5 ans après {1}, vous pouvez retirer <b>{2} € de plus</b> chaque mois.", "Se aspetti altri 5 anni dopo il {1}, ogni mese puoi prelevare <b>€{2} di più</b>."],
+"If you wait 5 more years after {1}, you can take <b>€{2} less</b> every month.":["Wacht je na {1} nog 5 jaar, dan kun je elke maand <b>€{2} minder</b> opnemen.", "Si vous attendez encore 5 ans après {1}, vous pouvez retirer <b>{2} € de moins</b> chaque mois.", "Se aspetti altri 5 anni dopo il {1}, ogni mese puoi prelevare <b>€{2} di meno</b>."],
+"If you start {1} earlier, it is <b>€{2} less</b>.":["Begin je {1} eerder, dan is het <b>€{2} minder</b>.", "Si vous commencez {1} plus tôt, c'est <b>{2} € de moins</b>.", "Se inizi {1} prima, sono <b>€{2} di meno</b>."],
+"Today":["Vandaag","Aujourd'hui","Oggi"],
+"today's money, below in euros of that year":["geld van nu, daaronder in euro van dat jaar","euros d'aujourd'hui, dessous en euros de l'année","denaro di oggi, sotto in euro di quell'anno"],
+"Withdrawals start":["Begin van de opname", "Début des retraits", "Inizio dei prelievi"],
+"Income per month":["Inkomen per maand", "Revenu par mois", "Reddito al mese"],
+"From interest":["Uit rente", "Issu des intérêts", "Da interessi"],
+"Suggestion":["Voorstel", "Suggestion", "Proposta"],
+"{1} earlier":["{1} eerder", "{1} plus tôt", "{1} prima"],
+"{1} later":["{1} later", "{1} plus tard", "{1} dopo"],
+"Each row shows the highest income your assets can carry at your withdrawal rate. Until the start you keep saving as planned.":["Elke rij toont het hoogste inkomen dat je vermogen met je opnamepercentage kan dragen. Tot het begin spaar je door zoals gepland.", "Chaque ligne indique le revenu maximal que votre patrimoine peut financer avec votre taux de retrait. Jusqu'au début, vous continuez à épargner comme prévu.", "Ogni riga mostra il reddito massimo che il tuo patrimonio può sostenere con il tuo tasso di prelievo. Fino all'inizio continui a risparmiare come previsto."],
+"How this is calculated":["Zo is het berekend", "Mode de calcul", "Come si calcola"],
+"Interest":["Rente", "Intérêts", "Interessi"],
+"Suggestion with compound interest":["Voorstel met rente op rente","Suggestion avec intérêts composés","Proposta con interesse composto"],
+"No suggestion possible yet. It needs assets or a savings rate with a return above inflation.":["Nog geen voorstel mogelijk. Daarvoor zijn vermogen of een spaarbedrag met een rendement boven de inflatie nodig.","Pas encore de suggestion possible. Il faut un patrimoine ou une épargne avec un rendement supérieur à l'inflation.","Ancora nessuna proposta possibile. Servono un patrimonio o un risparmio con un rendimento superiore all'inflazione."],
+"Already set":["Al ingesteld","Déjà réglé","Già impostato"],
+"Use this":["Overnemen","Utiliser","Usa questo"],
+"Reachable {1} ({2}). By then, {3}% of your assets come from interest and the rest from deposits.":["Haalbaar {1} ({2}). Dan komt {3}% van je vermogen uit rente en de rest uit stortingen.","Atteignable {1} ({2}). À ce moment-là, {3} % de votre patrimoine provient des intérêts et le reste des versements.","Raggiungibile {1} ({2}). A quel punto il {3}% del tuo patrimonio deriva dagli interessi e il resto dai versamenti."],
+"Your plan does not leave quite enough time for half to come from interest.":["Je plan biedt net niet genoeg tijd om de helft uit rente te halen.","Votre plan ne laisse pas tout à fait assez de temps pour que la moitié provienne des intérêts.","Il tuo piano non lascia abbastanza tempo perché la metà derivi dagli interessi."],
+"Your current value (€{1}): {2}, {3}% from interest.":["Je huidige waarde (€{1}): {2}, {3}% uit rente.","Votre valeur actuelle ({1} €) : {2}, {3} % issus des intérêts.","Il tuo valore attuale (€{1}): {2}, {3}% dagli interessi."],
+"We look for the first year in which at least half of your assets (in today's money) come from interest. The suggestion is the income those assets can then carry at your withdrawal rate. Your assets today and one-off inflows count as deposits, houses you keep do not count.":["We zoeken het eerste jaar waarin minstens de helft van je vermogen (in geld van nu) uit rente komt. Het voorstel is het inkomen dat dit vermogen dan kan dragen met je opnamepercentage. Je huidige vermogen en eenmalige ontvangsten tellen als stortingen, huizen die je houdt tellen niet mee.","Nous cherchons la première année où au moins la moitié de votre patrimoine (en euros d'aujourd'hui) provient des intérêts. La suggestion est le revenu que ce patrimoine peut alors financer avec votre taux de retrait. Votre patrimoine actuel et les apports ponctuels comptent comme versements, les maisons que vous gardez ne comptent pas.","Cerchiamo il primo anno in cui almeno metà del tuo patrimonio (in denaro di oggi) deriva dagli interessi. La proposta è il reddito che questo patrimonio può sostenere con il tuo tasso di prelievo. Il patrimonio attuale e le entrate una tantum contano come versamenti, le case che tieni non contano."],
 "{1}% done, €{2} to go.":["{1}% bereikt, nog €{2} te gaan.", "{1} % atteints, encore {2} €.", "{1}% raggiunto, mancano €{2}."],
 "in less than 1 year":["over minder dan 1 jaar", "dans moins d'un an", "in meno di 1 anno"],
 "€{1} in today's money":["€{1} in geld van nu", "{1} € en euros d'aujourd'hui", "€{1} in euro di oggi"],
@@ -1981,6 +2007,57 @@ const opportunityCostsForYears=(y=1)=>endAmountForYears(y,true)-endAmountForYear
 function assetIncrease(div=1,idle=false){return U.assets.reduce((s,a)=>s+a.value*growthOf(a),0)/100/div+(idle?0:(SAV()+FIX())*12/div)}
 const deltaAssetIncrease=(div=1,idle=false)=>assetIncrease(div,idle)*growthRate()/div;
 const incomeNotInflationAdjusted=(income,years)=>income*Math.pow(1+U.inflationAdjustmentRate/100,years);
+
+/* ---------- Vorschlag Wunscheinkommen ----------
+   Sucht das erste Jahr, in dem mindestens SUG_SHARE des Vermögens (heutiges Geld) aus Zinsen stammt, und nimmt das Einkommen, das dieses Vermögen dann trägt.
+   Spätestens mit 67 (ohne Alter: nach 40 Jahren) ist Schluss, dann gilt der bis dahin erreichte Anteil. */
+const SUG_SHARE=.5;
+function planAt(v){ // Stand bei Zielerreichung für das Einkommen v
+  const d=chartData(v),i=d.labels.length-1,y=i-timeSinceStart(),T=d.total[i],S=d.savings[i];
+  return y>0&&T>0&&T>=goalAt(v,y)?{v,y,T,S,Sn:d.savNom[i],share:Math.max(0,Math.min(1,(T-S)/T))}:null;
+}
+/* Höchstes Monatseinkommen (heutiges Geld), das das Vermögen T trägt, wenn die Entnahme in n Jahren beginnt */
+function incomeFor(T,n){
+  if(!(T>0))return 0;
+  let lo=0,hi=T+((penEff()||{}).amount||0);
+  for(let i=0;i<50;i++){const m=(lo+hi)/2;if(goalAt(m,n)<=T)lo=m;else hi=m}
+  return lo;
+}
+const rndInc=x=>{const st=x>=1000?50:10;return Math.floor(x/st+1e-6)*st};
+function suggestIncome(){
+  const since=timeSinceStart(),H=+U.age>0?Math.max(10,67-U.age):40,d=chartData(0,H);
+  const at=k=>{const t=d.total[since+k];return t>0?(t-d.savings[since+k])/t:0};
+  let n=1;while(n<H&&at(n)<SUG_SHARE)n++;
+  const T=d.total[since+n];if(!(T>0)||at(n)<.1)return null;
+  const v=rndInc(incomeFor(T,n));
+  return v>0?planAt(v):null;
+}
+/* Früher entnehmen oder warten: mögliches Einkommen bei Start n0 Jahre ab jetzt, davor und danach */
+function waitRows(n0){
+  const since=timeSinceStart(),d=chartData(0,n0+10),off=[...(n0>10?[-10,-5]:n0>5?[-5]:n0>1?[-Math.floor(n0/2)]:[]),0,5,10];
+  return off.map(o=>{const n=n0+o,T=d.total[since+n],S=d.savings[since+n];return{o,n,inc:rndInc(incomeFor(T,n)),share:T>0?Math.max(0,Math.min(1,(T-S)/T)):0}}).filter(x=>x.inc>0&&!(+U.age>0&&x.n>0&&+U.age+x.n>100));
+}
+function renderWait(){
+  const el=document.getElementById('wait'),p=U.desiredIncome>0?planAt(+U.desiredIncome):null,g=p||goalReached()?null:suggestIncome(),n0=p?p.y:goalReached()?0:g?g.y:-1;
+  const R=n0<0?[]:waitRows(n0),b=R.find(x=>x.o===0);el.hidden=!b||R.length<2;if(el.hidden)return;
+  const yr=new Date().getFullYear(),e=R.filter(x=>x.o<0).pop(),l=R.find(x=>x.o===5),yrs=n=>tl(n+(n===1?' Jahr':' Jahre'),yp(n)),mx=Math.max(...R.map(x=>x.inc));
+  const t=[];
+  if(l)t.push(l.inc>=b.inc?tl(`Wartest du nach ${yr+b.n} noch 5 Jahre, sind jeden Monat <b>${nf(l.inc-b.inc,0)} € mehr</b> drin.`,`If you wait 5 more years after ${yr+b.n}, you can take <b>€${nf(l.inc-b.inc,0)} more</b> every month.`):tl(`Wartest du nach ${yr+b.n} noch 5 Jahre, sind jeden Monat <b>${nf(b.inc-l.inc,0)} € weniger</b> drin.`,`If you wait 5 more years after ${yr+b.n}, you can take <b>€${nf(b.inc-l.inc,0)} less</b> every month.`));
+  if(e&&e.inc<=b.inc)t.push(tl(`Beginnst du ${yrs(-e.o)} früher, sind es <b>${nf(b.inc-e.inc,0)} € weniger</b>.`,`If you start ${yrs(-e.o)} earlier, it is <b>€${nf(b.inc-e.inc,0)} less</b>.`));
+  document.getElementById('waitBody').innerHTML=`<p>${t.join(' ')}</p><div class="tablewrap"><table class="tbl dual wtt"><thead><tr><th>${tl('Beginn der Entnahme','Withdrawals start')}</th><th>${tl('Einkommen pro Monat','Income per month')}<small>${futOn(1)?tl('heutiges Geld, darunter in Euro des Jahres','today\'s money, below in euros of that year'):tl('heutiges Geld','today\'s money')}</small></th><th>${tl('Aus Zinsen','From interest')}</th></tr></thead><tbody>${R.map(x=>`<tr${x.o?'':' class="on"'}><td><b>${yr+x.n}</b><small>${x.n===0?tl('Heute','Today'):x.o===0?(g?tl('Vorschlag','Suggestion'):tl('Dein Ziel','Your goal')):x.o<0?tl(`${yrs(-x.o)} früher`,`${yrs(-x.o)} earlier`):tl(`${yrs(x.o)} später`,`${yrs(x.o)} later`)}${+U.age>0?'<br>'+tl(`mit ${+U.age+x.n}`,`at age ${+U.age+x.n}`):''}</small></td><td><b>${nf(x.inc,0)} €</b>${futOn(x.n)?`<small>${nf(futV(x.inc,x.n),0)} €</small>`:''}<i class="wtb" style="width:${Math.round(x.inc/mx*100)}%" aria-hidden="true"></i></td><td>${nf(Math.round(x.share*100),0)} %</td></tr>`).join('')}</tbody></table></div><p class="help">${tl('Das ist jeweils das höchste Einkommen, das dein Vermögen mit deiner Entnahmerate trägt. Bis zum Beginn sparst du weiter wie geplant.','Each row shows the highest income your assets can carry at your withdrawal rate. Until the start you keep saving as planned.')}</p>`;
+}
+function sugHtml(){
+  const g=suggestIncome(),pc=x=>nf(Math.round(x*100),0),head=`<b class="sgt">💡 ${tl('Vorschlag mit Zinseszins','Suggestion with compound interest')}</b>`;
+  if(!g)return`<div class="sug">${head}<p>${tl('Noch kein Vorschlag möglich. Dafür braucht es Vermögenswerte oder eine Sparrate mit einer Rendite über der Inflation.','No suggestion possible yet. It needs assets or a savings rate with a return above inflation.')}</p></div>`;
+  const yr=new Date().getFullYear()+g.y,inY=y=>tl('in '+y+(y===1?' Jahr':' Jahren'),'in '+yp(y)),F=Math.pow(inflF(),g.y),p=pc(g.share),cur=+U.desiredIncome,c=cur>0&&cur!==g.v?planAt(cur):null;
+  const when=`${inY(g.y)} (${yr}${+U.age>0?', '+tl(`mit ${+U.age+g.y}`,`at age ${+U.age+g.y}`):''})`,fut=futTxt(g.v,g.y);
+  return`<div class="sug">${head}<div class="sgr"><strong>${nf(g.v,0)} € <small>${tl('pro Monat','per month')}</small></strong>${cur===g.v?`<span class="help">${tl('Schon eingestellt','Already set')}</span>`:`<button type="button" class="btn sm" data-sug="${g.v}">${tl('Übernehmen','Use this')}</button>`}</div>
+  ${fut?`<p>${fut}</p>`:''}<div class="sgb" aria-hidden="true"><i style="width:${100-p}%;background:var(--s2)"></i><i style="width:${p}%;background:var(--s1)"></i></div>
+  <p>${tl(`Erreichbar ${when}. Dann stammen ${p} % deines Vermögens aus Zinsen, der Rest sind Einzahlungen.`,`Reachable ${when}. By then, ${p}% of your assets come from interest and the rest from deposits.`)}</p>
+  ${g.share<SUG_SHARE-.02?`<p>${tl('Für die Hälfte aus Zinsen reicht die Zeit in deinem Plan nicht ganz.','Your plan does not leave quite enough time for half to come from interest.')}</p>`:''}
+  ${c?`<p>${tl(`Dein jetziger Wert (${nf(cur,0)} €): ${inY(c.y)}, ${pc(c.share)} % aus Zinsen.`,`Your current value (€${nf(cur,0)}): ${inY(c.y)}, ${pc(c.share)}% from interest.`)}</p>`:''}
+  <details class="adv"><summary><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>${tl('So ist es gerechnet','How this is calculated')}</summary>${dualTbl([[tl('Einzahlungen','Deposits'),g.S,g.Sn],[tl('Zinsen','Interest'),g.T-g.S,g.T*F-g.Sn],[tl('Vermögen','Assets'),g.T,g.T*F]],g.y)}<p>${tl('Gesucht ist das erste Jahr, in dem mindestens die Hälfte deines Vermögens (in heutigem Geld) aus Zinsen stammt. Der Vorschlag ist das Einkommen, das dieses Vermögen mit deiner Entnahmerate dann trägt. Dein heutiges Vermögen und einmalige Zuflüsse zählen als Einzahlungen, Häuser, die du behältst, zählen nicht mit.','We look for the first year in which at least half of your assets (in today\'s money) come from interest. The suggestion is the income those assets can then carry at your withdrawal rate. Your assets today and one-off inflows count as deposits, houses you keep do not count.')}</p></details></div>`;
+}
 
 /* ---------- Smart-Check (RecommendationService) ---------- */
 const monthlyCost=()=>expTotal()>0?expTotal():Math.max(0,HSAL()-SAV());
@@ -2392,12 +2469,15 @@ function showErr(name,e){
 function wireQuickSet(){
   const box=document.getElementById('qset');if(!box)return;
   const items=[['savingsRate','💰',tl('Sparrate','Savings rate'),()=>+U.savingsRate||0,tl('Wie viel sparst du pro Monat?','How much do you save per month?')],['desiredIncome','🎯',tl('Wunscheinkommen','Desired income'),()=>+U.desiredIncome||0,tl('Wie viel Einkommen möchtest du pro Monat haben?','How much income do you want per month?')]];
-  box.innerHTML=`<div class="qs2">${items.map(([k,ic,t,g])=>`<button type="button" class="qsb" data-k="${k}"><span class="qi" aria-hidden="true">${ic}</span><span class="qt"><small>${t}</small><b>${g()>0?nf(g(),0)+' €':'–'}</b></span><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button>`).join('')}</div><form class="qsp" id="qsp" hidden><label id="qspL" for="qspI"></label><div class="qsr"><div class="inp"><input id="qspI" inputmode="decimal" placeholder="0" autocomplete="off"><em>€</em></div><button class="btn" type="submit">${tl('Speichern','Save')}</button><button class="btn alt" type="button" id="qspX">${tl('Abbrechen','Cancel')}</button></div><div class="err" id="qspE" role="alert"></div></form>`;
+  box.innerHTML=`<div class="qs2">${items.map(([k,ic,t,g])=>`<button type="button" class="qsb" data-k="${k}"><span class="qi" aria-hidden="true">${ic}</span><span class="qt"><small>${t}</small><b>${g()>0?nf(g(),0)+' €':'–'}</b></span><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button>`).join('')}</div><form class="qsp" id="qsp" hidden><label id="qspL" for="qspI"></label><div class="qsr"><div class="inp"><input id="qspI" inputmode="decimal" placeholder="0" autocomplete="off"><em>€</em></div><button class="btn" type="submit">${tl('Speichern','Save')}</button><button class="btn alt" type="button" id="qspX">${tl('Abbrechen','Cancel')}</button></div><div class="err" id="qspE" role="alert"></div><div id="qspS"></div></form>`;
   const f=document.getElementById('qsp'),inp=document.getElementById('qspI');let key=null;
   box.querySelectorAll('.qsb').forEach(b=>b.addEventListener('click',()=>{
     key=b.dataset.k;const it=items.find(x=>x[0]===key);
     box.querySelectorAll('.qsb').forEach(x=>x.classList.toggle('on',x===b));
-    document.getElementById('qspL').textContent=it[4];inp.value=deNum(it[3]()||'');document.getElementById('qspE').textContent='';f.hidden=false;inp.focus();inp.select()}));
+    document.getElementById('qspL').textContent=it[4];inp.value=deNum(it[3]()||'');document.getElementById('qspE').textContent='';
+    const sb=document.getElementById('qspS');sb.innerHTML='';
+    if(key==='desiredIncome')safeRun('Vorschlag',()=>{sb.innerHTML=sugHtml();const u=sb.querySelector('[data-sug]');if(u)u.addEventListener('click',()=>{inp.value=deNum(+u.dataset.sug);f.requestSubmit()})});
+    f.hidden=false;inp.focus();inp.select()}));
   document.getElementById('qspX').addEventListener('click',()=>{f.hidden=true;box.querySelectorAll('.qsb').forEach(x=>x.classList.remove('on'))});
   f.addEventListener('submit',e=>{e.preventDefault();
     const v=num(inp.value),er=document.getElementById('qspE');
@@ -2407,7 +2487,7 @@ function wireQuickSet(){
 }
 function renderOverview(){
   safeRun('Startseite',renderHome);safeRun('Schnelleinstellung',wireQuickSet);
-  withWI(()=>{safeRun('Ziel',renderHero);safeRun('Meilensteine',renderMs);safeRun('Fortschritt',renderProgress);safeRun('Diagramm',renderChart);safeRun('Bandbreite',renderMC);safeRun('Entnahme',renderWithdrawal)});
+  withWI(()=>{safeRun('Ziel',renderHero);safeRun('Meilensteine',renderMs);safeRun('Fortschritt',renderProgress);safeRun('Diagramm',renderChart);safeRun('Bandbreite',renderMC);safeRun('Entnahme',renderWithdrawal);safeRun('Warten',renderWait)});
   safeRun('Was wäre wenn',renderWI);safeRun('Szenarien',renderScenarios);safeRun('Vergleich',renderCompare);safeRun('Check-up',renderCheckupBanner);safeRun('Erinnerung',renderMonthly);safeRun('Sicherung',renderBackup);
   document.querySelectorAll('#segReal button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.real==='1')===UI.real)));
 }
@@ -2621,8 +2701,8 @@ function renderForm(name,wizardStep){
   }else if(F.date){
     form.innerHTML=`${head}<input id="fin" type="date" max="${today()}" value="${U.startDate||today()}" aria-label="${F.title}">${actions}`;
   }else{
-    form.innerHTML=`${head}${inp(`id="fin" inputmode="decimal" placeholder="0" value="${deNum(F.gross?(grossMonthly()>0?Math.round(grossMonthly()*100)/100:''):U[name])}" aria-label="${F.title}"`,F.unit)}${F.gross?`<div class="taxnet" id="netOut" style="margin-top:14px"></div><p class="help">${tl('Steuerklasse, Kinder, Krankenkasse und weitere Angaben stellst du unter Gehalt im Brutto-Netto-Rechner ein.','Tax class, children, health insurance and other details are set under Salary in the gross-to-net calculator.')} <a href="#salary">${tl('Zum Rechner','Open the calculator')}</a></p>`:''}${F.presets?'<p class="pl">Vorlagen</p><div class="presets" id="presets"></div>':''}${actions}`;
-    if(F.presets)renderPresets();
+    form.innerHTML=`${head}${inp(`id="fin" inputmode="decimal" placeholder="0" value="${deNum(F.gross?(grossMonthly()>0?Math.round(grossMonthly()*100)/100:''):U[name])}" aria-label="${F.title}"`,F.unit)}${F.gross?`<div class="taxnet" id="netOut" style="margin-top:14px"></div><p class="help">${tl('Steuerklasse, Kinder, Krankenkasse und weitere Angaben stellst du unter Gehalt im Brutto-Netto-Rechner ein.','Tax class, children, health insurance and other details are set under Salary in the gross-to-net calculator.')} <a href="#salary">${tl('Zum Rechner','Open the calculator')}</a></p>`:''}${F.presets?'<div id="sugBox"></div><p class="pl">Vorlagen</p><div class="presets" id="presets"></div>':''}${actions}`;
+    if(F.presets){renderPresets();safeRun('Vorschlag',()=>{const b=document.getElementById('sugBox');b.innerHTML=sugHtml();const u=b.querySelector('[data-sug]');if(u)u.addEventListener('click',()=>{document.getElementById('fin').value=deNum(+u.dataset.sug);form.requestSubmit()})})}
     if(F.gross){const fi=document.getElementById('fin'),no=document.getElementById('netOut'),mk=()=>{const gv=num(fi.value);if(!(gv>0)){no.innerHTML=`<span>${tl('Netto pro Monat (berechnet)','Net per month (calculated)')}${TM()}</span><b>–</b>`;return}const t=grossTax(gv);no.innerHTML=`<span>${tl('Netto pro Monat (Ø, berechnet)','Net per month (avg., calculated)')}${TM()}</span><b>${nf(calcTax(t).net/12,0)} €</b><small>${ctyName()}</small>`};fi.addEventListener('input',mk);mk()}
   }
   const cancel=form.querySelector('[data-back="1"]');
