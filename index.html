@@ -526,7 +526,7 @@ input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3
     <form id="form" class="card formcard" novalidate></form>
   </section>
 
-  <p id="ver">Version 8.4 · Stand 02.01.2027 06:27</p>
+  <p id="ver">Version 8.5 · Stand 02.01.2027 06:47</p>
 </main>
 
 <nav id="botnav" aria-label="Navigation">
@@ -2034,7 +2034,8 @@ function suggestIncome(){
 }
 /* Früher entnehmen oder warten: mögliches Einkommen bei Start n0 Jahre ab jetzt, davor und danach */
 function waitRows(n0){
-  const since=timeSinceStart(),d=chartData(0,n0+10),off=[...(n0>10?[-10,-5]:n0>5?[-5]:n0>1?[-Math.floor(n0/2)]:[]),0,5,10];
+  // danach in 5-Jahres-Schritten bis 70 (mindestens 10, höchstens 30 Jahre), ohne Alter 25 Jahre
+  const last=+U.age>0?Math.min(30,Math.max(10,Math.floor((70-U.age-n0)/5)*5)):25,since=timeSinceStart(),d=chartData(0,n0+last),off=[...(n0>10?[-10,-5]:n0>5?[-5]:n0>1?[-Math.floor(n0/2)]:[]),...Array.from({length:last/5+1},(_,i)=>i*5)];
   return off.map(o=>{const n=n0+o,T=d.total[since+n],S=d.savings[since+n];return{o,n,inc:rndInc(incomeFor(T,n)),share:T>0?Math.max(0,Math.min(1,(T-S)/T)):0}}).filter(x=>x.inc>0&&!(+U.age>0&&x.n>0&&+U.age+x.n>100));
 }
 function renderWait(){
